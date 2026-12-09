@@ -1,13 +1,11 @@
 <?php
 /**
- * Interactivity API - Modular store registration for WordPress 6.9.
+ * Interactivity API - shared configuration.
  *
  * Each block declares its own viewScriptModule in block.json, which imports
- * only the store module it needs. This file:
- *
- * 1. Registers shared configuration via wp_interactivity_config()
- * 2. Seeds initial server-side state for each store namespace
- * 3. Registers the utility script module that all stores depend on
+ * the store module it needs by relative path, and each block's render.php
+ * seeds the state it needs. This file registers the configuration every
+ * store shares, via wp_interactivity_config().
  *
  * @package Starter_Shelter
  * @subpackage Blocks
@@ -19,8 +17,6 @@ declare( strict_types = 1 );
 namespace Starter_Shelter\Blocks;
 
 defined( 'ABSPATH' ) || exit;
-
-use Starter_Shelter\Core\Config;
 
 /*
  =========================================================================
@@ -141,160 +137,7 @@ function register_interactivity_config(): void {
 
 /*
  =========================================================================
-   2. INITIAL SERVER-SIDE STATE
-   =========================================================================
-   */
-
-/**
- * Seed initial state for every store namespace.
- *
- * Block-specific render.php files may merge additional instance state
- * into these namespaces (e.g. per-form state keyed by formId).
- *
- * @since 2.0.0
- */
-function register_interactivity_stores(): void {
-    // --- Shared root namespace -----------------------------------------------
-    wp_interactivity_state( 'shelterkit-donations', [
-        'isInitialized' => true,
-    ] );
-
-    // --- Donation form -------------------------------------------------------
-    wp_interactivity_state( 'shelter-donations/donation-form', [
-        'forms' => [],
-    ] );
-
-    // --- Memorial form -------------------------------------------------------
-    wp_interactivity_state( 'shelter-donations/memorial-form', [
-        'forms' => [],
-    ] );
-
-    // --- Membership form -----------------------------------------------------
-    wp_interactivity_state( 'shelter-donations/membership-form', [
-        'forms' => [],
-    ] );
-
-    // --- Memorial wall archive -----------------------------------------------
-    // All instance state lives in data-wp-context set by render.php.
-    // We seed an empty namespace so wp_interactivity_state() is initialized.
-    wp_interactivity_state( 'shelter-donations/memorials', [] );
-
-    // --- Candles (light a candle for a memorial) ----------------------------
-    // Seed the user's candle list so the UI knows which are already lit.
-    wp_interactivity_state( 'shelter-donations/candles', [
-        'candles' => \Starter_Shelter\REST\get_user_candles(),
-    ] );
-
-    // --- Donation listings ---------------------------------------------------
-    wp_interactivity_state( 'shelter-donations/donations', [
-        'isLoading'  => false,
-        'donations'  => [],
-        'total'      => 0,
-        'totalPages' => 0,
-        'page'       => 1,
-        'error'      => null,
-        'filters'    => [
-            'allocation' => '',
-            'campaign'   => '',
-            'dateFrom'   => '',
-            'dateTo'     => '',
-        ],
-    ] );
-}
-
-/*
- =========================================================================
-   3. SCRIPT MODULE REGISTRATION
-   =========================================================================
-   */
-
-/**
- * Register the shared utilities module that all stores depend on.
- *
- * Individual stores are registered automatically via each block's
- * block.json viewScriptModule — WordPress resolves the relative path
- * and registers the module for us. We only need to register the
- * shared dependency that isn't declared by any block.json.
- *
- * @since 2.0.0
- */
-function register_script_modules(): void {
-    // Shared utility module — imported by every store via relative path,
-    // but we register it explicitly so WordPress can resolve it.
-    wp_register_script_module(
-        'shelter-donations/utils',
-        STARTER_SHELTER_URL . 'assets/js/stores/utils.js',
-        [ '@wordpress/interactivity' ],
-        STARTER_SHELTER_VERSION
-    );
-
-    // Shared form base — provides composable submit handler, amount actions,
-    // and callbacks used by donation, memorial, and membership form stores.
-    wp_register_script_module(
-        'shelter-donations/form-base',
-        STARTER_SHELTER_URL . 'assets/js/stores/form-base.js',
-        [ '@wordpress/interactivity' ],
-        STARTER_SHELTER_VERSION
-    );
-
-    // Contribution tabs — lightweight tab switcher for giving forms.
-    wp_register_script_module(
-        'shelter-donations/contribution-tabs',
-        STARTER_SHELTER_URL . 'blocks/contribution-tabs/view.js',
-        [ '@wordpress/interactivity' ],
-        STARTER_SHELTER_VERSION
-    );
-
-    // Candles — light a candle for a memorial.
-    wp_register_script_module(
-        'shelter-donations/candles',
-        STARTER_SHELTER_URL . 'assets/js/stores/candles.js',
-        [ '@wordpress/interactivity' ],
-        STARTER_SHELTER_VERSION
-    );
-
-    // Memorials store — registered for dependency tracking and import map generation.
-    // WordPress 6.9 performance optimizations applied:
-    // - fetchpriority: 'low' — deprioritizes loading vs LCP image
-    // - in_footer: true — prints after critical rendering path
-    // - @wordpress/interactivity-router is 'dynamic' — avoids modulepreload since
-    // it's only imported when user triggers navigation, not on initial load.
-    //
-    // The actual import happens via relative URL from blocks/memorial-wall/view.js
-    // because bare specifiers require import map entries which aren't available
-    // in the block editor's iframe context.
-    //
-    // NOTE: The router must be enqueued where the block is rendered (render.php)
-    // to ensure it appears in the import map for dynamic imports to work.
-    wp_register_script_module(
-        'shelter-donations/memorials',
-        STARTER_SHELTER_URL . 'assets/js/stores/memorials.js',
-        [
-            '@wordpress/interactivity',
-            [
-                'id'     => '@wordpress/interactivity-router',
-                'import' => 'dynamic',
-            ],
-        ],
-        STARTER_SHELTER_VERSION,
-        [
-            'fetchpriority' => 'low',
-            'in_footer'     => true,
-        ]
-    );
-
-    // Legacy shim — only loaded when a page needs every store at once.
-    wp_register_script_module(
-        'shelter-donations/stores',
-        STARTER_SHELTER_URL . 'assets/js/stores.js',
-        [ '@wordpress/interactivity' ],
-        STARTER_SHELTER_VERSION
-    );
-}
-
-/*
- =========================================================================
-   4. HELPER FUNCTIONS
+   2. HELPER FUNCTIONS
    =========================================================================
    */
 
@@ -302,60 +145,21 @@ function register_script_modules(): void {
 // of truth with transient caching). Both files share the same namespace so
 // the function is available here without a separate import.
 
-/**
- * Check if interactivity scripts should be enqueued.
- *
- * @since 2.0.0
- *
- * @return bool True if should enqueue.
- */
-function should_enqueue_interactivity(): bool {
-    // Always enqueue on donation-related pages.
-    if ( is_singular( [ 'skdon_donation', 'skdon_memorial', 'skdon_membership', 'skdon_donor' ] ) ) {
-        return true;
-    }
-
-    // Enqueue on archive pages.
-    if ( is_post_type_archive( [ 'skdon_memorial' ] ) ) {
-        return true;
-    }
-
-    // Enqueue on My Account pages.
-    if ( function_exists( 'is_account_page' ) && is_account_page() ) {
-        return true;
-    }
-
-    // Check for any shelter block in content.
-    global $post;
-    if ( $post && has_block( 'shelter-donations/', $post ) ) {
-        return true;
-    }
-
-    return false;
-}
-
 /*
  =========================================================================
-   5. HOOKS
+   3. HOOKS
    =========================================================================
    */
 
-// Seed server state.
-//
-// `wp_interactivity_init` is not an action WordPress (or WooCommerce, or
-// Gutenberg) fires, so this has never run; each block's render.php seeds the
-// state it needs. Left as found: switching the seeds on changes several
-// stores' starting state and adds a candle query to every page, which needs
-// its own review.
-add_action( 'wp_interactivity_init', __NAMESPACE__ . '\\register_interactivity_stores' );
-
 // Shared configuration: REST URL and nonce for apiRequest(), the donor id,
 // and the store's currency format (#28). It was hooked to
-// `wp_interactivity_init` too, so it was never printed: every store read an
+// `wp_interactivity_init`, an action nothing fires, so it was never printed
+// (#119 removed the state seeding hooked there too): every store read an
 // empty config, formatted money as "$", and sent REST requests to
 // "undefined…". Front-end page loads are where blocks render and the
 // script-module data is printed.
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\register_interactivity_config', 15 );
 
-// Script modules.
-add_action( 'init', __NAMESPACE__ . '\\register_script_modules' );
+// starter_shelter_register_block_bindings() requires this file at init
+// priority 20, so a hook on `init` added here would never run. A
+// script-module registration hooked that way never did (#119).

@@ -2,9 +2,8 @@
 /**
  * Campaign Card Block - Server-side render.
  *
- * Demonstrates using block bindings to populate a campaign card.
- * The block can receive a campaignId attribute or use the current
- * post context when used inside a Query Loop.
+ * Shows the campaign chosen in the block's settings, or with none chosen,
+ * the first active campaign.
  *
  * @package Starter_Shelter
  * @subpackage Blocks
@@ -23,20 +22,12 @@ defined( 'ABSPATH' ) || exit;
 
 use Starter_Shelter\Helpers;
 
-// Get campaign ID from attributes or context. Cast: the editor's preview
-// sends a number attribute as a float (#114).
+// Cast: the editor's preview sends a number attribute as a float (#114).
+// Campaigns are terms, not posts, so a Query Loop's post is never one: the
+// block used to look for one there, and declared usesContext for it (#119).
 $campaign_id = (int) ( $attributes['campaignId'] ?? 0 );
 
-// If no campaign ID, try to get from post context (for use in Query Loop).
-if ( ! $campaign_id && ! empty( $block->context['postId'] ) ) {
-    // Check if we're in a campaign context.
-    $post_type = get_post_type( $block->context['postId'] );
-    if ( 'skdon_campaign' === $post_type ) {
-        $campaign_id = $block->context['postId'];
-    }
-}
-
-// If still no campaign, get active campaigns and use the first one.
+// If no campaign, get active campaigns and use the first one.
 if ( ! $campaign_id ) {
     $campaigns = get_terms( [
         'taxonomy'   => 'skdon_campaign',

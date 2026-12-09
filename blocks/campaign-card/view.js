@@ -35,39 +35,6 @@ const { actions } = store( 'shelter-donations/campaign-card', {
 
             // Let the default link behavior proceed.
         },
-
-        /**
-         * Refresh this card's figures from the server.
-         */
-        *refreshCampaign() {
-            const context = getContext();
-
-            if ( ! context.campaignId ) return;
-
-            try {
-                const response = yield fetch(
-                    `/wp-json/shelter-donations/v1/campaign/${ context.campaignId }`
-                );
-
-                if ( ! response.ok ) {
-                    throw new Error( 'Failed to fetch campaign' );
-                }
-
-                const data = yield response.json();
-
-                context.campaign = {
-                    ...context.campaign,
-                    raised_formatted: data.raised_formatted || '$0',
-                    progress: data.progress || 0,
-                    donor_count: data.donor_count || 0,
-                };
-                context.progressWidth = percent( context.campaign.progress );
-                context.progressText = percent( context.campaign.progress );
-            } catch ( error ) {
-                // eslint-disable-next-line no-console
-                console.error( 'Failed to refresh campaign:', error );
-            }
-        },
     },
 
     callbacks: {

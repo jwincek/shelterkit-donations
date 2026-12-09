@@ -63,6 +63,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Form's Dedication field ran 36px past the form's right edge, and the
   Memorial Form's Tribute Message used a monospace font. The fields and
   amount buttons in all three forms now use the theme's font.
+- **A lit candle stays lit after a reload** (#119). The Memorial Wall's
+  script never learned which candles the visitor had lit, because that
+  list was to come from a function hooked to an action nothing fires. After
+  a reload a lit candle showed unlit, and clicking it put it out. The
+  Memorial Wall now passes the list to its script.
+
+### Removed
+- **Code that never ran** (#119). None of it affected a site:
+  - The `shelter-donations/donations` store, which requested a REST route
+    that doesn't exist, and `stores.js` and `stores/index.js`, which only
+    re-exported the stores and were never loaded.
+  - The state seeding hooked to `wp_interactivity_init`. Each block's
+    `render.php` seeds the state it needs.
+  - The script modules registered from `register-stores.php`. They were
+    hooked to `init` from a file loaded during `init`, so they were never
+    registered, and nothing loaded them by ID. Every store loads through
+    the view module a block declares. This includes the empty `candles.js`.
+  - `should_enqueue_interactivity()`, which nothing called.
+  - Campaign Card's Query Loop branch and `usesContext`. Campaigns are
+    terms, not posts, so a Query Loop never supplied one.
+  - Campaign Card's `refreshCampaign` action, which no directive called.
+
+  A new test fails when a hook is added to an action nothing fires, or to
+  `init` from a file loaded too late for it.
 
 ## [4.2.1] - 2026-12-08
 

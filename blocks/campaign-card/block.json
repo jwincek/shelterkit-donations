@@ -9,7 +9,6 @@
     "description": "Display a fundraising campaign with progress bar. Can be used as a standalone block or within Query Loop.",
     "keywords": [ "campaign", "fundraiser", "goal", "progress", "donation" ],
     "textdomain": "shelterkit-donations",
-    "usesContext": [ "postId", "postType" ],
     "supports": {
         "html": false,
         "align": [ "left", "center", "right", "wide" ],

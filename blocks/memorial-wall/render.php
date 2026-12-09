@@ -21,16 +21,18 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
-// ─── Enqueue the interactivity store module ──────────────────────────
-// Filtering/pagination fetch results from the Abilities REST endpoint and
-// update context client-side (see memorials.js), so the Interactivity
-// Router is no longer a dependency. The store still owns candle toggles
-// and the data-wp-each grid.
-wp_enqueue_script_module( 'shelter-donations/memorials' );
-// Candle interactivity now lives inside the memorials store (see memorials.js)
-// to avoid namespace-merge ordering issues. The candles state namespace is
-// still seeded server-side via wp_interactivity_state() and hydrates without
-// needing a dedicated JS module.
+// ─── Interactivity state ─────────────────────────────────────────────
+// The memorials store (assets/js/stores/memorials.js) loads through this
+// block's view.js. It fetches filtered and paged results from the Abilities
+// REST endpoint, owns candle toggles and fills the data-wp-each grid.
+
+// The candles this visitor has lit. The memorials store (memorials.js) reads
+// them from the `shelter-donations/candles` namespace to show each candle
+// lit or not. That state was to be seeded by a function hooked to an action
+// nothing fires, so the store always started empty: after a reload a lit
+// candle showed unlit, and clicking it put it out (#119).
+$user_candles = \Starter_Shelter\REST\get_user_candles();
+wp_interactivity_state( 'shelter-donations/candles', [ 'candles' => $user_candles ] );
 
 $candle_api_url = rest_url( 'shelter-donations/v1/candles/toggle' );
 
@@ -532,7 +534,6 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 
             <?php
             $candle_count = (int) ( $item['candle_count'] ?? 0 );
-            $user_candles = \Starter_Shelter\REST\get_user_candles();
             $is_lit       = in_array( (int) $item['id'], $user_candles, true );
             ?>
             <div class="sd-candle-action">
