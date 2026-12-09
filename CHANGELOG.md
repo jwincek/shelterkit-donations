@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   without one.
 
 ### Changed
+- **Tested up to WordPress 7.2.** The suites pass on 7.2 and on 6.9, the
+  minimum the plugin states. CI now runs them on 6.9, 7.1 and 7.2, where it
+  ran 7.0 alone, and runs Plugin Check on 7.2. `bin/check-versions.sh`
+  fails when CI doesn't test the readme's "Requires at least" and "Tested
+  up to", or when Plugin Check runs on another version.
 - The Campaign Card and Donor Stats blocks put their Interactivity
   attributes in `get_block_wrapper_attributes()`, as Campaign Progress
   does, instead of echoing a string built earlier. WordPress.org's review

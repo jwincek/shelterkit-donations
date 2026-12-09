@@ -29,6 +29,8 @@ bin/install-wp-tests.sh <db-name> <db-user> <db-pass> [db-host] [wp-version]
 ```
 
 `db-host` accepts `host`, `host:port`, or `host:/path/to/mysqld.sock`.
+`wp-version` defaults to 7.2, the readme's "Tested up to". CI also runs
+the suites on 6.9, the readme's "Requires at least", and on 7.1.
 
 ### Running against Local by Flywheel
 
@@ -44,7 +46,7 @@ PHP=$(ls ~/Library/Application\ Support/Local/lightning-services/php-8.2*/bin/da
 export PATH="$MYSQLBIN:$PATH"
 export WP_TESTS_DIR="$TMPDIR/wp-tests-lib" WP_CORE_DIR="$TMPDIR/wp-core"
 
-bin/install-wp-tests.sh wp_phpunit_tests root root "localhost:$SOCK" 7.0
+bin/install-wp-tests.sh wp_phpunit_tests root root "localhost:$SOCK" 7.2
 "$PHP" vendor/bin/phpunit -c phpunit-integration.xml.dist   # == composer test:integration
 ```
 
