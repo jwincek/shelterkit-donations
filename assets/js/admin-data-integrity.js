@@ -131,7 +131,7 @@
 			var html = '<div class="sd-entity-card ' + cssClass + '">';
 			html += '<h3>' + escHtml( data.label ) +
 				' <span class="sd-count-badge' + ( data.has_issues ? '' : ' ok' ) + '">' +
-				// translators: %d: number of records of this type.
+				// translators: %d: number of records.
 				escHtml( sprintf( _n( '%d record', '%d records', data.total, 'shelterkit-donations' ), data.total ) ) + '</span></h3>';
 
 			if ( ! data.has_issues ) {
@@ -164,7 +164,7 @@
 						};
 						var label = labels[ key ] || key;
 						html += '<p>• <strong>' + escHtml( label ) + '</strong>: ' +
-							// translators: %d: number of records with this problem.
+							// translators: %d: number of records.
 							escHtml( sprintf( _n( '%d record', '%d records', count, 'shelterkit-donations' ), count ) ) + '</p>';
 					}
 				} );
