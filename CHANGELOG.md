@@ -118,6 +118,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   A new test fails when an amount is written with "$", or a count with
   `number_format()`.
+- **Product Sync Checker's messages can be translated** (#127). Its
+  findings and the results of Repair Issues were English on every site,
+  next to the notice's translated text, and each finding was labelled with
+  its untranslated severity, such as "[warning]". They are translated now,
+  with plural forms for the counts. A check cached in one language runs
+  again for an admin who reads another.
+- **The Membership Form's Cards layout draws cards with Show Benefits List
+  off** (#128). The block drew cards only with the benefits shown, so with
+  the toggle off, its default, Cards looked exactly like the Simple List
+  and Columns did nothing. A form set to Cards with the benefits off now
+  shows cards that end at the price: check pages that relied on it looking
+  like the list. The inserter's preview of the block shows the benefits.
+- **Each translatable string has one translator note** (#129). Eight
+  strings were used in two places with different notes, and the
+  translation template listed both without saying which use each was for.
+  Two of them are different texts that share their English: "%1$s — %2$s"
+  (a donor's name and email, or a membership's dates) and "And %d more."
+  (memberships, or gifts). Each use now has a context, so a language can
+  word them differently. CI now fails when generating the template warns.
+- **Counts the Memorial Wall's script writes use every plural form of the
+  site's language** (#130). After a candle was lit, or the wall was
+  filtered, the script chose between the text for 1 and the text for 2: in
+  Polish "5 candles" took the form for 2, and in French 0 took the plural.
+  The script now gets each form and the form each number takes. The
+  Load More count ("Showing 3 of 12 items") uses them too.
+- **A visitor's click no longer puts out someone else's candle** (#131).
+  Visitors who aren't logged in can light one candle per memorial per
+  internet connection, so clearing cookies can't raise a count. The
+  connection's record also decided what a click did, so a second person on
+  the same connection (a household, an office, a phone network) clicked to
+  light a candle and put out the first person's. A click now does what the
+  visitor sees, lighting or putting out their candle, and the count changes
+  only when the connection's candle does: the second person sees the
+  candle lit, and the count stays the same.
+- **Sites behind a proxy can give visitors their own address**, with the
+  new `starter_shelter_client_ip` filter (#131). Anonymous candles read the
+  connection's address directly, so behind a proxy or CDN every visitor
+  shared one candle per memorial. Candles and the Activity Log now read
+  the address through the filter; the Activity Log's own
+  `starter_shelter_activity_log_client_ip` still applies after it.
+- **A refused candle click no longer shows as done** (#133). The wall
+  changes a candle as soon as it's clicked, and put it back only when the
+  request couldn't be sent. When the server refused the click, the candle
+  and its count stayed changed until a reload. That happened with a second
+  click within 2 seconds from one connection, or a memorial unpublished
+  since the page loaded. The wall now puts the candle back.
+- **A logged-in visitor's candles are saved to their account** (#134). The
+  wall sent its candle clicks without the REST nonce it gives logged-in
+  visitors, and WordPress treats such a request as logged out. Their
+  candles went to a cookie and their connection instead, so after a reload
+  the wall, which reads their account, showed a candle they had lit as
+  unlit, and clicking it to light it put it out. Clicks now carry the
+  nonce, with the same fresh nonce as the wall's other requests when a
+  cached page's has expired.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

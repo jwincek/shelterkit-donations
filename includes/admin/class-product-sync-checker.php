@@ -105,13 +105,22 @@ class Product_Sync_Checker {
 			$results['status'] = 'warning';
 		}
 
-		$results['summary'] = sprintf(
-			/* translators: 1: error count, 2: warning count, 3: info count */
-			__( '%1$d errors, %2$d warnings, %3$d info', 'shelterkit-donations' ),
-			$error_count,
-			$warning_count,
-			$info_count
-		);
+		// Only the kinds that occur, as a list in the reader's language:
+		// "2 errors and 1 warning".
+		$counts = [];
+		if ( $error_count ) {
+			/* translators: %d: number of errors. */
+			$counts[] = sprintf( _n( '%d error', '%d errors', $error_count, 'shelterkit-donations' ), $error_count );
+		}
+		if ( $warning_count ) {
+			/* translators: %d: number of warnings. */
+			$counts[] = sprintf( _n( '%d warning', '%d warnings', $warning_count, 'shelterkit-donations' ), $warning_count );
+		}
+		if ( $info_count ) {
+			/* translators: %d: number of notes, findings that need no action. */
+			$counts[] = sprintf( _n( '%d note', '%d notes', $info_count, 'shelterkit-donations' ), $info_count );
+		}
+		$results['summary'] = wp_sprintf( '%l', $counts );
 
 		return $results;
 	}
@@ -140,7 +149,8 @@ class Product_Sync_Checker {
 			$result['issues'][] = self::issue(
 				'error',
 				$sku,
-				sprintf( 'Option %s is not set. Product may not have been created.', $definition['option_key'] )
+				/* translators: %s: name of the option that stores the product's ID. */
+				sprintf( __( 'Option %s is not set. Product may not have been created.', 'shelterkit-donations' ), $definition['option_key'] )
 			);
 			$result['status'] = 'error';
 			return $result;
@@ -155,7 +165,8 @@ class Product_Sync_Checker {
 			$result['issues'][] = self::issue(
 				'error',
 				$sku,
-				sprintf( 'Product ID %d does not exist.', $product_id )
+				/* translators: %d: product ID. */
+				sprintf( __( 'Product ID %d does not exist.', 'shelterkit-donations' ), $product_id )
 			);
 			$result['status'] = 'error';
 			return $result;
@@ -165,7 +176,8 @@ class Product_Sync_Checker {
 			$result['issues'][] = self::issue(
 				'error',
 				$sku,
-				sprintf( 'Product is type "%s", expected "variable".', $product->get_type() )
+				/* translators: %s: WooCommerce product type, such as "simple". */
+				sprintf( __( 'Product is type "%s", expected "variable".', 'shelterkit-donations' ), $product->get_type() )
 			);
 		}
 
@@ -179,7 +191,8 @@ class Product_Sync_Checker {
 				'error',
 				$sku,
 				sprintf(
-					'Product SKU is "%s", so orders for this product are not being recorded. It should be "%s"; Repair Issues sets it.',
+					/* translators: 1: the product's SKU; 2: the SKU it should have. */
+					__( 'Product SKU is "%1$s", so orders for this product are not being recorded. It should be "%2$s"; Repair Issues sets it.', 'shelterkit-donations' ),
 					$product->get_sku(),
 					$sku
 				)
@@ -196,14 +209,20 @@ class Product_Sync_Checker {
 				'warning',
 				$sku,
 				sprintf(
-					'%d of %d variations are not virtual, so checkout may ask donors for a shipping address.',
+					/* translators: 1: number of variations that are not virtual; 2: number of variations. */
+					_n(
+						'%1$d of %2$d variations is not virtual, so checkout may ask donors for a shipping address.',
+						'%1$d of %2$d variations are not virtual, so checkout may ask donors for a shipping address.',
+						count( $not_virtual ),
+						'shelterkit-donations'
+					),
 					count( $not_virtual ),
 					max( 1, count( $product->get_children() ) )
 				)
 			);
 		}
 		if ( $product->get_tax_status() !== 'none' ) {
-			$result['issues'][] = self::issue( 'warning', $sku, 'Product tax status is not "none".' );
+			$result['issues'][] = self::issue( 'warning', $sku, __( 'Product tax status is not "none".', 'shelterkit-donations' ) );
 		}
 
 		// 4. Check catalog visibility — products should be hidden to prevent
@@ -212,7 +231,8 @@ class Product_Sync_Checker {
 			$result['issues'][] = self::issue(
 				'warning',
 				$sku,
-				sprintf( 'Catalog visibility is "%s", should be "hidden".', $product->get_catalog_visibility() )
+				/* translators: %s: the product's catalog visibility, such as "visible". */
+				sprintf( __( 'Catalog visibility is "%s", should be "hidden".', 'shelterkit-donations' ), $product->get_catalog_visibility() )
 			);
 		}
 
@@ -233,7 +253,8 @@ class Product_Sync_Checker {
 			$result['issues'][] = self::issue(
 				'error',
 				$sku,
-				sprintf( 'Missing attribute "%s".', $definition['attribute_name'] )
+				/* translators: %s: product attribute name, such as "Preferred Allocation". */
+				sprintf( __( 'Missing attribute "%s".', 'shelterkit-donations' ), $definition['attribute_name'] )
 			);
 			$result['status'] = 'error';
 			return $result;
@@ -262,7 +283,8 @@ class Product_Sync_Checker {
 				'warning',
 				$sku,
 				sprintf(
-					'Has %d variations, config expects %d.',
+					/* translators: 1: number of variations the product has; 2: number the settings call for. */
+					_n( 'Has %1$d variation, config expects %2$d.', 'Has %1$d variations, config expects %2$d.', count( $variations ), 'shelterkit-donations' ),
 					count( $variations ),
 					count( $expected_terms )
 				)
@@ -302,7 +324,8 @@ class Product_Sync_Checker {
 				$result['issues'][] = self::issue(
 					'warning',
 					$sku,
-					sprintf( 'No variation closely matches config entry "%s" (slug: %s).', $term['label'], $term['slug'] )
+					/* translators: 1: fund, membership level or memorial type; 2: its slug. */
+					sprintf( __( 'No variation closely matches config entry "%1$s" (slug: %2$s).', 'shelterkit-donations' ), $term['label'], $term['slug'] )
 				);
 			} else {
 				$matched_variation_ids[] = $match['id'];
@@ -312,7 +335,8 @@ class Product_Sync_Checker {
 						'warning',
 						$sku,
 						sprintf(
-							'Variation "%s" price is %s, config expects %s.',
+							/* translators: 1: variation name; 2: its price; 3: the price in the settings. */
+							__( 'Variation "%1$s" price is %2$s, config expects %3$s.', 'shelterkit-donations' ),
 							$match['value'],
 							Helpers\format_currency( (float) $match['price'] ),
 							Helpers\format_currency( (float) $term['price'] )
@@ -328,14 +352,15 @@ class Product_Sync_Checker {
 				$result['issues'][] = self::issue(
 					'info',
 					$sku,
-					sprintf( 'Variation "%s" was not matched to a config entry.', $v['value'] )
+					/* translators: %s: variation name. */
+					sprintf( __( 'Variation "%s" was not matched to a config entry.', 'shelterkit-donations' ), $v['value'] )
 				);
 			}
 		}
 
 		// 6. Check product image.
 		if ( ! $product->get_image_id() ) {
-			$result['issues'][] = self::issue( 'warning', $sku, 'Product has no image set.' );
+			$result['issues'][] = self::issue( 'warning', $sku, __( 'Product has no image set.', 'shelterkit-donations' ) );
 		}
 
 		if ( ! empty( $result['issues'] ) ) {
@@ -405,7 +430,8 @@ class Product_Sync_Checker {
 
 		foreach ( $expected as $taxonomy => $post_types ) {
 			if ( ! taxonomy_exists( $taxonomy ) ) {
-				$issues[] = self::issue( 'error', 'taxonomy', sprintf( 'Taxonomy "%s" is not registered.', $taxonomy ) );
+				/* translators: %s: taxonomy name. */
+				$issues[] = self::issue( 'error', 'taxonomy', sprintf( __( 'Taxonomy "%s" is not registered.', 'shelterkit-donations' ), $taxonomy ) );
 				continue;
 			}
 
@@ -415,7 +441,8 @@ class Product_Sync_Checker {
 					$issues[] = self::issue(
 						'warning',
 						'taxonomy',
-						sprintf( 'Taxonomy "%s" not attached to post type "%s".', $taxonomy, $pt )
+						/* translators: 1: taxonomy name; 2: post type name. */
+						sprintf( __( 'Taxonomy "%1$s" not attached to post type "%2$s".', 'shelterkit-donations' ), $taxonomy, $pt )
 					);
 				}
 			}
@@ -425,7 +452,8 @@ class Product_Sync_Checker {
 		$expected_cpts = [ 'skdon_donation', 'skdon_membership', 'skdon_memorial', 'skdon_donor' ];
 		foreach ( $expected_cpts as $cpt ) {
 			if ( ! post_type_exists( $cpt ) ) {
-				$issues[] = self::issue( 'error', 'cpt', sprintf( 'Post type "%s" is not registered.', $cpt ) );
+				/* translators: %s: post type name. */
+				$issues[] = self::issue( 'error', 'cpt', sprintf( __( 'Post type "%s" is not registered.', 'shelterkit-donations' ), $cpt ) );
 			}
 		}
 
@@ -608,14 +636,16 @@ class Product_Sync_Checker {
 		foreach ( self::$product_map as $sku => $definition ) {
 			$product_id = (int) get_option( $definition['option_key'], 0 );
 			if ( ! $product_id ) {
-				$result['details'][] = sprintf( '%s: skipped — product not created yet.', $sku );
+				/* translators: %s: product SKU. */
+				$result['details'][] = sprintf( __( '%s: skipped — product not created yet.', 'shelterkit-donations' ), $sku );
 				++$result['skipped'];
 				continue;
 			}
 
 			$product = wc_get_product( $product_id );
 			if ( ! $product || ! $product->is_type( 'variable' ) ) {
-				$result['details'][] = sprintf( '%s: skipped — not a valid variable product.', $sku );
+				/* translators: %s: product SKU. */
+				$result['details'][] = sprintf( __( '%s: skipped — not a valid variable product.', 'shelterkit-donations' ), $sku );
 				++$result['skipped'];
 				continue;
 			}
@@ -625,7 +655,8 @@ class Product_Sync_Checker {
 			// Fix 0: Hide from catalog.
 			if ( $product->get_catalog_visibility() !== 'hidden' ) {
 				$product->set_catalog_visibility( 'hidden' );
-				$result['details'][] = sprintf( '%s: set catalog visibility to hidden.', $sku );
+				/* translators: %s: product SKU. */
+				$result['details'][] = sprintf( __( '%s: set catalog visibility to hidden.', 'shelterkit-donations' ), $sku );
 				$changed = true;
 			}
 
@@ -639,7 +670,8 @@ class Product_Sync_Checker {
 				if ( $item !== $product ) {
 					$item->save();
 				}
-				$result['details'][] = sprintf( '%s: set "%s" to virtual.', $sku, $item->get_name() );
+				/* translators: 1: product SKU; 2: variation name. */
+				$result['details'][] = sprintf( __( '%1$s: set "%2$s" to virtual.', 'shelterkit-donations' ), $sku, $item->get_name() );
 				$changed = true;
 			}
 
@@ -650,17 +682,20 @@ class Product_Sync_Checker {
 				try {
 					$old_sku = $product->get_sku();
 					$product->set_sku( $sku );
-					$result['details'][] = sprintf( '%s: SKU was "%s"; set it back so orders are recorded.', $sku, $old_sku );
+					/* translators: 1: product SKU; 2: the SKU the product had. */
+					$result['details'][] = sprintf( __( '%1$s: SKU was "%2$s"; set it back so orders are recorded.', 'shelterkit-donations' ), $sku, $old_sku );
 					$changed = true;
 				} catch ( \WC_Data_Exception $e ) {
-					$result['details'][] = sprintf( '%s: could not set the SKU: %s', $sku, $e->getMessage() );
+					/* translators: 1: product SKU; 2: WooCommerce's reason. */
+					$result['details'][] = sprintf( __( '%1$s: could not set the SKU: %2$s', 'shelterkit-donations' ), $sku, $e->getMessage() );
 				}
 			}
 
 			// Fix 2: Set tax status to none.
 			if ( $product->get_tax_status() !== 'none' ) {
 				$product->set_tax_status( 'none' );
-				$result['details'][] = sprintf( '%s: set tax status to none.', $sku );
+				/* translators: %s: product SKU. */
+				$result['details'][] = sprintf( __( '%s: set tax status to none.', 'shelterkit-donations' ), $sku );
 				$changed = true;
 			}
 
@@ -727,7 +762,8 @@ class Product_Sync_Checker {
 						$variation->save();
 
 						$all_option_names[] = $term['label'];
-						$result['details'][] = sprintf( '%s: created variation "%s" (%s).', $sku, $term['label'], Helpers\format_currency( (float) ( $term['price'] ?? 10 ) ) );
+						/* translators: 1: product SKU; 2: variation name; 3: its price. */
+						$result['details'][] = sprintf( __( '%1$s: created variation "%2$s" (%3$s).', 'shelterkit-donations' ), $sku, $term['label'], Helpers\format_currency( (float) ( $term['price'] ?? 10 ) ) );
 						$changed = true;
 					}
 				}
@@ -742,7 +778,8 @@ class Product_Sync_Checker {
 						if ( count( $merged ) > count( $current_options ) ) {
 							$attribute->set_options( $merged );
 							$product->set_attributes( [ $attribute ] );
-							$result['details'][] = sprintf( '%s: updated attribute options (%d → %d).', $sku, count( $current_options ), count( $merged ) );
+							/* translators: 1: product SKU; 2: number of attribute options before; 3: number after. */
+							$result['details'][] = sprintf( __( '%1$s: updated attribute options (%2$d → %3$d).', 'shelterkit-donations' ), $sku, count( $current_options ), count( $merged ) );
 							$changed = true;
 						}
 						break;
@@ -767,7 +804,8 @@ class Product_Sync_Checker {
 				$attachment_id = $image_file ? \Starter_Shelter\Core\Activator::attach_default_image( $product_id, $image_file, $product->get_name() ) : 0;
 				if ( $attachment_id ) {
 					$product->set_image_id( $attachment_id );
-					$result['details'][] = sprintf( '%s: set default product image.', $sku );
+					/* translators: %s: product SKU. */
+					$result['details'][] = sprintf( __( '%s: set default product image.', 'shelterkit-donations' ), $sku );
 					$changed = true;
 				}
 			}
@@ -803,13 +841,14 @@ class Product_Sync_Checker {
 			return;
 		}
 
-		// Cache results for 1 hour.
+		// Cache results for 1 hour. The messages are text in the language of
+		// whoever ran the check, so another language runs it again.
 		$results = get_transient( 'skdon_product_sync_check' );
-		if ( false === $results ) {
+		if ( ! is_array( $results ) || ( $results['locale'] ?? '' ) !== determine_locale() ) {
 			if ( ! function_exists( 'wc_get_product' ) ) {
 				return;
 			}
-			$results = self::check();
+			$results = self::check() + [ 'locale' => determine_locale() ];
 			set_transient( 'skdon_product_sync_check', $results, HOUR_IN_SECONDS );
 		}
 
@@ -817,8 +856,14 @@ class Product_Sync_Checker {
 			return;
 		}
 
-		$class = 'error' === $results['status'] ? 'notice-error' : 'notice-warning';
-		$count = count( $results['issues'] );
+		$class    = 'error' === $results['status'] ? 'notice-error' : 'notice-warning';
+		$count    = count( $results['issues'] );
+		$severity = [
+			'error'   => __( 'Error', 'shelterkit-donations' ),
+			'warning' => __( 'Warning', 'shelterkit-donations' ),
+			/* translators: A finding of the product check that needs no action. */
+			'info'    => __( 'Note', 'shelterkit-donations' ),
+		];
 		?>
 		<div class="notice <?php echo esc_attr( $class ); ?> is-dismissible">
 			<p>
@@ -826,11 +871,11 @@ class Product_Sync_Checker {
 				<?php echo esc_html( $results['summary'] ); ?>
 			</p>
 			<details>
-				<summary><?php printf( /* translators: %d: number of issues. */ esc_html__( 'View %d issue(s)', 'shelterkit-donations' ), (int) $count ); ?></summary>
+				<summary><?php printf( /* translators: %d: number of issues. */ esc_html( _n( 'View %d issue', 'View %d issues', $count, 'shelterkit-donations' ) ), (int) $count ); ?></summary>
 				<ul style="margin-left: 1.5em;">
 					<?php foreach ( $results['issues'] as $issue ) : ?>
 						<li>
-							<strong>[<?php echo esc_html( $issue['severity'] ); ?>]</strong>
+							<strong><?php echo esc_html( $severity[ $issue['severity'] ] ?? $issue['severity'] ); ?></strong>
 							<code><?php echo esc_html( $issue['context'] ); ?></code>:
 							<?php echo esc_html( $issue['message'] ); ?>
 						</li>
@@ -912,7 +957,7 @@ class Product_Sync_Checker {
 				<?php
                 printf(
 					/* translators: 1: number of products repaired; 2: number of products skipped. */
-					esc_html__( '%1$d product(s) repaired, %2$d skipped.', 'shelterkit-donations' ),
+					esc_html( _n( '%1$d product repaired, %2$d skipped.', '%1$d products repaired, %2$d skipped.', (int) $result['repaired'], 'shelterkit-donations' ) ),
 					(int) $result['repaired'],
 					(int) $result['skipped']
 				);

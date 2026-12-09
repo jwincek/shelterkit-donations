@@ -21,9 +21,9 @@ $show_type_toggle = $attributes['showTypeToggle'] ?? false;
 // fails with "Selected tier is not available."
 $default_tier     = (string) ( $attributes['defaultTier'] ?? '' );
 $default_tier     = '' !== $default_tier && \Starter_Shelter\Core\Membership_Levels::get( $default_tier, $membership_type ) ? $default_tier : '';
-$layout           = $attributes['layout'] ?? 'cards';
+$layout           = $attributes['layout'] ?? 'list';
 $columns          = $attributes['columns'] ?? 3;
-$show_benefits    = $attributes['showBenefits'] ?? true;
+$show_benefits    = $attributes['showBenefits'] ?? false;
 // The site-wide switch beats each form's own (#49).
 $show_anonymous   = ( $attributes['showAnonymous'] ?? false ) && \Starter_Shelter\Admin\Settings::is_feature_enabled( 'anonymous_donations' );
 $title            = $attributes['title'] ?? __( 'Become a Member', 'shelterkit-donations' );
@@ -158,8 +158,10 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                 $is_default = ( $type === $membership_type );
                 $container_class = $is_default ? '' : 'sd-collapsed';
 
-                if ( 'list' === $layout || ! $show_benefits ) :
-                    // ── Compact list layout (no benefits) ──
+                // Cards whether or not they list benefits: with the toggle
+                // off, Cards drew the list, and Columns did nothing (#128).
+                if ( 'list' === $layout ) :
+                    // ── Compact list layout ──
 					?>
                 <div class="sd-tiers-list <?php echo esc_attr( $container_class ); ?>"
                     data-wp-class--sd-collapsed="<?php echo $type === 'individual' ? 'state.isBusinessMembership' : '!state.isBusinessMembership'; ?>">
@@ -184,7 +186,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                 </div>
 					<?php
                 else :
-                    // ── Cards layout (with benefits) ──
+                    // ── Cards layout, with benefits if shown ──
 					?>
                 <div class="sd-tiers-grid sd-columns-<?php echo esc_attr( $columns ); ?> <?php echo esc_attr( $container_class ); ?>"
                     data-wp-class--sd-collapsed="<?php echo $type === 'individual' ? 'state.isBusinessMembership' : '!state.isBusinessMembership'; ?>">
@@ -216,6 +218,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                                     </div>
                                 </div>
 
+                                <?php if ( $show_benefits && $benefits ) : ?>
                                 <ul class="sd-tier-benefits">
                                     <?php
                                     foreach ( $benefits as $benefit ) :
@@ -227,6 +230,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
+                                <?php endif; ?>
                             </button>
                         </div>
                     <?php endforeach; ?>

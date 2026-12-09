@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T17:53:34+00:00\n"
+"POT-Creation-Date: 2026-12-09T22:16:41+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -74,7 +74,7 @@ msgid "Previous business member"
 msgstr ""
 
 #: blocks/business-slideshow/render.php:146
-#: includes/blocks/register-stores.php:158
+#: includes/blocks/register-stores.php:148
 msgid "Pause"
 msgstr ""
 
@@ -203,14 +203,14 @@ msgstr ""
 
 #: blocks/donation-form/render.php:50
 #: includes/blocks/register-editor.php:101
-#: includes/core/helpers.php:1664
+#: includes/core/helpers.php:1745
 #: includes/rest/class-rest-controller.php:554
 msgid "General Fund"
 msgstr ""
 
 #: blocks/donation-form/render.php:51
 #: includes/blocks/register-editor.php:102
-#: includes/core/helpers.php:1665
+#: includes/core/helpers.php:1746
 #: includes/rest/class-rest-controller.php:555
 msgid "Medical Care"
 msgstr ""
@@ -245,7 +245,7 @@ msgid "Dedication"
 msgstr ""
 
 #: blocks/donation-form/render.php:148
-#: blocks/membership-form/render.php:260
+#: blocks/membership-form/render.php:264
 #: blocks/memorial-form/render.php:146
 #: blocks/memorial-form/render.php:168
 msgid "Optional"
@@ -386,7 +386,7 @@ msgstr ""
 
 #: blocks/donor-dashboard/render.php:222
 #: includes/core/class-membership-length.php:79
-#: includes/core/helpers.php:516
+#: includes/core/helpers.php:597
 msgid "Doesn't expire"
 msgstr ""
 
@@ -481,77 +481,77 @@ msgstr ""
 msgid "Select Your Level"
 msgstr ""
 
-#: blocks/membership-form/render.php:180
+#: blocks/membership-form/render.php:182
 msgid "yr"
 msgstr ""
 
-#: blocks/membership-form/render.php:205
+#: blocks/membership-form/render.php:207
 msgid "Most Popular"
 msgstr ""
 
-#: blocks/membership-form/render.php:214
-#: blocks/membership-form/render.php:299
+#: blocks/membership-form/render.php:216
+#: blocks/membership-form/render.php:303
 #: templates/myaccount/my-memberships.php:107
 msgid "year"
 msgstr ""
 
-#: blocks/membership-form/render.php:241
+#: blocks/membership-form/render.php:245
 #: blocks/memorial-form/render.php:217
 #: blocks/shared/partials/donor-name.php:19
 #: includes/blocks/register-stores.php:127
 msgid "Your Name"
 msgstr ""
 
-#: blocks/membership-form/render.php:246
+#: blocks/membership-form/render.php:250
 #: blocks/shared/partials/donor-name.php:27
 #: includes/blocks/register-stores.php:128
 msgid "Enter your name..."
 msgstr ""
 
-#: blocks/membership-form/render.php:249
+#: blocks/membership-form/render.php:253
 #: includes/blocks/register-stores.php:129
 msgid "How your name will appear on our membership records."
 msgstr ""
 
-#: blocks/membership-form/render.php:251
+#: blocks/membership-form/render.php:255
 msgid "Please list all family members to be included in your membership (e.g. \"John & Mary Smith\")."
 msgstr ""
 
-#: blocks/membership-form/render.php:260
+#: blocks/membership-form/render.php:264
 #: includes/woocommerce/class-cart-handler.php:706
 msgid "Business Logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:269
+#: blocks/membership-form/render.php:273
 msgid "Logo selected"
 msgstr ""
 
-#: blocks/membership-form/render.php:270
+#: blocks/membership-form/render.php:274
 msgid "Will be reviewed by our team before publishing."
 msgstr ""
 
-#: blocks/membership-form/render.php:272
+#: blocks/membership-form/render.php:276
 msgid "Remove logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:276
+#: blocks/membership-form/render.php:280
 msgid "Click to upload logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:277
+#: blocks/membership-form/render.php:281
 msgid "PNG or JPG"
 msgstr ""
 
-#: blocks/membership-form/render.php:287
+#: blocks/membership-form/render.php:291
 msgid "Keep my membership anonymous"
 msgstr ""
 
-#: blocks/membership-form/render.php:308
+#: blocks/membership-form/render.php:312
 #: includes/woocommerce/class-order-handler.php:613
 msgid "Processing..."
 msgstr ""
 
-#: blocks/membership-form/render.php:320
+#: blocks/membership-form/render.php:324
 #: blocks/shared/partials/trust-badge.php:13
 msgid "Secure payment powered by WooCommerce"
 msgstr ""
@@ -579,7 +579,7 @@ msgstr ""
 #: blocks/memorial-form/render.php:92
 #: blocks/memorial-wall/render.php:307
 #: includes/blocks/register-stores.php:119
-#: includes/core/helpers.php:792
+#: includes/core/helpers.php:873
 #: includes/woocommerce/class-cart-handler.php:625
 #: templates/emails/memorial-confirmation.php:62
 #: assets/js/admin-import-export.js:907
@@ -592,7 +592,7 @@ msgstr ""
 #: blocks/memorial-wall/render.php:308
 #: includes/admin/class-quick-actions.php:746
 #: includes/blocks/register-stores.php:118
-#: includes/core/helpers.php:791
+#: includes/core/helpers.php:872
 #: includes/woocommerce/class-cart-handler.php:624
 #: templates/emails/memorial-confirmation.php:62
 #: templates/emails/memorial-family-notification-plain.php:68
@@ -612,8 +612,8 @@ msgstr ""
 #: includes/admin/class-list-columns.php:436
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:744
-#: includes/blocks/register-stores.php:145
-#: includes/core/helpers.php:736
+#: includes/blocks/register-stores.php:139
+#: includes/core/helpers.php:817
 #: includes/woocommerce/class-cart-handler.php:637
 #: assets/js/memorial-panel.js:141
 #: blocks/memorial-form/edit.js:80
@@ -627,8 +627,8 @@ msgstr ""
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:745
 #: includes/blocks/register-stores.php:122
-#: includes/blocks/register-stores.php:146
-#: includes/core/helpers.php:735
+#: includes/blocks/register-stores.php:140
+#: includes/core/helpers.php:816
 #: includes/woocommerce/class-cart-handler.php:638
 #: assets/js/memorial-panel.js:142
 #: blocks/memorial-form/edit.js:81
@@ -759,12 +759,10 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#. translators: %d: number of memorials
-#. translators: %d: number of memorials created.
+#. translators: %d: number of memorials.
 #: blocks/memorial-wall/render.php:350
 #: includes/admin/class-activity-log.php:1353
-#: includes/blocks/register-stores.php:138
-#: includes/blocks/register-stores.php:140
+#: includes/blocks/register-stores.php:158
 #, php-format
 msgid "%d memorial"
 msgid_plural "%d memorials"
@@ -791,33 +789,32 @@ msgid "Loading…"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:519
-#: includes/core/helpers.php:357
+#: includes/core/helpers.php:438
 msgid "A Friend"
 msgstr ""
 
 #. translators: %s: name of the person or pet the memorial honors.
 #: blocks/memorial-wall/render.php:540
-#: includes/blocks/register-stores.php:155
+#: includes/blocks/register-stores.php:145
 #, php-format
 msgid "Remove candle for %s"
 msgstr ""
 
 #. translators: %s: name of the person or pet the memorial honors.
 #: blocks/memorial-wall/render.php:543
-#: includes/blocks/register-stores.php:153
+#: includes/blocks/register-stores.php:143
 #, php-format
 msgid "Light a candle for %s"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:561
-#: includes/blocks/register-stores.php:147
+#: includes/blocks/register-stores.php:141
 msgid "Light a candle"
 msgstr ""
 
 #. translators: %d: number of candles lit.
 #: blocks/memorial-wall/render.php:564
-#: includes/blocks/register-stores.php:149
-#: includes/blocks/register-stores.php:151
+#: includes/blocks/register-stores.php:160
 #, php-format
 msgid "%d candle"
 msgid_plural "%d candles"
@@ -844,7 +841,7 @@ msgstr ""
 
 #. translators: 1: current page number, 2: total pages
 #: blocks/memorial-wall/render.php:643
-#: includes/blocks/register-stores.php:144
+#: includes/blocks/register-stores.php:138
 #: templates/myaccount/my-memorials.php:63
 #, php-format
 msgid "Page %1$d of %2$d"
@@ -1021,7 +1018,6 @@ msgid "%1$s renewed: %2$s, from %3$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: membership level, such as "Patron Membership".
-#. translators: 1: donor name; 2: membership level, such as "Patron Membership".
 #: includes/admin/class-activity-log.php:1111
 #: includes/admin/class-dashboard-widget.php:398
 #, php-format
@@ -1317,8 +1313,7 @@ msgstr ""
 msgid "%1$s of %2$s"
 msgstr ""
 
-#. translators: %s: the import, e.g. "CSV import of donations.csv".
-#. translators: %s: tool name, e.g. Purge.
+#. translators: %s: an import or a tool, such as "CSV import of donations.csv" or "Purge".
 #: includes/admin/class-activity-log.php:1328
 #: includes/admin/class-activity-log.php:1783
 #, php-format
@@ -1341,7 +1336,6 @@ msgid_plural "%d orders"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of records created.
 #. translators: %d: number of records the import created.
 #: includes/admin/class-activity-log.php:1339
 #: assets/js/admin-import-export.js:526
@@ -1351,7 +1345,6 @@ msgid_plural "%d created"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of records updated.
 #. translators: %d: number of records the import updated.
 #: includes/admin/class-activity-log.php:1341
 #: assets/js/admin-import-export.js:532
@@ -1361,7 +1354,6 @@ msgid_plural "%d updated"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of rows skipped.
 #. translators: %d: number of rows the import left as they were, such as donors already on file.
 #: includes/admin/class-activity-log.php:1343
 #: assets/js/admin-import-export.js:546
@@ -1630,7 +1622,7 @@ msgstr ""
 #: includes/admin/class-activity-log.php:1727
 #: includes/admin/class-list-columns.php:115
 #: includes/admin/class-reports.php:809
-#: includes/core/helpers.php:828
+#: includes/core/helpers.php:909
 msgid "Donation"
 msgstr ""
 
@@ -1865,7 +1857,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin/class-activity-log.php:2142
-#: includes/admin/class-activity-log.php:2417
+#: includes/admin/class-activity-log.php:2401
 #: includes/admin/class-data-integrity.php:94
 #: includes/admin/class-data-integrity.php:121
 #: includes/admin/class-data-integrity.php:159
@@ -1988,11 +1980,11 @@ msgstr ""
 msgid "Unknown Donor"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2439
+#: includes/admin/class-activity-log.php:2423
 msgid "That import was not found in the activity log."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2442
+#: includes/admin/class-activity-log.php:2426
 msgid "Only an import's entries can be deleted. A tool's entries are the record of what an admin did."
 msgstr ""
 
@@ -2442,10 +2434,9 @@ msgid "Chosen on the order"
 msgstr ""
 
 #. translators: %d: number of memberships not listed.
-#. translators: %d: number of gifts not listed.
 #: includes/admin/class-data-integrity.php:654
-#: includes/admin/class-data-integrity.php:693
 #, php-format
+msgctxt "memberships"
 msgid "And %d more."
 msgid_plural "And %d more."
 msgstr[0] ""
@@ -2464,6 +2455,15 @@ msgstr ""
 #: includes/admin/class-memorial-quick-add.php:282
 msgid "Gift"
 msgstr ""
+
+#. translators: %d: number of gifts not listed.
+#: includes/admin/class-data-integrity.php:693
+#, php-format
+msgctxt "gifts"
+msgid "And %d more."
+msgid_plural "And %d more."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/admin/class-data-integrity.php:697
 msgid "Stop counting these gifts"
@@ -3562,45 +3562,238 @@ msgstr ""
 msgid "ShelterKit Donations keeps donor and gift records as financial records. To remove them, delete the donor under ShelterKit Donations → All Donors."
 msgstr ""
 
-#. translators: 1: error count, 2: warning count, 3: info count
-#: includes/admin/class-product-sync-checker.php:110
+#. translators: %d: number of errors.
+#: includes/admin/class-product-sync-checker.php:113
 #, php-format
-msgid "%1$d errors, %2$d warnings, %3$d info"
+msgid "%d error"
+msgid_plural "%d errors"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of warnings.
+#: includes/admin/class-product-sync-checker.php:117
+#, php-format
+msgid "%d warning"
+msgid_plural "%d warnings"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of notes, findings that need no action.
+#: includes/admin/class-product-sync-checker.php:121
+#, php-format
+msgid "%d note"
+msgid_plural "%d notes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: name of the option that stores the product's ID.
+#: includes/admin/class-product-sync-checker.php:153
+#, php-format
+msgid "Option %s is not set. Product may not have been created."
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:825
+#. translators: %d: product ID.
+#: includes/admin/class-product-sync-checker.php:169
+#, php-format
+msgid "Product ID %d does not exist."
+msgstr ""
+
+#. translators: %s: WooCommerce product type, such as "simple".
+#: includes/admin/class-product-sync-checker.php:180
+#, php-format
+msgid "Product is type \"%s\", expected \"variable\"."
+msgstr ""
+
+#. translators: 1: the product's SKU; 2: the SKU it should have.
+#: includes/admin/class-product-sync-checker.php:195
+#, php-format
+msgid "Product SKU is \"%1$s\", so orders for this product are not being recorded. It should be \"%2$s\"; Repair Issues sets it."
+msgstr ""
+
+#. translators: 1: number of variations that are not virtual; 2: number of variations.
+#: includes/admin/class-product-sync-checker.php:213
+#, php-format
+msgid "%1$d of %2$d variations is not virtual, so checkout may ask donors for a shipping address."
+msgid_plural "%1$d of %2$d variations are not virtual, so checkout may ask donors for a shipping address."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-product-sync-checker.php:225
+msgid "Product tax status is not \"none\"."
+msgstr ""
+
+#. translators: %s: the product's catalog visibility, such as "visible".
+#: includes/admin/class-product-sync-checker.php:235
+#, php-format
+msgid "Catalog visibility is \"%s\", should be \"hidden\"."
+msgstr ""
+
+#. translators: %s: product attribute name, such as "Preferred Allocation".
+#: includes/admin/class-product-sync-checker.php:257
+#, php-format
+msgid "Missing attribute \"%s\"."
+msgstr ""
+
+#. translators: 1: number of variations the product has; 2: number the settings call for.
+#: includes/admin/class-product-sync-checker.php:287
+#, php-format
+msgid "Has %1$d variation, config expects %2$d."
+msgid_plural "Has %1$d variations, config expects %2$d."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: fund, membership level or memorial type; 2: its slug.
+#: includes/admin/class-product-sync-checker.php:328
+#, php-format
+msgid "No variation closely matches config entry \"%1$s\" (slug: %2$s)."
+msgstr ""
+
+#. translators: 1: variation name; 2: its price; 3: the price in the settings.
+#: includes/admin/class-product-sync-checker.php:339
+#, php-format
+msgid "Variation \"%1$s\" price is %2$s, config expects %3$s."
+msgstr ""
+
+#. translators: %s: variation name.
+#: includes/admin/class-product-sync-checker.php:356
+#, php-format
+msgid "Variation \"%s\" was not matched to a config entry."
+msgstr ""
+
+#: includes/admin/class-product-sync-checker.php:363
+msgid "Product has no image set."
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: includes/admin/class-product-sync-checker.php:434
+#, php-format
+msgid "Taxonomy \"%s\" is not registered."
+msgstr ""
+
+#. translators: 1: taxonomy name; 2: post type name.
+#: includes/admin/class-product-sync-checker.php:445
+#, php-format
+msgid "Taxonomy \"%1$s\" not attached to post type \"%2$s\"."
+msgstr ""
+
+#. translators: %s: post type name.
+#: includes/admin/class-product-sync-checker.php:456
+#, php-format
+msgid "Post type \"%s\" is not registered."
+msgstr ""
+
+#. translators: %s: product SKU.
+#: includes/admin/class-product-sync-checker.php:640
+#, php-format
+msgid "%s: skipped — product not created yet."
+msgstr ""
+
+#. translators: %s: product SKU.
+#: includes/admin/class-product-sync-checker.php:648
+#, php-format
+msgid "%s: skipped — not a valid variable product."
+msgstr ""
+
+#. translators: %s: product SKU.
+#: includes/admin/class-product-sync-checker.php:659
+#, php-format
+msgid "%s: set catalog visibility to hidden."
+msgstr ""
+
+#. translators: 1: product SKU; 2: variation name.
+#: includes/admin/class-product-sync-checker.php:674
+#, php-format
+msgid "%1$s: set \"%2$s\" to virtual."
+msgstr ""
+
+#. translators: 1: product SKU; 2: the SKU the product had.
+#: includes/admin/class-product-sync-checker.php:686
+#, php-format
+msgid "%1$s: SKU was \"%2$s\"; set it back so orders are recorded."
+msgstr ""
+
+#. translators: 1: product SKU; 2: WooCommerce's reason.
+#: includes/admin/class-product-sync-checker.php:690
+#, php-format
+msgid "%1$s: could not set the SKU: %2$s"
+msgstr ""
+
+#. translators: %s: product SKU.
+#: includes/admin/class-product-sync-checker.php:698
+#, php-format
+msgid "%s: set tax status to none."
+msgstr ""
+
+#. translators: 1: product SKU; 2: variation name; 3: its price.
+#: includes/admin/class-product-sync-checker.php:766
+#, php-format
+msgid "%1$s: created variation \"%2$s\" (%3$s)."
+msgstr ""
+
+#. translators: 1: product SKU; 2: number of attribute options before; 3: number after.
+#: includes/admin/class-product-sync-checker.php:782
+#, php-format
+msgid "%1$s: updated attribute options (%2$d → %3$d)."
+msgstr ""
+
+#. translators: %s: product SKU.
+#: includes/admin/class-product-sync-checker.php:808
+#, php-format
+msgid "%s: set default product image."
+msgstr ""
+
+#: includes/admin/class-product-sync-checker.php:862
+#: includes/admin/import-export/class-csv-importer.php:595
+#: assets/js/admin-import-export.js:225
+msgid "Error"
+msgstr ""
+
+#: includes/admin/class-product-sync-checker.php:863
+msgid "Warning"
+msgstr ""
+
+#. translators: A finding of the product check that needs no action.
+#: includes/admin/class-product-sync-checker.php:865
+msgid "Note"
+msgstr ""
+
+#: includes/admin/class-product-sync-checker.php:870
 msgid "ShelterKit Donations — Product Sync:"
 msgstr ""
 
 #. translators: %d: number of issues.
-#: includes/admin/class-product-sync-checker.php:829
+#: includes/admin/class-product-sync-checker.php:874
 #, php-format
-msgid "View %d issue(s)"
-msgstr ""
+msgid "View %d issue"
+msgid_plural "View %d issues"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/admin/class-product-sync-checker.php:842
+#: includes/admin/class-product-sync-checker.php:887
 msgid "Re-check Now"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:844
+#: includes/admin/class-product-sync-checker.php:889
 msgid "This will create missing variations, make variations virtual, fix tax status, restore any product SKU that stopped orders being recorded, and assign default images. Continue?"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:845
+#: includes/admin/class-product-sync-checker.php:890
 msgid "Repair Issues"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:911
+#: includes/admin/class-product-sync-checker.php:956
 msgid "ShelterKit Donations — Repair Complete:"
 msgstr ""
 
 #. translators: 1: number of products repaired; 2: number of products skipped.
-#: includes/admin/class-product-sync-checker.php:915
+#: includes/admin/class-product-sync-checker.php:960
 #, php-format
-msgid "%1$d product(s) repaired, %2$d skipped."
-msgstr ""
+msgid "%1$d product repaired, %2$d skipped."
+msgid_plural "%1$d products repaired, %2$d skipped."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/admin/class-product-sync-checker.php:923
+#: includes/admin/class-product-sync-checker.php:968
 msgid "View details"
 msgstr ""
 
@@ -3864,10 +4057,9 @@ msgid "The ability that creates this record could not be loaded."
 msgstr ""
 
 #. translators: 1: donor's name; 2: donor's email address.
-#. translators: 1: membership start date, 2: membership end date
 #: includes/admin/class-quick-add.php:696
-#: templates/myaccount/my-memberships.php:143
 #, php-format
+msgctxt "donor name and email address"
 msgid "%1$s — %2$s"
 msgstr ""
 
@@ -4847,11 +5039,6 @@ msgstr ""
 msgid "Row"
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:595
-#: assets/js/admin-import-export.js:225
-msgid "Error"
-msgstr ""
-
 #. translators: %s: ability name.
 #: includes/admin/import-export/class-csv-importer.php:703
 #: includes/admin/legacy-sync/class-order-processor.php:153
@@ -5106,7 +5293,7 @@ msgstr ""
 
 #: includes/admin/shared/class-donor-lookup.php:580
 #: includes/admin/shared/class-donor-lookup.php:583
-#: includes/core/helpers.php:345
+#: includes/core/helpers.php:426
 msgid "Anonymous Donor"
 msgstr ""
 
@@ -5137,19 +5324,19 @@ msgid "— Select Campaign —"
 msgstr ""
 
 #: includes/blocks/register-editor.php:103
-#: includes/core/helpers.php:1666
+#: includes/core/helpers.php:1747
 #: includes/rest/class-rest-controller.php:556
 msgid "Food & Supplies"
 msgstr ""
 
 #: includes/blocks/register-editor.php:104
-#: includes/core/helpers.php:1667
+#: includes/core/helpers.php:1748
 #: includes/rest/class-rest-controller.php:557
 msgid "Facility Improvements"
 msgstr ""
 
 #: includes/blocks/register-editor.php:105
-#: includes/core/helpers.php:1668
+#: includes/core/helpers.php:1749
 #: includes/rest/class-rest-controller.php:558
 msgid "Rescue Operations"
 msgstr ""
@@ -5252,14 +5439,28 @@ msgstr ""
 msgid "Updating…"
 msgstr ""
 
-#. translators: %1$d: number of items shown; %2$d: total number of items.
-#: includes/blocks/register-stores.php:142
-#, php-format
-msgid "Showing %1$d of %2$d items"
+#: includes/blocks/register-stores.php:149
+msgid "Play"
 msgstr ""
 
-#: includes/blocks/register-stores.php:159
-msgid "Play"
+#. translators: 1: number of memorials shown; 2: number of memorials found.
+#: includes/blocks/register-stores.php:162
+#, php-format
+msgid "Showing %1$d of %2$d item"
+msgid_plural "Showing %1$d of %2$d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: variation name; 2: fund slug.
+#: includes/core/class-allocations.php:271
+#, php-format
+msgid "linked variation \"%1$s\" to fund %2$s."
+msgstr ""
+
+#. translators: 1: variation name; 2: fund slug.
+#: includes/core/class-allocations.php:296
+#, php-format
+msgid "created variation \"%1$s\" for fund %2$s."
 msgstr ""
 
 #. translators: %d: number of memorials.
@@ -5274,56 +5475,74 @@ msgstr[1] ""
 msgid "See memorials waiting to notify the family"
 msgstr ""
 
-#: includes/core/helpers.php:816
+#. translators: 1: variation name; 2: membership level name.
+#: includes/core/class-membership-levels.php:355
+#, php-format
+msgid "linked variation \"%1$s\" to the level \"%2$s\"."
+msgstr ""
+
+#. translators: 1: membership level name; 2: its price.
+#: includes/core/class-membership-levels.php:368
+#, php-format
+msgid "set the price of the level \"%1$s\" to %2$s."
+msgstr ""
+
+#. translators: %s: membership level name.
+#: includes/core/class-membership-levels.php:390
+#, php-format
+msgid "created a variation for the level \"%s\"."
+msgstr ""
+
+#: includes/core/helpers.php:897
 msgid "Memorial gift"
 msgstr ""
 
 #. translators: %s: the name of the person or pet the gift honors.
-#: includes/core/helpers.php:820
+#: includes/core/helpers.php:901
 #, php-format
 msgid "In honor of %s"
 msgstr ""
 
 #. translators: %s: the name of the person or pet the gift remembers.
-#: includes/core/helpers.php:823
+#: includes/core/helpers.php:904
 #, php-format
 msgid "In memory of %s"
 msgstr ""
 
-#: includes/core/helpers.php:879
-#: includes/core/helpers.php:911
-#: includes/core/helpers.php:968
+#: includes/core/helpers.php:960
+#: includes/core/helpers.php:992
+#: includes/core/helpers.php:1049
 msgid "The donor has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:931
+#: includes/core/helpers.php:1012
 #: includes/cron/class-renewal-reminder.php:280
 msgid "The member has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:977
+#: includes/core/helpers.php:1058
 msgid "The giving summary isn't available."
 msgstr ""
 
 #. translators: %d: a year.
-#: includes/core/helpers.php:993
+#: includes/core/helpers.php:1074
 #, php-format
 msgid "The donor has no gifts recorded in %d."
 msgstr ""
 
-#: includes/core/helpers.php:1149
+#: includes/core/helpers.php:1230
 msgid "WooCommerce's emails aren't available."
 msgstr ""
 
-#: includes/core/helpers.php:1152
+#: includes/core/helpers.php:1233
 msgid "This email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
-#: includes/core/helpers.php:1155
+#: includes/core/helpers.php:1236
 msgid "The email could not be sent."
 msgstr ""
 
-#: includes/core/helpers.php:1356
+#: includes/core/helpers.php:1437
 msgid "A valid email address is required."
 msgstr ""
 
@@ -6816,6 +7035,13 @@ msgstr ""
 
 #: templates/myaccount/my-memberships.php:130
 msgid "Past Memberships"
+msgstr ""
+
+#. translators: 1: membership start date; 2: membership end date.
+#: templates/myaccount/my-memberships.php:143
+#, php-format
+msgctxt "date range"
+msgid "%1$s — %2$s"
 msgstr ""
 
 #. translators: %s: the level of the membership that replaced this one.

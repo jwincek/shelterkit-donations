@@ -139,8 +139,8 @@ $skdon_has_dated = (bool) array_filter( (array) $active_memberships, static fn (
             <p>
             <?php
             echo esc_html( sprintf(
-                /* translators: 1: membership start date, 2: membership end date */
-                __( '%1$s — %2$s', 'shelterkit-donations' ),
+                /* translators: 1: membership start date; 2: membership end date. */
+                _x( '%1$s — %2$s', 'date range', 'shelterkit-donations' ),
                 Helpers\format_date( $m['start_date'] ?? '' ),
                 Helpers\format_date( $m['end_date'] ?? '' )
             ) );

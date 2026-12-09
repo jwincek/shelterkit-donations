@@ -107,6 +107,12 @@ Renewal reminders and year-end statements sent to everyone go out on their own, 
 
 If your site has moved to a new address, press "This is the live site" in the notice. Reminders still due go out at the next daily run, and a paused statement send carries on.
 
+= How are memorial candles counted? =
+
+A logged-in visitor's candles belong to their account. Visitors who aren't logged in can light one candle per memorial per internet connection, so clearing cookies can't raise a count. People who share a connection, such as a household or an office, share that candle.
+
+If your site sits behind a proxy or CDN that WordPress can't see past, every visitor seems to share one connection. Ask your host to pass visitors' addresses through, or use the `starter_shelter_client_ip` filter. The Activity Log reads visitors' addresses the same way.
+
 = Does uninstalling delete my data? =
 
 No — uninstall preserves all data by default. Deletion is an explicit opt-in, and the admin tools include a full-backup CSV ZIP export you can take first.

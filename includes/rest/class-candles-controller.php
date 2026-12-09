@@ -93,31 +93,34 @@ function toggle_candle( WP_REST_Request $request ): WP_REST_Response {
 	$user_id = get_current_user_id();
 	$candles = get_user_candles();
 
-	// Determine the current lit state. For anonymous users the server-side
-	// IP transient is authoritative — the candle cookie is forgeable
-	// and trusting it would let a visitor inflate the count by clearing the
-	// cookie between toggles (the rate limit only throttles to 1 per 2s).
-	$was_lit = $user_id
-		? in_array( $memorial_id, $candles, true )
-		: has_anonymous_candle( $memorial_id );
-
-	if ( $was_lit ) {
-		$candles = array_values( array_diff( $candles, [ $memorial_id ] ) );
-		$delta   = -1;
-	} else {
-		if ( ! in_array( $memorial_id, $candles, true ) ) {
-			$candles[] = $memorial_id;
-		}
-		$delta = 1;
-	}
-
-	// Save user candles (cookie + user_meta) as a display hint.
+	// The click puts out a candle the visitor sees lit and lights one they
+	// see unlit; their list says which.
+	$was_lit = in_array( $memorial_id, $candles, true );
+	$candles = $was_lit
+		? array_values( array_diff( $candles, [ $memorial_id ] ) )
+		: [ ...$candles, $memorial_id ];
 	save_user_candles( $candles );
 
-	// For anonymous users, the IP-hash transient is the source of truth that
-	// prevents cookie manipulation from inflating counts.
-	if ( ! $user_id ) {
-		track_anonymous_candle( $memorial_id, ! $was_lit );
+	if ( $user_id ) {
+		$delta = $was_lit ? -1 : 1;
+	} else {
+		// An anonymous visitor's list is a cookie, which anyone can clear or
+		// forge, so the count follows a record kept for the visitor's address
+		// instead: one candle per address and memorial. Lighting adds to the
+		// count only when the address has no candle, and putting out takes
+		// from it only when it has one, so clearing the cookie can't raise
+		// the count. Someone else on the address (a household, an office, a
+		// phone network) sees the address's candle as theirs, rather than
+		// putting it out with a click meant to light one (#131).
+		$address_lit = has_anonymous_candle( $memorial_id );
+		$delta       = 0;
+		if ( $was_lit && $address_lit ) {
+			track_anonymous_candle( $memorial_id, false );
+			$delta = -1;
+		} elseif ( ! $was_lit && ! $address_lit ) {
+			track_anonymous_candle( $memorial_id, true );
+			$delta = 1;
+		}
 	}
 
 	// Update post meta count (floor at 0).
@@ -238,10 +241,7 @@ function save_user_candles( array $candles ): void {
  * @param bool $lit         True if lighting, false if unlighting.
  */
 function track_anonymous_candle( int $memorial_id, bool $lit ): void {
-	// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- guard is the route's permission_callback. /candles/* is deliberately public — anonymous candle-lighting is the feature — and rate-limited per sender; the flagged reads are the visitor cookie and REMOTE_ADDR that build that rate-limit key.
-	$ip_hash = wp_hash( $_SERVER['REMOTE_ADDR'] ?? 'unknown' );
-	// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-	$key     = 'skdon_anon_candle_' . $ip_hash . '_' . $memorial_id;
+	$key = 'skdon_anon_candle_' . address_hash() . '_' . $memorial_id;
 
 	if ( $lit ) {
 		set_transient( $key, 1, 30 * DAY_IN_SECONDS );
@@ -259,10 +259,7 @@ function track_anonymous_candle( int $memorial_id, bool $lit ): void {
  * @return bool True if already lit.
  */
 function has_anonymous_candle( int $memorial_id ): bool {
-	// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- guard is the route's permission_callback. /candles/* is deliberately public — anonymous candle-lighting is the feature — and rate-limited per sender; the flagged reads are the visitor cookie and REMOTE_ADDR that build that rate-limit key.
-	$ip_hash = wp_hash( $_SERVER['REMOTE_ADDR'] ?? 'unknown' );
-	// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-	$key     = 'skdon_anon_candle_' . $ip_hash . '_' . $memorial_id;
+	$key = 'skdon_anon_candle_' . address_hash() . '_' . $memorial_id;
 	return false !== get_transient( $key );
 }
 
@@ -278,9 +275,23 @@ function get_rate_limit_key(): string {
 	if ( $user_id ) {
 		return 'user_' . $user_id;
 	}
-	// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- guard is the route's permission_callback. /candles/* is deliberately public — anonymous candle-lighting is the feature — and rate-limited per sender; the flagged reads are the visitor cookie and REMOTE_ADDR that build that rate-limit key.
-	return 'ip_' . wp_hash( $_SERVER['REMOTE_ADDR'] ?? 'unknown' );
-	// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+	return 'ip_' . address_hash();
+}
+
+/**
+ * The visitor's address, hashed, as anonymous candles and the rate limit
+ * key it.
+ *
+ * Through Helpers\client_ip(), so a site behind a proxy can give each visitor
+ * their own address with `starter_shelter_client_ip`. Read straight from
+ * REMOTE_ADDR, every visitor there shared one candle per memorial (#131).
+ *
+ * @since 4.2.2
+ *
+ * @return string The hash.
+ */
+function address_hash(): string {
+	return wp_hash( \Starter_Shelter\Helpers\client_ip() ?? 'unknown' );
 }
 
 /**

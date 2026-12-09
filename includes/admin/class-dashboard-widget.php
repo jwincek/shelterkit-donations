@@ -394,7 +394,7 @@ class Dashboard_Widget {
                     $activity[] = [
                         'icon'   => '🏅',
                         'text'   => sprintf(
-                            /* translators: 1: donor name; 2: membership level, such as "Patron Membership". */
+                            /* translators: 1: donor's name; 2: membership level, such as "Patron Membership". */
                             esc_html__( '%1$s joined: %2$s', 'shelterkit-donations' ),
                             '<strong>' . esc_html( $donor_name ) . '</strong>',
                             esc_html( $tier_label )

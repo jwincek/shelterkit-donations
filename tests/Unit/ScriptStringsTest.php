@@ -7,7 +7,9 @@
  * (includes/blocks/register-stores.php) with utils.js's `__( key, fallback )`.
  * A key the config doesn't provide shows its English fallback on every site,
  * and ten didn't. Other scripts, the Memorial Wall's and some admin screens',
- * wrote English text without any translation call.
+ * wrote English text without any translation call. Counts come from the
+ * config's `plurals`, through `plural( key, … )`, in every plural form the
+ * site's language has (#130).
  *
  * @package Starter_Shelter
  */
@@ -48,28 +50,55 @@ final class ScriptStringsTest extends TestCase {
 		'Transaction ID',
 	];
 
-	public function test_every_key_a_store_asks_for_is_provided(): void {
-		$used = $this->used_keys();
-		$this->assertNotEmpty( $used, 'No __( key ) calls found in the stores.' );
-
-		$missing = array_values( array_diff( array_keys( $used ), $this->provided_keys() ) );
-		$where   = array_map( static fn ( string $key ): string => $key . ' (' . implode( ', ', $used[ $key ] ) . ')', $missing );
-		$this->assertSame( [], $where, 'Add these to the i18n array in ' . self::CONFIG . ', or the script shows its English fallback.' );
+	/**
+	 * @return array<string, array{string}> The config's lists of text: plain
+	 *                                      strings, and counts.
+	 */
+	public static function lists(): array {
+		return [
+			'i18n'    => [ 'i18n' ],
+			'plurals' => [ 'plurals' ],
+		];
 	}
 
-	public function test_every_provided_key_is_used(): void {
-		$unused = array_values( array_diff( $this->provided_keys(), array_keys( $this->used_keys() ) ) );
-		$this->assertSame( [], $unused, 'No script asks for these; remove them from ' . self::CONFIG . '.' );
+	/**
+	 * @dataProvider lists
+	 */
+	public function test_every_key_a_store_asks_for_is_provided( string $list ): void {
+		$used = $this->used_keys( $list );
+		$this->assertNotEmpty( $used, "No store asks for anything from {$list}." );
+
+		$missing = array_values( array_diff( array_keys( $used ), $this->provided_keys( $list ) ) );
+		$where   = array_map( static fn ( string $key ): string => $key . ' (' . implode( ', ', $used[ $key ] ) . ')', $missing );
+		$this->assertSame( [], $where, "Add these to the {$list} array in " . self::CONFIG . ', or the script shows its English fallback.' );
+	}
+
+	/**
+	 * @dataProvider lists
+	 */
+	public function test_every_provided_key_is_used( string $list ): void {
+		$unused = array_values( array_diff( $this->provided_keys( $list ), array_keys( $this->used_keys( $list ) ) ) );
+		$this->assertSame( [], $unused, "No script asks for these; remove them from {$list} in " . self::CONFIG . '.' );
 	}
 
 	public function test_every_provided_string_is_translated(): void {
 		$untranslated = [];
-		foreach ( $this->config_entries() as $key => $value ) {
+		foreach ( $this->config_entries( 'i18n' ) as $key => $value ) {
 			if ( ! preg_match( "/^_[_nx]\\(.*'shelterkit-donations'\\s*\\)$/", $value ) ) {
 				$untranslated[] = "{$key} => {$value}";
 			}
 		}
 		$this->assertSame( [], $untranslated, "Wrap each in __(), _n() or _x() with the 'shelterkit-donations' text domain." );
+	}
+
+	public function test_every_count_gives_all_its_plural_forms(): void {
+		$wrong = [];
+		foreach ( $this->config_entries( 'plurals' ) as $key => $value ) {
+			if ( ! preg_match( "/^\\\\Starter_Shelter\\\\Helpers\\\\plural_forms\\( static fn \\( int \\\$n \\): string => _n\\(.*, \\\$n, 'shelterkit-donations' \\) \\)$/", $value ) ) {
+				$wrong[] = "{$key} => {$value}";
+			}
+		}
+		$this->assertSame( [], $wrong, "Give each as Helpers\\plural_forms( static fn ( int \$n ): string => _n( …, \$n, 'shelterkit-donations' ) )." );
 	}
 
 	public function test_a_store_asks_for_each_string_by_name(): void {
@@ -113,11 +142,11 @@ final class ScriptStringsTest extends TestCase {
 		$this->assertSame( [], $found, 'Translate it: wp.i18n in a classic script, the shared config in a store; or list it in NOT_TEXT if no one reads it.' );
 	}
 
-	/** @return array<string, string> Each i18n entry of the shared config: its key, and the PHP that gives its value. */
-	private function config_entries(): array {
-		$code  = (string) file_get_contents( self::ROOT . '/' . self::CONFIG );
-		$start = strpos( $code, "'i18n' => [" );
-		$this->assertNotFalse( $start, "No 'i18n' => [ in " . self::CONFIG . '.' );
+	/** @return array<string, string> Each entry of one of the shared config's lists of text: its key, and the PHP that gives its value. */
+	private function config_entries( string $list ): array {
+		$code = (string) file_get_contents( self::ROOT . '/' . self::CONFIG );
+		$this->assertSame( 1, preg_match( "/'{$list}'\\s*=> \\[/", $code, $found, PREG_OFFSET_CAPTURE ), "No '{$list}' => [ in " . self::CONFIG . '.' );
+		$start = $found[0][1];
 
 		// The array, to its matching bracket.
 		$depth = 0;
@@ -138,19 +167,18 @@ final class ScriptStringsTest extends TestCase {
 		return $out;
 	}
 
-	/** @return list<string> The keys the shared config provides. */
-	private function provided_keys(): array {
-		return array_keys( $this->config_entries() );
+	/** @return list<string> The keys one of the shared config's lists provides. */
+	private function provided_keys( string $list ): array {
+		return array_keys( $this->config_entries( $list ) );
 	}
 
-	/** @return array<string, list<string>> Each key the stores ask for, and the files asking. */
-	private function used_keys(): array {
+	/** @return array<string, list<string>> Each key the stores ask for from one list, and the files asking. */
+	private function used_keys( string $list ): array {
+		$call = 'plurals' === $list ? 'plural' : '__';
 		$used = [];
 		foreach ( $this->store_files() as $path => $code ) {
-			$code = $this->strip_comments( $code );
-			preg_match_all( "/(?<![\\w.])__\\(\\s*'(\\w+)'/", $code, $plain );
-			preg_match_all( "/(?<![\\w.])plural\\(\\s*'(\\w+)'\\s*,\\s*(?:'[^']*'|\"[^\"]*\")\\s*,\\s*'(\\w+)'/", $code, $plurals );
-			foreach ( array_merge( $plain[1], $plurals[1], $plurals[2] ) as $key ) {
+			preg_match_all( "/(?<![\\w.]){$call}\\(\\s*'(\\w+)'/", $this->strip_comments( $code ), $keys );
+			foreach ( $keys[1] as $key ) {
 				$used[ $key ][] = $path;
 			}
 		}

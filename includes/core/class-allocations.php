@@ -267,7 +267,8 @@ final class Allocations {
                 }
                 $variation->update_meta_data( self::VARIATION_META, $slug );
                 $variation->save();
-                $details[] = sprintf( 'linked variation "%s" to fund %s.', $label, $slug );
+                /* translators: 1: variation name; 2: fund slug. */
+                $details[] = sprintf( __( 'linked variation "%1$s" to fund %2$s.', 'shelterkit-donations' ), $label, $slug );
             }
 
             $linked[ $slug ] = $linked[ $slug ] ?? $variation_id;
@@ -291,7 +292,8 @@ final class Allocations {
             $variation->save();
 
             $added[]   = $label;
-            $details[] = sprintf( 'created variation "%s" for fund %s.', $label, $slug );
+            /* translators: 1: variation name; 2: fund slug. */
+            $details[] = sprintf( __( 'created variation "%1$s" for fund %2$s.', 'shelterkit-donations' ), $label, $slug );
         }
 
         if ( $added ) {

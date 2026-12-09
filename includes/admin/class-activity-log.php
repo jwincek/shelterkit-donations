@@ -1324,7 +1324,7 @@ class Activity_Log {
         }
 
         if ( 'import_started' === $event_type ) {
-            /* translators: %s: the import, e.g. "CSV import of donations.csv". */
+            /* translators: %s: an import or a tool, such as "CSV import of donations.csv" or "Purge". */
             return sprintf( __( '%s started and has not finished', 'shelterkit-donations' ), $what );
         }
 
@@ -1335,11 +1335,11 @@ class Activity_Log {
             'rows'        => _n_noop( '%d row', '%d rows', 'shelterkit-donations' ),
             /* translators: %d: number of orders read. */
             'orders'      => _n_noop( '%d order', '%d orders', 'shelterkit-donations' ),
-            /* translators: %d: number of records created. */
+            /* translators: %d: number of records the import created. */
             'created'     => _n_noop( '%d created', '%d created', 'shelterkit-donations' ),
-            /* translators: %d: number of records updated. */
+            /* translators: %d: number of records the import updated. */
             'updated'     => _n_noop( '%d updated', '%d updated', 'shelterkit-donations' ),
-            /* translators: %d: number of rows skipped. */
+            /* translators: %d: number of rows the import left as they were, such as donors already on file. */
             'skipped'     => _n_noop( '%d skipped', '%d skipped', 'shelterkit-donations' ),
             /* translators: %d: number of duplicate rows. */
             'duplicates'  => _n_noop( '%d duplicate', '%d duplicates', 'shelterkit-donations' ),
@@ -1349,7 +1349,7 @@ class Activity_Log {
             'donations'   => _n_noop( '%d donation', '%d donations', 'shelterkit-donations' ),
             /* translators: %d: number of memberships created. */
             'memberships' => _n_noop( '%d membership', '%d memberships', 'shelterkit-donations' ),
-            /* translators: %d: number of memorials created. */
+            /* translators: %d: number of memorials. */
             'memorials'   => _n_noop( '%d memorial', '%d memorials', 'shelterkit-donations' ),
             /* translators: %d: number of donors created. */
             'donors'      => _n_noop( '%d new donor', '%d new donors', 'shelterkit-donations' ),
@@ -1779,7 +1779,7 @@ class Activity_Log {
         $name = $names[ $kind ] ?? $kind;
 
         if ( ! $finished ) {
-            /* translators: %s: tool name, e.g. Purge. */
+            /* translators: %s: an import or a tool, such as "CSV import of donations.csv" or "Purge". */
             return sprintf( __( '%s started and has not finished', 'shelterkit-donations' ), $name );
         }
         if ( ! empty( $d['error'] ) ) {
@@ -2283,42 +2283,26 @@ class Activity_Log {
      * an attacker write arbitrary IPs into the audit log and defeat
      * its forensic purpose.
      *
-     * Sites that sit behind a known reverse proxy or CDN (Cloudflare,
-     * nginx, a load balancer) can hook `starter_shelter_activity_log_client_ip`
-     * to extract the real client IP from $_SERVER themselves. Validate
-     * before returning. Example:
-     *
-     *     add_filter( 'starter_shelter_activity_log_client_ip',
-     *         function ( $ip ) {
-     *             $trusted = [ '203.0.113.10' ]; // your proxy
-     *             if ( ! in_array( $_SERVER['REMOTE_ADDR'] ?? '', $trusted, true ) ) {
-     *                 return $ip;
-     *             }
-     *             $forwarded = trim( explode( ',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '' )[0] );
-     *             return filter_var( $forwarded, FILTER_VALIDATE_IP ) ?: $ip;
-     *         }
-     *     );
+     * Sites behind a known reverse proxy or CDN (Cloudflare, nginx, a load
+     * balancer) can hook `starter_shelter_client_ip`, which anonymous candles
+     * read too; Helpers\client_ip() shows how. The older
+     * `starter_shelter_activity_log_client_ip` still applies here, after it.
      *
      * @since 2.1.0
      * @since 1.1.3 Stopped trusting forwarded headers by default.
+     * @since 4.2.2 Reads Helpers\client_ip().
      *
      * @return string|null Validated IP, or null if none available.
      */
     private static function get_client_ip(): ?string {
-        // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- REMOTE_ADDR is recorded in an audit log as the connection address; it is stored and compared, never rendered.
-        $remote_addr = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( (string) $_SERVER['REMOTE_ADDR'] ) : '';
-        // phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-        $ip          = filter_var( $remote_addr, FILTER_VALIDATE_IP ) ? $remote_addr : null;
-
         /**
-         * Filters the resolved client IP for activity log entries.
+         * Filters the resolved client IP for activity log entries only.
          *
-         * See {@see Activity_Log::get_client_ip()} for the threat model and
-         * the recommended pattern for trusting a known proxy.
+         * Prefer `starter_shelter_client_ip`, which anonymous candles read too.
          *
-         * @param string|null $ip Default-resolved IP (REMOTE_ADDR or null).
+         * @param string|null $ip The address Helpers\client_ip() resolved, or null.
          */
-        $ip = apply_filters( 'starter_shelter_activity_log_client_ip', $ip );
+        $ip = apply_filters( 'starter_shelter_activity_log_client_ip', Helpers\client_ip() );
 
         return is_string( $ip ) && filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : null;
     }

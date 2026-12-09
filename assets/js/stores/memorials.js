@@ -114,7 +114,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
                     ? __( 'loading', 'Loading…' )
                     : __( 'updating', 'Updating…' );
             }
-            return plural( 'memorialsOne', '%d memorial', 'memorialsMany', '%d memorials', ctx.total ?? 0 );
+            return plural( 'memorials', '%d memorial', '%d memorials', ctx.total ?? 0 );
         },
 
         /**
@@ -123,7 +123,8 @@ const { state, actions } = store( 'shelter-donations/memorials', {
         get paginationInfo() {
             const ctx     = getContext();
             const showing = ctx.items?.length ?? 0;
-            return sprintf( __( 'paginationInfo', 'Showing %1$d of %2$d items' ), showing, ctx.total ?? 0 );
+            const total   = ctx.total ?? 0;
+            return plural( 'paginationInfo', 'Showing %1$d of %2$d item', 'Showing %1$d of %2$d items', total, showing, total );
         },
 
         /**
@@ -213,7 +214,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
             const ctx = getContext();
             const count = ctx.item?.candle_count ?? 0;
             if ( count === 0 ) return __( 'lightCandle', 'Light a candle' );
-            return plural( 'candleOne', '%d candle', 'candleMany', '%d candles', count );
+            return plural( 'candles', '%d candle', '%d candles', count );
         },
 
         /**
@@ -270,12 +271,20 @@ const { state, actions } = store( 'shelter-donations/memorials', {
             const apiUrl = ctx.candleApiUrl || '/wp-json/shelter-donations/v1/candles/toggle';
 
             try {
-                const response = yield fetch( apiUrl, {
+                // As the visitor the page was made for: without the nonce,
+                // a logged-in visitor's candle went to a cookie and their
+                // address, not their account (#134).
+                const response = yield restFetch( ctx, apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify( { memorial_id: memorialId } ),
-                    credentials: 'same-origin',
                 } );
+
+                // A refused click changed nothing on the server: a second
+                // click within 2 seconds from the same address or account
+                // (429), or a memorial unpublished since the page loaded
+                // (404). Undo it here too (#133).
+                if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
 
                 const result = yield response.json();
 
@@ -286,7 +295,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
                     candlesState.candles = result.candles;
                 }
             } catch ( error ) {
-                // Rollback on failure.
+                // The click didn't happen: put the candle and its count back.
                 if ( wasLit ) {
                     candlesState.candles = [ ...( candlesState.candles || [] ), memorialId ];
                     writeCount( 1 );
@@ -529,8 +538,7 @@ let freshRestNonce = null;
  * @return {Promise<Object>} The list ability output ({ items, total, ... }).
  */
 async function fetchList( ctx, input ) {
-    const restRoot  = ctx.config?.restRoot ?? '/wp-json/';
-    const restNonce = null !== freshRestNonce ? freshRestNonce : ( ctx.config?.restNonce ?? '' );
+    const restRoot = ctx.config?.restRoot ?? '/wp-json/';
 
     // shelter-memorials/list is a read-only ability, so the Abilities REST
     // run endpoint requires GET with input as `input[...]` query params
@@ -541,11 +549,35 @@ async function fetchList( ctx, input ) {
         params.append( `input[${ key }]`, value );
     }
 
-    const url  = `${ restRoot }wp-abilities/v1/abilities/shelter-memorials/list/run?${ params.toString() }`;
-    const send = ( nonce ) => fetch( url, {
-        method:      'GET',
+    const url      = `${ restRoot }wp-abilities/v1/abilities/shelter-memorials/list/run?${ params.toString() }`;
+    const response = await restFetch( ctx, url, { method: 'GET' } );
+
+    if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
+
+    const data = await response.json();
+    // The Abilities REST endpoint returns the callback's output directly,
+    // or wrapped in an 'output' key.
+    return data.output ?? data;
+}
+
+/**
+ * Fetch from the REST API as the visitor the page was made for.
+ *
+ * WordPress handles a request without a nonce as a logged-out one, even
+ * with a login cookie, so a logged-in visitor's page carries one
+ * (render.php's config.restNonce) and every request sends it.
+ *
+ * @param {Object} ctx  - The block context (for config.restNonce).
+ * @param {string} url  - The URL.
+ * @param {Object} init - fetch() options; the nonce joins their headers.
+ * @return {Promise<Response>} The response.
+ */
+async function restFetch( ctx, url, init = {} ) {
+    const restNonce = null !== freshRestNonce ? freshRestNonce : ( ctx.config?.restNonce ?? '' );
+    const send      = ( nonce ) => fetch( url, {
         credentials: 'same-origin',
-        headers:     nonce ? { 'X-WP-Nonce': nonce } : {},
+        ...init,
+        headers: { ...( init.headers || {} ), ...( nonce ? { 'X-WP-Nonce': nonce } : {} ) },
     } );
 
     let response = await send( restNonce );
@@ -553,8 +585,8 @@ async function fetchList( ctx, input ) {
     // Only a logged-in visitor's page carries a nonce. One served from a
     // cache keeps it after it dies, a day later, and WordPress refuses the
     // request ("Cookie check failed"). Get a fresh nonce from WordPress,
-    // which answers only a logged-in visitor, or else read as any visitor
-    // does (#88). Kept here rather than imported from utils.js: the store
+    // which answers only a logged-in visitor, or else send the request as
+    // any visitor would (#88). Kept here rather than imported from utils.js: the store
     // modules load without a version, so an updated file can meet an
     // older cached one, and a missing export would stop the whole store.
     if ( restNonce && 403 === response.status ) {
@@ -570,12 +602,7 @@ async function fetchList( ctx, input ) {
         }
     }
 
-    if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
-
-    const data = await response.json();
-    // The Abilities REST endpoint returns the callback's output directly,
-    // or wrapped in an 'output' key.
-    return data.output ?? data;
+    return response;
 }
 
 /**
