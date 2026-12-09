@@ -1,7 +1,7 @@
 ( function( wp ) {
     const { createElement: el, Fragment } = wp.element;
     const { InspectorControls, useBlockProps } = wp.blockEditor;
-    const { PanelBody, TextControl, ToggleControl, SelectControl, RangeControl } = wp.components;
+    const { PanelBody, TextControl, ToggleControl, SelectControl, RangeControl, __experimentalNumberControl: NumberControl } = wp.components;
     const { __ } = wp.i18n;
     const ServerSideRender = wp.serverSideRender;
 
@@ -52,6 +52,15 @@
                         onChange: function( value ) { setAttributes( { minAmount: value } ); },
                         min: 1,
                         max: 100,
+                    } ),
+                    // As on the Donation Form, with a plain number field should
+                    // the experimental control ever go.
+                    el( NumberControl || TextControl, {
+                        label: __( 'Maximum Amount', 'shelterkit-donations' ),
+                        type: 'number',
+                        value: attributes.maxAmount,
+                        onChange: function( value ) { setAttributes( { maxAmount: parseInt( value, 10 ) || 100000 } ); },
+                        min: 1,
                     } )
                 ),
                 el( PanelBody, { title: __( 'Default Values', 'shelterkit-donations' ), initialOpen: false },

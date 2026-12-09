@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **Four block settings can be changed in the editor** (#118). Each was
+  used on the page but had no control:
+  - Campaign Progress's bar color, with the same choices as Campaign
+    Card's. The bar was always green.
+  - The Membership Form's default level, the one selected when the form
+    loads. It lists the levels of the form's membership type, and the page
+    ignores a saved level that type doesn't have.
+  - The Memorial Form's maximum gift, as the Donation Form already has.
+  - An icon for each Contribution Tabs tab (Heart, People, Quote or none).
+
+  A new test fails when a block reads a setting its editor can't change.
+- **The Membership Form no longer offers a "Comparison Table" layout**
+  (#118). The block allows only Cards and Simple List, so picking it made
+  the editor preview fail, and the page showed cards.
 - **Campaign Progress counts a membership drive in members** (#117). It
   summed donations for every campaign, so a drive aiming at 50 members
   showed "$0.00 raised of $50.00 goal" and never moved. It now shows

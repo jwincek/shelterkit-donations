@@ -1,11 +1,20 @@
 ( function( wp ) {
     const { createElement: el, Fragment } = wp.element;
     const { InspectorControls, useBlockProps } = wp.blockEditor;
-    const { PanelBody, ToggleControl, SelectControl, RangeControl, ColorPicker, Placeholder, __experimentalNumberControl: NumberControl } = wp.components;
+    const { PanelBody, ToggleControl, SelectControl, RangeControl, ColorPalette, Placeholder, __experimentalNumberControl: NumberControl } = wp.components;
     const { __ } = wp.i18n;
     const ServerSideRender = wp.serverSideRender;
 
     const blockData = window.shelterDonationsBlocks || {};
+
+    // The same choices as Campaign Card's Bar Color.
+    const SWATCHES = [
+        { name: __( 'Shelter Green', 'shelterkit-donations' ), color: '#059669' },
+        { name: __( 'Ocean', 'shelterkit-donations' ),          color: '#0284c7' },
+        { name: __( 'Sunset', 'shelterkit-donations' ),         color: '#f59e0b' },
+        { name: __( 'Rose', 'shelterkit-donations' ),           color: '#e11d48' },
+        { name: __( 'Slate', 'shelterkit-donations' ),          color: '#475569' },
+    ];
 
     const Edit = function( props ) {
         const { attributes, setAttributes } = props;
@@ -65,7 +74,16 @@
                         onChange: function( value ) { setAttributes( { progressBarHeight: value } ); },
                         min: 8,
                         max: 48,
-                    } )
+                    } ),
+                    el( 'div', { className: 'sd-campaign-progress__color-control' },
+                        el( 'p', { className: 'components-base-control__label' }, __( 'Bar Color', 'shelterkit-donations' ) ),
+                        el( ColorPalette, {
+                            colors: SWATCHES,
+                            value: attributes.progressBarColor || '#059669',
+                            onChange: function( value ) { setAttributes( { progressBarColor: value || '#059669' } ); },
+                            clearable: false,
+                        } )
+                    )
                 ),
                 el( PanelBody, { title: __( 'Advanced', 'shelterkit-donations' ), initialOpen: false },
                     NumberControl ? el( NumberControl, {

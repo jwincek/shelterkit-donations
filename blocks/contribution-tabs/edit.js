@@ -2,7 +2,15 @@
 	const { createElement: el, Fragment } = wp.element;
 	const { InspectorControls, useBlockProps, useInnerBlocksProps } = wp.blockEditor;
 	const { PanelBody, TextControl, SelectControl } = wp.components;
-	const { __ } = wp.i18n;
+	const { __, sprintf } = wp.i18n;
+
+	// The icons render.php can draw, by the Dashicon name it stores.
+	const ICONS = [
+		{ value: 'heart', label: __( 'Heart', 'shelterkit-donations' ) },
+		{ value: 'groups', label: __( 'People', 'shelterkit-donations' ) },
+		{ value: 'format-quote', label: __( 'Quote', 'shelterkit-donations' ) },
+		{ value: '', label: __( 'None', 'shelterkit-donations' ) },
+	];
 
 	const ALLOWED_BLOCKS = [
 		'shelter-donations/donation-form',
@@ -31,22 +39,37 @@
 		);
 
 		var tabLabels = attributes.tabLabels || [];
+		var tabIcons = attributes.tabIcons || [];
 
 		return el( Fragment, {},
 			el( InspectorControls, {},
 				el( PanelBody, { title: __( 'Tab Settings', 'shelterkit-donations' ), initialOpen: true },
 					tabLabels.map( function( label, i ) {
-						return el( TextControl, {
-							key: i,
-							label: __( 'Tab', 'shelterkit-donations' ) + ' ' + ( i + 1 ) + ' ' + __( 'Label', 'shelterkit-donations' ),
-							value: label,
-							onChange: function( value ) {
-								var newLabels = tabLabels.slice();
-								newLabels[ i ] = value;
-								setAttributes( { tabLabels: newLabels } );
-							},
-							__nextHasNoMarginBottom: true,
-						} );
+						return el( Fragment, { key: i },
+							el( TextControl, {
+								/* translators: %d: the tab's position, 1 for the first. */
+								label: sprintf( __( 'Tab %d Label', 'shelterkit-donations' ), i + 1 ),
+								value: label,
+								onChange: function( value ) {
+									var newLabels = tabLabels.slice();
+									newLabels[ i ] = value;
+									setAttributes( { tabLabels: newLabels } );
+								},
+								__nextHasNoMarginBottom: true,
+							} ),
+							el( SelectControl, {
+								/* translators: %d: the tab's position, 1 for the first. */
+								label: sprintf( __( 'Tab %d Icon', 'shelterkit-donations' ), i + 1 ),
+								value: tabIcons[ i ] || '',
+								options: ICONS,
+								onChange: function( value ) {
+									var newIcons = tabLabels.map( function( _, j ) { return tabIcons[ j ] || ''; } );
+									newIcons[ i ] = value;
+									setAttributes( { tabIcons: newIcons } );
+								},
+								__nextHasNoMarginBottom: true,
+							} )
+						);
 					} ),
 					el( SelectControl, {
 						label: __( 'Default Tab', 'shelterkit-donations' ),
