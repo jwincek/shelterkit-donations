@@ -60,9 +60,9 @@ $context = [
     ],
     'formatted'       => [
         'total'   => $total_formatted,
-        'count'   => number_format( $count ),
-        'donors'  => number_format( $donors ),
-        'members' => number_format( $members ),
+        'count'   => Helpers\format_number( $count ),
+        'donors'  => Helpers\format_number( $donors ),
+        'members' => Helpers\format_number( $members ),
     ],
     'isAnimated'      => false,
     'isAnimating'     => false,
@@ -119,7 +119,7 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
                 data-wp-text="context.formatted.count"
                 <?php endif; ?>
             >
-                <?php echo esc_html( number_format( $count ) ); ?>
+                <?php echo esc_html( Helpers\format_number( $count ) ); ?>
             </span>
             <span class="sd-stat-label"><?php esc_html_e( 'Donations Made', 'shelterkit-donations' ); ?></span>
         </div>
@@ -140,7 +140,7 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
                 data-wp-text="context.formatted.donors"
                 <?php endif; ?>
             >
-                <?php echo esc_html( number_format( $donors ) ); ?>
+                <?php echo esc_html( Helpers\format_number( $donors ) ); ?>
             </span>
             <span class="sd-stat-label"><?php esc_html_e( 'Generous Donors', 'shelterkit-donations' ); ?></span>
         </div>
@@ -161,7 +161,7 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
                 data-wp-text="context.formatted.members"
                 <?php endif; ?>
             >
-                <?php echo esc_html( number_format( $members ) ); ?>
+                <?php echo esc_html( Helpers\format_number( $members ) ); ?>
             </span>
             <span class="sd-stat-label"><?php esc_html_e( 'Active Members', 'shelterkit-donations' ); ?></span>
         </div>

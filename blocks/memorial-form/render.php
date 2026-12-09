@@ -231,14 +231,14 @@ $wrapper = get_block_wrapper_attributes( [
                 <div class="sd-summary-dedication" data-wp-text="callbacks.getDedicationSummary"></div>
                 <div class="sd-summary-amount">
                     <span class="sd-summary-label"><?php esc_html_e( 'Gift Amount:', 'shelterkit-donations' ); ?></span>
-                    <span class="sd-summary-value" data-wp-text="callbacks.getDisplayAmount">$<?php echo number_format( (int) $default_amount ); ?></span>
+                    <span class="sd-summary-value" data-wp-text="callbacks.getDisplayAmount"><?php echo esc_html( \Starter_Shelter\Helpers\format_currency( (float) $default_amount ) ); ?></span>
                 </div>
             </div>
 
             <button type="button" class="sd-submit-button wp-element-button" data-wp-on--click="actions.submitToCart"
                 data-wp-bind--disabled="!state.canProceed" data-wp-class--is-processing="state.form.isProcessing">
                 <span data-wp-bind--hidden="state.form.isProcessing"><?php echo esc_html( $submit_text ); ?></span>
-                <span class="sd-button-loading" data-wp-bind--hidden="!state.form.isProcessing"><span class="sd-spinner-small"></span> <?php esc_html_e( 'Adding...', 'shelterkit-donations' ); ?></span>
+                <span class="sd-button-loading" hidden data-wp-bind--hidden="!state.form.isProcessing"><span class="sd-spinner-small"></span> <?php esc_html_e( 'Adding...', 'shelterkit-donations' ); ?></span>
             </button>
 
             <?php

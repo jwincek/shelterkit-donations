@@ -535,6 +535,13 @@ $wrapper_attributes = get_block_wrapper_attributes( [
             <?php
             $candle_count = (int) ( $item['candle_count'] ?? 0 );
             $is_lit       = in_array( (int) $item['id'], $user_candles, true );
+            if ( $is_lit ) {
+                /* translators: %s: name of the person or pet the memorial honors. */
+                $candle_label = __( 'Remove candle for %s', 'shelterkit-donations' );
+            } else {
+                /* translators: %s: name of the person or pet the memorial honors. */
+                $candle_label = __( 'Light a candle for %s', 'shelterkit-donations' );
+            }
             ?>
             <div class="sd-candle-action">
                 <button type="button" class="sd-candle-button <?php echo $is_lit ? 'sd-candle-lit' : ''; ?>"
@@ -542,7 +549,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                     data-wp-class--sd-candle-lit="state.isLit"
                     data-wp-bind--aria-label="state.candleAriaLabel"
                     data-wp-bind--aria-pressed="state.isLit"
-                    aria-label="<?php echo $is_lit ? esc_attr( 'Remove candle for ' . ( $item['honoree_name'] ?? '' ) ) : esc_attr( 'Light a candle for ' . ( $item['honoree_name'] ?? '' ) ); ?>"
+                    aria-label="<?php echo esc_attr( sprintf( $candle_label, $item['honoree_name'] ?? '' ) ); ?>"
                     aria-pressed="<?php echo $is_lit ? 'true' : 'false'; ?>">
                     <svg class="sd-candle-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                         <path d="M12 2C12 2 9 7 9 10C9 11.66 10.34 13 12 13C13.66 13 15 11.66 15 10C15 7 12 2 12 2Z" class="sd-candle-flame"/>
@@ -552,10 +559,9 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                     <?php
 					if ( $candle_count === 0 ) {
 						esc_html_e( 'Light a candle', 'shelterkit-donations' );
-					} elseif ( $candle_count === 1 ) {
-						esc_html_e( '1 candle', 'shelterkit-donations' );
 					} else {
-						printf( /* translators: %d: number of candles lit. */ esc_html__( '%d candles', 'shelterkit-donations' ), (int) $candle_count );
+						/* translators: %d: number of candles lit. */
+						echo esc_html( sprintf( _n( '%d candle', '%d candles', $candle_count, 'shelterkit-donations' ), $candle_count ) );
 					}
                     ?>
                     </span>

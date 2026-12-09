@@ -53,14 +53,18 @@ class Data_Integrity {
 	private const BATCH_SIZE = 50;
 
 	/**
-	 * Entity types we manage.
+	 * The record types these tools manage, with the label each shows as.
+	 *
+	 * @return array<string, string> Label by post type.
 	 */
-	private const ENTITY_TYPES = [
-		'skdon_donation'   => 'Donations',
-		'skdon_membership' => 'Memberships',
-		'skdon_memorial'   => 'Memorials',
-		'skdon_donor'      => 'Donors',
-	];
+	private static function entity_types(): array {
+		return [
+			'skdon_donation'   => __( 'Donations', 'shelterkit-donations' ),
+			'skdon_membership' => __( 'Memberships', 'shelterkit-donations' ),
+			'skdon_memorial'   => __( 'Memorials', 'shelterkit-donations' ),
+			'skdon_donor'      => __( 'Donors', 'shelterkit-donations' ),
+		];
+	}
 
 	/**
 	 * Initialize.
@@ -290,27 +294,17 @@ class Data_Integrity {
 		wp_enqueue_script(
 			'skdon-data-integrity',
 			plugins_url( 'assets/js/admin-data-integrity.js', STARTER_SHELTER_FILE ),
-			[ 'jquery' ],
+			[ 'jquery', 'wp-i18n' ],
 			STARTER_SHELTER_VERSION,
 			true
 		);
+		wp_set_script_translations( 'skdon-data-integrity', 'shelterkit-donations' );
 
 		wp_localize_script( 'skdon-data-integrity', 'skdonDataIntegrity', [
-			'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-			'nonce'      => wp_create_nonce( self::NONCE ),
-			'batchSize'  => self::BATCH_SIZE,
-			'entityTypes' => self::ENTITY_TYPES,
-			'i18n'       => [
-				'scanning'        => __( 'Scanning…', 'shelterkit-donations' ),
-				'backfilling'     => __( 'Backfilling…', 'shelterkit-donations' ),
-				'purging'         => __( 'Deleting…', 'shelterkit-donations' ),
-				'recalculating'   => __( 'Recalculating…', 'shelterkit-donations' ),
-				'complete'        => __( 'Complete!', 'shelterkit-donations' ),
-				'confirmPurge'    => __( 'Type the post type slug to confirm:', 'shelterkit-donations' ),
-				/* translators: %s: record type label. */
-				'purgeWarning'    => __( 'This will permanently delete ALL %s records. This cannot be undone.', 'shelterkit-donations' ),
-				'noIssues'        => __( 'All records look good — no missing fields found.', 'shelterkit-donations' ),
-			],
+			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+			'nonce'       => wp_create_nonce( self::NONCE ),
+			'batchSize'   => self::BATCH_SIZE,
+			'entityTypes' => self::entity_types(),
 		] );
 	}
 
@@ -418,7 +412,7 @@ class Data_Integrity {
 				</p>
 			</div>
 
-			<?php foreach ( self::ENTITY_TYPES as $post_type => $label ) : ?>
+			<?php foreach ( self::entity_types() as $post_type => $label ) : ?>
 				<?php
 				$count = wp_count_posts( $post_type );
 				$total = ( $count->publish ?? 0 ) + ( $count->draft ?? 0 ) + ( $count->private ?? 0 ) + ( $count->trash ?? 0 );
@@ -426,7 +420,7 @@ class Data_Integrity {
 				<div class="sd-entity-card sd-purge-danger">
 					<h3>
 						<?php echo esc_html( $label ); ?>
-						<span class="sd-count-badge"><?php echo esc_html( number_format( $total ) ); ?></span>
+						<span class="sd-count-badge"><?php echo esc_html( Helpers\format_number( $total ) ); ?></span>
 					</h3>
 					<p class="description">
 						<?php
@@ -755,13 +749,13 @@ class Data_Integrity {
 		check_ajax_referer( self::NONCE, 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized', 403 );
+			wp_send_json_error( __( 'Permission denied.', 'shelterkit-donations' ), 403 );
 		}
 
 		$entities = Config::get_item( 'entities', 'entities', [] );
 		$report   = [];
 
-		foreach ( self::ENTITY_TYPES as $post_type => $label ) {
+		foreach ( self::entity_types() as $post_type => $label ) {
 			$config = $entities[ $post_type ] ?? null;
 			if ( ! $config ) {
 				continue;
@@ -945,7 +939,7 @@ class Data_Integrity {
 		check_ajax_referer( self::NONCE, 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized', 403 );
+			wp_send_json_error( __( 'Permission denied.', 'shelterkit-donations' ), 403 );
 		}
 
 		$post_type = sanitize_key( $_POST['post_type'] ?? '' );
@@ -953,15 +947,15 @@ class Data_Integrity {
 		$offset    = max( 0, (int) ( $_POST['offset'] ?? 0 ) );
 		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 
-		if ( ! isset( self::ENTITY_TYPES[ $post_type ] ) ) {
-			wp_send_json_error( 'Invalid post type.' );
+		if ( ! isset( self::entity_types()[ $post_type ] ) ) {
+			wp_send_json_error( __( 'Invalid post type.', 'shelterkit-donations' ) );
 		}
 
 		$entities = Config::get_item( 'entities', 'entities', [] );
 		$config   = $entities[ $post_type ] ?? null;
 
 		if ( ! $config ) {
-			wp_send_json_error( 'No entity config found.' );
+			wp_send_json_error( __( 'No field configuration was found for that record type.', 'shelterkit-donations' ) );
 		}
 
 		$prefix = $config['meta_prefix'] ?? '_skdon_';
@@ -1384,14 +1378,14 @@ class Data_Integrity {
 		check_ajax_referer( self::NONCE, 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized', 403 );
+			wp_send_json_error( __( 'Permission denied.', 'shelterkit-donations' ), 403 );
 		}
 
 		$post_type    = sanitize_key( $_POST['post_type'] ?? '' );
 		$confirmation = sanitize_key( $_POST['confirmation'] ?? '' );
 
-		if ( ! isset( self::ENTITY_TYPES[ $post_type ] ) ) {
-			wp_send_json_error( 'Invalid post type.' );
+		if ( ! isset( self::entity_types()[ $post_type ] ) ) {
+			wp_send_json_error( __( 'Invalid post type.', 'shelterkit-donations' ) );
 		}
 
 		// Double-check confirmation matches.
@@ -1454,7 +1448,7 @@ class Data_Integrity {
 		check_ajax_referer( self::NONCE, 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized', 403 );
+			wp_send_json_error( __( 'Permission denied.', 'shelterkit-donations' ), 403 );
 		}
 
 		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- check_ajax_referer() and current_user_can() run at the top of this handler.

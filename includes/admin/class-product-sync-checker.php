@@ -19,6 +19,7 @@ defined( 'ABSPATH' ) || exit;
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Core\Membership_Levels;
+use Starter_Shelter\Helpers;
 use Starter_Shelter\WooCommerce\Product_Mapper;
 
 /**
@@ -311,10 +312,10 @@ class Product_Sync_Checker {
 						'warning',
 						$sku,
 						sprintf(
-							'Variation "%s" price is $%s, config expects $%s.',
+							'Variation "%s" price is %s, config expects %s.',
 							$match['value'],
-							number_format( $match['price'], 2 ),
-							number_format( $term['price'], 2 )
+							Helpers\format_currency( (float) $match['price'] ),
+							Helpers\format_currency( (float) $term['price'] )
 						)
 					);
 				}
@@ -726,7 +727,7 @@ class Product_Sync_Checker {
 						$variation->save();
 
 						$all_option_names[] = $term['label'];
-						$result['details'][] = sprintf( '%s: created variation "%s" ($%s).', $sku, $term['label'], number_format( $term['price'] ?? 10, 2 ) );
+						$result['details'][] = sprintf( '%s: created variation "%s" (%s).', $sku, $term['label'], Helpers\format_currency( (float) ( $term['price'] ?? 10 ) ) );
 						$changed = true;
 					}
 				}

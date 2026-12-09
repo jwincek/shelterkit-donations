@@ -14,21 +14,12 @@
  */
 
 import { store, getContext, getElement, withScope } from '@wordpress/interactivity';
-// The shared formatter, so the counter matches the server's first render and
-// follows the store's currency (#28). Relative, like the other stores' imports.
-import { formatCurrency, getSharedConfig } from '../../assets/js/stores/utils.js';
+// The shared formatters, so the counter matches the server's first render:
+// the store's currency (#28) and the site language's separators (#125).
+// Relative, like the other stores' imports.
+import { formatCurrency, formatNumber, getSharedConfig } from '../../assets/js/stores/utils.js';
 
 const KEYS = [ 'total', 'count', 'donors', 'members' ];
-
-/**
- * Format a number with thousands separators.
- *
- * @param {number} value The number.
- * @return {string} Formatted.
- */
-function formatNumber( value ) {
-    return value.toLocaleString( 'en-US' );
-}
 
 /**
  * Write the figures, as they would read at `fraction` of the way up, into a

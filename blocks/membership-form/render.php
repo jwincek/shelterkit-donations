@@ -177,7 +177,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                             data-wp-bind--checked="callbacks.isTierSelected">
                         <span class="sd-tier-option-content">
                             <span class="sd-tier-option-name"><?php echo esc_html( $name ); ?></span>
-                            <span class="sd-tier-option-price">$<?php echo esc_html( number_format( $price ) ); ?><span class="sd-tier-option-period">/<?php esc_html_e( 'yr', 'shelterkit-donations' ); ?></span></span>
+                            <span class="sd-tier-option-price"><?php echo esc_html( Helpers\format_amount_label( (float) $price ) ) . ( $per_year ? '<span class="sd-tier-option-period">/' . esc_html__( 'yr', 'shelterkit-donations' ) . '</span>' : '' ); ?></span>
                         </span>
                     </label>
                     <?php endforeach; ?>
@@ -209,7 +209,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                                 <div class="sd-tier-header">
                                     <h3 class="sd-tier-name"><?php echo esc_html( $name ); ?></h3>
                                     <div class="sd-tier-price">
-                                        <span class="sd-price-amount">$<?php echo esc_html( number_format( $price ) ); ?></span>
+                                        <span class="sd-price-amount"><?php echo esc_html( Helpers\format_amount_label( (float) $price ) ); ?></span>
                                         <?php if ( $per_year ) : ?>
                                         <span class="sd-price-period">/<?php esc_html_e( 'year', 'shelterkit-donations' ); ?></span>
                                         <?php endif; ?>
@@ -294,7 +294,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
             <div class="sd-membership-summary sd-collapsed"
                 data-wp-class--sd-collapsed="!state.hasTierSelected">
                 <span class="sd-summary-tier" data-wp-text="callbacks.getSelectedTierName"></span>
-                <span class="sd-summary-value" data-wp-text="callbacks.getDisplayPrice">$0</span>
+                <span class="sd-summary-value" data-wp-text="callbacks.getDisplayPrice"><?php echo esc_html( Helpers\format_currency( 0 ) ); ?></span>
                 <?php if ( $per_year ) : ?>
                 <span class="sd-summary-period">/<?php esc_html_e( 'year', 'shelterkit-donations' ); ?></span>
                 <?php endif; ?>
@@ -304,7 +304,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                 data-wp-bind--disabled="!state.canProceed"
                 data-wp-class--is-processing="state.form.isProcessing">
                 <span data-wp-bind--hidden="state.form.isProcessing"><?php echo esc_html( $submit_text ); ?></span>
-                <span class="sd-button-loading" data-wp-bind--hidden="!state.form.isProcessing">
+                <span class="sd-button-loading" hidden data-wp-bind--hidden="!state.form.isProcessing">
                     <span class="sd-spinner-small"></span> <?php esc_html_e( 'Processing...', 'shelterkit-donations' ); ?>
                 </span>
             </button>

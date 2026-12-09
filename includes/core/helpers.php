@@ -27,13 +27,14 @@ use Starter_Shelter\Admin\Settings;
  *
  * @param float       $amount   The amount to format.
  * @param string|null $currency ISO currency code; null for the store's.
+ * @param int|null    $decimals Decimals to show; null for the store's.
  * @return string Formatted amount, e.g. "$1,234.50" or "1.234,50 €".
  */
-function format_currency( float $amount, ?string $currency = null ): string {
+function format_currency( float $amount, ?string $currency = null, ?int $decimals = null ): string {
     $sign = $amount < 0 ? '-' : '';
 
     if ( function_exists( 'get_woocommerce_price_format' ) ) {
-        $number = number_format( abs( $amount ), wc_get_price_decimals(), wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
+        $number = number_format( abs( $amount ), $decimals ?? wc_get_price_decimals(), wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
         $symbol = html_entity_decode( get_woocommerce_currency_symbol( $currency ?? '' ), ENT_QUOTES, 'UTF-8' );
         $format = html_entity_decode( get_woocommerce_price_format(), ENT_QUOTES, 'UTF-8' );
 
@@ -46,7 +47,79 @@ function format_currency( float $amount, ?string $currency = null ): string {
         default => '$',
     };
 
-    return $sign . $symbol . number_format( abs( $amount ), 2 );
+    return $sign . $symbol . number_format( abs( $amount ), $decimals ?? 2 );
+}
+
+/**
+ * Format an amount for a label, such as a preset amount or a price: without
+ * decimals when it is whole ("$25"), with the store's otherwise ("$12.50").
+ *
+ * @since 4.2.2
+ *
+ * @param float $amount The amount to format.
+ * @return string Formatted amount, e.g. "$25" or "12,50 €".
+ */
+function format_amount_label( float $amount ): string {
+    $whole = abs( $amount - round( $amount ) ) < 0.005;
+    return format_currency( $whole ? round( $amount ) : $amount, null, $whole ? 0 : null );
+}
+
+/**
+ * The store's currency symbol, as text: "$", "€".
+ *
+ * @since 4.2.2
+ *
+ * @return string The symbol.
+ */
+function currency_symbol(): string {
+    return function_exists( 'get_woocommerce_currency_symbol' )
+        ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' )
+        : '$';
+}
+
+/**
+ * Whether the store writes its currency symbol after the amount ("25 €").
+ *
+ * @since 4.2.2
+ *
+ * @return bool True when the symbol follows the amount.
+ */
+function currency_symbol_after(): bool {
+    return in_array( get_option( 'woocommerce_currency_pos', 'left' ), [ 'right', 'right_space' ], true );
+}
+
+/**
+ * Format a count, or another plain number, as the site's language writes it:
+ * "1,234" in English, "1.234" in German.
+ *
+ * WordPress's number_format_i18n() returns HTML ("1&nbsp;234" in French); this
+ * returns the text, so the value reads the same in a script's context as on
+ * the page.
+ *
+ * @since 4.2.2
+ *
+ * @param float $number   The number.
+ * @param int   $decimals Decimals to show.
+ * @return string Formatted number.
+ */
+function format_number( float $number, int $decimals = 0 ): string {
+    return html_entity_decode( number_format_i18n( $number, $decimals ), ENT_QUOTES, 'UTF-8' );
+}
+
+/**
+ * The site language's separators for numbers, as text.
+ *
+ * @since 4.2.2
+ *
+ * @return array{decimalSep: string, thousandSep: string} The separators.
+ */
+function number_separators(): array {
+    global $wp_locale;
+    $format = $wp_locale->number_format ?? [];
+    return [
+        'decimalSep'  => html_entity_decode( (string) ( $format['decimal_point'] ?? '.' ), ENT_QUOTES, 'UTF-8' ),
+        'thousandSep' => html_entity_decode( (string) ( $format['thousands_sep'] ?? ',' ), ENT_QUOTES, 'UTF-8' ),
+    ];
 }
 
 /**

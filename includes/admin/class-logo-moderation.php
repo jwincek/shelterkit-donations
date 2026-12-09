@@ -163,6 +163,8 @@ class Logo_Moderation {
             'approved'      => __( 'Approved!', 'shelterkit-donations' ),
             'rejected'      => __( 'Rejected', 'shelterkit-donations' ),
             'error'         => __( 'Error occurred. Please try again.', 'shelterkit-donations' ),
+            'rejectLogo'    => __( 'Reject Logo', 'shelterkit-donations' ),
+            'selectReason'  => __( 'Please select a rejection reason.', 'shelterkit-donations' ),
         ] );
 
         wp_add_inline_style( 'wp-admin', self::get_inline_styles() );

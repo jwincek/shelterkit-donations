@@ -38,10 +38,37 @@ export function formatCurrency( amount ) {
     } = config?.currency || {};
 
     const value = parseFloat( amount ) || 0;
-    const [ whole, fraction ] = Math.abs( value ).toFixed( decimals ).split( '.' );
-    const number = whole.replace( /\B(?=(\d{3})+(?!\d))/g, thousandSep ) + ( fraction ? decimalSep + fraction : '' );
+    const number = separate( Math.abs( value ), decimals, decimalSep, thousandSep );
 
     return ( value < 0 ? '-' : '' ) + format.replace( '%1$s', symbol ).replace( '%2$s', number );
+}
+
+/**
+ * Format a count, or another plain number, with the site language's
+ * separators, as the server's Helpers\format_number() does (#125).
+ *
+ * @param {number} value    - The number.
+ * @param {number} decimals - Decimals to show.
+ * @returns {string} Formatted number, e.g. "1,234" or "1.234".
+ */
+export function formatNumber( value, decimals = 0 ) {
+    const { decimalSep = '.', thousandSep = ',' } = getSharedConfig()?.number || {};
+    const number = parseFloat( value ) || 0;
+    return ( number < 0 ? '-' : '' ) + separate( Math.abs( number ), decimals, decimalSep, thousandSep );
+}
+
+/**
+ * Write a positive number with the given decimals and separators.
+ *
+ * @param {number} value       - The number.
+ * @param {number} decimals    - Decimals to show.
+ * @param {string} decimalSep  - Decimal separator.
+ * @param {string} thousandSep - Thousands separator.
+ * @returns {string} The number, e.g. "1,234.50".
+ */
+function separate( value, decimals, decimalSep, thousandSep ) {
+    const [ whole, fraction ] = value.toFixed( decimals ).split( '.' );
+    return whole.replace( /\B(?=(\d{3})+(?!\d))/g, thousandSep ) + ( fraction ? decimalSep + fraction : '' );
 }
 
 /**
@@ -165,6 +192,11 @@ export async function ajaxSubmit( action, formData ) {
 /**
  * Get i18n string from config.
  *
+ * The server translates each string into `i18n` in the shared config
+ * (includes/blocks/register-stores.php). Script modules can't load
+ * translations themselves before WordPress 7.0. The fallback shows only if
+ * the key is missing, so every key used here must be provided there (#124).
+ *
  * @param {string} key     - Translation key.
  * @param {string} fallback - Fallback text.
  * @returns {string} Translated string.
@@ -172,6 +204,43 @@ export async function ajaxSubmit( action, formData ) {
 export function __( key, fallback = '' ) {
     const config = getSharedConfig();
     return config?.i18n?.[ key ] || fallback || key;
+}
+
+/**
+ * Fill a translated string's placeholders, as PHP's sprintf() does for the
+ * ones translations use: %s, %d and numbered %1$s, %2$d.
+ *
+ * @param {string} template - The string, e.g. "Page %1$d of %2$d".
+ * @param {...*}   args     - The values, in order.
+ * @returns {string} The string with its placeholders filled.
+ */
+export function sprintf( template, ...args ) {
+    let next = 0;
+    return String( template ).replace( /%(?:(\d+)\$)?([sd%])/g, ( match, position, type ) => {
+        if ( '%' === type ) {
+            return '%';
+        }
+        const value = args[ position ? position - 1 : next++ ];
+        return 'd' === type ? String( parseInt( value, 10 ) || 0 ) : String( value ?? '' );
+    } );
+}
+
+/**
+ * One of a pair of translated strings, by count: the first for 1, the second
+ * otherwise, with the count filled in.
+ *
+ * The pair comes from _n() on the server for 1 and for 2, so a language with
+ * more than two plural forms gets its "2" form for every other count.
+ *
+ * @param {string} oneKey   - Key of the singular string.
+ * @param {string} oneText  - Its fallback.
+ * @param {string} manyKey  - Key of the plural string.
+ * @param {string} manyText - Its fallback.
+ * @param {number} count    - The count.
+ * @returns {string} The string for the count.
+ */
+export function plural( oneKey, oneText, manyKey, manyText, count ) {
+    return sprintf( 1 === count ? __( oneKey, oneText ) : __( manyKey, manyText ), count );
 }
 
 /**

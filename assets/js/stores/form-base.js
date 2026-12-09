@@ -10,7 +10,7 @@
  */
 
 import { store, getContext } from '@wordpress/interactivity';
-import { getSharedConfig, formatCurrency, parseAmount, __ } from './utils.js';
+import { getSharedConfig, formatCurrency, parseAmount, __, sprintf } from './utils.js';
 
 /**
  * Submit timeout in milliseconds.
@@ -429,11 +429,11 @@ export function registerFieldErrorCallbacks( namespace, stateRef ) {
 export function validateAmount( amount, ctx ) {
 	const min = ctx.minAmount || 1;
 	if ( amount < min ) {
-		return `The minimum gift amount is $${ min }.`;
+		return sprintf( __( 'minAmountIs', 'The minimum gift amount is %s.' ), formatCurrency( min ) );
 	}
 	const max = ctx.maxAmount || 100000;
 	if ( amount > max ) {
-		return `The maximum gift amount is $${ max.toLocaleString() }.`;
+		return sprintf( __( 'maxAmountIs', 'The maximum gift amount is %s.' ), formatCurrency( max ) );
 	}
 	return null;
 }

@@ -11,6 +11,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+use Starter_Shelter\Helpers;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -103,7 +105,7 @@ class Menu {
                             <?php esc_html_e( 'Donations This Month', 'shelterkit-donations' ); ?>
                         </h3>
                         <p style="margin: 0; font-size: 28px; font-weight: 600;">
-                            <?php echo esc_html( '$' . number_format( $stats['donations']['total'] ?? 0, 2 ) ); ?>
+                            <?php echo esc_html( Helpers\format_currency( (float) ( $stats['donations']['total'] ?? 0 ) ) ); ?>
                         </p>
                         <p style="margin: 5px 0 0; color: #646970;">
                             <?php
@@ -121,7 +123,7 @@ class Menu {
                             <?php esc_html_e( 'Active Members', 'shelterkit-donations' ); ?>
                         </h3>
                         <p style="margin: 0; font-size: 28px; font-weight: 600;">
-                            <?php echo esc_html( number_format( $stats['memberships']['active'] ?? 0 ) ); ?>
+                            <?php echo esc_html( Helpers\format_number( $stats['memberships']['active'] ?? 0 ) ); ?>
                         </p>
                         <p style="margin: 5px 0 0; color: #646970;">
                             <?php
@@ -139,7 +141,7 @@ class Menu {
                             <?php esc_html_e( 'Expiring Soon', 'shelterkit-donations' ); ?>
                         </h3>
                         <p style="margin: 0; font-size: 28px; font-weight: 600;">
-                            <?php echo esc_html( number_format( $stats['memberships']['expiring_soon'] ?? 0 ) ); ?>
+                            <?php echo esc_html( Helpers\format_number( $stats['memberships']['expiring_soon'] ?? 0 ) ); ?>
                         </p>
                         <p style="margin: 5px 0 0; color: #646970;">
                             <?php esc_html_e( 'within 30 days', 'shelterkit-donations' ); ?>
@@ -151,7 +153,7 @@ class Menu {
                             <?php esc_html_e( 'Total Donors', 'shelterkit-donations' ); ?>
                         </h3>
                         <p style="margin: 0; font-size: 28px; font-weight: 600;">
-                            <?php echo esc_html( number_format( $stats['donors']['total'] ?? 0 ) ); ?>
+                            <?php echo esc_html( Helpers\format_number( $stats['donors']['total'] ?? 0 ) ); ?>
                         </p>
                         <p style="margin: 5px 0 0; color: #646970;">
                             <?php

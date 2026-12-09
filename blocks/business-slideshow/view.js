@@ -12,6 +12,7 @@
  */
 
 import { store, getContext, getElement } from '@wordpress/interactivity';
+import { __ } from '../../assets/js/stores/utils.js';
 
 // Per-instance autoplay timers, keyed by the block's root element.
 const timers = new WeakMap();
@@ -34,7 +35,7 @@ const { state } = store( 'shelter-donations/business-slideshow', {
         },
 
         get playPauseLabel() {
-            return getContext().isPlaying ? 'Pause' : 'Play';
+            return getContext().isPlaying ? __( 'pause', 'Pause' ) : __( 'play', 'Play' );
         },
 
         get playPauseGlyph() {
