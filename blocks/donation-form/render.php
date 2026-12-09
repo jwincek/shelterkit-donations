@@ -177,7 +177,7 @@ $partials = dirname( __DIR__ ) . '/shared/partials';
                 <span data-wp-bind--hidden="state.form.isProcessing">
                     <?php echo esc_html( $submit_text ); ?>
                 </span>
-                <span class="sd-button-loading" data-wp-bind--hidden="!state.form.isProcessing">
+                <span class="sd-button-loading" hidden data-wp-bind--hidden="!state.form.isProcessing">
                     <span class="sd-spinner-small"></span> <?php esc_html_e( 'Adding...', 'shelterkit-donations' ); ?>
                 </span>
             </button>

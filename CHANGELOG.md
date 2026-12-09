@@ -68,6 +68,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   list was to come from a function hooked to an action nothing fires. After
   a reload a lit candle showed unlit, and clicking it put it out. The
   Memorial Wall now passes the list to its script.
+- **The gift forms' submit buttons no longer show "Processing…" before
+  they're used** (#123). The busy text was hidden only by the form's
+  script, so the editor preview always read "Add Gift to Cart
+  Processing…", and so did the page until the script loaded. It now starts
+  hidden.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

@@ -238,7 +238,7 @@ $wrapper = get_block_wrapper_attributes( [
             <button type="button" class="sd-submit-button wp-element-button" data-wp-on--click="actions.submitToCart"
                 data-wp-bind--disabled="!state.canProceed" data-wp-class--is-processing="state.form.isProcessing">
                 <span data-wp-bind--hidden="state.form.isProcessing"><?php echo esc_html( $submit_text ); ?></span>
-                <span class="sd-button-loading" data-wp-bind--hidden="!state.form.isProcessing"><span class="sd-spinner-small"></span> <?php esc_html_e( 'Adding...', 'shelterkit-donations' ); ?></span>
+                <span class="sd-button-loading" hidden data-wp-bind--hidden="!state.form.isProcessing"><span class="sd-spinner-small"></span> <?php esc_html_e( 'Adding...', 'shelterkit-donations' ); ?></span>
             </button>
 
             <?php

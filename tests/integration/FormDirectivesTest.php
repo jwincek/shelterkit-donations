@@ -58,6 +58,29 @@ final class FormDirectivesTest extends WP_UnitTestCase {
     }
 
     /**
+     * The submit button starts with its label, not its busy text (#123).
+     *
+     * The server can't evaluate `state.form`, a getter in the store, so it
+     * leaves both spans as render.php prints them: the editor preview always
+     * read "Add Gift to Cart Processing…", and so did the page until the
+     * script ran.
+     *
+     * @dataProvider form_blocks
+     */
+    public function test_the_submit_button_starts_without_its_busy_text( string $block ): void {
+        $tags  = new WP_HTML_Tag_Processor( do_blocks( "<!-- wp:shelter-donations/{$block} /-->" ) );
+        $spans = [];
+        while ( $tags->next_tag( 'span' ) ) {
+            $binding = $tags->get_attribute( 'data-wp-bind--hidden' );
+            if ( in_array( $binding, [ 'state.form.isProcessing', '!state.form.isProcessing' ], true ) ) {
+                $spans[ $binding ] = true === $tags->get_attribute( 'hidden' );
+            }
+        }
+
+        $this->assertSame( [ 'state.form.isProcessing' => false, '!state.form.isProcessing' => true ], $spans, 'The label shows; the busy text is hidden.' );
+    }
+
+    /**
      * @return array<string, array{0: string, 1: string}>
      */
     public function form_blocks(): array {
