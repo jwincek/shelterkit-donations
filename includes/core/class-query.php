@@ -685,6 +685,38 @@ class Query {
     }
 
     /**
+     * Count the distinct non-empty values of a field, such as the donors
+     * behind a set of gifts.
+     *
+     * Resolves the matching posts as sum() does, so every filter applies.
+     *
+     * @since 4.2.2
+     *
+     * @param string $field The field whose values to count.
+     * @return int The number of distinct values.
+     */
+    public function countDistinct( string $field ): int {
+        $ids = $this->pluckIds();
+        if ( empty( $ids ) ) {
+            return 0;
+        }
+
+        global $wpdb;
+        $meta_key     = $this->meta_prefix . $field;
+        $placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        return (int) $wpdb->get_var( $wpdb->prepare(
+            // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the only interpolated parts are $wpdb table properties and a generated %d placeholder list; every user value is bound through $wpdb->prepare().
+            "SELECT COUNT( DISTINCT meta_value )
+             FROM {$wpdb->postmeta}
+             WHERE post_id IN ( $placeholders ) AND meta_key = %s AND meta_value <> ''",
+            ...array_merge( $ids, [ $meta_key ] )
+            // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        ) );
+    }
+
+    /**
      * Build WP_Query arguments.
      *
      * @since 1.0.0

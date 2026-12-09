@@ -125,12 +125,8 @@ $campaign_data = [
     'end_date'            => $prog_data['end_date'] ?? '',
     'end_date_formatted'  => ! empty( $prog_data['end_date'] ) ? Helpers\format_date( $prog_data['end_date'] ) : '',
     'is_active'           => $prog_data['is_active'] ?? true,
-    // Compatibility — donor_count was a legacy field; for membership
-    // drives it would be misleading. Carry it for donation drives, 0
-    // otherwise. Better dedicated metric would be a separate ability.
-    'donor_count'         => $is_member_drive ? 0 : ( function_exists( '\\Starter_Shelter\\Blocks\\calculate_campaign_donors' )
-        ? (int) \Starter_Shelter\Blocks\calculate_campaign_donors( $campaign_id )
-        : 0 ),
+    // Distinct donors, from the same ability; 0 for a membership drive (#117).
+    'donor_count'         => (int) ( $prog_data['donor_count'] ?? 0 ),
 ];
 
 // Block settings.

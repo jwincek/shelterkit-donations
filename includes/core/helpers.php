@@ -454,6 +454,48 @@ function is_campaign_active( string $end_date ): bool {
 }
 
 /**
+ * A campaign's figures, ready to show.
+ *
+ * The shelter-reports/campaign-progress ability's output, which counts a
+ * donation drive in dollars and a membership drive in members, plus what
+ * the blocks, the REST endpoints and the block bindings show beside it.
+ * Each of those counted donations for every campaign, so a membership
+ * drive showed "$0.00 raised of $50.00 goal" (#117). They all read this
+ * now.
+ *
+ * @since 4.2.2
+ *
+ * @param int $campaign_id The campaign's term ID.
+ * @return array|null The figures, or null when there is no such campaign.
+ */
+function campaign_figures( int $campaign_id ): ?array {
+    $term = $campaign_id > 0 ? get_term( $campaign_id, 'skdon_campaign' ) : null;
+    if ( ! $term instanceof \WP_Term ) {
+        return null;
+    }
+
+    $ability  = function_exists( 'wp_get_ability' ) ? wp_get_ability( 'shelter-reports/campaign-progress' ) : null;
+    $progress = $ability ? $ability->execute( [ 'campaign_id' => $campaign_id ] ) : null;
+    if ( ! is_array( $progress ) ) {
+        return null;
+    }
+
+    $is_members = 'members' === $progress['goal_unit'];
+    $end_date   = (string) $progress['end_date'];
+
+    return array_merge( $progress, [
+        'id'                 => $campaign_id,
+        'slug'               => $term->slug,
+        'description'        => $term->description,
+        // What the drive has gathered so far: dollars raised, or members who joined.
+        'total_formatted'    => $is_members ? number_format_i18n( (int) $progress['member_count'] ) : $progress['raised_formatted'],
+        'progress_formatted' => round( (float) $progress['progress'], 1 ) . '%',
+        'end_date_formatted' => '' !== $end_date ? format_date( $end_date ) : '',
+        'days_remaining'     => '' !== $end_date && $progress['is_active'] ? max( 0, get_days_until( $end_date ) ) : null,
+    ] );
+}
+
+/**
  * Check if a membership is expiring soon (within 30 days).
  *
  * @since 1.0.0

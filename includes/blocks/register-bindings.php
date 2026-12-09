@@ -219,41 +219,12 @@ function get_campaign_value( array $source_args, $block_instance, string $attrib
         return null;
     }
 
-    // Get campaign term.
-    $campaign = $campaign_id ? get_term( (int) $campaign_id, 'skdon_campaign' ) : null;
+    // Type-aware figures, from the campaign-progress ability (#117).
+    $campaign_data = $campaign_id ? Helpers\campaign_figures( (int) $campaign_id ) : null;
 
-    if ( ! $campaign || is_wp_error( $campaign ) ) {
+    if ( ! $campaign_data ) {
         return null;
     }
-
-    // Get campaign meta.
-    $goal = (float) get_term_meta( $campaign->term_id, '_skdon_goal', true );
-    $end_date = get_term_meta( $campaign->term_id, '_skdon_end_date', true );
-
-    // Calculate raised amount.
-    $raised = calculate_campaign_raised( $campaign->term_id );
-
-    // Calculate progress.
-    $progress = $goal > 0 ? min( 100, ( $raised / $goal ) * 100 ) : 0;
-
-    $campaign_data = [
-        'id'                 => $campaign->term_id,
-        'name'               => $campaign->name,
-        'description'        => $campaign->description,
-        'slug'               => $campaign->slug,
-        'goal'               => $goal,
-        'goal_formatted'     => Helpers\format_currency( $goal ),
-        'raised'             => $raised,
-        'raised_formatted'   => Helpers\format_currency( $raised ),
-        'progress'           => round( $progress, 1 ),
-        'progress_formatted' => round( $progress, 1 ) . '%',
-        'remaining'          => max( 0, $goal - $raised ),
-        'remaining_formatted' => Helpers\format_currency( max( 0, $goal - $raised ) ),
-        'end_date'           => $end_date,
-        'end_date_formatted' => $end_date ? Helpers\format_date( $end_date ) : '',
-        'is_active'          => Helpers\is_campaign_active( (string) $end_date ),
-        'donor_count'        => calculate_campaign_donors( $campaign->term_id ),
-    ];
 
     return get_nested_value( $campaign_data, $field );
 }
@@ -480,50 +451,6 @@ function calculate_stat( string $stat, string $period ) {
         default:
             return null;
     }
-}
-
-/**
- * Calculate total raised for a campaign.
- *
- * @since 1.0.0
- *
- * @param int $campaign_id The campaign term ID.
- * @return float Total raised.
- */
-function calculate_campaign_raised( int $campaign_id ): float {
-    global $wpdb;
-
-    return (float) $wpdb->get_var( $wpdb->prepare( "
-        SELECT COALESCE(SUM(pm.meta_value), 0)
-        FROM {$wpdb->posts} p
-        JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_amount'
-        JOIN {$wpdb->term_relationships} tr ON p.ID = tr.object_id
-        WHERE p.post_type = 'skdon_donation'
-        AND p.post_status = 'publish'
-        AND tr.term_taxonomy_id = %d
-    ", $campaign_id ) );
-}
-
-/**
- * Calculate donor count for a campaign.
- *
- * @since 1.0.0
- *
- * @param int $campaign_id The campaign term ID.
- * @return int Donor count.
- */
-function calculate_campaign_donors( int $campaign_id ): int {
-    global $wpdb;
-
-    return (int) $wpdb->get_var( $wpdb->prepare( "
-        SELECT COUNT(DISTINCT pm.meta_value)
-        FROM {$wpdb->posts} p
-        JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_donor_id'
-        JOIN {$wpdb->term_relationships} tr ON p.ID = tr.object_id
-        WHERE p.post_type = 'skdon_donation'
-        AND p.post_status = 'publish'
-        AND tr.term_taxonomy_id = %d
-    ", $campaign_id ) );
 }
 
 // Register binding sources immediately.

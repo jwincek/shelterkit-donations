@@ -32,7 +32,8 @@ const { actions } = store( 'shelter-donations/campaign', {
                 const campaign = yield apiRequest( `campaign/${ ctx.campaignId }` );
                 const progress = Number( campaign.progress ) || 0;
                 ctx.campaign = {
-                    raisedFormatted: campaign.raised_formatted,
+                    // Dollars raised, or members who joined a membership drive (#117).
+                    totalFormatted: campaign.total_formatted,
                     progress: Math.round( progress ),
                     progressLabel: `${ Math.round( progress ) }%`,
                     progressWidth: `${ progress }%`,

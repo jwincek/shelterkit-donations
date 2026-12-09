@@ -786,7 +786,8 @@ function recent_activity( array $input = [] ): array {
  *   - date_from (string, optional Y-m-d) — restrict the period.
  *   - date_to (string, optional Y-m-d).
  * @return array|WP_Error {
- *   type, goal, goal_unit, end_date, raised, member_count, progress, remaining
+ *   type, goal, goal_unit, end_date, raised, donor_count, member_count,
+ *   progress, remaining
  * }
  */
 function campaign_progress( array $input ): array|WP_Error {
@@ -817,6 +818,7 @@ function campaign_progress( array $input ): array|WP_Error {
     $date_to   = $input['date_to'] ?? null;
 
     $raised       = 0.0;
+    $donor_count  = 0;
     $member_count = 0;
 
     if ( 'donation_drive' === $type ) {
@@ -824,7 +826,8 @@ function campaign_progress( array $input ): array|WP_Error {
         if ( $date_from && $date_to ) {
             $q->whereDateBetween( 'donation_date', $date_from, $date_to );
         }
-        $raised = $q->sum( 'amount' );
+        $raised      = $q->sum( 'amount' );
+        $donor_count = $q->countDistinct( 'donor_id' );
     } else { // membership_drive
         $q = Query::for( 'skdon_membership' )->whereInTaxonomy( 'skdon_campaign', $campaign_id );
         if ( $date_from && $date_to ) {
@@ -863,6 +866,7 @@ function campaign_progress( array $input ): array|WP_Error {
         'tier_filter'         => $tier,
         'raised'              => $raised,
         'raised_formatted'    => Helpers\format_currency( $raised ),
+        'donor_count'         => $donor_count,
         'member_count'        => $member_count,
         'progress'            => $progress,
         'remaining'           => $remaining,
