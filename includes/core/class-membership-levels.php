@@ -351,7 +351,8 @@ final class Membership_Levels {
                 }
                 $variation->update_meta_data( self::VARIATION_META, $slug );
                 $variation->save();
-                $details[] = sprintf( 'linked variation "%s" to the %s level %s.', $name, $type, $slug );
+                /* translators: 1: variation name; 2: membership level name. */
+                $details[] = sprintf( __( 'linked variation "%1$s" to the level "%2$s".', 'shelterkit-donations' ), $name, $levels[ $slug ]['label'] ?? $slug );
             }
             if ( isset( $linked[ $slug ] ) ) {
                 continue;
@@ -363,7 +364,8 @@ final class Membership_Levels {
             if ( isset( $levels[ $slug ] ) && abs( (float) $variation->get_regular_price() - $levels[ $slug ]['amount'] ) > 0.001 ) {
                 $variation->set_regular_price( self::price( $levels[ $slug ]['amount'] ) );
                 $variation->save();
-                $details[] = sprintf( 'set the price of the %s level %s to %s.', $type, $slug, self::price( $levels[ $slug ]['amount'] ) );
+                /* translators: 1: membership level name; 2: its price. */
+                $details[] = sprintf( __( 'set the price of the level "%1$s" to %2$s.', 'shelterkit-donations' ), $levels[ $slug ]['label'], \Starter_Shelter\Helpers\format_currency( (float) $levels[ $slug ]['amount'] ) );
             }
         }
 
@@ -384,7 +386,8 @@ final class Membership_Levels {
             $variation->save();
 
             $added[]   = $level['label'];
-            $details[] = sprintf( 'created variation "%s" for the %s level %s.', $level['label'], $type, $slug );
+            /* translators: %s: membership level name. */
+            $details[] = sprintf( __( 'created a variation for the level "%s".', 'shelterkit-donations' ), $level['label'] );
         }
 
         if ( $added ) {

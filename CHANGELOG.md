@@ -118,6 +118,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   A new test fails when an amount is written with "$", or a count with
   `number_format()`.
+- **Product Sync Checker's messages can be translated** (#127). Its
+  findings and the results of Repair Issues were English on every site,
+  next to the notice's translated text, and each finding was labelled with
+  its untranslated severity, such as "[warning]". They are translated now,
+  with plural forms for the counts. A check cached in one language runs
+  again for an admin who reads another.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:
