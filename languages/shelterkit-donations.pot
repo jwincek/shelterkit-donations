@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T04:39:27+00:00\n"
+"POT-Creation-Date: 2026-12-09T04:59:54+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -129,7 +129,7 @@ msgid "Deadline"
 msgstr ""
 
 #: blocks/campaign-card/render.php:269
-#: blocks/membership-form/render.php:27
+#: blocks/membership-form/render.php:31
 msgid "Join Now"
 msgstr ""
 
@@ -215,7 +215,7 @@ msgstr ""
 
 #. translators: %s: campaign name.
 #: blocks/donation-form/render.php:115
-#: blocks/membership-form/render.php:110
+#: blocks/membership-form/render.php:114
 #, php-format
 msgid "Supporting: %s"
 msgstr ""
@@ -243,7 +243,7 @@ msgid "Dedication"
 msgstr ""
 
 #: blocks/donation-form/render.php:148
-#: blocks/membership-form/render.php:256
+#: blocks/membership-form/render.php:260
 #: blocks/memorial-form/render.php:146
 #: blocks/memorial-form/render.php:168
 msgid "Optional"
@@ -413,7 +413,7 @@ msgid "You are not currently a member."
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:245
-#: blocks/membership-form/render.php:25
+#: blocks/membership-form/render.php:29
 #: templates/myaccount/my-memberships.php:176
 msgid "Become a Member"
 msgstr ""
@@ -456,24 +456,24 @@ msgstr ""
 msgid "No members to recognize yet (active members who haven't opted out will appear here)."
 msgstr ""
 
-#: blocks/membership-form/render.php:26
+#: blocks/membership-form/render.php:30
 msgid "Join our community of animal advocates."
 msgstr ""
 
-#: blocks/membership-form/render.php:115
+#: blocks/membership-form/render.php:119
 msgid "Membership form not configured."
 msgstr ""
 
-#: blocks/membership-form/render.php:128
+#: blocks/membership-form/render.php:132
 #: includes/admin/class-list-columns.php:334
 #: includes/admin/class-membership-quick-add.php:314
 #: includes/admin/class-quick-actions.php:727
 #: includes/admin/legacy-sync/class-order-scanner.php:443
-#: blocks/membership-form/edit.js:38
+#: blocks/membership-form/edit.js:45
 msgid "Individual"
 msgstr ""
 
-#: blocks/membership-form/render.php:134
+#: blocks/membership-form/render.php:138
 #: includes/admin/class-list-columns.php:336
 #: includes/admin/class-membership-quick-add.php:315
 #: includes/admin/class-quick-actions.php:729
@@ -481,79 +481,79 @@ msgstr ""
 msgid "Business"
 msgstr ""
 
-#: blocks/membership-form/render.php:142
+#: blocks/membership-form/render.php:146
 msgid "Select Your Level"
 msgstr ""
 
-#: blocks/membership-form/render.php:176
+#: blocks/membership-form/render.php:180
 msgid "yr"
 msgstr ""
 
-#: blocks/membership-form/render.php:201
+#: blocks/membership-form/render.php:205
 msgid "Most Popular"
 msgstr ""
 
-#: blocks/membership-form/render.php:210
-#: blocks/membership-form/render.php:295
+#: blocks/membership-form/render.php:214
+#: blocks/membership-form/render.php:299
 #: templates/myaccount/my-memberships.php:107
 msgid "year"
 msgstr ""
 
-#: blocks/membership-form/render.php:237
+#: blocks/membership-form/render.php:241
 #: blocks/memorial-form/render.php:217
 #: blocks/shared/partials/donor-name.php:19
 msgid "Your Name"
 msgstr ""
 
-#: blocks/membership-form/render.php:242
+#: blocks/membership-form/render.php:246
 #: blocks/shared/partials/donor-name.php:27
 msgid "Enter your name..."
 msgstr ""
 
-#: blocks/membership-form/render.php:245
+#: blocks/membership-form/render.php:249
 msgid "How your name will appear on our membership records."
 msgstr ""
 
-#: blocks/membership-form/render.php:247
+#: blocks/membership-form/render.php:251
 msgid "Please list all family members to be included in your membership (e.g. \"John & Mary Smith\")."
 msgstr ""
 
-#: blocks/membership-form/render.php:256
+#: blocks/membership-form/render.php:260
 #: includes/woocommerce/class-cart-handler.php:706
 msgid "Business Logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:265
+#: blocks/membership-form/render.php:269
 msgid "Logo selected"
 msgstr ""
 
-#: blocks/membership-form/render.php:266
+#: blocks/membership-form/render.php:270
 msgid "Will be reviewed by our team before publishing."
 msgstr ""
 
-#: blocks/membership-form/render.php:268
+#: blocks/membership-form/render.php:272
 msgid "Remove logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:272
+#: blocks/membership-form/render.php:276
 msgid "Click to upload logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:273
+#: blocks/membership-form/render.php:277
 msgid "PNG or JPG"
 msgstr ""
 
-#: blocks/membership-form/render.php:283
+#: blocks/membership-form/render.php:287
 msgid "Keep my membership anonymous"
 msgstr ""
 
-#: blocks/membership-form/render.php:304
+#: blocks/membership-form/render.php:308
 #: includes/blocks/register-stores.php:122
 #: includes/woocommerce/class-order-handler.php:613
 msgid "Processing..."
 msgstr ""
 
-#: blocks/membership-form/render.php:316
+#: blocks/membership-form/render.php:320
 #: blocks/shared/partials/trust-badge.php:13
 msgid "Secure payment powered by WooCommerce"
 msgstr ""
@@ -586,7 +586,7 @@ msgstr ""
 #: templates/emails/memorial-confirmation.php:62
 #: assets/js/admin-import-export.js:906
 #: assets/js/memorial-panel.js:131
-#: blocks/memorial-form/edit.js:62
+#: blocks/memorial-form/edit.js:71
 msgid "In Memory Of"
 msgstr ""
 
@@ -600,7 +600,7 @@ msgstr ""
 #: templates/emails/memorial-family-notification-plain.php:68
 #: templates/emails/memorial-family-notification.php:89
 #: assets/js/memorial-panel.js:132
-#: blocks/memorial-form/edit.js:63
+#: blocks/memorial-form/edit.js:72
 msgid "In Honor Of"
 msgstr ""
 
@@ -618,7 +618,7 @@ msgstr ""
 #: includes/core/helpers.php:663
 #: includes/woocommerce/class-cart-handler.php:637
 #: assets/js/memorial-panel.js:141
-#: blocks/memorial-form/edit.js:71
+#: blocks/memorial-form/edit.js:80
 msgid "Person"
 msgstr ""
 
@@ -633,7 +633,7 @@ msgstr ""
 #: includes/core/helpers.php:662
 #: includes/woocommerce/class-cart-handler.php:638
 #: assets/js/memorial-panel.js:142
-#: blocks/memorial-form/edit.js:72
+#: blocks/memorial-form/edit.js:81
 msgid "Pet"
 msgstr ""
 
@@ -733,6 +733,7 @@ msgid "All Types"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:292
+#: blocks/contribution-tabs/edit.js:10
 #: blocks/memorial-wall/edit.js:151
 msgid "People"
 msgstr ""
@@ -2730,9 +2731,9 @@ msgstr ""
 #: includes/woocommerce/class-cart-handler.php:614
 #: assets/js/admin-import-export.js:1167
 #: blocks/campaign-card/edit.js:24
-#: blocks/campaign-progress/edit.js:16
+#: blocks/campaign-progress/edit.js:25
 #: blocks/donation-form/edit.js:91
-#: blocks/membership-form/edit.js:84
+#: blocks/membership-form/edit.js:110
 msgid "Campaign"
 msgstr ""
 
@@ -2909,6 +2910,8 @@ msgstr ""
 
 #: includes/admin/class-list-columns.php:565
 #: includes/admin/class-quick-add.php:889
+#: blocks/contribution-tabs/edit.js:12
+#: blocks/membership-form/edit.js:63
 msgid "None"
 msgstr ""
 
@@ -4474,7 +4477,6 @@ msgstr ""
 
 #: includes/admin/class-settings.php:789
 #: includes/admin/class-settings.php:816
-#: blocks/contribution-tabs/edit.js:41
 msgid "Label"
 msgstr ""
 
@@ -5120,7 +5122,7 @@ msgstr ""
 
 #: includes/blocks/register-editor.php:81
 #: blocks/campaign-card/edit.js:28
-#: blocks/campaign-progress/edit.js:20
+#: blocks/campaign-progress/edit.js:29
 msgid "— Select Campaign —"
 msgstr ""
 
@@ -7453,27 +7455,32 @@ msgid "Maximum members shown"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:11
+#: blocks/campaign-progress/edit.js:12
 msgid "Shelter Green"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:12
+#: blocks/campaign-progress/edit.js:13
 msgid "Ocean"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:13
+#: blocks/campaign-progress/edit.js:14
 msgid "Sunset"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:14
+#: blocks/campaign-progress/edit.js:15
 msgid "Rose"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:15
+#: blocks/campaign-progress/edit.js:16
 msgid "Slate"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:26
-#: blocks/campaign-progress/edit.js:18
+#: blocks/campaign-progress/edit.js:27
 msgid "Select Campaign"
 msgstr ""
 
@@ -7482,10 +7489,10 @@ msgid "Leave blank to auto-select the first active campaign at render time."
 msgstr ""
 
 #: blocks/campaign-card/edit.js:36
-#: blocks/campaign-progress/edit.js:24
+#: blocks/campaign-progress/edit.js:33
 #: blocks/donation-form/edit.js:69
 #: blocks/donor-dashboard/edit.js:14
-#: blocks/memorial-form/edit.js:77
+#: blocks/memorial-form/edit.js:86
 #: blocks/memorial-wall/edit.js:169
 msgid "Display Options"
 msgstr ""
@@ -7503,7 +7510,7 @@ msgid "Donation drives show $ raised; membership drives show count joined."
 msgstr ""
 
 #: blocks/campaign-card/edit.js:49
-#: blocks/campaign-progress/edit.js:46
+#: blocks/campaign-progress/edit.js:55
 msgid "Show Donor Count"
 msgstr ""
 
@@ -7512,7 +7519,7 @@ msgid "Hidden automatically on membership drives."
 msgstr ""
 
 #: blocks/campaign-card/edit.js:55
-#: blocks/campaign-progress/edit.js:51
+#: blocks/campaign-progress/edit.js:60
 msgid "Show End Date"
 msgstr ""
 
@@ -7521,11 +7528,12 @@ msgid "Show Donate Button"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:65
-#: blocks/campaign-progress/edit.js:61
+#: blocks/campaign-progress/edit.js:70
 msgid "Progress Bar"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:67
+#: blocks/campaign-progress/edit.js:79
 msgid "Bar Color"
 msgstr ""
 
@@ -7537,97 +7545,113 @@ msgstr ""
 msgid "Select a campaign in the sidebar. If left blank, the block renders the first active campaign at view time."
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:26
+#: blocks/campaign-progress/edit.js:35
 #: blocks/donor-dashboard/edit.js:16
-#: blocks/membership-form/edit.js:50
+#: blocks/membership-form/edit.js:77
 #: blocks/memorial-wall/edit.js:100
 msgid "Layout"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:29
+#: blocks/campaign-progress/edit.js:38
 msgid "Horizontal"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:30
+#: blocks/campaign-progress/edit.js:39
 msgid "Vertical"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:31
+#: blocks/campaign-progress/edit.js:40
 #: blocks/donor-dashboard/edit.js:21
 msgid "Compact"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:36
+#: blocks/campaign-progress/edit.js:45
 msgid "Show Title"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:41
+#: blocks/campaign-progress/edit.js:50
 msgid "Show Description"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:56
+#: blocks/campaign-progress/edit.js:65
 msgid "Show Percentage"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:63
+#: blocks/campaign-progress/edit.js:72
 msgid "Bar Height (px)"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:70
+#: blocks/campaign-progress/edit.js:88
 #: blocks/memorial-wall/edit.js:233
 msgid "Advanced"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:72
+#: blocks/campaign-progress/edit.js:90
 #: blocks/donor-stats/edit.js:48
 msgid "Auto-Refresh Interval (seconds)"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:76
+#: blocks/campaign-progress/edit.js:94
 #: blocks/donor-stats/edit.js:52
 msgid "Set to 0 to disable. Recommended: 30-60 seconds."
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:88
+#: blocks/campaign-progress/edit.js:106
 msgid "Campaign Progress"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:89
+#: blocks/campaign-progress/edit.js:107
 msgid "Select a campaign in the sidebar."
 msgstr ""
 
-#: blocks/contribution-tabs/edit.js:37
+#: blocks/contribution-tabs/edit.js:9
+msgid "Heart"
+msgstr ""
+
+#: blocks/contribution-tabs/edit.js:11
+msgid "Quote"
+msgstr ""
+
+#: blocks/contribution-tabs/edit.js:46
 msgid "Tab Settings"
 msgstr ""
 
-#: blocks/contribution-tabs/edit.js:41
-msgid "Tab"
+#. translators: %d: the tab's position, 1 for the first.
+#: blocks/contribution-tabs/edit.js:51
+#, js-format
+msgid "Tab %d Label"
 msgstr ""
 
-#: blocks/contribution-tabs/edit.js:52
+#. translators: %d: the tab's position, 1 for the first.
+#: blocks/contribution-tabs/edit.js:62
+#, js-format
+msgid "Tab %d Icon"
+msgstr ""
+
+#: blocks/contribution-tabs/edit.js:75
 msgid "Default Tab"
 msgstr ""
 
 #: blocks/donation-form/edit.js:16
-#: blocks/membership-form/edit.js:16
+#: blocks/membership-form/edit.js:23
 #: blocks/memorial-form/edit.js:14
 msgid "Form Settings"
 msgstr ""
 
 #: blocks/donation-form/edit.js:18
-#: blocks/membership-form/edit.js:18
+#: blocks/membership-form/edit.js:25
 #: blocks/memorial-form/edit.js:16
 msgid "Title"
 msgstr ""
 
 #: blocks/donation-form/edit.js:23
-#: blocks/membership-form/edit.js:23
+#: blocks/membership-form/edit.js:30
 #: blocks/memorial-form/edit.js:21
 msgid "Subtitle"
 msgstr ""
 
 #: blocks/donation-form/edit.js:28
-#: blocks/membership-form/edit.js:28
+#: blocks/membership-form/edit.js:35
 #: blocks/memorial-form/edit.js:26
 msgid "Submit Button Text"
 msgstr ""
@@ -7658,6 +7682,7 @@ msgid "Minimum Amount"
 msgstr ""
 
 #: blocks/donation-form/edit.js:63
+#: blocks/memorial-form/edit.js:59
 msgid "Maximum Amount"
 msgstr ""
 
@@ -7666,8 +7691,8 @@ msgid "Show Allocation Selector"
 msgstr ""
 
 #: blocks/donation-form/edit.js:76
-#: blocks/membership-form/edit.js:76
-#: blocks/memorial-form/edit.js:79
+#: blocks/membership-form/edit.js:102
+#: blocks/memorial-form/edit.js:88
 msgid "Show Anonymous Option"
 msgstr ""
 
@@ -7680,12 +7705,12 @@ msgid "Show Secure Badge"
 msgstr ""
 
 #: blocks/donation-form/edit.js:93
-#: blocks/membership-form/edit.js:86
+#: blocks/membership-form/edit.js:112
 msgid "Link to Campaign"
 msgstr ""
 
 #: blocks/donor-dashboard/edit.js:19
-#: blocks/membership-form/edit.js:55
+#: blocks/membership-form/edit.js:82
 msgid "Cards"
 msgstr ""
 
@@ -7784,71 +7809,75 @@ msgstr ""
 msgid "Columns"
 msgstr ""
 
-#: blocks/membership-form/edit.js:33
+#: blocks/membership-form/edit.js:40
 msgid "Membership Type"
 msgstr ""
 
-#: blocks/membership-form/edit.js:35
+#: blocks/membership-form/edit.js:42
 msgid "Default Type"
 msgstr ""
 
-#: blocks/membership-form/edit.js:39
+#: blocks/membership-form/edit.js:46
 msgid "Business / Sponsor"
 msgstr ""
 
-#: blocks/membership-form/edit.js:44
+#: blocks/membership-form/edit.js:60
+msgid "Default Level"
+msgstr ""
+
+#: blocks/membership-form/edit.js:61
+msgid "The level selected when the form loads."
+msgstr ""
+
+#: blocks/membership-form/edit.js:71
 msgid "Show Type Toggle"
 msgstr ""
 
-#: blocks/membership-form/edit.js:45
+#: blocks/membership-form/edit.js:72
 msgid "Allow users to switch between individual and business."
 msgstr ""
 
-#: blocks/membership-form/edit.js:52
+#: blocks/membership-form/edit.js:79
 msgid "Tier Display"
 msgstr ""
 
-#: blocks/membership-form/edit.js:56
-msgid "Comparison Table"
-msgstr ""
-
-#: blocks/membership-form/edit.js:57
+#: blocks/membership-form/edit.js:83
 msgid "Simple List"
 msgstr ""
 
-#: blocks/membership-form/edit.js:62
+#: blocks/membership-form/edit.js:88
 msgid "Columns (Cards)"
 msgstr ""
 
-#: blocks/membership-form/edit.js:69
+#: blocks/membership-form/edit.js:95
 msgid "Show Benefits List"
 msgstr ""
 
-#: blocks/membership-form/edit.js:74
+#: blocks/membership-form/edit.js:100
 msgid "Options"
 msgstr ""
 
-#: blocks/membership-form/edit.js:90
+#: blocks/membership-form/edit.js:116
 msgid "When set, every signup through this form attaches to the campaign. Leave unset to let the form auto-tag from ?campaign={id} in the URL."
 msgstr ""
 
-#: blocks/memorial-form/edit.js:57
+#: blocks/memorial-form/edit.js:66
 msgid "Default Values"
 msgstr ""
 
-#: blocks/memorial-form/edit.js:59
+#: blocks/memorial-form/edit.js:68
 msgid "Default Dedication Type"
 msgstr ""
 
-#: blocks/memorial-form/edit.js:68
+#: blocks/memorial-form/edit.js:77
 msgid "Default Honoree Type"
 msgstr ""
 
-#: blocks/memorial-form/edit.js:84
+#: blocks/memorial-form/edit.js:93
 msgid "Show Family Notification"
 msgstr ""
 
-#: blocks/memorial-form/edit.js:89
+#: blocks/memorial-form/edit.js:98
 msgid "Show Send Card Option"
 msgstr ""
 

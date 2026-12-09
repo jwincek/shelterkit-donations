@@ -7,9 +7,16 @@
 
     const blockData = window.shelterDonationsBlocks || {};
 
+    // One type's levels, by slug, as Membership_Levels::all() gives them.
+    const levelsOf = function( type ) {
+        return ( blockData.tiers && blockData.tiers[ type ] ) || {};
+    };
+
     const Edit = function( props ) {
         const { attributes, setAttributes } = props;
         const blockProps = useBlockProps();
+        const membershipType = attributes.membershipType || 'individual';
+        const levels = levelsOf( membershipType );
 
         return el( Fragment, {},
             el( InspectorControls, {},
@@ -33,12 +40,32 @@
                 el( PanelBody, { title: __( 'Membership Type', 'shelterkit-donations' ), initialOpen: true },
                     el( SelectControl, {
                         label: __( 'Default Type', 'shelterkit-donations' ),
-                        value: attributes.membershipType || 'individual',
+                        value: membershipType,
                         options: [
                             { value: 'individual', label: __( 'Individual', 'shelterkit-donations' ) },
                             { value: 'business', label: __( 'Business / Sponsor', 'shelterkit-donations' ) },
                         ],
-                        onChange: function( value ) { setAttributes( { membershipType: value } ); },
+                        onChange: function( value ) {
+                            // Individual and business levels share some slugs but
+                            // not all; keep the default level only if the new
+                            // type has it.
+                            const change = { membershipType: value };
+                            if ( attributes.defaultTier && ! levelsOf( value )[ attributes.defaultTier ] ) {
+                                change.defaultTier = '';
+                            }
+                            setAttributes( change );
+                        },
+                    } ),
+                    el( SelectControl, {
+                        label: __( 'Default Level', 'shelterkit-donations' ),
+                        help: __( 'The level selected when the form loads.', 'shelterkit-donations' ),
+                        value: levels[ attributes.defaultTier ] ? attributes.defaultTier : '',
+                        options: [ { value: '', label: __( 'None', 'shelterkit-donations' ) } ].concat(
+                            Object.keys( levels ).map( function( slug ) {
+                                return { value: slug, label: levels[ slug ].label || slug };
+                            } )
+                        ),
+                        onChange: function( value ) { setAttributes( { defaultTier: value } ); },
                     } ),
                     el( ToggleControl, {
                         label: __( 'Show Type Toggle', 'shelterkit-donations' ),
@@ -50,10 +77,9 @@
                 el( PanelBody, { title: __( 'Layout', 'shelterkit-donations' ), initialOpen: false },
                     el( SelectControl, {
                         label: __( 'Tier Display', 'shelterkit-donations' ),
-                        value: attributes.layout || 'cards',
+                        value: attributes.layout || 'list',
                         options: [
                             { value: 'cards', label: __( 'Cards', 'shelterkit-donations' ) },
-                            { value: 'table', label: __( 'Comparison Table', 'shelterkit-donations' ) },
                             { value: 'list', label: __( 'Simple List', 'shelterkit-donations' ) },
                         ],
                         onChange: function( value ) { setAttributes( { layout: value } ); },
