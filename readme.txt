@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 4.2.1
+Stable tag: 4.2.2
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -135,6 +135,18 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.2.2 =
+* After an update, the forms, the Memorial Wall and Donor Stats keep working for visitors who had been to the site before. Their browsers could pair a new script with an old copy of the plugin's shared scripts, and the block did nothing. Purge any page cache after updating.
+* Campaign Progress counts a membership drive in members ("9 joined of 50 goal"), and is styled again. Campaign figures no longer depend on a campaign's two IDs matching.
+* The editor has controls for four settings that had none: Campaign Progress's bar color, the Membership Form's default level, the Memorial Form's maximum gift and an icon for each Contribution Tabs tab. The Membership Form no longer offers a Comparison Table layout, which made its editor preview fail.
+* The Membership Form's Cards layout draws cards with Show Benefits List off. A form set to Cards with the benefits off looked like the Simple List, and now shows cards.
+* Amounts are in the store's currency throughout, including the forms' preset amounts and the Membership Form's prices, which also lost their cents. Counts use the site language's separators.
+* Translated sites show the scripts' text in their own language, with every plural form the language has. Product Sync Checker's messages can be translated.
+* Memorial candles: a lit candle stays lit after a reload, a logged-in visitor's candles are saved to their account, and a click the server refuses is put back. Two people on one internet connection no longer put out each other's candles.
+* New: the `starter_shelter_client_ip` filter, so that behind a proxy or CDN each visitor lights their own candles.
+* Blocks no longer restyle each other. The Memorial Form's amount picker, Donor Stats' icons and the forms' fields are styled as intended.
+* The gift forms' buttons no longer read "Processing…" before they're used, and Campaign Card's editor preview works with a donation drive chosen.
+
 = 4.2.1 =
 * Security: a crafted link could put any product in the shop, or any membership level, in the cart at a price of the visitor's choosing. Only a donation or memorial gift now takes its amount from the donor; a membership costs its level's price, and every other product keeps its own.
 * Tested up to WordPress 7.2.
@@ -232,6 +244,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.2.2 =
+Purge any page cache after updating: pages cached before the update load the new scripts without what they need, and the plugin's forms and other interactive blocks on them stop working until it's purged. A Membership Form set to Cards with the benefits off now shows cards.
 
 = 4.2.1 =
 Security release: fixes a flaw that let a crafted link change the price of a cart item. Update promptly. From Shelter Donations 2.x or ShelterKit Donations 3.0, install 3.2.1 first.
