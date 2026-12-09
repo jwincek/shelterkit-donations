@@ -21,6 +21,7 @@
  */
 
 import { store, getConfig, getContext, getElement, withSyncEvent } from '@wordpress/interactivity';
+import { __, sprintf, plural } from './utils.js';
 
 /**
  * Monotonically increasing navigation counter.
@@ -110,11 +111,10 @@ const { state, actions } = store( 'shelter-donations/memorials', {
             // too. (Initial empty load also lands here.)
             if ( ctx.isLoading ) {
                 return ( ! ctx.items || ctx.items.length === 0 )
-                    ? 'Loading…'
-                    : 'Updating…';
+                    ? __( 'loading', 'Loading…' )
+                    : __( 'updating', 'Updating…' );
             }
-            const t = ctx.total ?? 0;
-            return t === 1 ? '1 memorial' : `${ t } memorials`;
+            return plural( 'memorialsOne', '%d memorial', 'memorialsMany', '%d memorials', ctx.total ?? 0 );
         },
 
         /**
@@ -123,7 +123,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
         get paginationInfo() {
             const ctx     = getContext();
             const showing = ctx.items?.length ?? 0;
-            return `Showing ${ showing } of ${ ctx.total ?? 0 }`;
+            return sprintf( __( 'paginationInfo', 'Showing %1$d of %2$d items' ), showing, ctx.total ?? 0 );
         },
 
         /**
@@ -133,7 +133,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
          */
         get pagedInfo() {
             const ctx = getContext();
-            return `Page ${ ctx.page ?? 1 } of ${ ctx.totalPages ?? 1 }`;
+            return sprintf( __( 'pagedInfo', 'Page %1$d of %2$d' ), ctx.page ?? 1, ctx.totalPages ?? 1 );
         },
 
         /**
@@ -175,7 +175,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
          */
         get typeBadgeLabel() {
             const ctx = getContext();
-            return ctx.item?.memorial_type === 'pet' ? 'Pet' : 'Person';
+            return ctx.item?.memorial_type === 'pet' ? __( 'typePet', 'Pet' ) : __( 'typeHuman', 'Person' );
         },
 
         /**
@@ -212,9 +212,8 @@ const { state, actions } = store( 'shelter-donations/memorials', {
         get candleLabel() {
             const ctx = getContext();
             const count = ctx.item?.candle_count ?? 0;
-            if ( count === 0 ) return 'Light a candle';
-            if ( count === 1 ) return '1 candle';
-            return count + ' candles';
+            if ( count === 0 ) return __( 'lightCandle', 'Light a candle' );
+            return plural( 'candleOne', '%d candle', 'candleMany', '%d candles', count );
         },
 
         /**
@@ -228,8 +227,8 @@ const { state, actions } = store( 'shelter-donations/memorials', {
                 ? ( store( 'shelter-donations/candles' ).state.candles || [] ).includes( id )
                 : false;
             return lit
-                ? 'Remove candle for ' + name
-                : 'Light a candle for ' + name;
+                ? sprintf( __( 'removeCandleFor', 'Remove candle for %s' ), name )
+                : sprintf( __( 'lightCandleFor', 'Light a candle for %s' ), name );
         },
     },
 

@@ -87,43 +87,74 @@ function register_interactivity_config(): void {
             'businessMembership' => (int) get_option( 'skdon_business_membership_product_id', 0 ),
         ],
 
-        // i18n strings shared by all stores.
+        // Every string the stores show, translated here: script modules
+        // can't load translations themselves before WordPress 7.0. A key a
+        // store asks for that is missing here shows its English fallback,
+        // so ScriptStringsTest checks both lists match (#124). Where
+        // render.php prints the same text first, the string is the same.
         'i18n' => [
-            'loading'          => __( 'Loading...', 'shelterkit-donations' ),
-            'noResults'        => __( 'No results found', 'shelterkit-donations' ),
-            'showingOne'       => __( 'Showing 1 item', 'shelterkit-donations' ),
-            /* translators: %d: number of items shown. */
-            'showingMany'      => __( 'Showing %d items', 'shelterkit-donations' ),
-            /* translators: %1$d: number of items shown; %2$d: total number of items. */
-            'paginationInfo'   => __( 'Showing %1$d of %2$d items', 'shelterkit-donations' ),
-            'error'            => __( 'Something went wrong. Please try again.', 'shelterkit-donations' ),
-            'addedToCart'      => __( 'Added to cart successfully!', 'shelterkit-donations' ),
-            'errorMinAmount'   => __( 'Please enter a valid donation amount.', 'shelterkit-donations' ),
-            'errorMaxAmount'   => __( 'Amount exceeds the maximum allowed.', 'shelterkit-donations' ),
-            'errorHonoreeName' => __( 'Please enter the honoree name.', 'shelterkit-donations' ),
-            'errorFamilyName'  => __( 'Please enter the family contact name.', 'shelterkit-donations' ),
+            // Cart and errors.
+            'addedToCart'       => __( 'Added to cart successfully!', 'shelterkit-donations' ),
+            'errorHonoreeName'  => __( 'Please enter the honoree name.', 'shelterkit-donations' ),
+            'errorFamilyName'   => __( 'Please enter the family contact name.', 'shelterkit-donations' ),
             'errorInvalidEmail' => __( 'Please enter a valid email address.', 'shelterkit-donations' ),
-            'errorSelectTier'  => __( 'Please select a membership level.', 'shelterkit-donations' ),
+            'errorSelectTier'   => __( 'Please select a membership level.', 'shelterkit-donations' ),
+            'errorInvalidTier'  => __( 'Selected tier is not available.', 'shelterkit-donations' ),
             'errorBusinessName' => __( 'Please enter your business name.', 'shelterkit-donations' ),
-            'errorGeneric'     => __( 'Could not add to cart. Please try again.', 'shelterkit-donations' ),
-            'errorNetwork'     => __( 'Network error. Please check your connection.', 'shelterkit-donations' ),
-            'errorStalePage'   => __( 'This page is out of date. Please reload it and try again.', 'shelterkit-donations' ),
-            'inHonorOf'        => __( 'In Honor Of', 'shelterkit-donations' ),
-            'inMemoryOf'       => __( 'In Memory Of', 'shelterkit-donations' ),
-            'personName'       => __( "Person's Name", 'shelterkit-donations' ),
-            'petName'          => __( "Pet's Name", 'shelterkit-donations' ),
-            'pet'              => __( 'Pet', 'shelterkit-donations' ),
-            'typeHuman'        => __( 'Person', 'shelterkit-donations' ),
-            'typePet'          => __( 'Pet', 'shelterkit-donations' ),
-            'processing'       => __( 'Processing...', 'shelterkit-donations' ),
-            'individualMembership' => __( 'Individual Membership', 'shelterkit-donations' ),
-            'businessMembership'   => __( 'Business Membership', 'shelterkit-donations' ),
-            'donor'            => __( 'Donor', 'shelterkit-donations' ),
-            'donorLevelNew'    => __( 'New Donor', 'shelterkit-donations' ),
-            'donorLevelBronze' => __( 'Bronze', 'shelterkit-donations' ),
-            'donorLevelSilver' => __( 'Silver', 'shelterkit-donations' ),
-            'donorLevelGold'   => __( 'Gold', 'shelterkit-donations' ),
-            'donorLevelPlatinum' => __( 'Platinum', 'shelterkit-donations' ),
+            'errorLogoType'     => __( 'Please upload a PNG or JPG file.', 'shelterkit-donations' ),
+            'errorLogoSize'     => __( 'Logo must be under 2MB.', 'shelterkit-donations' ),
+            'errorGeneric'      => __( 'Could not add to cart. Please try again.', 'shelterkit-donations' ),
+            'errorNetwork'      => __( 'Network error. Please check your connection.', 'shelterkit-donations' ),
+            'errorTimeout'      => __( 'Request timed out. Please try again.', 'shelterkit-donations' ),
+            'errorStalePage'    => __( 'This page is out of date. Please reload it and try again.', 'shelterkit-donations' ),
+            /* translators: %s: the smallest gift the form accepts, with its currency symbol, e.g. "$10.00". */
+            'minAmountIs'       => __( 'The minimum gift amount is %s.', 'shelterkit-donations' ),
+            /* translators: %s: the largest gift the form accepts, with its currency symbol, e.g. "$100,000.00". */
+            'maxAmountIs'       => __( 'The maximum gift amount is %s.', 'shelterkit-donations' ),
+
+            // Memorial Form.
+            'inHonorOf'         => __( 'In Honor Of', 'shelterkit-donations' ),
+            'inMemoryOf'        => __( 'In Memory Of', 'shelterkit-donations' ),
+            'personName'        => __( "Person's Name", 'shelterkit-donations' ),
+            'petName'           => __( "Pet's Name", 'shelterkit-donations' ),
+            'pet'               => __( 'Pet', 'shelterkit-donations' ),
+
+            // Membership Form.
+            'individualMembership'    => __( 'Individual Membership', 'shelterkit-donations' ),
+            'businessMembership'      => __( 'Business Membership', 'shelterkit-donations' ),
+            'yourName'                => __( 'Your Name', 'shelterkit-donations' ),
+            'yourNamePlaceholder'     => __( 'Enter your name...', 'shelterkit-donations' ),
+            'yourNameHelp'            => __( 'How your name will appear on our membership records.', 'shelterkit-donations' ),
+            'businessName'            => __( 'Business Name', 'shelterkit-donations' ),
+            'businessNamePlaceholder' => __( 'Enter your business name...', 'shelterkit-donations' ),
+            'businessNameHelp'        => __( 'Your business name as it will appear on our website.', 'shelterkit-donations' ),
+
+            // Memorial Wall.
+            'loading'           => __( 'Loading…', 'shelterkit-donations' ),
+            'updating'          => __( 'Updating…', 'shelterkit-donations' ),
+            /* translators: %d: number of memorials */
+            'memorialsOne'      => _n( '%d memorial', '%d memorials', 1, 'shelterkit-donations' ),
+            /* translators: %d: number of memorials */
+            'memorialsMany'     => _n( '%d memorial', '%d memorials', 2, 'shelterkit-donations' ),
+            /* translators: %1$d: number of items shown; %2$d: total number of items. */
+            'paginationInfo'    => __( 'Showing %1$d of %2$d items', 'shelterkit-donations' ),
+            /* translators: 1: current page number, 2: total pages */
+            'pagedInfo'         => __( 'Page %1$d of %2$d', 'shelterkit-donations' ),
+            'typeHuman'         => __( 'Person', 'shelterkit-donations' ),
+            'typePet'           => __( 'Pet', 'shelterkit-donations' ),
+            'lightCandle'       => __( 'Light a candle', 'shelterkit-donations' ),
+            /* translators: %d: number of candles lit. */
+            'candleOne'         => _n( '%d candle', '%d candles', 1, 'shelterkit-donations' ),
+            /* translators: %d: number of candles lit. */
+            'candleMany'        => _n( '%d candle', '%d candles', 2, 'shelterkit-donations' ),
+            /* translators: %s: name of the person or pet the memorial honors. */
+            'lightCandleFor'    => __( 'Light a candle for %s', 'shelterkit-donations' ),
+            /* translators: %s: name of the person or pet the memorial honors. */
+            'removeCandleFor'   => __( 'Remove candle for %s', 'shelterkit-donations' ),
+
+            // Business Slideshow.
+            'pause'             => __( 'Pause', 'shelterkit-donations' ),
+            'play'              => __( 'Play', 'shelterkit-donations' ),
         ],
 
         // Feature flags.

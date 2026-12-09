@@ -8,9 +8,13 @@
  * @since 2.0.0
  */
 
-/* global jQuery, skdonDataIntegrity */
+/* global jQuery, wp, skdonDataIntegrity */
 ( function( $ ) {
 	'use strict';
+
+	var __ = wp.i18n.__;
+	var _n = wp.i18n._n;
+	var sprintf = wp.i18n.sprintf;
 
 	var config = skdonDataIntegrity;
 	var $progress = $( '#sd-progress-area' );
@@ -54,6 +58,37 @@
 		$( '.button', '.sd-tool-section' ).prop( 'disabled', disabled );
 	}
 
+	/**
+	 * A notice for the results area, its message set as text.
+	 *
+	 * @param {string} type    'success' or 'error'.
+	 * @param {string} message The message.
+	 * @return {jQuery} The notice.
+	 */
+	function notice( type, message ) {
+		return $( '<div class="notice"><p></p></div>' )
+			.addClass( 'notice-' + type )
+			.find( 'p' ).text( message ).end();
+	}
+
+	/**
+	 * The message of a failed response: the server's, else a general one.
+	 *
+	 * @param {Object} response The AJAX response.
+	 * @return {string} The message.
+	 */
+	function errorMessage( response ) {
+		var data = response ? response.data : null;
+		if ( 'string' === typeof data && data ) {
+			return data;
+		}
+		return ( data && data.message ) || __( 'Something went wrong.', 'shelterkit-donations' );
+	}
+
+	function requestFailed() {
+		$results.empty().append( notice( 'error', __( 'Request failed.', 'shelterkit-donations' ) ) );
+	}
+
 	function post( action, data ) {
 		return $.ajax( {
 			url: config.ajaxUrl,
@@ -66,27 +101,24 @@
 
 	$( '#sd-scan-btn' ).on( 'click', function() {
 		var $btn = $( this );
-		$btn.prop( 'disabled', true ).text( config.i18n.scanning );
+		var idleLabel = $btn.text();
+		$btn.prop( 'disabled', true ).text( __( 'Scanning…', 'shelterkit-donations' ) );
 		$( '#sd-scan-results' ).empty();
 		$( '#sd-backfill-actions' ).hide();
 		hideProgress();
 
 		post( 'skdon_integrity_scan' ).done( function( response ) {
-			$btn.prop( 'disabled', false ).text( 'Scan All Records' );
+			$btn.prop( 'disabled', false ).text( idleLabel );
 
 			if ( ! response.success ) {
-				$( '#sd-scan-results' ).html(
-					'<div class="notice notice-error"><p>' + ( response.data || 'Scan failed.' ) + '</p></div>'
-				);
+				$( '#sd-scan-results' ).empty().append( notice( 'error', errorMessage( response ) ) );
 				return;
 			}
 
 			renderScanResults( response.data );
 		} ).fail( function() {
-			$btn.prop( 'disabled', false ).text( 'Scan All Records' );
-			$( '#sd-scan-results' ).html(
-				'<div class="notice notice-error"><p>Request failed.</p></div>'
-			);
+			$btn.prop( 'disabled', false ).text( idleLabel );
+			$( '#sd-scan-results' ).empty().append( notice( 'error', __( 'Request failed.', 'shelterkit-donations' ) ) );
 		} );
 	} );
 
@@ -99,10 +131,11 @@
 			var html = '<div class="sd-entity-card ' + cssClass + '">';
 			html += '<h3>' + escHtml( data.label ) +
 				' <span class="sd-count-badge' + ( data.has_issues ? '' : ' ok' ) + '">' +
-				data.total + ' records</span></h3>';
+				// translators: %d: number of records of this type.
+				escHtml( sprintf( _n( '%d record', '%d records', data.total, 'shelterkit-donations' ), data.total ) ) + '</span></h3>';
 
 			if ( ! data.has_issues ) {
-				html += '<p style="color:#00a32a;">✓ ' + config.i18n.noIssues + '</p>';
+				html += '<p style="color:#00a32a;">✓ ' + escHtml( __( 'All records look good — no missing fields found.', 'shelterkit-donations' ) ) + '</p>';
 			} else {
 				hasAnyIssues = true;
 				html += '<div class="sd-field-list">';
@@ -110,9 +143,11 @@
 				$.each( data.issues, function( field, count ) {
 					if ( count > 0 ) {
 						html += '<p>• <strong>' + escHtml( field ) + '</strong>: ' +
-							count + ' records missing';
+							// translators: %d: number of records missing this field.
+							escHtml( sprintf( _n( '%d record missing', '%d records missing', count, 'shelterkit-donations' ), count ) );
 						if ( data.sample_ids && data.sample_ids[ field ] ) {
-							html += ' <small>(e.g. IDs: ' + data.sample_ids[ field ].join( ', ' ) + ')</small>';
+							// translators: %s: comma-separated list of record IDs.
+							html += ' <small>' + escHtml( sprintf( __( '(e.g. IDs: %s)', 'shelterkit-donations' ), data.sample_ids[ field ].join( ', ' ) ) ) + '</small>';
 						}
 						html += '</p>';
 					}
@@ -121,14 +156,16 @@
 				$.each( data.specials || {}, function( key, count ) {
 					if ( count > 0 ) {
 						var labels = {
-							'memorial_year_taxonomy': 'Missing memorial year taxonomy',
-							'import_hash': 'Missing import dedup hash',
-							'donor_display_name_email': 'Donor display name is an email (on memorials)',
-							'display_name_is_email': 'Display name is an email (on donors)',
-							'order_date_mismatch': 'Memorial date does not match order date',
+							'memorial_year_taxonomy': __( 'Missing memorial year taxonomy', 'shelterkit-donations' ),
+							'import_hash': __( 'Missing import dedup hash', 'shelterkit-donations' ),
+							'donor_display_name_email': __( 'Donor display name is an email (on memorials)', 'shelterkit-donations' ),
+							'display_name_is_email': __( 'Display name is an email (on donors)', 'shelterkit-donations' ),
+							'order_date_mismatch': __( 'Memorial date does not match order date', 'shelterkit-donations' ),
 						};
 						var label = labels[ key ] || key;
-						html += '<p>• <strong>' + escHtml( label ) + '</strong>: ' + count + ' records</p>';
+						html += '<p>• <strong>' + escHtml( label ) + '</strong>: ' +
+							// translators: %d: number of records with this problem.
+							escHtml( sprintf( _n( '%d record', '%d records', count, 'shelterkit-donations' ), count ) ) + '</p>';
 					}
 				} );
 
@@ -158,7 +195,11 @@
 
 		function processNext() {
 			if ( queue.length === 0 ) {
-				showProgress( config.i18n.complete + ' Fixed ' + totalFixed + ' fields across ' + totalProcessed + ' records.', 100 );
+				showProgress(
+					// translators: %1$d: number of records checked; %2$d: number of missing fields filled in.
+					sprintf( __( 'Complete! Records checked: %1$d. Fields filled in: %2$d.', 'shelterkit-donations' ), totalProcessed, totalFixed ),
+					100
+				);
 				disableButtons( false );
 				return;
 			}
@@ -183,7 +224,8 @@
 
 		function nextBatch( currentOffset ) {
 			showProgress(
-				config.i18n.backfilling + ' ' + label + '… (' + currentOffset + ' processed)',
+				// translators: %1$s: record type, such as Donors; %2$d: number of records checked so far.
+				sprintf( __( 'Backfilling %1$s… Checked: %2$d.', 'shelterkit-donations' ), label, currentOffset ),
 				0
 			);
 
@@ -194,7 +236,8 @@
 				final: isLast ? 1 : 0,
 			} ).done( function( response ) {
 				if ( ! response.success ) {
-					showProgress( 'Error: ' + ( response.data || 'Unknown' ), 0 );
+					// translators: %s: the error message.
+					showProgress( sprintf( __( 'Error: %s', 'shelterkit-donations' ), errorMessage( response ) ), 0 );
 					disableButtons( false );
 					return;
 				}
@@ -206,8 +249,8 @@
 
 				var pct = d.total > 0 ? Math.round( ( d.offset / d.total ) * 100 ) : 100;
 				showProgress(
-					config.i18n.backfilling + ' ' + label + '… ' + d.offset + '/' + d.total +
-					' (' + batchFixed + ' fixed)',
+					// translators: %1$s: record type, such as Donors; %2$d: records checked so far; %3$d: total records; %4$d: missing fields filled in so far.
+					sprintf( __( 'Backfilling %1$s… %2$d of %3$d. Fields filled in: %4$d.', 'shelterkit-donations' ), label, d.offset, d.total, batchFixed ),
 					pct
 				);
 
@@ -217,7 +260,8 @@
 					nextBatch( d.offset );
 				}
 			} ).fail( function() {
-				showProgress( 'Request failed during ' + label + ' backfill.', 0 );
+				// translators: %s: record type, such as Donors.
+				showProgress( sprintf( __( 'Request failed while backfilling %s.', 'shelterkit-donations' ), label ), 0 );
 				disableButtons( false );
 			} );
 		}
@@ -233,15 +277,16 @@
 		var count = $( this ).data( 'count' );
 
 		// First confirmation: standard confirm dialog.
-		var warning = config.i18n.purgeWarning.replace( '%s', label + ' (' + count + ')' );
+		// translators: %1$s: record type, such as Donors; %2$d: number of records.
+		var warning = sprintf( __( 'This will permanently delete all %1$s (%2$d). This cannot be undone.', 'shelterkit-donations' ), label, count );
 		if ( ! confirm( warning ) ) {
 			return;
 		}
 
 		// Second confirmation: type the post type slug.
-		var typed = prompt( config.i18n.confirmPurge + '\n\n' + postType );
+		var typed = prompt( __( 'Type the post type slug to confirm:', 'shelterkit-donations' ) + '\n\n' + postType );
 		if ( typed !== postType ) {
-			alert( 'Confirmation did not match. Purge cancelled.' );
+			alert( __( 'The slug did not match. Nothing was deleted.', 'shelterkit-donations' ) );
 			return;
 		}
 
@@ -260,7 +305,8 @@
 				run_id: runId,
 			} ).done( function( response ) {
 				if ( ! response.success ) {
-					showProgress( 'Error: ' + ( response.data || 'Unknown' ), 0 );
+					// translators: %s: the error message.
+					showProgress( sprintf( __( 'Error: %s', 'shelterkit-donations' ), errorMessage( response ) ), 0 );
 					disableButtons( false );
 					return;
 				}
@@ -271,7 +317,8 @@
 
 				if ( d.done ) {
 					showProgress(
-						config.i18n.complete + ' Deleted ' + totalDeleted + ' ' + label + '.',
+						// translators: %1$s: record type, such as Donors; %2$d: number of records deleted.
+						sprintf( __( 'Complete! %1$s deleted: %2$d.', 'shelterkit-donations' ), label, totalDeleted ),
 						100
 					);
 					disableButtons( false );
@@ -289,25 +336,28 @@
 						? Math.round( ( totalDeleted / ( totalDeleted + d.remaining ) ) * 100 )
 						: 100;
 					showProgress(
-						config.i18n.purging + ' ' + label + '… ' + totalDeleted + ' deleted, ' + d.remaining + ' remaining',
+						// translators: %1$s: record type, such as Donors; %2$d: records deleted so far; %3$d: records left.
+						sprintf( __( 'Deleting %1$s… Deleted: %2$d. Remaining: %3$d.', 'shelterkit-donations' ), label, totalDeleted, d.remaining ),
 						pct
 					);
 					nextBatch();
 				}
 			} ).fail( function() {
-				showProgress( 'Request failed during purge.', 0 );
+				// translators: %s: record type, such as Donors.
+				showProgress( sprintf( __( 'Request failed while deleting %s.', 'shelterkit-donations' ), label ), 0 );
 				disableButtons( false );
 			} );
 		}
 
-		showProgress( config.i18n.purging + ' ' + label + '…', 0 );
+		// translators: %s: record type, such as Donors.
+		showProgress( sprintf( __( 'Deleting %s…', 'shelterkit-donations' ), label ), 0 );
 		nextBatch();
 	}
 
 	// ── Reset Sync Flags ────────────────────────────────────────
 
 	$( '#sd-reset-sync-flags' ).on( 'click', function() {
-		if ( ! confirm( 'Reset sync flags on all WooCommerce orders? This allows them to be re-processed by Legacy Order Sync.' ) ) {
+		if ( ! confirm( __( 'Reset sync flags on all WooCommerce orders? This allows them to be re-processed by Legacy Order Sync.', 'shelterkit-donations' ) ) ) {
 			return;
 		}
 
@@ -322,14 +372,10 @@
 			},
 		} ).done( function( response ) {
 			$btn.prop( 'disabled', false );
-			if ( response.success ) {
-				$results.empty().append( $( '<div class="notice notice-success"><p></p></div>' ).find( 'p' ).text( response.data.message ).end() );
-			} else {
-				$results.empty().append( $( '<div class="notice notice-error"><p></p></div>' ).find( 'p' ).text( response.data || 'Failed.' ).end() );
-			}
+			$results.empty().append( response.success ? notice( 'success', response.data.message ) : notice( 'error', errorMessage( response ) ) );
 		} ).fail( function() {
 			$btn.prop( 'disabled', false );
-			$results.html( '<div class="notice notice-error"><p>Request failed.</p></div>' );
+			requestFailed();
 		} );
 	} );
 
@@ -339,12 +385,10 @@
 		var $btn = $( this ).prop( 'disabled', true );
 		post( 'skdon_integrity_repair_merges' ).done( function( response ) {
 			var data    = response && response.data ? response.data : {};
-			var message = response.success ? data.message : ( data || 'Failed.' );
+			var message = response.success ? data.message : errorMessage( response );
 			var failed  = ( data.failed || [] ).join( '; ' );
 			$results.empty().append(
-				$( '<div class="notice"><p></p></div>' )
-					.addClass( response.success && ! failed ? 'notice-success' : 'notice-error' )
-					.find( 'p' ).text( message + ( failed ? ' ' + failed : '' ) ).end()
+				notice( response.success && ! failed ? 'success' : 'error', message + ( failed ? ' ' + failed : '' ) )
 			);
 			if ( response.success && ! failed ) {
 				window.setTimeout( function() { window.location.reload(); }, 1500 );
@@ -353,20 +397,15 @@
 			}
 		} ).fail( function() {
 			$btn.prop( 'disabled', false );
-			$results.html( '<div class="notice notice-error"><p>Request failed.</p></div>' );
+			requestFailed();
 		} );
 	} );
 
 	// ── Refunds (#34) ───────────────────────────────────────────
 
 	function showResult( response, reload ) {
-		var data    = response && response.data ? response.data : {};
-		var message = response.success ? data.message : ( data || 'Failed.' );
-		$results.empty().append(
-			$( '<div class="notice"><p></p></div>' )
-				.addClass( response.success ? 'notice-success' : 'notice-error' )
-				.find( 'p' ).text( message ).end()
-		);
+		var message = response.success ? response.data.message : errorMessage( response );
+		$results.empty().append( notice( response.success ? 'success' : 'error', message ) );
 		if ( response.success && reload ) {
 			window.setTimeout( function() { window.location.reload(); }, 1500 );
 		}
@@ -385,7 +424,7 @@
 			}
 		} ).fail( function() {
 			$btn.prop( 'disabled', false );
-			$results.html( '<div class="notice notice-error"><p>Request failed.</p></div>' );
+			requestFailed();
 		} );
 	} );
 
@@ -396,7 +435,7 @@
 			$btn.prop( 'disabled', false );
 		} ).fail( function() {
 			$btn.prop( 'disabled', false );
-			$results.html( '<div class="notice notice-error"><p>Request failed.</p></div>' );
+			requestFailed();
 		} );
 	} );
 
@@ -408,7 +447,7 @@
 			}
 		} ).fail( function() {
 			$btn.prop( 'disabled', false );
-			$results.html( '<div class="notice notice-error"><p>Request failed.</p></div>' );
+			requestFailed();
 		} );
 	} );
 
@@ -420,7 +459,7 @@
 			}
 		} ).fail( function() {
 			$btn.prop( 'disabled', false );
-			$results.html( '<div class="notice notice-error"><p>Request failed.</p></div>' );
+			requestFailed();
 		} );
 	} );
 
@@ -435,7 +474,8 @@
 		function nextBatch( offset ) {
 			post( 'skdon_integrity_recalc_donors', { offset: offset, run_id: runId } ).done( function( response ) {
 				if ( ! response.success ) {
-					showProgress( 'Error: ' + ( response.data || 'Unknown' ), 0 );
+					// translators: %s: the error message.
+					showProgress( sprintf( __( 'Error: %s', 'shelterkit-donations' ), errorMessage( response ) ), 0 );
 					disableButtons( false );
 					return;
 				}
@@ -447,14 +487,15 @@
 
 				var pct = d.total > 0 ? Math.round( ( d.offset / d.total ) * 100 ) : 100;
 				showProgress(
-					config.i18n.recalculating + ' ' + d.offset + '/' + d.total +
-					' donors (' + totalUpdated + ' updated)',
+					// translators: %1$d: donors recalculated so far; %2$d: total donors; %3$d: donors whose totals changed so far.
+					sprintf( __( 'Recalculating donors… %1$d of %2$d. Changed: %3$d.', 'shelterkit-donations' ), d.offset, d.total, totalUpdated ),
 					pct
 				);
 
 				if ( d.done ) {
 					showProgress(
-						config.i18n.complete + ' Recalculated ' + totalProcessed + ' donors, ' + totalUpdated + ' had changed values.',
+						// translators: %1$d: number of donors recalculated; %2$d: number of donors whose totals changed.
+						sprintf( __( 'Complete! Donors recalculated: %1$d. Changed: %2$d.', 'shelterkit-donations' ), totalProcessed, totalUpdated ),
 						100
 					);
 					disableButtons( false );
@@ -462,12 +503,12 @@
 					nextBatch( d.offset );
 				}
 			} ).fail( function() {
-				showProgress( 'Request failed during recalculation.', 0 );
+				showProgress( __( 'Request failed while recalculating donors.', 'shelterkit-donations' ), 0 );
 				disableButtons( false );
 			} );
 		}
 
-		showProgress( config.i18n.recalculating, 0 );
+		showProgress( __( 'Recalculating donors…', 'shelterkit-donations' ), 0 );
 		nextBatch( 0 );
 	} );
 

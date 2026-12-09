@@ -139,7 +139,7 @@
             const notes = $( '#sd-reject-notes' ).val();
 
             if ( ! reason ) {
-                alert( 'Please select a rejection reason.' );
+                alert( skdonLogoMod.selectReason );
                 $( '#sd-reject-reason' ).focus();
                 return;
             }
@@ -174,11 +174,11 @@
                         alert( response.data.message || skdonLogoMod.error );
                     }
                     
-                    $confirmBtn.removeClass( 'disabled' ).text( 'Reject Logo' );
+                    $confirmBtn.removeClass( 'disabled' ).text( skdonLogoMod.rejectLogo );
                 },
                 error: function() {
                     alert( skdonLogoMod.error );
-                    $confirmBtn.removeClass( 'disabled' ).text( 'Reject Logo' );
+                    $confirmBtn.removeClass( 'disabled' ).text( skdonLogoMod.rejectLogo );
                 }
             } );
         },

@@ -222,7 +222,7 @@
                                 el( 'td', { key: 's' },
                                     row.valid 
                                         ? el( 'span', { style: { color: '#00a32a' } }, '✓' )
-                                        : el( 'span', { style: { color: '#d63638' } }, row.error || 'Error' )
+                                        : el( 'span', { style: { color: '#d63638' } }, row.error || __( 'Error', 'shelterkit-donations' ) )
                                 )
                             ] )
                         );
@@ -748,7 +748,7 @@
                     if ( data.success && data.data ) {
                         setPreview( data.data );
                     } else {
-                        alert( data.data || 'Preview failed' );
+                        alert( data.data || __( 'The preview failed.', 'shelterkit-donations' ) );
                     }
                     setIsLoading( false );
                 })
@@ -793,13 +793,14 @@
                     setFile( null );
                     setPreview( null );
                 } else {
-                    alert( data.data || 'Import failed' );
+                    alert( data.data || __( 'The import failed.', 'shelterkit-donations' ) );
                 }
                 setIsImporting( false );
             })
             .catch( function( error ) {
                 console.error( 'Import error:', error );
-                alert( 'Import failed: ' + error.message );
+                // translators: %s: the error message.
+                alert( sprintf( __( 'The import failed: %s', 'shelterkit-donations' ), error.message ) );
                 setIsImporting( false );
             });
         }

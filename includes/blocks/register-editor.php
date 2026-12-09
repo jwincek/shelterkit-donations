@@ -19,15 +19,10 @@ defined( 'ABSPATH' ) || exit;
  * @since 2.0.0
  */
 function register_editor_assets(): void {
-    // Register block binding sources on the client side.
-    // The names must match the PHP register_block_bindings_source() calls.
-    wp_enqueue_script(
-        'shelterkit-donations-block-bindings',
-        STARTER_SHELTER_URL . 'assets/js/block-bindings.js',
-        [ 'wp-blocks' ],
-        filemtime( STARTER_SHELTER_PATH . 'assets/js/block-bindings.js' ),
-        true
-    );
+    // The editors get the block binding sources from the server: each editor
+    // screen registers every source register_block_bindings_source() added,
+    // with its translated label. The script that registered them again here
+    // replaced those labels with English (#124).
 
     // Each block's editor-script dependencies are declared in its
     // blocks/<block>/edit.asset.php, which core reads when it registers the

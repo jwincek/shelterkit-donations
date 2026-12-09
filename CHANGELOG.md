@@ -73,6 +73,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   script, so the editor preview always read "Add Gift to Cart
   Processing…", and so did the page until the script loaded. It now starts
   hidden.
+- **Translated sites show the scripts' text in their own language** (#124).
+  Text the plugin's scripts write was English on every site:
+  - On the Memorial Wall: the candle labels and the candle button's
+    screen-reader label, the memorial count, "Loading…", "Updating…", the
+    page count, and the Person and Pet badges. The screen-reader label was
+    English even before the script ran.
+  - The Business Slideshow's Pause and Play labels.
+  - The gift forms' minimum and maximum amount messages, and the Memorial
+    Form's honoree label.
+  - The Membership Form's name fields, its logo checks and its time-out
+    message. The script asked for these by names the server didn't
+    provide.
+  - The Data Tools screen's progress and result messages, and its record
+    type names; "Reject Logo" on Logo Moderation; and the Import / Export
+    screen's fallback errors.
+  - The names of the plugin's block bindings sources in the editor. A
+    script registered the sources again with English names, over the
+    translated ones WordPress registers. The script is removed.
+
+  The candle count also uses the language's plural forms now. A new test
+  fails when a script writes English outside a translation call, or asks
+  for text the server doesn't provide.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

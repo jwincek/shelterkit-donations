@@ -295,7 +295,7 @@ const { state, actions } = store( NAMESPACE, {
 		getHonoreeLabel() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form ) return 'Name';
+			if ( ! form ) return __( 'personName', "Person's Name" );
 			return form.honoreeType === 'pet'
 				? __( 'petName', "Pet's Name" )
 				: __( 'personName', "Person's Name" );
