@@ -23,8 +23,9 @@ defined( 'ABSPATH' ) || exit;
 
 use Starter_Shelter\Helpers;
 
-// Get campaign ID from attributes or context.
-$campaign_id = $attributes['campaignId'] ?? null;
+// Get campaign ID from attributes or context. Cast: the editor's preview
+// sends a number attribute as a float (#114).
+$campaign_id = (int) ( $attributes['campaignId'] ?? 0 );
 
 // If no campaign ID, try to get from post context (for use in Query Loop).
 if ( ! $campaign_id && ! empty( $block->context['postId'] ) ) {

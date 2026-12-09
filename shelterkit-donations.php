@@ -384,6 +384,15 @@ function starter_shelter_register_blocks(): void {
         filemtime( STARTER_SHELTER_PATH . 'blocks/shared/form-feedback.css' )
     );
 
+    // The amount picker the Donation and Memorial forms share
+    // (blocks/shared/partials/amount-selector.php).
+    wp_register_style(
+        'sd-amount-selector',
+        STARTER_SHELTER_URL . 'blocks/shared/amount-selector.css',
+        [],
+        filemtime( STARTER_SHELTER_PATH . 'blocks/shared/amount-selector.css' )
+    );
+
     // The Accent control the form and wall blocks' editors share. Their
     // edit.asset.php lists this handle, so it must exist before the blocks
     // register their editor scripts below.
@@ -407,18 +416,22 @@ function starter_shelter_register_blocks(): void {
         }
     }
 
-    // Add shared feedback styles as dependency for form blocks.
+    // Add the shared styles as dependencies of the form blocks' styles.
     //
     // Core derives the style handle from the block name, which is frozen as
     // shelter-donations/<block>, so this prefix is frozen with it. 3.0.0
     // renamed it with the plugin, the lookup matched nothing, and the
     // stylesheet that hides the success and error boxes never loaded (#19).
-    $form_blocks = [ 'donation-form', 'memorial-form', 'membership-form' ];
-    foreach ( $form_blocks as $block ) {
+    $shared_styles = [
+        'donation-form'   => [ 'sd-form-feedback', 'sd-amount-selector' ],
+        'memorial-form'   => [ 'sd-form-feedback', 'sd-amount-selector' ],
+        'membership-form' => [ 'sd-form-feedback' ],
+    ];
+    foreach ( $shared_styles as $block => $deps ) {
         $handle = 'shelter-donations-' . $block . '-style';
         $style = wp_styles()->query( $handle );
         if ( $style ) {
-            $style->deps[] = 'sd-form-feedback';
+            $style->deps = array_merge( $style->deps, $deps );
         }
     }
 }

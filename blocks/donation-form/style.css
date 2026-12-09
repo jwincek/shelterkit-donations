@@ -62,7 +62,7 @@
     margin: 0 0 1rem;
 }
 
-.sd-campaign-badge {
+.sd-donation-form .sd-campaign-badge {
     display: inline-block;
     background: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
     color: #fff;
@@ -84,86 +84,17 @@
     color: var(--wp--preset--color--contrast, #1e1e1e);
 }
 
-/* Preset Amounts */
-.sd-preset-amounts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-}
-
-.sd-amount-button {
-    padding: 1rem;
-    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
-    border-radius: 8px;
-    background: var(--wp--preset--color--base, #fff);
-    font-size: calc(1.1 * var(--sd-base-size));
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.sd-amount-button:hover {
-    border-color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
-}
-
-.sd-amount-button.selected {
-    border-color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
-    background: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
-    color: #fff;
-}
-
-/* Custom Amount */
-.sd-custom-amount {
-    margin-top: 1rem;
-}
-
-.sd-custom-amount label {
-    display: block;
-    font-size: calc(0.9 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-2, #666);
-    margin-bottom: 0.5rem;
-}
-
-.sd-input-wrapper {
-    display: flex;
-    align-items: center;
-    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.sd-currency-symbol {
-    padding: 0.75rem 1rem;
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
-    color: var(--wp--preset--color--contrast-2, #666);
-    font-weight: 500;
-}
-
-.sd-custom-input {
-    flex: 1;
-    padding: 0.75rem;
-    border: none;
-    font-size: max(1rem, calc(1.1 * var(--sd-base-size)));
-    outline: none;
-}
-
-.sd-custom-input:focus {
-    box-shadow: none;
-}
-
-.sd-input-wrapper:focus-within {
-    border-color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
-}
+/* The amount picker is styled in blocks/shared/amount-selector.css. */
 
 /* Select & Text Inputs */
 .sd-select,
 .sd-text-input {
     width: 100%;
+    box-sizing: border-box;
     padding: 0.75rem 1rem;
     border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
     border-radius: 4px;
+    font-family: inherit;
     font-size: max(1rem, var(--sd-base-size));
     background: #fff;
 }
@@ -300,14 +231,5 @@
 @media (max-width: 480px) {
     .sd-donation-form {
         padding: 1.5rem;
-    }
-
-    .sd-preset-amounts {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .sd-amount-button {
-        padding: 0.75rem;
-        font-size: var(--sd-base-size);
     }
 }

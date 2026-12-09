@@ -23,7 +23,7 @@
 }
 
 /* Stat Card */
-.sd-stat-card {
+.sd-donor-stats .sd-stat-card {
     flex: 1 1 200px;
     max-width: 280px;
     display: flex;
@@ -36,13 +36,13 @@
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.sd-stat-card:hover {
+.sd-donor-stats .sd-stat-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* Icon */
-.sd-stat-icon {
+.sd-donor-stats .sd-stat-icon {
     flex-shrink: 0;
     width: 3rem;
     height: 3rem;
@@ -50,22 +50,24 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: currentColor;
-    opacity: 0.1;
 }
 
-.sd-stat-icon svg {
+.sd-donor-stats .sd-stat-icon svg {
     width: 1.5rem;
     height: 1.5rem;
     position: relative;
     z-index: 1;
 }
 
-.sd-stat-card .sd-stat-icon {
+.sd-donor-stats .sd-stat-card .sd-stat-icon {
     position: relative;
 }
 
-.sd-stat-card .sd-stat-icon::before {
+/*
+ * The tinted circle is a pseudo-element, so its opacity leaves the icon at
+ * full strength. Opacity on the icon itself would apply to the SVG too.
+ */
+.sd-donor-stats .sd-stat-card .sd-stat-icon::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -74,37 +76,37 @@
     opacity: 0.1;
 }
 
-.sd-stat-card .sd-stat-icon svg {
+.sd-donor-stats .sd-stat-card .sd-stat-icon svg {
     color: inherit;
     opacity: 1;
 }
 
 /* Color variants */
-.sd-stat-total {
+.sd-donor-stats .sd-stat-total {
     color: var(--sd-accent-total);
 }
 
-.sd-stat-count {
+.sd-donor-stats .sd-stat-count {
     color: var(--sd-accent-count);
 }
 
-.sd-stat-donors {
+.sd-donor-stats .sd-stat-donors {
     color: var(--sd-accent-donors);
 }
 
-.sd-stat-members {
+.sd-donor-stats .sd-stat-members {
     color: var(--sd-accent-members);
 }
 
 /* Content */
-.sd-stat-content {
+.sd-donor-stats .sd-stat-content {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     min-width: 0;
 }
 
-.sd-stat-value {
+.sd-donor-stats .sd-stat-value {
     font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.2;
@@ -112,7 +114,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-.sd-stat-value.is-animating {
+.sd-donor-stats .sd-stat-value.is-animating {
     animation: sd-pulse 0.3s ease-out;
 }
 
@@ -121,7 +123,7 @@
     50% { opacity: 0.7; }
 }
 
-.sd-stat-label {
+.sd-donor-stats .sd-stat-label {
     font-size: 0.875rem;
     color: #6b7280;
     white-space: nowrap;
@@ -136,29 +138,29 @@
         --sd-stat-border: #374151;
     }
     
-    .sd-stat-value {
+    .sd-donor-stats .sd-stat-value {
         color: #f9fafb;
     }
     
-    .sd-stat-label {
+    .sd-donor-stats .sd-stat-label {
         color: #9ca3af;
     }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-    .sd-stat-card {
+    .sd-donor-stats .sd-stat-card {
         flex: 1 1 calc(50% - var(--sd-stat-gap));
         max-width: none;
     }
 }
 
 @media (max-width: 480px) {
-    .sd-stat-card {
+    .sd-donor-stats .sd-stat-card {
         flex: 1 1 100%;
     }
     
-    .sd-stat-value {
+    .sd-donor-stats .sd-stat-value {
         font-size: 1.5rem;
     }
 }
