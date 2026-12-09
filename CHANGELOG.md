@@ -158,6 +158,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   shared one candle per memorial. Candles and the Activity Log now read
   the address through the filter; the Activity Log's own
   `starter_shelter_activity_log_client_ip` still applies after it.
+- **A refused candle click no longer shows as done** (#133). The wall
+  changes a candle as soon as it's clicked, and put it back only when the
+  request couldn't be sent. When the server refused the click, the candle
+  and its count stayed changed until a reload. That happened with a second
+  click within 2 seconds from one connection, or a memorial unpublished
+  since the page loaded. The wall now puts the candle back.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

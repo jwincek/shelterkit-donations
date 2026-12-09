@@ -278,6 +278,12 @@ const { state, actions } = store( 'shelter-donations/memorials', {
                     credentials: 'same-origin',
                 } );
 
+                // A refused click changed nothing on the server: a second
+                // click within 2 seconds from the same address or account
+                // (429), or a memorial unpublished since the page loaded
+                // (404). Undo it here too (#133).
+                if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
+
                 const result = yield response.json();
 
                 if ( result.count !== undefined && typeof item.candle_count === 'number' ) {
@@ -287,7 +293,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
                     candlesState.candles = result.candles;
                 }
             } catch ( error ) {
-                // Rollback on failure.
+                // The click didn't happen: put the candle and its count back.
                 if ( wasLit ) {
                     candlesState.candles = [ ...( candlesState.candles || [] ), memorialId ];
                     writeCount( 1 );
