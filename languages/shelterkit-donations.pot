@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T00:48:26+00:00\n"
+"POT-Creation-Date: 2026-12-09T02:13:11+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -229,8 +229,8 @@ msgstr ""
 
 #: blocks/donation-form/render.php:147
 #: includes/admin/class-quick-actions.php:384
-#: includes/woocommerce/class-cart-handler.php:611
-#: includes/woocommerce/class-cart-handler.php:645
+#: includes/woocommerce/class-cart-handler.php:630
+#: includes/woocommerce/class-cart-handler.php:664
 #: templates/emails/donation-receipt.php:58
 #: assets/js/memorial-panel.js:128
 msgid "Dedication"
@@ -513,7 +513,7 @@ msgid "Please list all family members to be included in your membership (e.g. \"
 msgstr ""
 
 #: blocks/membership-form/render.php:256
-#: includes/woocommerce/class-cart-handler.php:687
+#: includes/woocommerce/class-cart-handler.php:706
 msgid "Business Logo"
 msgstr ""
 
@@ -576,7 +576,7 @@ msgstr ""
 #: blocks/memorial-wall/render.php:305
 #: includes/blocks/register-stores.php:116
 #: includes/core/helpers.php:677
-#: includes/woocommerce/class-cart-handler.php:606
+#: includes/woocommerce/class-cart-handler.php:625
 #: templates/emails/memorial-confirmation.php:62
 #: assets/js/admin-import-export.js:906
 #: assets/js/memorial-panel.js:131
@@ -589,7 +589,7 @@ msgstr ""
 #: includes/admin/class-quick-actions.php:746
 #: includes/blocks/register-stores.php:115
 #: includes/core/helpers.php:676
-#: includes/woocommerce/class-cart-handler.php:605
+#: includes/woocommerce/class-cart-handler.php:624
 #: templates/emails/memorial-confirmation.php:62
 #: templates/emails/memorial-family-notification-plain.php:68
 #: templates/emails/memorial-family-notification.php:89
@@ -610,7 +610,7 @@ msgstr ""
 #: includes/admin/class-quick-actions.php:744
 #: includes/blocks/register-stores.php:120
 #: includes/core/helpers.php:621
-#: includes/woocommerce/class-cart-handler.php:618
+#: includes/woocommerce/class-cart-handler.php:637
 #: assets/js/memorial-panel.js:141
 #: blocks/memorial-form/edit.js:71
 msgid "Person"
@@ -625,7 +625,7 @@ msgstr ""
 #: includes/blocks/register-stores.php:119
 #: includes/blocks/register-stores.php:121
 #: includes/core/helpers.php:620
-#: includes/woocommerce/class-cart-handler.php:619
+#: includes/woocommerce/class-cart-handler.php:638
 #: assets/js/memorial-panel.js:142
 #: blocks/memorial-form/edit.js:72
 msgid "Pet"
@@ -642,7 +642,7 @@ msgstr ""
 
 #: blocks/memorial-form/render.php:145
 #: includes/admin/class-memorial-quick-add.php:299
-#: includes/woocommerce/class-cart-handler.php:629
+#: includes/woocommerce/class-cart-handler.php:648
 #: templates/emails/memorial-confirmation.php:71
 msgid "Species"
 msgstr ""
@@ -657,7 +657,7 @@ msgid "Gift Amount"
 msgstr ""
 
 #: blocks/memorial-form/render.php:168
-#: includes/woocommerce/class-cart-handler.php:636
+#: includes/woocommerce/class-cart-handler.php:655
 #: assets/js/memorial-panel.js:163
 msgid "Tribute Message"
 msgstr ""
@@ -2093,7 +2093,7 @@ msgstr ""
 #: includes/admin/class-reports.php:415
 #: includes/admin/class-reports.php:699
 #: includes/admin/class-reports.php:1106
-#: includes/woocommerce/class-cart-handler.php:661
+#: includes/woocommerce/class-cart-handler.php:680
 #: assets/js/memorial-panel.js:395
 msgid "Anonymous"
 msgstr ""
@@ -2711,7 +2711,7 @@ msgstr ""
 #: includes/admin/class-reports.php:404
 #: includes/admin/class-reports.php:1104
 #: includes/admin/class-reports.php:1350
-#: includes/woocommerce/class-cart-handler.php:585
+#: includes/woocommerce/class-cart-handler.php:604
 #: templates/emails/donation-receipt.php:53
 #: templates/myaccount/giving-history.php:54
 msgid "Allocation"
@@ -2721,7 +2721,7 @@ msgstr ""
 #: includes/admin/class-reports.php:405
 #: includes/admin/class-reports.php:768
 #: includes/admin/class-reports.php:1105
-#: includes/woocommerce/class-cart-handler.php:595
+#: includes/woocommerce/class-cart-handler.php:614
 #: assets/js/admin-import-export.js:1167
 #: blocks/campaign-card/edit.js:24
 #: blocks/campaign-progress/edit.js:16
@@ -4115,7 +4115,7 @@ msgstr ""
 
 #: includes/admin/class-reports.php:1173
 #: includes/emails/class-config-email.php:367
-#: includes/woocommerce/class-cart-handler.php:662
+#: includes/woocommerce/class-cart-handler.php:681
 msgid "Yes"
 msgstr ""
 
@@ -5169,7 +5169,7 @@ msgid "Added to cart successfully!"
 msgstr ""
 
 #: includes/blocks/register-stores.php:105
-#: includes/woocommerce/class-cart-handler.php:861
+#: includes/woocommerce/class-cart-handler.php:939
 msgid "Please enter a valid donation amount."
 msgstr ""
 
@@ -5198,7 +5198,7 @@ msgid "Please enter your business name."
 msgstr ""
 
 #: includes/blocks/register-stores.php:112
-#: includes/woocommerce/class-cart-handler.php:216
+#: includes/woocommerce/class-cart-handler.php:219
 msgid "Could not add to cart. Please try again."
 msgstr ""
 
@@ -5207,7 +5207,7 @@ msgid "Network error. Please check your connection."
 msgstr ""
 
 #: includes/blocks/register-stores.php:114
-#: includes/woocommerce/class-cart-handler.php:93
+#: includes/woocommerce/class-cart-handler.php:96
 msgid "This page is out of date. Please reload it and try again."
 msgstr ""
 
@@ -5509,87 +5509,87 @@ msgstr ""
 msgid "Displays an individual memorial tribute with honoree name, message, and donor attribution."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:103
+#: includes/woocommerce/class-cart-handler.php:106
 msgid "Please wait a moment before adding another item."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:113
+#: includes/woocommerce/class-cart-handler.php:116
 msgid "Please enter a valid amount."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:122
+#: includes/woocommerce/class-cart-handler.php:125
 msgid "Donation product not configured. Please contact the site administrator."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:130
+#: includes/woocommerce/class-cart-handler.php:133
 msgid "Product not found."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:158
+#: includes/woocommerce/class-cart-handler.php:161
 msgid "Please choose where your gift should go."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:172
+#: includes/woocommerce/class-cart-handler.php:175
 msgid "Please choose a membership level."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:221
+#: includes/woocommerce/class-cart-handler.php:224
 msgid "Added to cart successfully."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:425
+#: includes/woocommerce/class-cart-handler.php:428
 msgid "No variations available for this product."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:483
+#: includes/woocommerce/class-cart-handler.php:486
 msgid "Could not find a matching product variation."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:622
+#: includes/woocommerce/class-cart-handler.php:641
 #: assets/js/memorial-panel.js:138
 msgid "Honoree Type"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:653
+#: includes/woocommerce/class-cart-handler.php:672
 #: assets/js/memorial-panel.js:338
 msgid "Donor Name"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:669
+#: includes/woocommerce/class-cart-handler.php:688
 #: templates/emails/membership-renewal.php:78
 #: templates/emails/membership-renewed.php:79
 #: templates/emails/membership-welcome.php:54
 msgid "Membership Level"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:677
+#: includes/woocommerce/class-cart-handler.php:696
 #: templates/emails/membership-renewed.php:84
 #: templates/emails/membership-welcome.php:63
 msgid "Business Name"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:688
+#: includes/woocommerce/class-cart-handler.php:707
 msgid "Uploaded (pending review)"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:690
+#: includes/woocommerce/class-cart-handler.php:709
 msgid "Pending review"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:800
+#: includes/woocommerce/class-cart-handler.php:885
 msgid "Logo must be a PNG or JPG file."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:809
+#: includes/woocommerce/class-cart-handler.php:894
 msgid "Logo must be under 2MB."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:819
+#: includes/woocommerce/class-cart-handler.php:904
 msgid "Logo upload failed. Please try again."
 msgstr ""
 
 #. translators: %s: maximum amount
-#: includes/woocommerce/class-cart-handler.php:871
+#: includes/woocommerce/class-cart-handler.php:949
 #, php-format
 msgid "The maximum donation amount is %s."
 msgstr ""
