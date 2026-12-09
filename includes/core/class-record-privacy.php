@@ -15,6 +15,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * The plugin's privacy rules for its records, in one place.
  *

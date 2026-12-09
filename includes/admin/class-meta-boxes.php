@@ -11,6 +11,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\{ Config, Entity_Hydrator, Field_Manifest };
 use Starter_Shelter\Helpers;
 

@@ -21,6 +21,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Core\Family_Notification;
 use Starter_Shelter\Helpers;

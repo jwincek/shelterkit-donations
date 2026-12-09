@@ -32,6 +32,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Hydrates WP_Post objects into entity arrays using config definitions.
  *

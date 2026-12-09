@@ -112,11 +112,24 @@ jobs:
         run: composer test
 
   integration-tests:
-    name: PHP ${{ matrix.php }} Integration Tests
+    name: PHP ${{ matrix.php }} Integration Tests (WP ${{ matrix.wp }})
     runs-on: ubuntu-latest
+    # Both ends of the supported range, because both are claims in readme.txt:
+    # "Tested up to" (7.2) on every PHP version, and "Requires at least" (6.9)
+    # on the lowest. 7.1 runs too, as the release many sites stay on for weeks
+    # after a new one. Until 4.2.1 everything ran on 7.0 alone, so the floor
+    # was asserted rather than tested. bin/check-versions.sh fails when the
+    # readme's versions are missing here.
     strategy:
+      fail-fast: false
       matrix:
         php: ["8.1", "8.2", "8.3"]
+        wp: ["7.2"]
+        include:
+          - php: "8.1"
+            wp: "6.9"
+          - php: "8.1"
+            wp: "7.1"
 
     services:
       mysql:
@@ -159,18 +172,31 @@ jobs:
       - name: Ensure MySQL client is available
         run: which mysqladmin || sudo apt-get update && sudo apt-get install -y mysql-client
 
-      # Downloads WP 7.0 core + the wordpress-develop test library via curl
-      # (no svn) and creates the test database. WooCommerce is not installed
-      # — the code under test is WC-free and the plugin self-guards.
+      # Downloads WP core + the wordpress-develop test library via curl (no
+      # svn) and creates the test database. An explicit version, not
+      # "latest": in wordpress-develop "latest" is not a tag. WooCommerce is
+      # not installed — the code under test is WC-free and the plugin
+      # self-guards.
       - name: Install WP test suite
-        run: bash bin/install-wp-tests.sh wordpress_test root root "127.0.0.1:3306" 7.0
+        run: bash bin/install-wp-tests.sh wordpress_test root root "127.0.0.1:3306" ${{ matrix.wp }}
 
       - name: Run integration tests
         run: composer test:integration
 
   wc-tests:
-    name: WooCommerce Integration Tests
+    # Branch protection requires "WooCommerce Integration Tests" by name, so
+    # the run on "Tested up to" keeps it; the run on "Requires at least" says
+    # which version it is.
+    name: WooCommerce Integration Tests${{ matrix.suffix }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wp: "7.2"
+            suffix: ""
+          - wp: "6.9"
+            suffix: " (WP 6.9)"
 
     services:
       mysql:
@@ -216,7 +242,7 @@ jobs:
         run: which mysqladmin || sudo apt-get update && sudo apt-get install -y mysql-client
 
       - name: Install WP test suite
-        run: bash bin/install-wp-tests.sh wordpress_test root root "127.0.0.1:3306" 7.0
+        run: bash bin/install-wp-tests.sh wordpress_test root root "127.0.0.1:3306" ${{ matrix.wp }}
 
       # WooCommerce is installed into the test core's plugins dir; the WC
       # bootstrap (tests/wc/bootstrap.php) auto-discovers it there.
@@ -282,7 +308,7 @@ jobs:
           # WordPress version whose wordpress-develop tag had not yet
           # propagated, failing the job in a way indistinguishable from a real
           # regression. Keep this in step with the readme's `Tested up to`.
-          wp-version: '7.1'
+          wp-version: '7.2'
           # Reporting and data-integrity read across donations, memberships and
           # memorials with direct queries against core tables; those are
           # warnings, not errors. Fail the job only on errors.

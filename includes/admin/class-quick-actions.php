@@ -11,6 +11,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Import_Export\CSV_Exporter;
 use Starter_Shelter\Core\Entity_Hydrator;
 use Starter_Shelter\Core\Family_Notification;

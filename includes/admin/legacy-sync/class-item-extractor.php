@@ -21,6 +21,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin\Legacy_Sync;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Extracts structured data from WooCommerce order items.
  *

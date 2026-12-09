@@ -21,6 +21,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Cli;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\Field_Manifest;
 use WP_CLI;
 

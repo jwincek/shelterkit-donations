@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Loads and caches configuration from JSON files with $ref resolution.
  *

@@ -155,9 +155,9 @@ day's work rather than a week's.
 
 The stored-data prefix changed once, from `sd_` to `skdon_`, because
 WordPress.org asks for prefixes of at least four characters (#30). Releases
-3.1 to 3.2.1 moved a site's data on its first request; 4.0 dropped that
-move, and on a site whose data is still under the old names it stays inert
-and says to install 3.2.1 first.
+3.1 to 3.2.1 moved a site's data on its first request. 4.0 dropped that
+move, and 4.2.1 dropped the check that kept it inert on a site whose data
+was still under the old names: no `sd_` name is read or written.
 
 `Core\Stored_Names` lists every name the plugin stores data under, and
 uninstall reads it. `StoredNamesTest` fails when the code writes an option

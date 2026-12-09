@@ -11,6 +11,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Emails;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\{ Config, Entity_Hydrator };
 use Starter_Shelter\Helpers;
 use WC_Email;

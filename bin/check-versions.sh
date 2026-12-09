@@ -46,6 +46,8 @@ readme_php=$(grep -m1 -E '^Requires PHP:' "$README" \
   | sed -E 's/.*Requires PHP:[[:space:]]*//' | tr -d '[:space:]')
 composer_php=$(grep -m1 -E '"php": ">=' composer.json \
   | sed -E 's/.*">=[[:space:]]*([0-9.]+)".*/\1/')
+readme_tested=$(grep -m1 -E '^Tested up to:' "$README" \
+  | sed -E 's/.*Tested up to:[[:space:]]*//' | tr -d '[:space:]')
 
 echo "Plugin version: ${header_version}"
 echo
@@ -111,6 +113,31 @@ if [ "$composer_php" = "$header_php" ]; then
   ok "composer.json php constraint agrees ($composer_php)"
 else
   err "composer.json php constraint ($composer_php) != 'Requires PHP' ($header_php)"
+fi
+
+# --- CI tests what the readme claims -----------------------------------------
+# "Requires at least" and "Tested up to" are claims, and the floor is the one
+# that breaks real sites. Until 4.2.1 CI ran on 7.0 alone, so neither was
+# tested. Plugin Check runs against "Tested up to", the version it compares
+# the readme with.
+CI=".github/workflows/ci.yml"
+if [ -f "$CI" ]; then
+  for claim in "Requires at least:${readme_requires}" "Tested up to:${readme_tested}"; do
+    field="${claim%%:*}"
+    version="${claim#*:}"
+    if grep -qE "wp: \[?\"${version//./\\.}\"" "$CI"; then
+      ok "CI tests WordPress ${version}, the readme's '${field}'"
+    else
+      err "CI never tests WordPress ${version}, the readme's '${field}': add it to the test matrices in ${CI}"
+    fi
+  done
+
+  ci_plugin_check=$(grep -m1 -E "wp-version: '" "$CI" | sed -E "s/.*wp-version: '([^']+)'.*/\1/")
+  if [ "$ci_plugin_check" = "$readme_tested" ]; then
+    ok "CI's Plugin Check runs on WordPress ${ci_plugin_check}, the readme's 'Tested up to'"
+  else
+    err "CI's Plugin Check runs on WordPress ${ci_plugin_check}, but the readme says 'Tested up to: ${readme_tested}'"
+  fi
 fi
 
 # --- shared ShelterKit profile -----------------------------------------------

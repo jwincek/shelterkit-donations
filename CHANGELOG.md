@@ -5,6 +5,41 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **The Import / Export and Legacy Order Sync screens can be translated**
+  (#110). Their 142 strings were in the translation template, but the
+  screens' scripts never loaded translations, so on a site in another
+  language both stayed in English. A new test fails when a script that
+  translates its text doesn't load its translations.
+- **Every PHP file refuses to run when requested directly.** 55 files that
+  only declare a class, or return a field manifest, had no
+  `defined( 'ABSPATH' ) || exit;` guard. Plugin Check flags a missing guard
+  only where code runs at the top level, and WordPress.org's review asks for
+  it in every file. `bin/build-dist.sh` now fails on any built PHP file
+  without one.
+
+### Changed
+- **Tested up to WordPress 7.2.** The suites pass on 7.2 and on 6.9, the
+  minimum the plugin states. CI now runs them on 6.9, 7.1 and 7.2, where it
+  ran 7.0 alone, and runs Plugin Check on 7.2. `bin/check-versions.sh`
+  fails when CI doesn't test the readme's "Requires at least" and "Tested
+  up to", or when Plugin Check runs on another version.
+- The Campaign Card and Donor Stats blocks put their Interactivity
+  attributes in `get_block_wrapper_attributes()`, as Campaign Progress
+  does, instead of echoing a string built earlier. WordPress.org's review
+  flags such an echo even where it is escaped. The markup is unchanged.
+
+### Removed
+- **The check for a site still on 2.x or 3.0.** Since 4.0 the plugin read
+  the 2.x option `sd_products_created`, and where it found it, stayed paused
+  with a notice to install 3.2.1 first. WordPress.org's review flags a read
+  of another prefix's option, and every known site has long since moved. A
+  site on 2.x or 3.0 must still install 3.2.1 before any 4.x release: 4.2.1
+  would find no data under the new names, show an empty plugin, and create
+  its WooCommerce products again.
+
 ## [4.2.0] - 2026-12-06
 
 ### Added

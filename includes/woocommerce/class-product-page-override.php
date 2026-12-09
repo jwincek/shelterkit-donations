@@ -19,6 +19,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\WooCommerce;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Replaces single-product templates for donation/membership/memorial products.
  *

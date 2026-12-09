@@ -24,6 +24,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Import_Export\{ CSV_Exporter, Import_Ajax_Handler };
 use Starter_Shelter\Core\Config;
 
@@ -109,6 +111,8 @@ class Import_Export_Page {
 			STARTER_SHELTER_VERSION,
 			true
 		);
+		// Without this the screen's strings are never translated (#110).
+		wp_set_script_translations( 'skdon-import-export', 'shelterkit-donations' );
 
 		// Get record counts and template URLs.
 		$counts = Import_Ajax_Handler::get_record_counts();

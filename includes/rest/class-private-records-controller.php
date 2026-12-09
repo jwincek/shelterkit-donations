@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\REST;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\Record_Privacy;
 use WP_Error;
 use WP_REST_Request;

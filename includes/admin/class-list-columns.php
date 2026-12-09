@@ -11,6 +11,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\{ Entity_Hydrator, Membership_Length, Membership_Levels };
 use Starter_Shelter\Helpers;
 

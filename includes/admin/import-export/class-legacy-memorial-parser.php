@@ -28,6 +28,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin\Import_Export;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Shared\Donor_Lookup;
 use Starter_Shelter\Helpers;
 

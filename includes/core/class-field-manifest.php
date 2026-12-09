@@ -17,6 +17,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Loads field manifests and projects them into per-config shapes.
  *

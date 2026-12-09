@@ -95,6 +95,18 @@ if [ -d "${DEST}/includes/shelterkit" ]; then
   )
 fi
 
+# Every PHP file that ships must refuse to run when requested directly. Plugin
+# Check flags only files with code at the top level, so a file that just
+# declares a class, or returns a manifest array, passes it without a guard:
+# 55 files shipped that way until 4.2.1. WordPress.org's review asks for the
+# guard in every file. uninstall.php checks WP_UNINSTALL_PLUGIN instead, the
+# stronger test for that file, since ABSPATH is defined on every request.
+# Borrowed from shelterkit-pets.
+while IFS= read -r f; do
+  grep -qE "defined\( *'(ABSPATH|WP_UNINSTALL_PLUGIN)' *\)" "$f" \
+    || { echo "  UNGUARDED ${f#"${DEST}/"}  (add  defined( 'ABSPATH' ) || exit;  after the namespace line)"; fail=1; }
+done < <( find "$DEST" -type f -name '*.php' )
+
 # ...and nothing the plugin needs at runtime may go missing. A .distignore
 # pattern that is slightly too broad silently ships a plugin that fatals on
 # activation, and that is not visible by reading the file list.

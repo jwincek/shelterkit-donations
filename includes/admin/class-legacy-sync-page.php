@@ -17,6 +17,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Legacy_Sync\{ Order_Scanner, Order_Processor };
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Admin\Activity_Log;
@@ -105,6 +107,8 @@ class Legacy_Sync_Page {
 			STARTER_SHELTER_VERSION,
 			true
 		);
+		// Without this the screen's strings are never translated (#110).
+		wp_set_script_translations( 'skdon-legacy-sync', 'shelterkit-donations' );
 
 		$products = Config::get_item( 'products', 'products', [] );
 		$mappings = [];

@@ -30,7 +30,6 @@ final class OutputAndInputGuardTest extends TestCase {
 	private const UNESCAPED_KINDS = [
 		'$wrapper_attributes',
 		'$wrapper',
-		'$interactive_attrs',
 		'wp_interactivity_data_wp_context(',
 		'do_blocks(',
 		'$panel_content',
