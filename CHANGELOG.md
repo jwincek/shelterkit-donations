@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **The Import / Export and Legacy Order Sync screens can be translated**
+  (#110). Their 142 strings were in the translation template, but the
+  screens' scripts never loaded translations, so on a site in another
+  language both stayed in English. A new test fails when a script that
+  translates its text doesn't load its translations.
 - **Every PHP file refuses to run when requested directly.** 55 files that
   only declare a class, or return a field manifest, had no
   `defined( 'ABSPATH' ) || exit;` guard. Plugin Check flags a missing guard

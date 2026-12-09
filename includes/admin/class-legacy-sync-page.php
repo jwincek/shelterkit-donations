@@ -107,6 +107,8 @@ class Legacy_Sync_Page {
 			STARTER_SHELTER_VERSION,
 			true
 		);
+		// Without this the screen's strings are never translated (#110).
+		wp_set_script_translations( 'skdon-legacy-sync', 'shelterkit-donations' );
 
 		$products = Config::get_item( 'products', 'products', [] );
 		$mappings = [];
