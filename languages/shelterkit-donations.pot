@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T22:16:41+00:00\n"
+"POT-Creation-Date: 2026-12-09T23:27:52+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -4823,7 +4823,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1283
 #: includes/core/class-family-notification.php:144
-#: shelterkit-donations.php:528
+#: shelterkit-donations.php:532
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -6149,11 +6149,11 @@ msgstr ""
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:529
+#: shelterkit-donations.php:533
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:530
+#: shelterkit-donations.php:534
 msgid "Set up products"
 msgstr ""
 

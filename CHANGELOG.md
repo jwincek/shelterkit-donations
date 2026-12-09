@@ -172,6 +172,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   unlit, and clicking it to light it put it out. Clicks now carry the
   nonce, with the same fresh nonce as the wall's other requests when a
   cached page's has expired.
+- **After an update, the forms, the Memorial Wall and Donor Stats keep
+  working for returning visitors** (#136). The blocks' scripts loaded the
+  shared store files by path, without a version, so a browser could pair a
+  new script with the copy of a store it had kept from before the update.
+  When the new script used a function the old copy lacked, the browser
+  refused it, and the block did nothing until the copy expired. On the
+  Donation Form, choosing an amount changed nothing and the gift couldn't
+  be added to the cart. This release's scripts use three such functions.
+  The stores now load by module ID, with a version that changes with each
+  file, so an update never meets an old copy.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

@@ -21,7 +21,7 @@
  */
 
 import { store, getConfig, getContext, getElement, withSyncEvent } from '@wordpress/interactivity';
-import { __, sprintf, plural } from './utils.js';
+import { __, sprintf, plural } from '@shelterkit-donations/utils';
 
 /**
  * Monotonically increasing navigation counter.
@@ -586,9 +586,7 @@ async function restFetch( ctx, url, init = {} ) {
     // cache keeps it after it dies, a day later, and WordPress refuses the
     // request ("Cookie check failed"). Get a fresh nonce from WordPress,
     // which answers only a logged-in visitor, or else send the request as
-    // any visitor would (#88). Kept here rather than imported from utils.js: the store
-    // modules load without a version, so an updated file can meet an
-    // older cached one, and a missing export would stop the whole store.
+    // any visitor would (#88).
     if ( restNonce && 403 === response.status ) {
         const refused = await response.clone().json().catch( () => ( {} ) );
         if ( 'rest_cookie_invalid_nonce' === refused.code ) {

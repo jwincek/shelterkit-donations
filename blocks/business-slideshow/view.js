@@ -12,7 +12,7 @@
  */
 
 import { store, getContext, getElement } from '@wordpress/interactivity';
-import { __ } from '../../assets/js/stores/utils.js';
+import { __ } from '@shelterkit-donations/utils';
 
 // Per-instance autoplay timers, keyed by the block's root element.
 const timers = new WeakMap();

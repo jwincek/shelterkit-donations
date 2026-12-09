@@ -17,6 +17,8 @@ namespace Starter_Shelter\Tests\Integration;
 
 use WP_UnitTestCase;
 
+use function Starter_Shelter\Blocks\script_modules;
+
 final class BlockAssetsTest extends WP_UnitTestCase {
 
     /** The wp.* global each package exposes => its script handle. */
@@ -76,7 +78,18 @@ final class BlockAssetsTest extends WP_UnitTestCase {
 
         $this->assertFileExists( "{$dir}/view.asset.php", "{$meta['name']}: the import map would lack @wordpress/interactivity on a classic theme." );
         $asset = include "{$dir}/view.asset.php";
-        $this->assertContains( '@wordpress/interactivity', $asset['dependencies'] );
+
+        // Directly, or through a store it declares (#136).
+        $loaded = [];
+        $queue  = $asset['dependencies'];
+        while ( $queue ) {
+            $id = array_shift( $queue );
+            if ( ! isset( $loaded[ $id ] ) ) {
+                $loaded[ $id ] = true;
+                $queue         = array_merge( $queue, script_modules()[ $id ]['deps'] ?? [] );
+            }
+        }
+        $this->assertArrayHasKey( '@wordpress/interactivity', $loaded, "{$meta['name']}: the import map would lack @wordpress/interactivity on a classic theme." );
     }
 
     /**

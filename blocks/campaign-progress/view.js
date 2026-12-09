@@ -5,4 +5,4 @@
  * @since 2.0.0
  */
 
-import '../../assets/js/stores/campaigns.js';
+import '@shelterkit-donations/campaigns';

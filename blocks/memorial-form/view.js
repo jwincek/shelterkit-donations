@@ -7,4 +7,4 @@
  * @since 2.0.0
  */
 
-import '../../assets/js/stores/memorial-form.js';
+import '@shelterkit-donations/memorial-form';

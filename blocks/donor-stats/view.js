@@ -17,7 +17,7 @@ import { store, getContext, getElement, withScope } from '@wordpress/interactivi
 // The shared formatters, so the counter matches the server's first render:
 // the store's currency (#28) and the site language's separators (#125).
 // Relative, like the other stores' imports.
-import { formatCurrency, formatNumber, getSharedConfig } from '../../assets/js/stores/utils.js';
+import { formatCurrency, formatNumber, getSharedConfig } from '@shelterkit-donations/utils';
 
 const KEYS = [ 'total', 'count', 'donors', 'members' ];
 

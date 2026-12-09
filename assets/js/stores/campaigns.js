@@ -11,7 +11,7 @@
  */
 
 import { store, getContext, withScope } from '@wordpress/interactivity';
-import { apiRequest } from './utils.js';
+import { apiRequest } from '@shelterkit-donations/utils';
 
 const numberFormat = new Intl.NumberFormat( document.documentElement.lang || undefined );
 

@@ -405,6 +405,10 @@ function starter_shelter_register_blocks(): void {
     );
     wp_set_script_translations( 'skdon-accent-control', 'shelterkit-donations' );
 
+    // The stores the blocks' scripts import, by ID and with a version (#136).
+    require_once STARTER_SHELTER_PATH . 'includes/blocks/script-modules.php';
+    Starter_Shelter\Blocks\register_script_modules();
+
     // Register blocks from blocks directory.
     $blocks_dir = STARTER_SHELTER_PATH . 'blocks/';
 
