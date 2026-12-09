@@ -30,6 +30,8 @@
 
 declare( strict_types = 1 );
 
+defined( 'ABSPATH' ) || exit;
+
 return [
 	'meta_prefix' => '_skdon_',
 	'fields'      => [

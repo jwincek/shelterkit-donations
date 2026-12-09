@@ -19,6 +19,8 @@
 
 declare( strict_types = 1 );
 
+defined( 'ABSPATH' ) || exit;
+
 return [
 	'entity'      => 'skdon_membership',
 	'meta_prefix' => '_skdon_',

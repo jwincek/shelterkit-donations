@@ -17,6 +17,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Legacy_Sync\{ Order_Scanner, Order_Processor };
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Admin\Activity_Log;

@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Fluent interface for building WP_Query with auto-hydration.
  *

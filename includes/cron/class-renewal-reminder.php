@@ -11,6 +11,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Cron;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Activity_Log;
 use Starter_Shelter\Admin\Settings;
 use Starter_Shelter\Core\Entity_Hydrator;

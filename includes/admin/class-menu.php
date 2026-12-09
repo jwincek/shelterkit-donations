@@ -11,6 +11,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Handles the main admin menu structure.
  *

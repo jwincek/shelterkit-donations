@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Registers custom post types and taxonomies from configuration.
  *

@@ -21,6 +21,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Helpers;
 

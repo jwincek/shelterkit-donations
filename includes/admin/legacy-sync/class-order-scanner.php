@@ -23,6 +23,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin\Legacy_Sync;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\WooCommerce\Product_Mapper;
 use Starter_Shelter\Admin\Shared\Donor_Lookup;

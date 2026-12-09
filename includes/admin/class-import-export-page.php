@@ -24,6 +24,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Import_Export\{ CSV_Exporter, Import_Ajax_Handler };
 use Starter_Shelter\Core\Config;
 

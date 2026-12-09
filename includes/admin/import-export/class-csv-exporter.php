@@ -15,6 +15,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin\Import_Export;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\{ Config, Entity_Hydrator };
 use Starter_Shelter\Helpers;
 use function Starter_Shelter\Helpers\fputcsv_safe;

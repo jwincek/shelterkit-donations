@@ -13,6 +13,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\WooCommerce;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Settings;
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;

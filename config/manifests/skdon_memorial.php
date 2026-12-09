@@ -34,6 +34,8 @@
 
 declare( strict_types = 1 );
 
+defined( 'ABSPATH' ) || exit;
+
 return [
 	'entity'      => 'skdon_memorial',
 	'meta_prefix' => '_skdon_',

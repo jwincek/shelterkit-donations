@@ -15,6 +15,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Adds writable goal / end-date term meta to skdon_campaign.
  *

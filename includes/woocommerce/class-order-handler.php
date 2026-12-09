@@ -11,6 +11,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\WooCommerce;
 
+defined( 'ABSPATH' ) || exit;
+
 use WP_Error;
 
 /**

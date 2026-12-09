@@ -20,6 +20,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin\Shared;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Centralized donor lookup and creation.
  *

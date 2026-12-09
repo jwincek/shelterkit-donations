@@ -24,6 +24,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin\Legacy_Sync;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Helpers;
 use Starter_Shelter\WooCommerce\Product_Mapper;

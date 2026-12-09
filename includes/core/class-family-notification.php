@@ -23,6 +23,8 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 use Starter_Shelter\Admin\Activity_Log;
 use Starter_Shelter\Helpers;
 
