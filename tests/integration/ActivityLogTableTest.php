@@ -133,4 +133,27 @@ final class ActivityLogTableTest extends WP_UnitTestCase {
         $this->assertNull( $ip_for( 'probe_front' ), 'Events outside wp-admin do not store the requester\'s address.' );
         $this->assertSame( '203.0.113.9', $ip_for( 'probe_admin' ) );
     }
+
+    /**
+     * Behind a proxy, one filter gives the log and anonymous candles the
+     * visitor's address (#131). The log's own filter still applies after it.
+     */
+    public function test_the_address_comes_through_the_client_ip_filters(): void {
+        global $wpdb;
+        $_SERVER['REMOTE_ADDR'] = '10.0.0.1';
+        $ip_for = static fn ( string $event ): ?string => $wpdb->get_var( $wpdb->prepare( "SELECT ip_address FROM {$wpdb->prefix}skdon_activity_log WHERE event_type = %s", $event ) );
+        set_current_screen( 'dashboard' );
+
+        add_filter( 'starter_shelter_client_ip', static fn (): string => '198.51.100.4' );
+        Activity_Log::log( 'probe_proxy', 'system', 'Behind a proxy.' );
+        add_filter( 'starter_shelter_activity_log_client_ip', static fn ( ?string $ip ): string => '192.0.2.8' );
+        Activity_Log::log( 'probe_log_filter', 'system', 'With the log\'s own filter.' );
+        add_filter( 'starter_shelter_activity_log_client_ip', static fn (): string => 'not an address', 20 );
+        Activity_Log::log( 'probe_invalid', 'system', 'An invalid address.' );
+        set_current_screen( 'front' );
+
+        $this->assertSame( '198.51.100.4', $ip_for( 'probe_proxy' ) );
+        $this->assertSame( '192.0.2.8', $ip_for( 'probe_log_filter' ) );
+        $this->assertNull( $ip_for( 'probe_invalid' ) );
+    }
 }

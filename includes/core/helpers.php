@@ -123,6 +123,47 @@ function number_separators(): array {
 }
 
 /**
+ * The visitor's IP address, as the plugin records and compares it.
+ *
+ * REMOTE_ADDR only. Forwarded headers (X-Forwarded-For, X-Real-IP,
+ * CF-Connecting-IP) are not trusted, because any client can send them. On a
+ * site behind a reverse proxy or CDN, REMOTE_ADDR is the proxy's address, so
+ * every visitor has the same one: the Activity Log records the proxy, and
+ * all anonymous visitors share one candle per memorial (#131). Such a site
+ * can hook `starter_shelter_client_ip` to read the visitor's address from the
+ * header its proxy sets, after checking the request came through the proxy:
+ *
+ *     add_filter( 'starter_shelter_client_ip', function ( $ip ) {
+ *         if ( '203.0.113.10' !== ( $_SERVER['REMOTE_ADDR'] ?? '' ) ) { // Your proxy.
+ *             return $ip;
+ *         }
+ *         $forwarded = trim( explode( ',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '' )[0] );
+ *         return filter_var( $forwarded, FILTER_VALIDATE_IP ) ? $forwarded : $ip;
+ *     } );
+ *
+ * @since 4.2.2
+ *
+ * @return string|null A valid IP address, or null if there is none.
+ */
+function client_ip(): ?string {
+    // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- validated as an IP address below; it is stored and compared, never printed.
+    $remote = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( (string) $_SERVER['REMOTE_ADDR'] ) : '';
+    // phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+
+    /**
+     * Filters the visitor's IP address, for the Activity Log and for
+     * anonymous candles. See Helpers\client_ip() for trusting a proxy.
+     *
+     * @since 4.2.2
+     *
+     * @param string|null $ip REMOTE_ADDR, or null if it isn't a valid address.
+     */
+    $ip = apply_filters( 'starter_shelter_client_ip', filter_var( $remote, FILTER_VALIDATE_IP ) ? $remote : null );
+
+    return is_string( $ip ) && filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : null;
+}
+
+/**
  * A count's text in each plural form of the site's language, for a script
  * to choose from (#130).
  *

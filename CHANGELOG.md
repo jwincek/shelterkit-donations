@@ -143,6 +143,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Polish "5 candles" took the form for 2, and in French 0 took the plural.
   The script now gets each form and the form each number takes. The
   Load More count ("Showing 3 of 12 items") uses them too.
+- **A visitor's click no longer puts out someone else's candle** (#131).
+  Visitors who aren't logged in can light one candle per memorial per
+  internet connection, so clearing cookies can't raise a count. The
+  connection's record also decided what a click did, so a second person on
+  the same connection (a household, an office, a phone network) clicked to
+  light a candle and put out the first person's. A click now does what the
+  visitor sees, lighting or putting out their candle, and the count changes
+  only when the connection's candle does: the second person sees the
+  candle lit, and the count stays the same.
+- **Sites behind a proxy can give visitors their own address**, with the
+  new `starter_shelter_client_ip` filter (#131). Anonymous candles read the
+  connection's address directly, so behind a proxy or CDN every visitor
+  shared one candle per memorial. Candles and the Activity Log now read
+  the address through the filter; the Activity Log's own
+  `starter_shelter_activity_log_client_ip` still applies after it.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:
