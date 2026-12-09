@@ -32,6 +32,9 @@ class Cart_Handler {
     /** The add-to-cart nonce's action, which the forms' pages are given. */
     public const NONCE_ACTION = 'sd_add_to_cart';
 
+    /** Products whose price is the amount the donor chooses. */
+    private const CUSTOM_AMOUNT_TYPES = [ 'donation', 'memorial' ];
+
     /**
      * Initialize the cart handler.
      *
@@ -539,15 +542,31 @@ class Cart_Handler {
      * @return array Modified cart item data.
      */
     public static function add_cart_item_data( array $cart_item_data, int $product_id, int $variation_id ): array {
-        // This is called for standard add-to-cart; our AJAX handler adds data directly.
-        // Handle URL parameter add-to-cart for backwards compatibility.
+        // The forms' AJAX handler builds its item from input it has checked,
+        // and WooCommerce runs this filter for it too. A parameter added to
+        // that request must not change the item: sd_amount used to replace a
+        // membership level's price.
+        if ( isset( $cart_item_data['skdon_product_type'] ) ) {
+            return $cart_item_data;
+        }
+
+        // WooCommerce's own add-to-cart, such as a link to
+        // ?add-to-cart=ID&sd_amount=25, kept for links made before the forms.
+        // Only the plugin's products take these parameters: sd_amount used to
+        // set the price of any product in the store.
+        $type = self::shelter_product_type( $variation_id ?: $product_id );
+        if ( null === $type ) {
+            return $cart_item_data;
+        }
 
         if ( isset( $_REQUEST['sd_allocation'] ) ) {
             $allocation                      = sanitize_key( $_REQUEST['sd_allocation'] );
             $cart_item_data['skdon_allocation'] = Allocations::canonical( $allocation ) ?: $allocation;
         }
 
-        if ( isset( $_REQUEST['sd_amount'] ) ) {
+        // Only a gift's amount is the donor's to choose. A membership costs
+        // its level's price, whatever the link says.
+        if ( in_array( $type, self::CUSTOM_AMOUNT_TYPES, true ) && isset( $_REQUEST['sd_amount'] ) ) {
             $amount = floatval( $_REQUEST['sd_amount'] );
             // Reject negative or zero amounts.
             if ( $amount > 0 ) {
@@ -753,10 +772,76 @@ class Cart_Handler {
         }
 
         foreach ( $cart->get_cart() as $cart_item ) {
-            if ( isset( $cart_item['skdon_custom_price'] ) && $cart_item['skdon_custom_price'] > 0 ) {
-                $cart_item['data']->set_price( $cart_item['skdon_custom_price'] );
+            $price = self::item_price( $cart_item );
+            if ( null !== $price ) {
+                $cart_item['data']->set_price( $price );
             }
         }
+    }
+
+    /**
+     * The price a cart item is charged, or null for its product's own price.
+     *
+     * A donation or memorial gift costs the amount the donor chose. A
+     * membership costs its level's price. Every other product keeps its own:
+     * any cart item carrying a custom price used to be charged it, so a link
+     * could set the price of anything in the store.
+     *
+     * @since 4.2.1
+     *
+     * @param array $cart_item Cart item.
+     * @return float|null
+     */
+    private static function item_price( array $cart_item ): ?float {
+        $product = $cart_item['data'] ?? null;
+        if ( ! $product instanceof \WC_Product ) {
+            return null;
+        }
+
+        $type = self::shelter_product_type( $product->get_id() );
+        if ( null === $type ) {
+            return null;
+        }
+
+        if ( in_array( $type, self::CUSTOM_AMOUNT_TYPES, true ) ) {
+            $amount = (float) ( $cart_item['skdon_custom_price'] ?? 0 );
+            return $amount > 0 ? $amount : null;
+        }
+
+        // A membership added by the form names its level, and costs that
+        // level's price. One added on WooCommerce's own product page or by a
+        // link names none, and keeps its variation's price.
+        $level = Membership_Levels::get( (string) ( $cart_item['skdon_membership_tier'] ?? '' ), Membership_Levels::type( $type ) );
+        return $level && $level['amount'] > 0 ? (float) $level['amount'] : null;
+    }
+
+    /**
+     * Which of the plugin's products a product is, or is a variation of.
+     *
+     * By the product IDs the plugin stored when it created them, as order
+     * processing recognises them, not by SKU: a SKU is a prefix match any
+     * product can share.
+     *
+     * @since 4.2.1
+     *
+     * @param int $product_id Product or variation ID.
+     * @return string|null 'donation', 'membership', 'business_membership' or 'memorial'; null for any other product.
+     */
+    private static function shelter_product_type( int $product_id ): ?string {
+        $product = $product_id > 0 ? wc_get_product( $product_id ) : null;
+        if ( ! $product instanceof \WC_Product ) {
+            return null;
+        }
+
+        $ids = array_filter( [ $product->get_id(), $product->get_parent_id() ] );
+        foreach ( [ 'donation', 'membership', 'business_membership', 'memorial' ] as $type ) {
+            $id = self::get_product_id_for_type( $type );
+            if ( $id > 0 && in_array( $id, $ids, true ) ) {
+                return $type;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -839,17 +924,10 @@ class Cart_Handler {
      * @return bool Validation result.
      */
     public static function validate_add_to_cart( $passed, $product_id, $quantity, $variation_id = 0, $variations = [] ): bool {
-        // Check if this is a shelter product.
-        $product = wc_get_product( $product_id );
-
-        if ( ! $product ) {
-            return $passed;
-        }
-
-        $sku = $product->get_sku();
-        $config = Product_Mapper::find_by_sku( $sku );
-
-        if ( ! $config ) {
+        // Only a gift on one of the plugin's products takes an amount; on any
+        // other product, add_cart_item_data() ignores it.
+        $type = self::shelter_product_type( (int) ( $variation_id ?: $product_id ) );
+        if ( ! in_array( $type, self::CUSTOM_AMOUNT_TYPES, true ) ) {
             return $passed;
         }
 
