@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 4.2.0
+Stable tag: 4.2.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -129,6 +129,13 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.2.1 =
+* Security: a crafted link could put any product in the shop, or any membership level, in the cart at a price of the visitor's choosing. Only a donation or memorial gift now takes its amount from the donor; a membership costs its level's price, and every other product keeps its own.
+* Tested up to WordPress 7.2.
+* The Import / Export and Legacy Order Sync screens can be translated.
+* Every PHP file refuses to run when requested directly.
+* Upgrading from Shelter Donations 2.x or ShelterKit Donations 3.0: install 3.2.1 first. 4.2.1 no longer recognises such a site and pauses there: it would find none of the site's data and create its WooCommerce products again.
+
 = 4.2.0 =
 * Renewal reminders are sent. A membership bought at checkout never got one. So that members aren't all emailed at once, those whose memberships end less than 30 days after updating aren't reminded.
 * A member who renews early keeps the time they had left: the renewal starts when the current membership ends, and the new Membership Renewed email thanks them.
@@ -219,6 +226,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.2.1 =
+Security release: fixes a flaw that let a crafted link change the price of a cart item. Update promptly. From Shelter Donations 2.x or ShelterKit Donations 3.0, install 3.2.1 first.
 
 = 4.2.0 =
 Renewal reminders start going out, though not to members whose memberships end less than 30 days after updating. Afterwards, open Data Tools → Order Records to stop trashed or deleted orders' gifts counting and to correct membership levels, then purge any page cache.
