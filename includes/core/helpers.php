@@ -123,6 +123,46 @@ function number_separators(): array {
 }
 
 /**
+ * A count's text in each plural form of the site's language, for a script
+ * to choose from (#130).
+ *
+ * Script modules can't load translations before WordPress 7.0, so the stores
+ * read their text from the Interactivity config. The text for 1 and for 2
+ * suits English, but in Polish "5 candles" takes a third form, and in French
+ * 0 takes the singular. This asks `$text` for each number from 0 to 199 and
+ * returns each distinct form, with the form each number takes.
+ *
+ * A language's plural rule looks only at the number, its last digit and its
+ * last two digits, so from 200 on a number takes the form of 100 plus its
+ * last two digits. utils.js `plural()` reads the index that way.
+ *
+ * @since 4.2.2
+ *
+ * @param callable $text The count's text for a number: a closure around _n().
+ * @return array{forms: list<string>, index: string} Each form, and for each
+ *                                                   number from 0 to 199 the
+ *                                                   position of its form.
+ */
+function plural_forms( callable $text ): array {
+    $forms = [];
+    $index = '';
+    for ( $n = 0; $n < 200; $n++ ) {
+        $form = (string) $text( $n );
+        $at   = array_search( $form, $forms, true );
+        if ( false === $at ) {
+            $at      = count( $forms );
+            $forms[] = $form;
+        }
+        // A language has at most six forms, so each position is one digit.
+        $index .= (string) $at;
+    }
+    return [
+        'forms' => $forms,
+        'index' => $index,
+    ];
+}
+
+/**
  * Read an amount as people write it: "25", "25.00", "$1,250" or, in a
  * store that writes decimals with a comma, "25,00".
  *

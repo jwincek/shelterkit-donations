@@ -114,7 +114,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
                     ? __( 'loading', 'Loading…' )
                     : __( 'updating', 'Updating…' );
             }
-            return plural( 'memorialsOne', '%d memorial', 'memorialsMany', '%d memorials', ctx.total ?? 0 );
+            return plural( 'memorials', '%d memorial', '%d memorials', ctx.total ?? 0 );
         },
 
         /**
@@ -123,7 +123,8 @@ const { state, actions } = store( 'shelter-donations/memorials', {
         get paginationInfo() {
             const ctx     = getContext();
             const showing = ctx.items?.length ?? 0;
-            return sprintf( __( 'paginationInfo', 'Showing %1$d of %2$d items' ), showing, ctx.total ?? 0 );
+            const total   = ctx.total ?? 0;
+            return plural( 'paginationInfo', 'Showing %1$d of %2$d item', 'Showing %1$d of %2$d items', total, showing, total );
         },
 
         /**
@@ -213,7 +214,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
             const ctx = getContext();
             const count = ctx.item?.candle_count ?? 0;
             if ( count === 0 ) return __( 'lightCandle', 'Light a candle' );
-            return plural( 'candleOne', '%d candle', 'candleMany', '%d candles', count );
+            return plural( 'candles', '%d candle', '%d candles', count );
         },
 
         /**

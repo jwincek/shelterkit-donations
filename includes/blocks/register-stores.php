@@ -134,21 +134,11 @@ function register_interactivity_config(): void {
             // Memorial Wall.
             'loading'           => __( 'Loading…', 'shelterkit-donations' ),
             'updating'          => __( 'Updating…', 'shelterkit-donations' ),
-            /* translators: %d: number of memorials. */
-            'memorialsOne'      => _n( '%d memorial', '%d memorials', 1, 'shelterkit-donations' ),
-            /* translators: %d: number of memorials. */
-            'memorialsMany'     => _n( '%d memorial', '%d memorials', 2, 'shelterkit-donations' ),
-            /* translators: %1$d: number of items shown; %2$d: total number of items. */
-            'paginationInfo'    => __( 'Showing %1$d of %2$d items', 'shelterkit-donations' ),
             /* translators: 1: current page number, 2: total pages */
             'pagedInfo'         => __( 'Page %1$d of %2$d', 'shelterkit-donations' ),
             'typeHuman'         => __( 'Person', 'shelterkit-donations' ),
             'typePet'           => __( 'Pet', 'shelterkit-donations' ),
             'lightCandle'       => __( 'Light a candle', 'shelterkit-donations' ),
-            /* translators: %d: number of candles lit. */
-            'candleOne'         => _n( '%d candle', '%d candles', 1, 'shelterkit-donations' ),
-            /* translators: %d: number of candles lit. */
-            'candleMany'        => _n( '%d candle', '%d candles', 2, 'shelterkit-donations' ),
             /* translators: %s: name of the person or pet the memorial honors. */
             'lightCandleFor'    => __( 'Light a candle for %s', 'shelterkit-donations' ),
             /* translators: %s: name of the person or pet the memorial honors. */
@@ -157,6 +147,19 @@ function register_interactivity_config(): void {
             // Business Slideshow.
             'pause'             => __( 'Pause', 'shelterkit-donations' ),
             'play'              => __( 'Play', 'shelterkit-donations' ),
+        ],
+
+        // Counts in each plural form of the site's language, with the form
+        // each number takes, for utils.js plural() (#130). A pair for 1 and
+        // for 2 was wrong in languages with more forms. ScriptStringsTest
+        // checks this list against the stores, as it does i18n.
+        'plurals'  => [
+            /* translators: %d: number of memorials. */
+            'memorials'      => \Starter_Shelter\Helpers\plural_forms( static fn ( int $n ): string => _n( '%d memorial', '%d memorials', $n, 'shelterkit-donations' ) ),
+            /* translators: %d: number of candles lit. */
+            'candles'        => \Starter_Shelter\Helpers\plural_forms( static fn ( int $n ): string => _n( '%d candle', '%d candles', $n, 'shelterkit-donations' ) ),
+            /* translators: 1: number of memorials shown; 2: number of memorials found. */
+            'paginationInfo' => \Starter_Shelter\Helpers\plural_forms( static fn ( int $n ): string => _n( 'Showing %1$d of %2$d item', 'Showing %1$d of %2$d items', $n, 'shelterkit-donations' ) ),
         ],
 
         // Feature flags.

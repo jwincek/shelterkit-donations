@@ -226,21 +226,27 @@ export function sprintf( template, ...args ) {
 }
 
 /**
- * One of a pair of translated strings, by count: the first for 1, the second
- * otherwise, with the count filled in.
+ * A count's text in the site's language, in the plural form the count takes,
+ * with its placeholders filled in (#130).
  *
- * The pair comes from _n() on the server for 1 and for 2, so a language with
- * more than two plural forms gets its "2" form for every other count.
+ * The config's `plurals` holds each form of the text and which form each
+ * number from 0 to 199 takes (Helpers\plural_forms()). A language's plural
+ * rule looks only at the number, its last digit and its last two digits, so
+ * from 200 on a number takes the form of 100 plus its last two digits.
  *
- * @param {string} oneKey   - Key of the singular string.
- * @param {string} oneText  - Its fallback.
- * @param {string} manyKey  - Key of the plural string.
- * @param {string} manyText - Its fallback.
- * @param {number} count    - The count.
- * @returns {string} The string for the count.
+ * @param {string} key    - The text's key in the config's `plurals`.
+ * @param {string} one    - English for 1, if the config lacks the key.
+ * @param {string} many   - English for any other number.
+ * @param {number} count  - The number that chooses the form.
+ * @param {...*}   values - What fills the placeholders; the count if none.
+ * @returns {string} The text.
  */
-export function plural( oneKey, oneText, manyKey, manyText, count ) {
-    return sprintf( 1 === count ? __( oneKey, oneText ) : __( manyKey, manyText ), count );
+export function plural( key, one, many, count, ...values ) {
+    const n      = Math.max( 0, Math.floor( Number( count ) || 0 ) );
+    const filler = values.length ? values : [ n ];
+    const known  = getSharedConfig()?.plurals?.[ key ];
+    const form   = known?.forms?.[ Number( known.index?.[ n < 200 ? n : 100 + ( n % 100 ) ] ) ];
+    return sprintf( form ?? ( 1 === n ? one : many ), ...filler );
 }
 
 /**

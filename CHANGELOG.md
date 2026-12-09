@@ -137,6 +137,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (a donor's name and email, or a membership's dates) and "And %d more."
   (memberships, or gifts). Each use now has a context, so a language can
   word them differently. CI now fails when generating the template warns.
+- **Counts the Memorial Wall's script writes use every plural form of the
+  site's language** (#130). After a candle was lit, or the wall was
+  filtered, the script chose between the text for 1 and the text for 2: in
+  Polish "5 candles" took the form for 2, and in French 0 took the plural.
+  The script now gets each form and the form each number takes. The
+  Load More count ("Showing 3 of 12 items") uses them too.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:
