@@ -164,6 +164,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and its count stayed changed until a reload. That happened with a second
   click within 2 seconds from one connection, or a memorial unpublished
   since the page loaded. The wall now puts the candle back.
+- **A logged-in visitor's candles are saved to their account** (#134). The
+  wall sent its candle clicks without the REST nonce it gives logged-in
+  visitors, and WordPress treats such a request as logged out. Their
+  candles went to a cookie and their connection instead, so after a reload
+  the wall, which reads their account, showed a candle they had lit as
+  unlit, and clicking it to light it put it out. Clicks now carry the
+  nonce, with the same fresh nonce as the wall's other requests when a
+  cached page's has expired.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

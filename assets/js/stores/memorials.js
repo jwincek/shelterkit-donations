@@ -271,11 +271,13 @@ const { state, actions } = store( 'shelter-donations/memorials', {
             const apiUrl = ctx.candleApiUrl || '/wp-json/shelter-donations/v1/candles/toggle';
 
             try {
-                const response = yield fetch( apiUrl, {
+                // As the visitor the page was made for: without the nonce,
+                // a logged-in visitor's candle went to a cookie and their
+                // address, not their account (#134).
+                const response = yield restFetch( ctx, apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify( { memorial_id: memorialId } ),
-                    credentials: 'same-origin',
                 } );
 
                 // A refused click changed nothing on the server: a second
@@ -536,8 +538,7 @@ let freshRestNonce = null;
  * @return {Promise<Object>} The list ability output ({ items, total, ... }).
  */
 async function fetchList( ctx, input ) {
-    const restRoot  = ctx.config?.restRoot ?? '/wp-json/';
-    const restNonce = null !== freshRestNonce ? freshRestNonce : ( ctx.config?.restNonce ?? '' );
+    const restRoot = ctx.config?.restRoot ?? '/wp-json/';
 
     // shelter-memorials/list is a read-only ability, so the Abilities REST
     // run endpoint requires GET with input as `input[...]` query params
@@ -548,11 +549,35 @@ async function fetchList( ctx, input ) {
         params.append( `input[${ key }]`, value );
     }
 
-    const url  = `${ restRoot }wp-abilities/v1/abilities/shelter-memorials/list/run?${ params.toString() }`;
-    const send = ( nonce ) => fetch( url, {
-        method:      'GET',
+    const url      = `${ restRoot }wp-abilities/v1/abilities/shelter-memorials/list/run?${ params.toString() }`;
+    const response = await restFetch( ctx, url, { method: 'GET' } );
+
+    if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
+
+    const data = await response.json();
+    // The Abilities REST endpoint returns the callback's output directly,
+    // or wrapped in an 'output' key.
+    return data.output ?? data;
+}
+
+/**
+ * Fetch from the REST API as the visitor the page was made for.
+ *
+ * WordPress handles a request without a nonce as a logged-out one, even
+ * with a login cookie, so a logged-in visitor's page carries one
+ * (render.php's config.restNonce) and every request sends it.
+ *
+ * @param {Object} ctx  - The block context (for config.restNonce).
+ * @param {string} url  - The URL.
+ * @param {Object} init - fetch() options; the nonce joins their headers.
+ * @return {Promise<Response>} The response.
+ */
+async function restFetch( ctx, url, init = {} ) {
+    const restNonce = null !== freshRestNonce ? freshRestNonce : ( ctx.config?.restNonce ?? '' );
+    const send      = ( nonce ) => fetch( url, {
         credentials: 'same-origin',
-        headers:     nonce ? { 'X-WP-Nonce': nonce } : {},
+        ...init,
+        headers: { ...( init.headers || {} ), ...( nonce ? { 'X-WP-Nonce': nonce } : {} ) },
     } );
 
     let response = await send( restNonce );
@@ -560,8 +585,8 @@ async function fetchList( ctx, input ) {
     // Only a logged-in visitor's page carries a nonce. One served from a
     // cache keeps it after it dies, a day later, and WordPress refuses the
     // request ("Cookie check failed"). Get a fresh nonce from WordPress,
-    // which answers only a logged-in visitor, or else read as any visitor
-    // does (#88). Kept here rather than imported from utils.js: the store
+    // which answers only a logged-in visitor, or else send the request as
+    // any visitor would (#88). Kept here rather than imported from utils.js: the store
     // modules load without a version, so an updated file can meet an
     // older cached one, and a missing export would stop the whole store.
     if ( restNonce && 403 === response.status ) {
@@ -577,12 +602,7 @@ async function fetchList( ctx, input ) {
         }
     }
 
-    if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
-
-    const data = await response.json();
-    // The Abilities REST endpoint returns the callback's output directly,
-    // or wrapped in an 'output' key.
-    return data.output ?? data;
+    return response;
 }
 
 /**
