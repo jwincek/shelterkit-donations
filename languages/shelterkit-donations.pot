@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T04:39:27+00:00\n"
+"POT-Creation-Date: 2026-12-09T05:18:02+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -91,26 +91,26 @@ msgstr ""
 msgid "Go to slide %d"
 msgstr ""
 
-#: blocks/campaign-card/render.php:68
+#: blocks/campaign-card/render.php:59
 msgid "No active campaign found."
 msgstr ""
 
-#: blocks/campaign-card/render.php:183
+#: blocks/campaign-card/render.php:174
 #: includes/admin/class-reports.php:835
 msgid "Ended"
 msgstr ""
 
-#: blocks/campaign-card/render.php:221
+#: blocks/campaign-card/render.php:212
 #: includes/admin/class-reports.php:1336
 msgid "Joined"
 msgstr ""
 
-#: blocks/campaign-card/render.php:226
+#: blocks/campaign-card/render.php:217
 #: includes/admin/class-reports.php:1334
 msgid "Raised"
 msgstr ""
 
-#: blocks/campaign-card/render.php:236
+#: blocks/campaign-card/render.php:227
 #: includes/admin/class-campaign-admin.php:178
 #: includes/admin/class-campaign-admin.php:220
 #: includes/admin/class-reports.php:770
@@ -118,22 +118,22 @@ msgstr ""
 msgid "Goal"
 msgstr ""
 
-#: blocks/campaign-card/render.php:245
+#: blocks/campaign-card/render.php:236
 #: includes/admin/class-dashboard-widget.php:457
 #: assets/js/admin-import-export.js:1078
 msgid "Donors"
 msgstr ""
 
-#: blocks/campaign-card/render.php:254
+#: blocks/campaign-card/render.php:245
 msgid "Deadline"
 msgstr ""
 
-#: blocks/campaign-card/render.php:269
+#: blocks/campaign-card/render.php:260
 #: blocks/membership-form/render.php:27
 msgid "Join Now"
 msgstr ""
 
-#: blocks/campaign-card/render.php:270
+#: blocks/campaign-card/render.php:261
 #: includes/woocommerce/class-my-account.php:1106
 msgid "Donate Now"
 msgstr ""
@@ -306,35 +306,35 @@ msgid "Friend"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:156
-#: includes/blocks/register-stores.php:126
+#: includes/blocks/register-stores.php:122
 msgid "New Donor"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:157
 #: includes/admin/class-list-columns.php:529
 #: includes/admin/class-quick-actions.php:789
-#: includes/blocks/register-stores.php:127
+#: includes/blocks/register-stores.php:123
 msgid "Bronze"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:158
 #: includes/admin/class-list-columns.php:530
 #: includes/admin/class-quick-actions.php:790
-#: includes/blocks/register-stores.php:128
+#: includes/blocks/register-stores.php:124
 msgid "Silver"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:159
 #: includes/admin/class-list-columns.php:531
 #: includes/admin/class-quick-actions.php:791
-#: includes/blocks/register-stores.php:129
+#: includes/blocks/register-stores.php:125
 msgid "Gold"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:160
 #: includes/admin/class-list-columns.php:532
 #: includes/admin/class-quick-actions.php:792
-#: includes/blocks/register-stores.php:130
+#: includes/blocks/register-stores.php:126
 msgid "Platinum"
 msgstr ""
 
@@ -351,7 +351,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1247
 #: includes/admin/class-reports.php:1347
 #: includes/admin/class-settings.php:633
-#: includes/blocks/register-stores.php:125
+#: includes/blocks/register-stores.php:121
 #: assets/js/admin-legacy-sync.js:301
 msgid "Donor"
 msgstr ""
@@ -548,7 +548,7 @@ msgid "Keep my membership anonymous"
 msgstr ""
 
 #: blocks/membership-form/render.php:304
-#: includes/blocks/register-stores.php:122
+#: includes/blocks/register-stores.php:118
 #: includes/woocommerce/class-order-handler.php:613
 msgid "Processing..."
 msgstr ""
@@ -579,8 +579,8 @@ msgid "This gift is:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:92
-#: blocks/memorial-wall/render.php:305
-#: includes/blocks/register-stores.php:116
+#: blocks/memorial-wall/render.php:307
+#: includes/blocks/register-stores.php:112
 #: includes/core/helpers.php:719
 #: includes/woocommerce/class-cart-handler.php:625
 #: templates/emails/memorial-confirmation.php:62
@@ -591,9 +591,9 @@ msgid "In Memory Of"
 msgstr ""
 
 #: blocks/memorial-form/render.php:100
-#: blocks/memorial-wall/render.php:306
+#: blocks/memorial-wall/render.php:308
 #: includes/admin/class-quick-actions.php:746
-#: includes/blocks/register-stores.php:115
+#: includes/blocks/register-stores.php:111
 #: includes/core/helpers.php:718
 #: includes/woocommerce/class-cart-handler.php:624
 #: templates/emails/memorial-confirmation.php:62
@@ -609,12 +609,12 @@ msgid "Honoring a:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:115
-#: blocks/memorial-wall/render.php:488
-#: blocks/memorial-wall/render.php:502
+#: blocks/memorial-wall/render.php:490
+#: blocks/memorial-wall/render.php:504
 #: includes/admin/class-list-columns.php:436
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:744
-#: includes/blocks/register-stores.php:120
+#: includes/blocks/register-stores.php:116
 #: includes/core/helpers.php:663
 #: includes/woocommerce/class-cart-handler.php:637
 #: assets/js/memorial-panel.js:141
@@ -623,13 +623,13 @@ msgid "Person"
 msgstr ""
 
 #: blocks/memorial-form/render.php:123
-#: blocks/memorial-wall/render.php:488
-#: blocks/memorial-wall/render.php:502
+#: blocks/memorial-wall/render.php:490
+#: blocks/memorial-wall/render.php:504
 #: includes/admin/class-list-columns.php:437
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:745
-#: includes/blocks/register-stores.php:119
-#: includes/blocks/register-stores.php:121
+#: includes/blocks/register-stores.php:115
+#: includes/blocks/register-stores.php:117
 #: includes/core/helpers.php:662
 #: includes/woocommerce/class-cart-handler.php:638
 #: assets/js/memorial-panel.js:142
@@ -638,7 +638,7 @@ msgid "Pet"
 msgstr ""
 
 #: blocks/memorial-form/render.php:132
-#: includes/blocks/register-stores.php:117
+#: includes/blocks/register-stores.php:113
 msgid "Person's Name"
 msgstr ""
 
@@ -709,60 +709,60 @@ msgstr ""
 msgid "Secure tribute gift powered by WooCommerce"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:53
+#: blocks/memorial-wall/render.php:55
 msgid "No memorials found."
 msgstr ""
 
-#: blocks/memorial-wall/render.php:254
+#: blocks/memorial-wall/render.php:256
 msgid "Filter memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:262
+#: blocks/memorial-wall/render.php:264
 msgid "Search tributes…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:272
+#: blocks/memorial-wall/render.php:274
 msgid "Search"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:291
+#: blocks/memorial-wall/render.php:293
 #: includes/admin/class-quick-actions.php:726
 #: includes/admin/class-quick-actions.php:743
 #: assets/js/admin-legacy-sync.js:101
 msgid "All Types"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:292
+#: blocks/memorial-wall/render.php:294
 #: blocks/memorial-wall/edit.js:151
 msgid "People"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:293
+#: blocks/memorial-wall/render.php:295
 #: blocks/memorial-wall/edit.js:152
 msgid "Pets"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:302
+#: blocks/memorial-wall/render.php:304
 msgid "Filter by dedication"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:304
+#: blocks/memorial-wall/render.php:306
 msgid "All Dedications"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:317
+#: blocks/memorial-wall/render.php:319
 #: includes/blocks/register-editor.php:138
 #: templates/myaccount/giving-history.php:36
 msgid "All Years"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:334
+#: blocks/memorial-wall/render.php:336
 msgid "Clear"
 msgstr ""
 
 #. translators: %d: number of memorials
 #. translators: %d: number of memorials created.
-#: blocks/memorial-wall/render.php:348
+#: blocks/memorial-wall/render.php:350
 #: includes/admin/class-activity-log.php:1353
 #, php-format
 msgid "%d memorial"
@@ -770,7 +770,7 @@ msgid_plural "%d memorials"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/memorial-wall/render.php:359
+#: blocks/memorial-wall/render.php:361
 #: includes/admin/class-dashboard-widget.php:459
 #: includes/admin/class-reports.php:161
 #: includes/woocommerce/class-my-account.php:1050
@@ -782,56 +782,56 @@ msgstr[1] ""
 msgid "Memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:372
-#: blocks/memorial-wall/render.php:606
+#: blocks/memorial-wall/render.php:374
+#: blocks/memorial-wall/render.php:607
 msgid "Loading…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:517
+#: blocks/memorial-wall/render.php:519
 #: includes/core/helpers.php:284
 msgid "A Friend"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:553
+#: blocks/memorial-wall/render.php:554
 msgid "Light a candle"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:555
+#: blocks/memorial-wall/render.php:556
 msgid "1 candle"
 msgstr ""
 
 #. translators: %d: number of candles lit.
-#: blocks/memorial-wall/render.php:557
+#: blocks/memorial-wall/render.php:558
 #, php-format
 msgid "%d candles"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:575
+#: blocks/memorial-wall/render.php:576
 msgid "Clear Filters"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:602
+#: blocks/memorial-wall/render.php:603
 msgid "Load More"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:616
+#: blocks/memorial-wall/render.php:617
 msgid "Memorial pagination"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:629
+#: blocks/memorial-wall/render.php:630
 #: templates/myaccount/giving-history.php:77
 #: templates/myaccount/my-memorials.php:61
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page number, 2: total pages
-#: blocks/memorial-wall/render.php:636
+#: blocks/memorial-wall/render.php:637
 #: templates/myaccount/my-memorials.php:63
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:651
+#: blocks/memorial-wall/render.php:652
 #: templates/myaccount/giving-history.php:95
 #: templates/myaccount/my-memorials.php:65
 msgid "Next"
@@ -5142,90 +5142,90 @@ msgstr ""
 msgid "Rescue Operations"
 msgstr ""
 
-#: includes/blocks/register-stores.php:96
+#: includes/blocks/register-stores.php:92
 msgid "Loading..."
 msgstr ""
 
-#: includes/blocks/register-stores.php:97
+#: includes/blocks/register-stores.php:93
 msgid "No results found"
 msgstr ""
 
-#: includes/blocks/register-stores.php:98
+#: includes/blocks/register-stores.php:94
 msgid "Showing 1 item"
 msgstr ""
 
 #. translators: %d: number of items shown.
-#: includes/blocks/register-stores.php:100
+#: includes/blocks/register-stores.php:96
 #, php-format
 msgid "Showing %d items"
 msgstr ""
 
 #. translators: %1$d: number of items shown; %2$d: total number of items.
-#: includes/blocks/register-stores.php:102
+#: includes/blocks/register-stores.php:98
 #, php-format
 msgid "Showing %1$d of %2$d items"
 msgstr ""
 
-#: includes/blocks/register-stores.php:103
+#: includes/blocks/register-stores.php:99
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/blocks/register-stores.php:104
+#: includes/blocks/register-stores.php:100
 msgid "Added to cart successfully!"
 msgstr ""
 
-#: includes/blocks/register-stores.php:105
+#: includes/blocks/register-stores.php:101
 #: includes/woocommerce/class-cart-handler.php:939
 msgid "Please enter a valid donation amount."
 msgstr ""
 
-#: includes/blocks/register-stores.php:106
+#: includes/blocks/register-stores.php:102
 msgid "Amount exceeds the maximum allowed."
 msgstr ""
 
-#: includes/blocks/register-stores.php:107
+#: includes/blocks/register-stores.php:103
 msgid "Please enter the honoree name."
 msgstr ""
 
-#: includes/blocks/register-stores.php:108
+#: includes/blocks/register-stores.php:104
 msgid "Please enter the family contact name."
 msgstr ""
 
-#: includes/blocks/register-stores.php:109
+#: includes/blocks/register-stores.php:105
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/blocks/register-stores.php:110
+#: includes/blocks/register-stores.php:106
 msgid "Please select a membership level."
 msgstr ""
 
-#: includes/blocks/register-stores.php:111
+#: includes/blocks/register-stores.php:107
 msgid "Please enter your business name."
 msgstr ""
 
-#: includes/blocks/register-stores.php:112
+#: includes/blocks/register-stores.php:108
 #: includes/woocommerce/class-cart-handler.php:219
 msgid "Could not add to cart. Please try again."
 msgstr ""
 
-#: includes/blocks/register-stores.php:113
+#: includes/blocks/register-stores.php:109
 msgid "Network error. Please check your connection."
 msgstr ""
 
-#: includes/blocks/register-stores.php:114
+#: includes/blocks/register-stores.php:110
 #: includes/woocommerce/class-cart-handler.php:96
 msgid "This page is out of date. Please reload it and try again."
 msgstr ""
 
-#: includes/blocks/register-stores.php:118
+#: includes/blocks/register-stores.php:114
 msgid "Pet's Name"
 msgstr ""
 
-#: includes/blocks/register-stores.php:123
+#: includes/blocks/register-stores.php:119
 msgid "Individual Membership"
 msgstr ""
 
-#: includes/blocks/register-stores.php:124
+#: includes/blocks/register-stores.php:120
 msgid "Business Membership"
 msgstr ""
 
