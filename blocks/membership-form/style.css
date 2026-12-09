@@ -259,6 +259,11 @@
     margin-bottom: 1rem;
 }
 
+/* A card that doesn't list benefits ends at its price. */
+.sd-tier-header:last-child {
+    margin-bottom: 0;
+}
+
 .sd-tier-name {
     font-size: calc(1.25 * var(--sd-base-size));
     font-weight: 600;

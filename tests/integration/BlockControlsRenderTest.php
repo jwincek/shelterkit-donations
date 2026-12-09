@@ -56,6 +56,21 @@ final class BlockControlsRenderTest extends WP_UnitTestCase {
 		$this->assertSame( '', $none['defaultTier'], 'Business memberships have no Family level.' );
 	}
 
+	/**
+	 * Cards draws cards whether or not they list benefits (#128). With Show
+	 * Benefits List off, its default, Cards drew the Simple List, and Columns
+	 * did nothing.
+	 */
+	public function test_the_membership_forms_cards_layout_draws_cards_with_or_without_benefits(): void {
+		$plain = $this->render( 'membership-form', [ 'layout' => 'cards', 'columns' => 2 ] );
+		$this->assertStringContainsString( 'class="sd-tiers-grid sd-columns-2', $plain );
+		$this->assertStringNotContainsString( 'sd-tiers-list', $plain );
+		$this->assertStringNotContainsString( 'sd-tier-benefits', $plain );
+
+		$this->assertStringContainsString( 'sd-tier-benefits', $this->render( 'membership-form', [ 'layout' => 'cards', 'showBenefits' => true ] ) );
+		$this->assertStringContainsString( 'class="sd-tiers-list', $this->render( 'membership-form', [ 'layout' => 'list' ] ) );
+	}
+
 	public function test_the_memorial_form_takes_its_maximum(): void {
 		$this->assertSame( 500, $this->context( $this->render( 'memorial-form', [ 'maxAmount' => 500 ] ) )['maxAmount'] );
 	}

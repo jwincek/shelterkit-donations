@@ -124,6 +124,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its untranslated severity, such as "[warning]". They are translated now,
   with plural forms for the counts. A check cached in one language runs
   again for an admin who reads another.
+- **The Membership Form's Cards layout draws cards with Show Benefits List
+  off** (#128). The block drew cards only with the benefits shown, so with
+  the toggle off, its default, Cards looked exactly like the Simple List
+  and Columns did nothing. A form set to Cards with the benefits off now
+  shows cards that end at the price: check pages that relied on it looking
+  like the list. The inserter's preview of the block shows the benefits.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

@@ -112,7 +112,7 @@ final class CurrencyFormatTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Cards falls back to the list's markup without benefits to show.
+	 * Both layouts, and Cards with and without its benefits.
 	 *
 	 * @return array<string, array{string}>
 	 */
@@ -120,6 +120,7 @@ final class CurrencyFormatTest extends WP_UnitTestCase {
 		return [
 			'Simple List' => [ '{"layout":"list"}' ],
 			'Cards'       => [ '{"layout":"cards","showBenefits":true}' ],
+			'Plain cards' => [ '{"layout":"cards"}' ],
 		];
 	}
 
