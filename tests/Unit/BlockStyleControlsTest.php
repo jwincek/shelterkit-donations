@@ -38,10 +38,7 @@ final class BlockStyleControlsTest extends TestCase {
 			if ( empty( $block['supports']['typography']['fontSize'] ) ) {
 				continue;
 			}
-			$files = [ "blocks/{$name}/style.css" ];
-			if ( in_array( $name, [ 'donation-form', 'membership-form', 'memorial-form' ], true ) ) {
-				$files[] = 'blocks/shared/form-feedback.css';
-			}
+			$files = array_merge( [ "blocks/{$name}/style.css" ], $this->shared_sheets( $name ) );
 			foreach ( $files as $file ) {
 				$css = (string) file_get_contents( self::ROOT . '/' . $file );
 				if ( ! str_contains( $css, '@property --sd-base-size' ) ) {
@@ -118,8 +115,8 @@ final class BlockStyleControlsTest extends TestCase {
 				}
 			}
 			$sheets = [ "blocks/{$name}/style.css" => $css ];
-			if ( str_ends_with( $name, '-form' ) ) {
-				$sheets['blocks/shared/form-feedback.css'] = (string) file_get_contents( self::ROOT . '/blocks/shared/form-feedback.css' );
+			foreach ( $this->shared_sheets( $name ) as $file ) {
+				$sheets[ $file ] = (string) file_get_contents( self::ROOT . '/' . $file );
 			}
 			// The theme's primary color is each accented block's own color: it may
 			// appear only as the fallback of the chosen accent.
@@ -133,6 +130,23 @@ final class BlockStyleControlsTest extends TestCase {
 			}
 		}
 		$this->assertSame( [], array_values( array_unique( $found ) ), 'Wire the accent through: attribute, editor control, render and stylesheet.' );
+	}
+
+	/**
+	 * The shared stylesheets a block's style depends on, as
+	 * starter_shelter_register_blocks() adds them.
+	 *
+	 * @return string[]
+	 */
+	private function shared_sheets( string $name ): array {
+		$sheets = [];
+		if ( in_array( $name, [ 'donation-form', 'membership-form', 'memorial-form' ], true ) ) {
+			$sheets[] = 'blocks/shared/form-feedback.css';
+		}
+		if ( in_array( $name, [ 'donation-form', 'memorial-form' ], true ) ) {
+			$sheets[] = 'blocks/shared/amount-selector.css';
+		}
+		return $sheets;
 	}
 
 	/** @return array<string, array<string, mixed>> Each block's block.json, by directory name. */

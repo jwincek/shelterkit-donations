@@ -80,6 +80,28 @@ final class BlockAssetsTest extends WP_UnitTestCase {
     }
 
     /**
+     * A block that prints the amount picker loads its styles. The Memorial
+     * Form printed it without them, so its amounts were browser-default
+     * buttons unless a Donation Form on the page brought the rules (#115).
+     */
+    public function test_a_block_printing_the_amount_picker_loads_its_styles(): void {
+        $printers = [];
+        foreach ( glob( dirname( __DIR__, 2 ) . '/blocks/*/render.php' ) as $render ) {
+            if ( str_contains( (string) file_get_contents( $render ), '/amount-selector.php' ) ) {
+                $printers[] = basename( dirname( $render ) );
+            }
+        }
+        $this->assertNotEmpty( $printers );
+
+        $this->assertNotFalse( wp_styles()->query( 'sd-amount-selector' ), 'The shared stylesheet is registered.' );
+        foreach ( $printers as $block ) {
+            $style = wp_styles()->query( "shelter-donations-{$block}-style" );
+            $this->assertNotFalse( $style, "{$block} has a style handle." );
+            $this->assertContains( 'sd-amount-selector', $style->deps, "{$block} prints the amount picker without its styles." );
+        }
+    }
+
+    /**
      * @return array<string, array{0: string, 1: array<string, mixed>}>
      */
     public function blocks(): array {

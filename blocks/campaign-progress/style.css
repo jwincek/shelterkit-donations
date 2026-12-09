@@ -1,6 +1,14 @@
 /**
  * Campaign Progress Block Styles
  *
+ * Every rule is scoped to the block. Campaign Card, Donor Stats and the
+ * Donor Dashboard print some of the same class names (.sd-progress-fill,
+ * .sd-stat-value, .sd-stat-label), and the same page can hold all of them.
+ *
+ * Colors follow the block's text color: labels, the track and the dividers
+ * are mixes of currentColor, so Color → Text and dark backgrounds keep them
+ * readable. The fill takes the Progress Bar color, set inline by render.php.
+ *
  * @package Starter_Shelter
  * @since 1.0.0
  */
@@ -30,228 +38,203 @@
 }
 
 .sd-campaign-progress {
+    --sd-progress-muted: color-mix(in srgb, currentColor 68%, transparent);
+
+    box-sizing: border-box;
     background: var(--wp--preset--color--base, #fff);
     border: 1px solid var(--wp--preset--color--contrast-2, #e0e0e0);
     border-radius: 8px;
     padding: 1.5rem;
 }
 
-.sd-campaign-header {
-    margin-bottom: 1.25rem;
+.sd-campaign-progress *,
+.sd-campaign-progress *::before,
+.sd-campaign-progress *::after {
+    box-sizing: border-box;
 }
 
-.sd-campaign-name {
+/* Title and description */
+.sd-campaign-progress .sd-campaign-title {
+    margin: 0 0 0.75rem;
     font-size: calc(1.25 * var(--sd-base-size));
     font-weight: 600;
-    margin: 0 0 0.5rem;
-    color: var(--wp--preset--color--contrast, #1e1e1e);
+    line-height: 1.3;
+    color: inherit;
 }
 
-.sd-campaign-description {
-    font-size: calc(0.9 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-2, #666);
-    margin: 0;
+.sd-campaign-progress .sd-campaign-description {
+    margin: 0 0 1rem;
+    font-size: calc(0.9375 * var(--sd-base-size));
+    line-height: 1.5;
+    color: var(--sd-progress-muted);
 }
 
-/* Stats row */
-.sd-campaign-stats {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-}
-
-.sd-campaign-stats .sd-raised,
-.sd-campaign-stats .sd-goal {
-    text-align: center;
-}
-
-.sd-campaign-stats .sd-raised {
-    text-align: left;
-}
-
-.sd-campaign-stats .sd-goal {
-    text-align: right;
-}
-
-.sd-campaign-stats .sd-amount {
-    display: block;
-    font-size: calc(1.5 * var(--sd-base-size));
-    font-weight: 700;
-    color: var(--wp--preset--color--contrast, #1e1e1e);
-}
-
-.sd-campaign-stats .sd-raised .sd-amount {
-    color: var(--wp--preset--color--primary, #28a745);
-}
-
-.sd-campaign-stats .sd-label {
-    font-size: calc(0.75 * var(--sd-base-size));
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--wp--preset--color--contrast-2, #666);
-}
-
-/* Progress bar */
-.sd-progress-bar-container {
-    background: var(--wp--preset--color--contrast-3, #e9ecef);
-    border-radius: 9999px;
-    height: 1.25rem;
+/*
+ * Progress bar: the bar is the track, its height set inline (Bar Height,
+ * 8–48px). It is a size container so the label can tell when it won't fit.
+ */
+.sd-campaign-progress .sd-progress-bar {
+    container-type: size;
     overflow: hidden;
-    margin-bottom: 1rem;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 9999px;
 }
 
-.sd-progress-bar {
-    height: 100%;
-    border-radius: 9999px;
+/*
+ * The fill is as wide as its percentage, but never narrower than its label,
+ * so a small percentage still shows. Without a label it can reach zero.
+ */
+.sd-campaign-progress .sd-progress-fill {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding-right: 0.5rem;
-    min-width: 2rem;
+    height: 100%;
+    min-width: fit-content;
+    max-width: 100%;
+    border-radius: inherit;
     transition: width 0.6s ease;
 }
 
-.sd-progress-text {
-    font-size: calc(0.7 * var(--sd-base-size));
-    font-weight: 600;
-    color: #fff;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-}
-
-/* Meta row */
-.sd-campaign-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--wp--preset--color--contrast-3, #e9ecef);
-    border-bottom: 1px solid var(--wp--preset--color--contrast-3, #e9ecef);
-    margin-bottom: 1rem;
-}
-
-.sd-meta-item {
-    text-align: center;
-    flex: 1;
-}
-
-.sd-meta-value {
-    display: block;
-    font-size: calc(1.25 * var(--sd-base-size));
-    font-weight: 600;
-    color: var(--wp--preset--color--contrast, #1e1e1e);
-}
-
-.sd-meta-label {
+.sd-campaign-progress .sd-progress-label {
+    padding: 0 0.5em;
     font-size: calc(0.75 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-2, #666);
-}
-
-.sd-meta-label.sd-ended {
-    color: var(--wp--preset--color--vivid-red, #cf2e2e);
-    font-weight: 500;
-}
-
-/* Donate button */
-.sd-campaign-action {
-    text-align: center;
-}
-
-.sd-donate-button {
-    display: inline-block;
-    background: var(--wp--preset--color--primary, #28a745);
-    color: #fff;
-    padding: 0.75rem 2rem;
-    border-radius: 4px;
-    text-decoration: none;
     font-weight: 600;
-    transition: background-color 0.2s, transform 0.1s;
-}
-
-.sd-donate-button:hover {
-    background: var(--wp--preset--color--primary-dark, #218838);
+    line-height: 1;
+    white-space: nowrap;
     color: #fff;
-    transform: translateY(-1px);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    font-variant-numeric: tabular-nums;
 }
 
-.sd-donate-button:active {
-    transform: translateY(0);
+/* A bar too thin for its label shows none rather than clip it. */
+@container (max-height: 14px) {
+    .sd-campaign-progress .sd-progress-label {
+        display: none;
+    }
 }
 
-/* Layout variations */
-.sd-layout-compact {
+/*
+ * Stats. Each one is a short phrase, its value and label on one line:
+ * "$1,250 raised", "of $5,000 goal", "12 donors", "9 days left".
+ */
+.sd-campaign-progress .sd-campaign-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+}
+
+.sd-campaign-progress .sd-stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.3em;
+    margin: 0;
+}
+
+.sd-campaign-progress .sd-stat-value {
+    font-size: calc(1.125 * var(--sd-base-size));
+    font-weight: 700;
+    line-height: 1.2;
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+}
+
+.sd-campaign-progress .sd-stat-raised .sd-stat-value {
+    font-size: calc(1.5 * var(--sd-base-size));
+}
+
+.sd-campaign-progress .sd-stat-label {
+    font-size: calc(0.875 * var(--sd-base-size));
+    line-height: 1.4;
+    color: var(--sd-progress-muted);
+}
+
+/* A stat that is only a label ("Last day", "Campaign ended") stands out. */
+.sd-campaign-progress .sd-stat-label:only-child {
+    font-weight: 600;
+    color: inherit;
+}
+
+.sd-campaign-progress .sd-stat-ended .sd-stat-label {
+    color: var(--wp--preset--color--vivid-red, #cf2e2e);
+}
+
+/* Goal reached */
+.sd-campaign-progress .sd-campaign-complete {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    font-size: calc(0.9375 * var(--sd-base-size));
+    font-weight: 600;
+    color: #065f46;
+}
+
+.sd-campaign-progress .sd-complete-icon {
+    flex-shrink: 0;
+    color: #059669;
+}
+
+/* The check is a hole in the circle: without this the circle is solid. */
+.sd-campaign-progress .sd-complete-icon path {
+    fill-rule: evenodd;
+}
+
+/* Layout: Vertical — one stat per line. */
+.sd-campaign-progress.sd-layout--vertical .sd-campaign-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    margin-top: 1.25rem;
+}
+
+/* Layout: Compact — less room around and between everything. */
+.sd-campaign-progress.sd-layout--compact {
     padding: 1rem;
 }
 
-.sd-layout-compact .sd-campaign-name {
+.sd-campaign-progress.sd-layout--compact .sd-campaign-title {
+    margin-bottom: 0.5rem;
     font-size: var(--sd-base-size);
 }
 
-.sd-layout-compact .sd-campaign-description {
-    display: none;
+.sd-campaign-progress.sd-layout--compact .sd-campaign-description {
+    margin: 0 0 0.75rem;
+    font-size: calc(0.875 * var(--sd-base-size));
 }
 
-.sd-layout-compact .sd-campaign-stats .sd-amount {
-    font-size: calc(1.25 * var(--sd-base-size));
+.sd-campaign-progress.sd-layout--compact .sd-campaign-stats {
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
 }
 
-.sd-layout-compact .sd-progress-bar-container {
-    height: 0.75rem;
+.sd-campaign-progress.sd-layout--compact .sd-stat-value {
+    font-size: calc(0.9375 * var(--sd-base-size));
 }
 
-.sd-layout-compact .sd-progress-text {
-    display: none;
+.sd-campaign-progress.sd-layout--compact .sd-stat-raised .sd-stat-value {
+    font-size: var(--sd-base-size);
 }
 
-.sd-layout-compact .sd-campaign-meta {
-    display: none;
+.sd-campaign-progress.sd-layout--compact .sd-stat-label {
+    font-size: calc(0.8125 * var(--sd-base-size));
 }
 
-.sd-layout-detailed .sd-campaign-stats {
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
-    padding: 1rem;
-    border-radius: 4px;
-    margin-bottom: 1.25rem;
+.sd-campaign-progress.sd-layout--compact .sd-campaign-complete {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-size: calc(0.875 * var(--sd-base-size));
 }
 
-.sd-layout-detailed .sd-meta-item {
-    padding: 0.5rem;
-    background: var(--wp--preset--color--base, #fff);
-    border-radius: 4px;
-}
-
-/* Responsive */
-@media (max-width: 480px) {
-    .sd-campaign-meta {
-        flex-wrap: wrap;
-    }
-
-    .sd-meta-item {
-        flex-basis: calc(50% - 0.5rem);
-    }
-}
-
-/* Loading state */
-.sd-campaign-progress[data-wp-loading="true"] {
-    opacity: 0.7;
-    pointer-events: none;
-}
-
-.sd-campaign-progress[data-wp-loading="true"]::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 24px;
-    height: 24px;
-    margin: -12px 0 0 -12px;
-    border: 3px solid var(--wp--preset--color--contrast-3, #e9ecef);
-    border-top-color: var(--wp--preset--color--primary, #28a745);
-    border-radius: 50%;
-    animation: sd-spinner 0.8s linear infinite;
-}
-
-@keyframes sd-spinner {
-    to {
-        transform: rotate(360deg);
+@media (prefers-reduced-motion: reduce) {
+    .sd-campaign-progress .sd-progress-fill {
+        transition: none;
     }
 }

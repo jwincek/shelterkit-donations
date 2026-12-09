@@ -84,21 +84,21 @@
     margin-bottom: 2rem;
 }
 
-.sd-stat-card {
+.sd-donor-dashboard .sd-stat-card {
     background: var(--wp--preset--color--contrast-4, #f8f9fa);
     border-radius: 8px;
     padding: 1.25rem;
     text-align: center;
 }
 
-.sd-stat-value {
+.sd-donor-dashboard .sd-stat-value {
     display: block;
     font-size: 1.75rem;
     font-weight: 700;
     color: var(--wp--preset--color--primary, #0073aa);
 }
 
-.sd-stat-label {
+.sd-donor-dashboard .sd-stat-label {
     font-size: 0.85rem;
     color: var(--wp--preset--color--contrast-2, #666);
     margin-top: 0.25rem;

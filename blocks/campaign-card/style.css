@@ -54,8 +54,14 @@
     box-sizing: border-box;
 }
 
+/*
+ * Every rule below is scoped to the card. Campaign Progress, Donor Stats and
+ * the Donation Form print some of the same class names, and one page can
+ * hold several of them.
+ */
+
 /* Header */
-.sd-campaign-header {
+.sd-campaign-card .sd-campaign-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -63,7 +69,7 @@
     margin-bottom: 0.75rem;
 }
 
-.sd-campaign-name {
+.sd-campaign-card .sd-campaign-name {
     margin: 0;
     font-size: calc(1.25 * var(--sd-base-size));
     font-weight: 600;
@@ -71,7 +77,7 @@
     color: #1f2937;
 }
 
-.sd-campaign-badge {
+.sd-campaign-card .sd-campaign-badge {
     flex-shrink: 0;
     padding: 0.25rem 0.5rem;
     font-size: calc(0.75 * var(--sd-base-size));
@@ -79,13 +85,13 @@
     border-radius: 4px;
 }
 
-.sd-campaign-ended {
+.sd-campaign-card .sd-campaign-ended {
     background: #fef2f2;
     color: #dc2626;
 }
 
 /* Description */
-.sd-campaign-description {
+.sd-campaign-card .sd-campaign-description {
     margin: 0 0 1rem;
     font-size: calc(0.9375 * var(--sd-base-size));
     color: var(--sd-text-muted);
@@ -93,14 +99,14 @@
 }
 
 /* Progress Bar */
-.sd-progress-wrapper {
+.sd-campaign-card .sd-progress-wrapper {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 1.25rem;
 }
 
-.sd-progress-bar {
+.sd-campaign-card .sd-progress-bar {
     flex: 1;
     height: 0.75rem;
     background: var(--sd-progress-bg);
@@ -108,14 +114,14 @@
     overflow: hidden;
 }
 
-.sd-progress-fill {
+.sd-campaign-card .sd-progress-fill {
     height: 100%;
     background: var(--sd-progress-color);
     border-radius: inherit;
     transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.sd-progress-text {
+.sd-campaign-card .sd-progress-text {
     flex-shrink: 0;
     font-size: calc(0.875 * var(--sd-base-size));
     font-weight: 600;
@@ -126,7 +132,7 @@
 }
 
 /* Stats Grid */
-.sd-campaign-stats {
+.sd-campaign-card .sd-campaign-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
     gap: 1rem;
@@ -136,11 +142,11 @@
     border-bottom: 1px solid var(--sd-card-border);
 }
 
-.sd-campaign-stat {
+.sd-campaign-card .sd-campaign-stat {
     text-align: center;
 }
 
-.sd-campaign-stat .sd-stat-value {
+.sd-campaign-card .sd-campaign-stat .sd-stat-value {
     display: block;
     font-size: calc(1.125 * var(--sd-base-size));
     font-weight: 600;
@@ -149,7 +155,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-.sd-campaign-stat .sd-stat-label {
+.sd-campaign-card .sd-campaign-stat .sd-stat-label {
     display: block;
     margin-top: 0.25rem;
     font-size: calc(0.75 * var(--sd-base-size));
@@ -159,16 +165,16 @@
 }
 
 /* Stat variants */
-.sd-stat-raised .sd-stat-value {
+.sd-campaign-card .sd-stat-raised .sd-stat-value {
     color: var(--sd-progress-color);
 }
 
 /* Action */
-.sd-campaign-action {
+.sd-campaign-card .sd-campaign-action {
     margin-top: 1rem;
 }
 
-.sd-donate-button {
+.sd-campaign-card .sd-donate-button {
     display: block;
     width: 100%;
     padding: 0.875rem 1.5rem;
@@ -184,11 +190,11 @@
     transition: background-color 0.2s, transform 0.1s;
 }
 
-.sd-donate-button:hover {
+.sd-campaign-card .sd-donate-button:hover {
     background: color-mix(in srgb, var(--sd-progress-color), #000 10%);
 }
 
-.sd-donate-button:active {
+.sd-campaign-card .sd-donate-button:active {
     transform: scale(0.98);
 }
 
@@ -216,8 +222,8 @@
         --sd-text-muted: #9ca3af;
     }
     
-    .sd-campaign-name,
-    .sd-campaign-stat .sd-stat-value {
+    .sd-campaign-card .sd-campaign-name,
+    .sd-campaign-card .sd-campaign-stat .sd-stat-value {
         color: #f9fafb;
     }
 }
@@ -243,7 +249,7 @@
         padding: 1rem;
     }
     
-    .sd-campaign-stats {
+    .sd-campaign-card .sd-campaign-stats {
         grid-template-columns: repeat(2, 1fr);
     }
 }

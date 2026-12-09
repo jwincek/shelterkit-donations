@@ -1,0 +1,128 @@
+/**
+ * Amount picker styles.
+ *
+ * The preset amounts and custom amount field that
+ * blocks/shared/partials/amount-selector.php prints, in the Donation Form
+ * and the Memorial Form. Both blocks' stylesheets depend on this one.
+ *
+ * Its color is --sd-amount-color: the block's chosen accent, else the
+ * theme's primary color. The Memorial Form sets it to its own color.
+ *
+ * @package Starter_Shelter
+ * @since 4.2.2
+ */
+
+/*
+ * Text sizes are multiples of --sd-base-size: the root size (1rem) by
+ * default, or the block's own size once one is chosen under Typography →
+ * Size. Registered as a length, it resolves 1em once, on the block, so a
+ * size inside a sized element doesn't compound.
+ */
+@property --sd-base-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 16px;
+}
+
+:root {
+    --sd-base-size: 1rem;
+}
+
+/* The picker is a fieldset: drop the browser's border, padding and margins. */
+.sd-amount-section {
+    min-width: 0;
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+}
+
+.sd-amount-section > legend {
+    padding: 0;
+}
+
+/* Preset Amounts */
+.sd-preset-amounts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.sd-amount-button {
+    padding: 1rem;
+    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border-radius: 8px;
+    background: var(--wp--preset--color--base, #fff);
+    font-family: inherit;
+    font-size: calc(1.1 * var(--sd-base-size));
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sd-amount-button:hover {
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--wp--preset--color--primary, #28a745)));
+    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+}
+
+.sd-amount-button.selected {
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--wp--preset--color--primary, #28a745)));
+    background: var(--sd-amount-color, var(--sd-accent, var(--wp--preset--color--primary, #28a745)));
+    color: #fff;
+}
+
+/* Custom Amount */
+.sd-custom-amount {
+    margin-top: 1rem;
+}
+
+.sd-custom-amount label {
+    display: block;
+    font-size: calc(0.9 * var(--sd-base-size));
+    color: var(--wp--preset--color--contrast-2, #666);
+    margin-bottom: 0.5rem;
+}
+
+.sd-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.sd-currency-symbol {
+    padding: 0.75rem 1rem;
+    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    color: var(--wp--preset--color--contrast-2, #666);
+    font-weight: 500;
+}
+
+.sd-custom-input {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    font-family: inherit;
+    font-size: max(1rem, calc(1.1 * var(--sd-base-size)));
+    outline: none;
+}
+
+.sd-custom-input:focus {
+    box-shadow: none;
+}
+
+.sd-input-wrapper:focus-within {
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--wp--preset--color--primary, #28a745)));
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .sd-preset-amounts {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sd-amount-button {
+        padding: 0.75rem;
+        font-size: var(--sd-base-size);
+    }
+}

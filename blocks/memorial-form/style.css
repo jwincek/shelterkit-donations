@@ -45,6 +45,9 @@
 .sd-memorial-form {
     --sd-memorial-color: var(--sd-accent, #8b5a5a);
     --sd-memorial-color-light: var(--sd-accent-light, #f5ebe9);
+
+    /* The amount picker (blocks/shared/amount-selector.css) takes it too. */
+    --sd-amount-color: var(--sd-memorial-color);
 }
 
 /* Dedication Type Toggle */
@@ -143,22 +146,24 @@
     outline-offset: 2px;
 }
 
-/* Text Inputs & Textareas */
+/* Text Inputs, Textareas & Selects */
 .sd-memorial-form .sd-text-input,
 .sd-memorial-form .sd-textarea,
-.sd-memorial-form .sd-custom-input {
+.sd-memorial-form .sd-select {
     width: 100%;
     box-sizing: border-box;
     padding: 0.75rem 1rem;
     border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
     border-radius: 4px;
+    font-family: inherit;
     font-size: max(1rem, var(--sd-base-size));
     background: var(--wp--preset--color--base, #fff);
     transition: border-color 0.2s ease;
 }
 
 .sd-memorial-form .sd-text-input:focus,
-.sd-memorial-form .sd-textarea:focus {
+.sd-memorial-form .sd-textarea:focus,
+.sd-memorial-form .sd-select:focus {
     outline: none;
     border-color: var(--sd-memorial-color);
 }

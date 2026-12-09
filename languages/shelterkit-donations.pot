@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T02:53:55+00:00\n"
+"POT-Creation-Date: 2026-12-09T04:14:22+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -91,26 +91,26 @@ msgstr ""
 msgid "Go to slide %d"
 msgstr ""
 
-#: blocks/campaign-card/render.php:67
+#: blocks/campaign-card/render.php:68
 msgid "No active campaign found."
 msgstr ""
 
-#: blocks/campaign-card/render.php:186
+#: blocks/campaign-card/render.php:187
 #: includes/admin/class-reports.php:835
 msgid "Ended"
 msgstr ""
 
-#: blocks/campaign-card/render.php:224
+#: blocks/campaign-card/render.php:225
 #: includes/admin/class-reports.php:1336
 msgid "Joined"
 msgstr ""
 
-#: blocks/campaign-card/render.php:229
+#: blocks/campaign-card/render.php:230
 #: includes/admin/class-reports.php:1334
 msgid "Raised"
 msgstr ""
 
-#: blocks/campaign-card/render.php:239
+#: blocks/campaign-card/render.php:240
 #: includes/admin/class-campaign-admin.php:178
 #: includes/admin/class-campaign-admin.php:220
 #: includes/admin/class-reports.php:770
@@ -118,61 +118,61 @@ msgstr ""
 msgid "Goal"
 msgstr ""
 
-#: blocks/campaign-card/render.php:248
+#: blocks/campaign-card/render.php:249
 #: includes/admin/class-dashboard-widget.php:457
 #: assets/js/admin-import-export.js:1078
 msgid "Donors"
 msgstr ""
 
-#: blocks/campaign-card/render.php:257
+#: blocks/campaign-card/render.php:258
 msgid "Deadline"
 msgstr ""
 
-#: blocks/campaign-card/render.php:272
+#: blocks/campaign-card/render.php:273
 #: blocks/membership-form/render.php:27
 msgid "Join Now"
 msgstr ""
 
-#: blocks/campaign-card/render.php:273
+#: blocks/campaign-card/render.php:274
 #: includes/woocommerce/class-my-account.php:1106
 msgid "Donate Now"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:117
+#: blocks/campaign-progress/render.php:118
 msgid "Campaign progress"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:144
+#: blocks/campaign-progress/render.php:145
 msgid "raised"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:148
+#: blocks/campaign-progress/render.php:149
 msgid "of"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:152
+#: blocks/campaign-progress/render.php:153
 msgid "goal"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:160
+#: blocks/campaign-progress/render.php:161
 msgid "donors"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:166
+#: blocks/campaign-progress/render.php:167
 msgid "Last day"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:173
+#: blocks/campaign-progress/render.php:174
 msgid "day left"
 msgid_plural "days left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/campaign-progress/render.php:177
+#: blocks/campaign-progress/render.php:178
 msgid "Campaign ended"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:187
+#: blocks/campaign-progress/render.php:188
 msgid "Goal reached! Thank you!"
 msgstr ""
 
@@ -4614,7 +4614,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1283
 #: includes/core/class-family-notification.php:144
-#: shelterkit-donations.php:515
+#: shelterkit-donations.php:528
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -5897,11 +5897,11 @@ msgstr ""
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:516
+#: shelterkit-donations.php:529
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:517
+#: shelterkit-donations.php:530
 msgid "Set up products"
 msgstr ""
 

@@ -5,6 +5,39 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Campaign Card's editor preview works with a donation drive chosen**
+  (#114). The editor sends a number attribute as a float, and the card
+  passed the campaign ID on to a function that takes an integer, so the
+  preview failed with a 500 while the published page worked. Campaign Card
+  and Campaign Progress now cast the ID. A new test sends every number
+  attribute of every block through the editor's block renderer.
+- **Campaign Progress is styled again** (#115). Its stylesheet styled class
+  names the block no longer prints, so the bar had no track and its fill
+  started partway along. It is rewritten against the block's markup, for
+  each of its three layouts. A bar too thin for its percentage hides the
+  label rather than clip it.
+- **Blocks no longer restyle each other.** Campaign Card, Campaign Progress,
+  Donor Stats and the Donor Dashboard print some of the same class names,
+  and their rules applied to every block on the page: next to Campaign
+  Progress, the card lost its bar and its button changed color. Each
+  block's rules are now scoped to the block.
+- **The Memorial Form's amount picker is styled.** Its rules were only in
+  the Donation Form's stylesheet, so without a Donation Form on the page
+  the amounts were small browser-default buttons. They are now in a shared
+  stylesheet both forms load, and the picker takes the Memorial Form's
+  color. Its species list, styled the same way, now has rules of its own.
+  The picker's browser-default fieldset border and padding are gone in
+  both forms.
+- **Donor Stats icons show at full strength.** The icon itself was 10%
+  opaque, so the icons were nearly invisible.
+- **Form fields fit the form and use the theme's font.** The Donation
+  Form's Dedication field ran 36px past the form's right edge, and the
+  Memorial Form's Tribute Message used a monospace font. The fields and
+  amount buttons in all three forms now use the theme's font.
+
 ## [4.2.1] - 2026-12-08
 
 ### Security

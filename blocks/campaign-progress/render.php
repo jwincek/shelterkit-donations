@@ -14,8 +14,9 @@ defined( 'ABSPATH' ) || exit;
 use Starter_Shelter\Helpers;
 use Starter_Shelter\Blocks;
 
-// Get campaign ID.
-$campaign_id = $attributes['campaignId'] ?? null;
+// Get campaign ID. Cast: the editor's preview sends a number attribute as
+// a float (#114).
+$campaign_id = (int) ( $attributes['campaignId'] ?? 0 );
 
 if ( ! $campaign_id ) {
     return;
