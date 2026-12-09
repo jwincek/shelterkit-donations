@@ -651,7 +651,7 @@ class Data_Integrity {
 				<p>
 					<?php
 					/* translators: %d: number of memberships not listed. */
-					echo esc_html( sprintf( _n( 'And %d more.', 'And %d more.', count( $rows ) - count( $shown ), 'shelterkit-donations' ), count( $rows ) - count( $shown ) ) );
+					echo esc_html( sprintf( _nx( 'And %d more.', 'And %d more.', count( $rows ) - count( $shown ), 'memberships', 'shelterkit-donations' ), count( $rows ) - count( $shown ) ) );
 					?>
 				</p>
 			<?php endif; ?>
@@ -690,7 +690,7 @@ class Data_Integrity {
 				<p>
 					<?php
 					/* translators: %d: number of gifts not listed. */
-					echo esc_html( sprintf( _n( 'And %d more.', 'And %d more.', count( $orphans ) - count( $shown ), 'shelterkit-donations' ), count( $orphans ) - count( $shown ) ) );
+					echo esc_html( sprintf( _nx( 'And %d more.', 'And %d more.', count( $orphans ) - count( $shown ), 'gifts', 'shelterkit-donations' ), count( $orphans ) - count( $shown ) ) );
 					?>
 				</p>
 			<?php endif; ?>

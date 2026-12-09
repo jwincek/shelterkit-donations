@@ -272,8 +272,19 @@ jobs:
       # ignored — everything else, including string source references, must
       # match, so a code change that adds/moves a translatable string fails the
       # job until languages/shelterkit-donations.pot is regenerated and committed.
+      #
+      # make-pot also warns, on stderr and still exiting 0, about strings
+      # translators can't handle well, such as one string used with two
+      # different translator comments (#129). A warning fails the job, so it
+      # is fixed in the PR that adds it.
       - name: Regenerate POT
-        run: wp i18n make-pot . /tmp/expected.pot --domain=shelterkit-donations --exclude=tests,vendor,node_modules,build,migration-scripts
+        run: |
+          wp i18n make-pot . /tmp/expected.pot --domain=shelterkit-donations --exclude=tests,vendor,node_modules,build,migration-scripts 2> /tmp/make-pot.log || { cat /tmp/make-pot.log; exit 1; }
+          cat /tmp/make-pot.log
+          if grep -q '^Warning:' /tmp/make-pot.log; then
+            echo "::error file=languages/shelterkit-donations.pot::make-pot warned (above). Give a string used with two meanings a context (_x), and each string one translator comment."
+            exit 1
+          fi
 
       - name: Compare with committed POT
         run: |

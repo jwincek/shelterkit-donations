@@ -693,7 +693,7 @@ abstract class Quick_Add {
 		$email = (string) get_post_meta( $donor_id, '_skdon_email', true );
 		if ( '' !== $email ) {
 			/* translators: 1: donor's name; 2: donor's email address. */
-			return sprintf( __( '%1$s — %2$s', 'shelterkit-donations' ), $name, $email );
+			return sprintf( _x( '%1$s — %2$s', 'donor name and email address', 'shelterkit-donations' ), $name, $email );
 		}
 		/* translators: %s: donor's name. */
 		return sprintf( __( '%s (no email)', 'shelterkit-donations' ), $name );

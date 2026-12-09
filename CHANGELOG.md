@@ -130,6 +130,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and Columns did nothing. A form set to Cards with the benefits off now
   shows cards that end at the price: check pages that relied on it looking
   like the list. The inserter's preview of the block shows the benefits.
+- **Each translatable string has one translator note** (#129). Eight
+  strings were used in two places with different notes, and the
+  translation template listed both without saying which use each was for.
+  Two of them are different texts that share their English: "%1$s — %2$s"
+  (a donor's name and email, or a membership's dates) and "And %d more."
+  (memberships, or gifts). Each use now has a context, so a language can
+  word them differently. CI now fails when generating the template warns.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

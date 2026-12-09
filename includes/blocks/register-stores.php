@@ -134,9 +134,9 @@ function register_interactivity_config(): void {
             // Memorial Wall.
             'loading'           => __( 'Loading…', 'shelterkit-donations' ),
             'updating'          => __( 'Updating…', 'shelterkit-donations' ),
-            /* translators: %d: number of memorials */
+            /* translators: %d: number of memorials. */
             'memorialsOne'      => _n( '%d memorial', '%d memorials', 1, 'shelterkit-donations' ),
-            /* translators: %d: number of memorials */
+            /* translators: %d: number of memorials. */
             'memorialsMany'     => _n( '%d memorial', '%d memorials', 2, 'shelterkit-donations' ),
             /* translators: %1$d: number of items shown; %2$d: total number of items. */
             'paginationInfo'    => __( 'Showing %1$d of %2$d items', 'shelterkit-donations' ),

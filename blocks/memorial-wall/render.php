@@ -346,7 +346,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
         <span data-wp-text="state.resultsText">
             <?php
             printf(
-                /* translators: %d: number of memorials */
+                /* translators: %d: number of memorials. */
                 esc_html( _n( '%d memorial', '%d memorials', $total, 'shelterkit-donations' ) ),
                 (int) $total
             );
