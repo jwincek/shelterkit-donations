@@ -165,9 +165,7 @@ $partials = dirname( __DIR__ ) . '/shared/partials';
         <div class="sd-form-section sd-summary-section">
             <div class="sd-donation-summary">
                 <span class="sd-summary-label"><?php esc_html_e( 'Your Gift:', 'shelterkit-donations' ); ?></span>
-                <span class="sd-summary-amount" data-wp-text="callbacks.getDisplayAmount">
-                    $<?php echo number_format( (int) $default_amount ); ?>
-                </span>
+                <span class="sd-summary-amount" data-wp-text="callbacks.getDisplayAmount"><?php echo esc_html( Helpers\format_currency( (float) $default_amount ) ); ?></span>
             </div>
 
             <button type="button" class="sd-submit-button wp-element-button"

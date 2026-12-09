@@ -263,7 +263,7 @@ const { state, actions } = store( NAMESPACE, {
 		getDisplayPrice() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form?.selectedTier ) return '$0';
+			if ( ! form?.selectedTier ) return formatCurrency( 0 );
 			const tiers = ctx.tiers?.[ form.membershipType ] || {};
 			const tier = tiers[ form.selectedTier ];
 			return formatCurrency( tier?.price || tier?.amount || 0 );

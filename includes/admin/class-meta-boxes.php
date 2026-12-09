@@ -180,8 +180,17 @@ class Meta_Boxes {
                 break;
 
             case 'currency':
-                echo '<div class="sd-currency-input"><span class="sd-currency-symbol">$</span>';
-                printf( '<input type="number" id="sd_%s" name="sd_%s" value="%s" class="regular-text" min="0" step="0.01" /></div>', esc_attr( $field_id ), esc_attr( $field_id ), esc_attr( $value ) );
+                // The store's symbol, on the side the store writes it (#125).
+                $symbol_after = Helpers\currency_symbol_after();
+                echo '<div class="sd-currency-input' . ( $symbol_after ? ' sd-currency-input--after' : '' ) . '">';
+                if ( ! $symbol_after ) {
+                    echo '<span class="sd-currency-symbol">' . esc_html( Helpers\currency_symbol() ) . '</span>';
+                }
+                printf( '<input type="number" id="sd_%s" name="sd_%s" value="%s" class="regular-text" min="0" step="0.01" />', esc_attr( $field_id ), esc_attr( $field_id ), esc_attr( $value ) );
+                if ( $symbol_after ) {
+                    echo '<span class="sd-currency-symbol">' . esc_html( Helpers\currency_symbol() ) . '</span>';
+                }
+                echo '</div>';
                 break;
 
             case 'textarea':
@@ -280,7 +289,7 @@ class Meta_Boxes {
                 break;
 
             case 'number_display':
-                echo '<strong>' . esc_html( number_format( (int) $value ) ) . '</strong>';
+                echo '<strong>' . esc_html( Helpers\format_number( (int) $value ) ) . '</strong>';
                 break;
 
             case 'date_display':
@@ -583,6 +592,8 @@ class Meta_Boxes {
             .sd-currency-input { display: flex; align-items: center; max-width: 200px; }
             .sd-currency-symbol { padding: 0 8px; background: #f0f0f1; border: 1px solid #8c8f94; border-right: 0; line-height: 28px; border-radius: 4px 0 0 4px; }
             .sd-currency-input input { border-radius: 0 4px 4px 0; max-width: 150px; }
+            .sd-currency-input--after .sd-currency-symbol { border-right: 1px solid #8c8f94; border-left: 0; border-radius: 0 4px 4px 0; }
+            .sd-currency-input--after input { border-radius: 4px 0 0 4px; }
             .sd-currency-display { color: #059669; font-size: 18px; }
             
             /* Image upload */

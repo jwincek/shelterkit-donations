@@ -91,7 +91,7 @@ class Campaign_Admin {
     public static function register_term_meta(): void {
         register_term_meta( self::TAXONOMY, '_skdon_goal', [
             'type'              => 'number',
-            'description'       => 'Campaign goal: dollars (donation_drive) or member count (membership_drive).',
+            'description'       => 'Campaign goal: an amount (donation_drive) or a member count (membership_drive).',
             'single'            => true,
             'show_in_rest'      => true,
             'sanitize_callback' => static fn( $value ) => max( 0.0, (float) $value ),
@@ -172,12 +172,12 @@ class Campaign_Admin {
                 </option>
                 <?php endforeach; ?>
             </select>
-            <p><?php esc_html_e( 'Donation Drive: goal is dollars raised. Membership Drive: goal is count of new members.', 'shelterkit-donations' ); ?></p>
+            <p><?php esc_html_e( 'Donation Drive: goal is the amount raised. Membership Drive: goal is count of new members.', 'shelterkit-donations' ); ?></p>
         </div>
         <div class="form-field">
             <label for="sd_goal"><?php esc_html_e( 'Goal', 'shelterkit-donations' ); ?></label>
             <input type="number" name="sd_goal" id="sd_goal" value="" min="0" step="0.01" />
-            <p><?php esc_html_e( 'Donation Drive: target in dollars. Membership Drive: number of new memberships.', 'shelterkit-donations' ); ?></p>
+            <p><?php esc_html_e( 'Donation Drive: the amount to raise. Membership Drive: number of new memberships.', 'shelterkit-donations' ); ?></p>
         </div>
         <div class="form-field">
             <label for="sd_membership_tier_filter"><?php esc_html_e( 'Tier Filter (Membership Drive only)', 'shelterkit-donations' ); ?></label>
@@ -213,14 +213,14 @@ class Campaign_Admin {
                     </option>
                     <?php endforeach; ?>
                 </select>
-                <p class="description"><?php esc_html_e( 'Donation Drive: goal is dollars raised. Membership Drive: goal is count of new members.', 'shelterkit-donations' ); ?></p>
+                <p class="description"><?php esc_html_e( 'Donation Drive: goal is the amount raised. Membership Drive: goal is count of new members.', 'shelterkit-donations' ); ?></p>
             </td>
         </tr>
         <tr class="form-field">
             <th scope="row"><label for="sd_goal"><?php esc_html_e( 'Goal', 'shelterkit-donations' ); ?></label></th>
             <td>
                 <input type="number" name="sd_goal" id="sd_goal" value="<?php echo esc_attr( '' === $goal ? '' : (string) (float) $goal ); ?>" min="0" step="0.01" />
-                <p class="description"><?php esc_html_e( 'Donation Drive: target in dollars. Membership Drive: number of new memberships.', 'shelterkit-donations' ); ?></p>
+                <p class="description"><?php esc_html_e( 'Donation Drive: the amount to raise. Membership Drive: number of new memberships.', 'shelterkit-donations' ); ?></p>
             </td>
         </tr>
         <tr class="form-field">

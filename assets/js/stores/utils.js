@@ -38,10 +38,37 @@ export function formatCurrency( amount ) {
     } = config?.currency || {};
 
     const value = parseFloat( amount ) || 0;
-    const [ whole, fraction ] = Math.abs( value ).toFixed( decimals ).split( '.' );
-    const number = whole.replace( /\B(?=(\d{3})+(?!\d))/g, thousandSep ) + ( fraction ? decimalSep + fraction : '' );
+    const number = separate( Math.abs( value ), decimals, decimalSep, thousandSep );
 
     return ( value < 0 ? '-' : '' ) + format.replace( '%1$s', symbol ).replace( '%2$s', number );
+}
+
+/**
+ * Format a count, or another plain number, with the site language's
+ * separators, as the server's Helpers\format_number() does (#125).
+ *
+ * @param {number} value    - The number.
+ * @param {number} decimals - Decimals to show.
+ * @returns {string} Formatted number, e.g. "1,234" or "1.234".
+ */
+export function formatNumber( value, decimals = 0 ) {
+    const { decimalSep = '.', thousandSep = ',' } = getSharedConfig()?.number || {};
+    const number = parseFloat( value ) || 0;
+    return ( number < 0 ? '-' : '' ) + separate( Math.abs( number ), decimals, decimalSep, thousandSep );
+}
+
+/**
+ * Write a positive number with the given decimals and separators.
+ *
+ * @param {number} value       - The number.
+ * @param {number} decimals    - Decimals to show.
+ * @param {string} decimalSep  - Decimal separator.
+ * @param {string} thousandSep - Thousands separator.
+ * @returns {string} The number, e.g. "1,234.50".
+ */
+function separate( value, decimals, decimalSep, thousandSep ) {
+    const [ whole, fraction ] = value.toFixed( decimals ).split( '.' );
+    return whole.replace( /\B(?=(\d{3})+(?!\d))/g, thousandSep ) + ( fraction ? decimalSep + fraction : '' );
 }
 
 /**

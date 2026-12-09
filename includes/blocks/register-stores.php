@@ -38,8 +38,6 @@ function register_interactivity_config(): void {
     // Decoded: WooCommerce returns HTML entities ("&euro;"), and the client
     // writes these values as text, where an entity shows literally.
     $has_wc            = function_exists( 'get_woocommerce_price_format' );
-    $currency_symbol   = $has_wc ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '$';
-    $currency_pos      = get_option( 'woocommerce_currency_pos', 'left' );
     $currency_decimals = $has_wc ? wc_get_price_decimals() : 2;
 
     wp_interactivity_config( 'shelterkit-donations', [
@@ -64,13 +62,17 @@ function register_interactivity_config(): void {
         // the server format an amount identically (#28). `format` is
         // WooCommerce's price format: %1$s is the symbol, %2$s the number.
         'currency' => [
-            'symbol'      => $currency_symbol,
-            'position'    => in_array( $currency_pos, [ 'left', 'left_space' ], true ) ? 'before' : 'after',
+            'symbol'      => \Starter_Shelter\Helpers\currency_symbol(),
+            'position'    => \Starter_Shelter\Helpers\currency_symbol_after() ? 'after' : 'before',
             'decimals'    => $currency_decimals,
             'format'      => $has_wc ? html_entity_decode( get_woocommerce_price_format(), ENT_QUOTES, 'UTF-8' ) : '%1$s%2$s',
             'decimalSep'  => $has_wc ? wc_get_price_decimal_separator() : '.',
             'thousandSep' => $has_wc ? wc_get_price_thousand_separator() : ',',
         ],
+
+        // Counts, written as Helpers\format_number() writes them on the
+        // server: with the site language's separators (#125).
+        'number'   => \Starter_Shelter\Helpers\number_separators(),
 
         // WooCommerce URLs.
         'checkoutUrl' => function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '/checkout/',

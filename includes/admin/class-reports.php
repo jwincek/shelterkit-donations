@@ -14,6 +14,7 @@ namespace Starter_Shelter\Admin;
 defined( 'ABSPATH' ) || exit;
 
 use Starter_Shelter\Core\Config;
+use Starter_Shelter\Helpers;
 use function Starter_Shelter\Helpers\fputcsv_safe;
 
 /**
@@ -318,15 +319,15 @@ class Reports {
                 <span class="sd-stat-label"><?php esc_html_e( 'Total Donations', 'shelterkit-donations' ); ?></span>
             </div>
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( number_format( $stats['donation_count'] ?? 0 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_number( $stats['donation_count'] ?? 0 ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'Number of Donations', 'shelterkit-donations' ); ?></span>
             </div>
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( number_format( $stats['donor_count'] ?? 0 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_number( $stats['donor_count'] ?? 0 ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'Unique Donors', 'shelterkit-donations' ); ?></span>
             </div>
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( '$' . number_format( $stats['average_amount'] ?? 0, 2 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_currency( (float) ( $stats['average_amount'] ?? 0 ) ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'Average Donation', 'shelterkit-donations' ); ?></span>
             </div>
         </div>
@@ -350,8 +351,8 @@ class Reports {
                 <?php foreach ( $stats['by_allocation'] as $allocation => $data ) : ?>
                 <tr>
                     <td><?php echo esc_html( \Starter_Shelter\Helpers\get_allocation_label( $allocation ) ); ?></td>
-                    <td><?php echo esc_html( number_format( $data['count'] ) ); ?></td>
-                    <td><?php echo esc_html( '$' . number_format( $data['total'], 2 ) ); ?></td>
+                    <td><?php echo esc_html( Helpers\format_number( $data['count'] ) ); ?></td>
+                    <td><?php echo esc_html( Helpers\format_currency( (float) $data['total'] ) ); ?></td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
@@ -422,7 +423,7 @@ class Reports {
                 <tr>
                     <td><?php echo esc_html( $donation['date_formatted'] ?? '' ); ?></td>
                     <td><?php echo esc_html( $display_name ); ?></td>
-                    <td><?php echo esc_html( $donation['amount_formatted'] ?? '$' . number_format( (float) ( $donation['amount'] ?? 0 ), 2 ) ); ?></td>
+                    <td><?php echo esc_html( $donation['amount_formatted'] ?? Helpers\format_currency( (float) ( $donation['amount'] ?? 0 ) ) ); ?></td>
                     <td><?php echo esc_html( $donation['allocation_label'] ?? '' ); ?></td>
                     <td><?php echo esc_html( $campaigns ); ?></td>
                     <td>
@@ -475,19 +476,19 @@ class Reports {
         ?>
         <div class="sd-stats-cards">
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( number_format( $membership_stats['active'] ?? 0 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_number( $membership_stats['active'] ?? 0 ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'Active Memberships', 'shelterkit-donations' ); ?></span>
             </div>
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( number_format( $membership_stats['new'] ?? 0 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_number( $membership_stats['new'] ?? 0 ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'New This Period', 'shelterkit-donations' ); ?></span>
             </div>
             <div class="sd-stat-card sd-stat-warning">
-                <span class="sd-stat-value"><?php echo esc_html( number_format( $membership_stats['expiring_soon'] ?? 0 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_number( $membership_stats['expiring_soon'] ?? 0 ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'Expiring Soon', 'shelterkit-donations' ); ?></span>
             </div>
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( '$' . number_format( $membership_stats['revenue'] ?? 0, 2 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_currency( (float) ( $membership_stats['revenue'] ?? 0 ) ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'Membership Revenue', 'shelterkit-donations' ); ?></span>
             </div>
         </div>
@@ -511,8 +512,8 @@ class Reports {
                 <?php foreach ( $membership_stats['by_tier'] as $data ) : ?>
                 <tr>
                     <td><?php echo esc_html( $data['label'] ); ?></td>
-                    <td><?php echo esc_html( number_format( $data['count'] ) ); ?></td>
-                    <td><?php echo esc_html( '$' . number_format( $data['revenue'], 2 ) ); ?></td>
+                    <td><?php echo esc_html( Helpers\format_number( $data['count'] ) ); ?></td>
+                    <td><?php echo esc_html( Helpers\format_currency( (float) $data['revenue'] ) ); ?></td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
@@ -630,15 +631,15 @@ class Reports {
         ?>
         <div class="sd-stats-cards">
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( number_format( $memorial_stats['total'] ?? 0 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_number( $memorial_stats['total'] ?? 0 ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'Total Memorials', 'shelterkit-donations' ); ?></span>
             </div>
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( number_format( $memorial_stats['new'] ?? 0 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_number( $memorial_stats['new'] ?? 0 ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'New This Period', 'shelterkit-donations' ); ?></span>
             </div>
             <div class="sd-stat-card">
-                <span class="sd-stat-value"><?php echo esc_html( '$' . number_format( $memorial_stats['revenue'] ?? 0, 2 ) ); ?></span>
+                <span class="sd-stat-value"><?php echo esc_html( Helpers\format_currency( (float) ( $memorial_stats['revenue'] ?? 0 ) ) ); ?></span>
                 <span class="sd-stat-label"><?php esc_html_e( 'Memorial Donations', 'shelterkit-donations' ); ?></span>
             </div>
         </div>
@@ -710,7 +711,7 @@ class Reports {
                     <td><?php echo esc_html( $memorial['memorial_type_label'] ?? $memorial['memorial_type'] ?? '' ); ?></td>
                     <td><?php echo esc_html( $donor_lbl ); ?></td>
                     <td><?php echo esc_html( $memorial['date_formatted'] ?? $memorial['donation_date'] ?? '' ); ?></td>
-                    <td><?php echo esc_html( $memorial['amount_formatted'] ?? '$' . number_format( (float) ( $memorial['amount'] ?? 0 ), 2 ) ); ?></td>
+                    <td><?php echo esc_html( $memorial['amount_formatted'] ?? Helpers\format_currency( (float) ( $memorial['amount'] ?? 0 ) ) ); ?></td>
                     <td><?php echo wp_kses_post( $notified ); ?></td>
                     <td>
                         <?php if ( $edit_url ) : ?>
@@ -791,10 +792,10 @@ class Reports {
                         );
                     } else {
                         $progress_text = sprintf(
-                            /* translators: 1: dollars raised, 2: dollars goal. */
+                            /* translators: 1: amount raised, 2: goal amount. */
                             __( '%1$s / %2$s', 'shelterkit-donations' ),
-                            $row['raised_formatted'] ?? '$0',
-                            $row['goal_formatted'] ?? '$0'
+                            $row['raised_formatted'] ?? Helpers\format_currency( 0 ),
+                            $row['goal_formatted'] ?? Helpers\format_currency( 0 )
                         );
                     }
 					?>
@@ -814,7 +815,7 @@ class Reports {
                     <td>
                         <span class="sd-campaign-progress-text">
                             <?php echo esc_html( $progress_text ); ?>
-                            (<?php echo esc_html( number_format( $percent, 1 ) ); ?>%)
+                            (<?php echo esc_html( Helpers\format_number( $percent, 1 ) ); ?>%)
                         </span>
                         <div class="sd-progress-bar">
                             <div class="sd-progress-fill" style="width: <?php echo esc_attr( min( 100, $percent ) ); ?>%;"></div>
@@ -922,11 +923,18 @@ class Reports {
                         $x = $i * ( $bar_w + $bar_gap );
                         $y = $chart_h - $bar_h;
                         $label = wp_date( $label_format, (int) \Starter_Shelter\Helpers\local_timestamp( (string) $bucket['period_start'] ) );
+                        $bar_title = sprintf(
+                            /* translators: 1: period, such as a month; 2: amount given in it; 3: number of donations. */
+                            _n( '%1$s: %2$s (%3$s donation)', '%1$s: %2$s (%3$s donations)', (int) $bucket['count'], 'shelterkit-donations' ),
+                            $label,
+                            Helpers\format_currency( (float) $bucket['total'] ),
+                            Helpers\format_number( (int) $bucket['count'] )
+                        );
 						?>
                     <g>
                         <rect x="<?php echo (int) $x; ?>" y="<?php echo (float) $y; ?>" width="<?php echo (int) $bar_w; ?>" height="<?php echo (float) $bar_h; ?>"
                             fill="#059669" rx="2" opacity="0.85">
-                            <title><?php echo esc_attr( $label . ': $' . number_format( (float) $bucket['total'], 2 ) . ' (' . $bucket['count'] . ' donations)' ); ?></title>
+                            <title><?php echo esc_html( $bar_title ); ?></title>
                         </rect>
                         <?php if ( $bar_count <= 15 ) : ?>
                         <text x="<?php echo (float) ( $x + $bar_w / 2 ); ?>" y="<?php echo (int) ( $chart_h + 14 ); ?>" text-anchor="middle" fill="#666" font-size="9">

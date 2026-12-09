@@ -95,6 +95,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The candle count also uses the language's plural forms now. A new test
   fails when a script writes English outside a translation call, or asks
   for text the server doesn't provide.
+- **Amounts are in the store's currency** (#125). Some of the plugin wrote
+  amounts as "$" and a number, so a store selling in euros showed "$25":
+  - The Donation and Memorial Forms' preset amounts, the symbol beside the
+    custom amount field and the minimum below it. The symbol now sits on
+    the side of the field the store puts it.
+  - The Membership Form's prices, which also dropped the cents: a level at
+    $12.50 showed as $13.
+  - The forms' summaries, which now read as the forms' scripts write them
+    ("$50.00").
+  - The Reports, the plugin's dashboard page, a gift's amount field, and
+    Product Sync Checker's messages.
+
+  The campaign editor's help no longer says a donation drive's goal is in
+  dollars.
+- **The Membership Form's Simple List shows "/yr" only when memberships
+  end** (#125). It showed it when they don't expire. The Cards layout
+  already checked.
+- **Counts use the site language's separators** (#125). Donor Stats, the
+  Reports, the dashboard widget and Data Tools wrote "1,234" in every
+  language, and so did Donor Stats' counter.
+
+  A new test fails when an amount is written with "$", or a count with
+  `number_format()`.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:

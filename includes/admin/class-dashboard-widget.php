@@ -453,10 +453,10 @@ class Dashboard_Widget {
 
         $cards = [
             [ 'class' => 'sd-stat-primary', 'icon' => '💰', 'value' => Helpers\format_currency( (float) ( $donation_stats['total'] ?? 0 ) ), 'label' => __( 'Donations', 'shelterkit-donations' ) ],
-            [ 'class' => '', 'icon' => '📝', 'value' => number_format( (int) ( $donation_stats['count'] ?? 0 ) ), 'label' => __( 'Transactions', 'shelterkit-donations' ) ],
-            [ 'class' => '', 'icon' => '👥', 'value' => number_format( (int) ( $donation_stats['unique_donors'] ?? 0 ) ), 'label' => __( 'Donors', 'shelterkit-donations' ) ],
-            [ 'class' => '', 'icon' => '🏅', 'value' => number_format( (int) ( $membership_stats['new'] ?? 0 ) ), 'label' => __( 'New Members', 'shelterkit-donations' ) ],
-            [ 'class' => '', 'icon' => '❤️', 'value' => number_format( (int) ( $memorial_stats['total'] ?? 0 ) ), 'label' => __( 'Memorials', 'shelterkit-donations' ) ],
+            [ 'class' => '', 'icon' => '📝', 'value' => Helpers\format_number( (int) ( $donation_stats['count'] ?? 0 ) ), 'label' => __( 'Transactions', 'shelterkit-donations' ) ],
+            [ 'class' => '', 'icon' => '👥', 'value' => Helpers\format_number( (int) ( $donation_stats['unique_donors'] ?? 0 ) ), 'label' => __( 'Donors', 'shelterkit-donations' ) ],
+            [ 'class' => '', 'icon' => '🏅', 'value' => Helpers\format_number( (int) ( $membership_stats['new'] ?? 0 ) ), 'label' => __( 'New Members', 'shelterkit-donations' ) ],
+            [ 'class' => '', 'icon' => '❤️', 'value' => Helpers\format_number( (int) ( $memorial_stats['total'] ?? 0 ) ), 'label' => __( 'Memorials', 'shelterkit-donations' ) ],
         ];
 
         foreach ( $cards as $card ) {

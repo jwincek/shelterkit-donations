@@ -19,6 +19,10 @@
 defined( 'ABSPATH' ) || exit;
 
 $legend = $legend ?? __( 'Select Amount', 'shelterkit-donations' );
+
+// The store's currency, on the side the store writes it (#125).
+$currency_symbol = \Starter_Shelter\Helpers\currency_symbol();
+$symbol_after    = \Starter_Shelter\Helpers\currency_symbol_after();
 ?>
 <fieldset class="sd-form-section sd-amount-section">
 	<legend class="sd-section-label"><?php echo esc_html( $legend ); ?></legend>
@@ -28,18 +32,28 @@ $legend = $legend ?? __( 'Select Amount', 'shelterkit-donations' );
 				data-wp-on--click="actions.selectAmount"
 				data-wp-class--selected="callbacks.isAmountSelected"
 				data-wp-bind--aria-checked="callbacks.isAmountSelected"
-				data-wp-context='{"buttonAmount":<?php echo (int) $amt; ?>}'>$<?php echo number_format( (int) $amt ); ?></button>
+				data-wp-context='{"buttonAmount":<?php echo (int) $amt; ?>}'><?php echo esc_html( \Starter_Shelter\Helpers\format_amount_label( (int) $amt ) ); ?></button>
 		<?php endforeach; ?>
 	</div>
 	<div class="sd-custom-amount">
 		<label for="<?php echo esc_attr( $form_id ); ?>-custom" class="sd-custom-label"><?php esc_html_e( 'Or enter custom amount:', 'shelterkit-donations' ); ?></label>
 		<div class="sd-input-wrapper">
-			<span class="sd-currency-symbol">$</span>
+			<?php if ( ! $symbol_after ) : ?>
+				<span class="sd-currency-symbol"><?php echo esc_html( $currency_symbol ); ?></span>
+			<?php endif; ?>
 			<input type="number" id="<?php echo esc_attr( $form_id ); ?>-custom" class="sd-custom-input"
 				min="<?php echo esc_attr( $min_amount ); ?>" max="<?php echo esc_attr( $max_amount ); ?>" step="1" placeholder="0"
 				data-wp-on--input="actions.setCustomAmount" data-wp-on--focus="actions.clearPresetAmount"
 				data-wp-bind--value="state.form.customAmount">
+			<?php if ( $symbol_after ) : ?>
+				<span class="sd-currency-symbol"><?php echo esc_html( $currency_symbol ); ?></span>
+			<?php endif; ?>
 		</div>
-		<p class="sd-field-help"><?php printf( /* translators: %s: minimum donation amount. */ esc_html__( '$%s minimum', 'shelterkit-donations' ), number_format( (int) $min_amount ) ); ?></p>
+		<p class="sd-field-help">
+		<?php
+		/* translators: %s: the smallest gift the form accepts, with its currency symbol, e.g. "$5". */
+		echo esc_html( sprintf( __( '%s minimum', 'shelterkit-donations' ), \Starter_Shelter\Helpers\format_amount_label( (float) $min_amount ) ) );
+		?>
+		</p>
 	</div>
 </fieldset>

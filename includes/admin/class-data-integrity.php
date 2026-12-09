@@ -420,7 +420,7 @@ class Data_Integrity {
 				<div class="sd-entity-card sd-purge-danger">
 					<h3>
 						<?php echo esc_html( $label ); ?>
-						<span class="sd-count-badge"><?php echo esc_html( number_format( $total ) ); ?></span>
+						<span class="sd-count-badge"><?php echo esc_html( Helpers\format_number( $total ) ); ?></span>
 					</h3>
 					<p class="description">
 						<?php

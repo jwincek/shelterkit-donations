@@ -231,7 +231,7 @@ $wrapper = get_block_wrapper_attributes( [
                 <div class="sd-summary-dedication" data-wp-text="callbacks.getDedicationSummary"></div>
                 <div class="sd-summary-amount">
                     <span class="sd-summary-label"><?php esc_html_e( 'Gift Amount:', 'shelterkit-donations' ); ?></span>
-                    <span class="sd-summary-value" data-wp-text="callbacks.getDisplayAmount">$<?php echo number_format( (int) $default_amount ); ?></span>
+                    <span class="sd-summary-value" data-wp-text="callbacks.getDisplayAmount"><?php echo esc_html( \Starter_Shelter\Helpers\format_currency( (float) $default_amount ) ); ?></span>
                 </div>
             </div>
 
