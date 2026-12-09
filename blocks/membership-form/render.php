@@ -16,7 +16,11 @@ use Starter_Shelter\Helpers;
 $form_id          = $attributes['formId'] ?: wp_unique_id( 'sd-membership-' );
 $membership_type  = $attributes['membershipType'] ?? 'individual';
 $show_type_toggle = $attributes['showTypeToggle'] ?? false;
-$default_tier     = $attributes['defaultTier'] ?? '';
+// The level selected on load, if the form's type has it (#118). One it
+// lacks would show no level selected yet enable the button, which then
+// fails with "Selected tier is not available."
+$default_tier     = (string) ( $attributes['defaultTier'] ?? '' );
+$default_tier     = '' !== $default_tier && \Starter_Shelter\Core\Membership_Levels::get( $default_tier, $membership_type ) ? $default_tier : '';
 $layout           = $attributes['layout'] ?? 'cards';
 $columns          = $attributes['columns'] ?? 3;
 $show_benefits    = $attributes['showBenefits'] ?? true;
