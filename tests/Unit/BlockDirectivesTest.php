@@ -19,6 +19,10 @@ namespace Starter_Shelter\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 
+use function Starter_Shelter\Blocks\script_modules;
+
+require_once dirname( __DIR__, 2 ) . '/includes/blocks/script-modules.php';
+
 final class BlockDirectivesTest extends TestCase {
 
 	/** Directive attributes whose value is JSON or a key, not a path. */
@@ -146,7 +150,8 @@ final class BlockDirectivesTest extends TestCase {
 	}
 
 	/**
-	 * A script and everything it imports by relative path, concatenated.
+	 * A script and everything it imports from the plugin, by module ID (#136)
+	 * or by relative path, concatenated.
 	 *
 	 * @param string $file  Absolute path.
 	 * @param array  $seen  Files already read.
@@ -159,9 +164,13 @@ final class BlockDirectivesTest extends TestCase {
 		}
 		$seen[ $real ] = true;
 		$source        = (string) file_get_contents( $real );
-		preg_match_all( '/\bimport\s+(?:[^\'";]*?\s+from\s+)?[\'"](\.{1,2}\/[^\'"]+)[\'"]/', $source, $imports );
-		foreach ( $imports[1] as $relative ) {
-			$source .= "\n" . $this->loaded_source( dirname( $real ) . '/' . $relative, $seen );
+		preg_match_all( '/\bimport\s+(?:[^\'";]*?\s+from\s+)?[\'"]([^\'"]+)[\'"]/', $source, $imports );
+		foreach ( $imports[1] as $specifier ) {
+			if ( isset( script_modules()[ $specifier ] ) ) {
+				$source .= "\n" . $this->loaded_source( $this->root() . script_modules()[ $specifier ]['src'], $seen );
+			} elseif ( str_starts_with( $specifier, '.' ) ) {
+				$source .= "\n" . $this->loaded_source( dirname( $real ) . '/' . $specifier, $seen );
+			}
 		}
 		return $source;
 	}

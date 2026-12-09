@@ -3,9 +3,9 @@
  * Interactivity API - shared configuration.
  *
  * Each block declares its own viewScriptModule in block.json, which imports
- * the store module it needs by relative path, and each block's render.php
- * seeds the state it needs. This file registers the configuration every
- * store shares, via wp_interactivity_config().
+ * the store module it needs by ID (see script-modules.php), and each
+ * block's render.php seeds the state it needs. This file registers the
+ * configuration every store shares, via wp_interactivity_config().
  *
  * @package Starter_Shelter
  * @subpackage Blocks

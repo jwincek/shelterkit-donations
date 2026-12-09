@@ -9,7 +9,7 @@
  */
 
 import { store, getContext } from '@wordpress/interactivity';
-import { parseAmount, sanitizeText } from './utils.js';
+import { parseAmount, sanitizeText } from '@shelterkit-donations/utils';
 import {
 	submitToCart,
 	registerAmountActions,
@@ -17,7 +17,7 @@ import {
 	registerFieldErrorCallbacks,
 	validateAmount,
 	createBaseFormData,
-} from './form-base.js';
+} from '@shelterkit-donations/form-base';
 
 const NAMESPACE = 'shelter-donations/donation-form';
 

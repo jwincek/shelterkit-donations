@@ -9,13 +9,13 @@
  */
 
 import { store, getContext } from '@wordpress/interactivity';
-import { formatCurrency, __, sanitizeText } from './utils.js';
+import { formatCurrency, __, sanitizeText } from '@shelterkit-donations/utils';
 import {
 	submitToCart,
 	registerToggleAnonymous,
 	registerFieldErrorCallbacks,
 	createBaseFormData,
-} from './form-base.js';
+} from '@shelterkit-donations/form-base';
 
 const NAMESPACE = 'shelter-donations/membership-form';
 

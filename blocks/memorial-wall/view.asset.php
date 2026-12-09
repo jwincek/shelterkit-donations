@@ -2,10 +2,13 @@
 /**
  * Dependencies of view.js, read by core's register_block_script_module_id().
  *
- * Declaring @wordpress/interactivity is what puts it in the import map. A
- * block theme usually adds it anyway (the Navigation block depends on it),
- * which hides the omission; on a classic theme the module fails to resolve
- * and the block never hydrates (#18).
+ * Each module view.js imports, and nothing else. The import map lists only
+ * declared modules and their own dependencies, and an import it doesn't
+ * list fails, so the block never hydrates. A block theme usually puts the
+ * Interactivity API in the map anyway (the Navigation block depends on it),
+ * which hid a missing declaration until a classic theme (#18). The plugin's
+ * stores are declared by the IDs view.js imports them by (#136), and
+ * ScriptModulesTest checks that the two agree.
  *
  * @package Starter_Shelter
  */
@@ -13,6 +16,6 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'dependencies' => array( '@wordpress/interactivity' ),
+	'dependencies' => array( '@shelterkit-donations/memorials' ),
 	'version'      => (string) filemtime( __DIR__ . '/view.js' ),
 );

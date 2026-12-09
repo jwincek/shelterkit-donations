@@ -7,4 +7,4 @@
  * @since 2.0.0
  */
 
-import '../../assets/js/stores/donation-form.js';
+import '@shelterkit-donations/donation-form';

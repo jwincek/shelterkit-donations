@@ -5,4 +5,4 @@
  * @since 2.0.0
  */
 
-import '../../assets/js/stores/membership-form.js';
+import '@shelterkit-donations/membership-form';

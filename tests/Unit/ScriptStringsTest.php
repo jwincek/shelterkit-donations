@@ -189,11 +189,12 @@ final class ScriptStringsTest extends TestCase {
 	private function store_files(): array {
 		$out = [];
 		foreach ( $this->script_files() as $path => $code ) {
-			if ( str_starts_with( $path, 'assets/js/stores/' ) || str_contains( $code, 'stores/utils.js' ) ) {
+			if ( str_starts_with( $path, 'assets/js/stores/' ) || str_contains( $code, "'@shelterkit-donations/utils'" ) ) {
 				$out[ $path ] = $code;
 			}
 		}
 		$this->assertArrayHasKey( 'assets/js/stores/memorials.js', $out );
+		$this->assertArrayHasKey( 'blocks/business-slideshow/view.js', $out, 'A block script that imports utils.js by its module ID (#136).' );
 		return $out;
 	}
 

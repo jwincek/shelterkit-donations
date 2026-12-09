@@ -10,7 +10,7 @@
  */
 
 import { store, getContext } from '@wordpress/interactivity';
-import { getSharedConfig, formatCurrency, parseAmount, __, sprintf } from './utils.js';
+import { getSharedConfig, formatCurrency, parseAmount, __, sprintf } from '@shelterkit-donations/utils';
 
 /**
  * Submit timeout in milliseconds.
