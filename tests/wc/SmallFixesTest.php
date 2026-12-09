@@ -42,12 +42,16 @@ final class SmallFixesTest extends WP_UnitTestCase {
 
 	public function test_a_negative_campaign_in_a_link_files_the_gift_under_no_campaign(): void {
 		$campaign = self::factory()->term->create( [ 'taxonomy' => 'skdon_campaign' ] );
+		// A link's parameters count only on the plugin's own products.
+		delete_option( 'skdon_products_created' );
+		Activator::maybe_create_products();
+		$donation = (int) get_option( 'skdon_donation_product_id' );
 
 		$_REQUEST['sd_campaign'] = '-' . $campaign;
-		$this->assertArrayNotHasKey( 'skdon_campaign_id', Cart_Handler::add_cart_item_data( [], 1, 0 ), 'An add-to-cart link.' );
+		$this->assertArrayNotHasKey( 'skdon_campaign_id', Cart_Handler::add_cart_item_data( [], $donation, 0 ), 'An add-to-cart link.' );
 
 		$_REQUEST['sd_campaign'] = (string) $campaign;
-		$this->assertSame( $campaign, Cart_Handler::add_cart_item_data( [], 1, 0 )['skdon_campaign_id'] );
+		$this->assertSame( $campaign, Cart_Handler::add_cart_item_data( [], $donation, 0 )['skdon_campaign_id'] );
 	}
 
 	public function test_a_negative_campaign_from_a_form_files_the_gift_under_no_campaign(): void {

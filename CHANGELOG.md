@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- **A cart item's price can no longer be changed by the request that adds
+  it.** The amount parameter meant for donation links was accepted for any
+  product, so a crafted link could put a product from the shop, or any
+  membership level, in the cart at a price of the visitor's choosing. Only
+  a donation or memorial gift now takes its amount from the donor; a
+  membership costs its level's price, and every other product keeps its
+  own. Present since 2.0.0.
+
 ### Fixed
 - **The Import / Export and Legacy Order Sync screens can be translated**
   (#110). Their 142 strings were in the translation template, but the
