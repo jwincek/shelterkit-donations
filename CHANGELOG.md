@@ -5,7 +5,7 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.2.2] - 2026-12-09
 
 ### Fixed
 - **Four block settings can be changed in the editor** (#118). Each was
@@ -181,7 +181,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Donation Form, choosing an amount changed nothing and the gift couldn't
   be added to the cart. This release's scripts use three such functions.
   The stores now load by module ID, with a version that changes with each
-  file, so an update never meets an old copy.
+  file, so an update never meets an old copy. **Purge any page cache after
+  updating:** a page cached before the update has no entry for the IDs, so
+  its blocks fail until the cache is purged.
 
 ### Removed
 - **Code that never ran** (#119). None of it affected a site:
