@@ -169,19 +169,15 @@ $wrapper_classes = [
 ];
 
 $wrapper_attributes = get_block_wrapper_attributes( [
-    'class' => implode( ' ', $wrapper_classes ),
-    'id'    => $block_id,
-    'style' => '--sd-progress-color: ' . esc_attr( $progress_color ),
+    'class'               => implode( ' ', $wrapper_classes ),
+    'id'                  => $block_id,
+    'style'               => '--sd-progress-color: ' . esc_attr( $progress_color ),
+    'data-wp-interactive' => 'shelter-donations/campaign-card',
+    'data-wp-init'        => 'callbacks.init',
 ] );
-
-// Interactivity attributes.
-$interactive_attrs = sprintf(
-    'data-wp-interactive="shelter-donations/campaign-card" %s data-wp-init="callbacks.init"',
-    wp_interactivity_data_wp_context( $context )
-);
 ?>
 
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup from get_block_wrapper_attributes(). ?> <?php echo $interactive_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $interactive_attrs assembled from a literal plus wp_interactivity_data_wp_context(), which returns an escaped attribute. ?>>
+<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup from get_block_wrapper_attributes(). ?> <?php echo wp_interactivity_data_wp_context( $context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_interactivity_data_wp_context() returns an escaped data-wp-context attribute. ?>>
     
     <div class="sd-campaign-header">
         <h3 class="sd-campaign-name"><?php echo esc_html( $campaign_data['name'] ); ?></h3>

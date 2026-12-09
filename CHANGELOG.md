@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it in every file. `bin/build-dist.sh` now fails on any built PHP file
   without one.
 
+### Changed
+- The Campaign Card and Donor Stats blocks put their Interactivity
+  attributes in `get_block_wrapper_attributes()`, as Campaign Progress
+  does, instead of echoing a string built earlier. WordPress.org's review
+  flags such an echo even where it is escaped. The markup is unchanged.
+
 ### Removed
 - **The check for a site still on 2.x or 3.0.** Since 4.0 the plugin read
   the 2.x option `sd_products_created`, and where it found it, stayed paused

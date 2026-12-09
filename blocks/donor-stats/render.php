@@ -68,23 +68,20 @@ $context = [
     'isAnimating'     => false,
 ];
 
-// Build wrapper attributes.
-$wrapper_attributes = get_block_wrapper_attributes( [
+// Build wrapper attributes. The block is interactive only when it animates.
+$wrapper_args = [
     'class' => 'sd-donor-stats',
     'id'    => $block_id,
-] );
-
-// Interactivity attributes.
-$interactive_attrs = '';
+];
 if ( $animate_numbers ) {
-    $interactive_attrs = sprintf(
-        'data-wp-interactive="shelter-donations/donor-stats" %s data-wp-init="callbacks.init" data-wp-watch="callbacks.watchViewport"',
-        wp_interactivity_data_wp_context( $context )
-    );
+    $wrapper_args['data-wp-interactive'] = 'shelter-donations/donor-stats';
+    $wrapper_args['data-wp-init']        = 'callbacks.init';
+    $wrapper_args['data-wp-watch']       = 'callbacks.watchViewport';
 }
+$wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
 ?>
 
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup from get_block_wrapper_attributes(). ?> <?php echo $interactive_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $interactive_attrs assembled from a literal plus wp_interactivity_data_wp_context(), which returns an escaped attribute. ?>>
+<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup from get_block_wrapper_attributes(). ?> <?php echo $animate_numbers ? wp_interactivity_data_wp_context( $context ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_interactivity_data_wp_context() returns an escaped data-wp-context attribute. ?>>
     
     <?php if ( $show_total ) : ?>
     <div class="sd-stat-card sd-stat-total">
