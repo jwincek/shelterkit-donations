@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **Campaign Progress counts a membership drive in members** (#117). It
+  summed donations for every campaign, so a drive aiming at 50 members
+  showed "$0.00 raised of $50.00 goal" and never moved. It now shows
+  "9 joined of 50 goal" and the drive's real progress, as Campaign Card
+  does. The campaign REST endpoints, which Campaign Progress's
+  auto-refresh reads, and the `shelter-donations/campaign` block-bindings
+  source had the same bug. All of them now read the campaign-progress
+  ability, which also reports a donation drive's donors.
+- **Campaign figures no longer depend on two IDs matching.** The old
+  queries matched a campaign's term ID against its term-taxonomy ID. The
+  two are usually equal, but where they differ a campaign showed another
+  term's gifts, or none.
 - **Campaign Card's editor preview works with a donation drive chosen**
   (#114). The editor sends a number attribute as a float, and the card
   passed the campaign ID on to a function that takes an integer, so the

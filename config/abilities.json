@@ -390,6 +390,7 @@
           "tier_filter":  { "type": "string" },
           "raised":       { "type": "number", "description": "Sum of donation amounts (donation_drive); 0 otherwise." },
           "raised_formatted": { "type": "string" },
+          "donor_count":  { "type": "integer", "description": "Distinct donors behind those donations (donation_drive); 0 otherwise." },
           "member_count": { "type": "integer", "description": "New memberships matched (membership_drive); 0 otherwise." },
           "progress":     { "type": "number", "description": "0..100 percent of goal." },
           "remaining":    { "type": "number" },

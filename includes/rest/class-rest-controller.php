@@ -246,7 +246,7 @@ function get_campaigns( WP_REST_Request $request ): WP_REST_Response {
     $campaigns = array_map( __NAMESPACE__ . '\\format_campaign', $terms );
 
     // Filter to active only.
-    $campaigns = array_filter( $campaigns, fn( $c ) => $c['is_active'] );
+    $campaigns = array_filter( $campaigns, fn( $c ) => $c && $c['is_active'] );
 
     return new WP_REST_Response( array_values( $campaigns ), 200 );
 }
@@ -262,71 +262,56 @@ function get_campaigns( WP_REST_Request $request ): WP_REST_Response {
 function get_campaign( WP_REST_Request $request ) {
     $campaign_id = (int) $request->get_param( 'id' );
     $term = get_term( $campaign_id, 'skdon_campaign' );
+    $campaign = $term instanceof \WP_Term ? format_campaign( $term ) : null;
 
-    if ( ! $term || is_wp_error( $term ) ) {
+    if ( ! $campaign ) {
         return new WP_Error( 'not_found', __( 'Campaign not found.', 'shelterkit-donations' ), [ 'status' => 404 ] );
     }
 
-    return new WP_REST_Response( format_campaign( $term ), 200 );
+    return new WP_REST_Response( $campaign, 200 );
 }
 
 /**
  * Format campaign data.
  *
+ * The figures come from the campaign-progress ability, through
+ * Helpers\campaign_figures(): a membership drive counts members, not
+ * dollars (#117). `total_formatted` is what the drive has gathered, as
+ * shown: dollars raised, or members who joined.
+ *
  * @since 1.0.0
  *
  * @param \WP_Term $term Campaign term.
- * @return array Formatted campaign data.
+ * @return array|null Formatted campaign data, or null when it can't be read.
  */
-function format_campaign( \WP_Term $term ): array {
-    global $wpdb;
-
-    $goal = (float) get_term_meta( $term->term_id, '_skdon_goal', true );
-    $end_date = get_term_meta( $term->term_id, '_skdon_end_date', true );
-
-    // Calculate raised.
-    $raised = (float) $wpdb->get_var( $wpdb->prepare( "
-        SELECT COALESCE(SUM(pm.meta_value), 0)
-        FROM {$wpdb->posts} p
-        JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_amount'
-        JOIN {$wpdb->term_relationships} tr ON p.ID = tr.object_id
-        WHERE p.post_type = 'skdon_donation'
-        AND p.post_status = 'publish'
-        AND tr.term_taxonomy_id = %d
-    ", $term->term_id ) );
-
-    // Calculate donors.
-    $donors = (int) $wpdb->get_var( $wpdb->prepare( "
-        SELECT COUNT(DISTINCT pm.meta_value)
-        FROM {$wpdb->posts} p
-        JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_donor_id'
-        JOIN {$wpdb->term_relationships} tr ON p.ID = tr.object_id
-        WHERE p.post_type = 'skdon_donation'
-        AND p.post_status = 'publish'
-        AND tr.term_taxonomy_id = %d
-    ", $term->term_id ) );
-
-    $progress = $goal > 0 ? min( 100, ( $raised / $goal ) * 100 ) : 0;
-    $is_active = Helpers\is_campaign_active( (string) $end_date );
+function format_campaign( \WP_Term $term ): ?array {
+    $c = Helpers\campaign_figures( (int) $term->term_id );
+    if ( ! $c ) {
+        return null;
+    }
 
     return [
         'id'                  => $term->term_id,
         'name'                => $term->name,
         'slug'                => $term->slug,
         'description'         => $term->description,
-        'goal'                => $goal,
-        'goal_formatted'      => Helpers\format_currency( $goal ),
-        'raised'              => $raised,
-        'raised_formatted'    => Helpers\format_currency( $raised ),
-        'remaining'           => max( 0, $goal - $raised ),
-        'remaining_formatted' => Helpers\format_currency( max( 0, $goal - $raised ) ),
-        'progress'            => round( $progress, 1 ),
-        'progress_formatted'  => round( $progress, 1 ) . '%',
-        'donor_count'         => $donors,
-        'end_date'            => $end_date ?: null,
-        'end_date_formatted'  => $end_date ? Helpers\format_date( $end_date ) : null,
-        'days_remaining'      => $end_date && $is_active ? max( 0, Helpers\get_days_until( (string) $end_date ) ) : null,
-        'is_active'           => $is_active,
+        'type'                => $c['type'],
+        'goal_unit'           => $c['goal_unit'],
+        'goal'                => $c['goal'],
+        'goal_formatted'      => $c['goal_formatted'],
+        'raised'              => $c['raised'],
+        'raised_formatted'    => $c['raised_formatted'],
+        'member_count'        => $c['member_count'],
+        'total_formatted'     => $c['total_formatted'],
+        'remaining'           => $c['remaining'],
+        'remaining_formatted' => $c['remaining_formatted'],
+        'progress'            => $c['progress'],
+        'progress_formatted'  => $c['progress_formatted'],
+        'donor_count'         => $c['donor_count'],
+        'end_date'            => $c['end_date'] ?: null,
+        'end_date_formatted'  => $c['end_date_formatted'] ?: null,
+        'days_remaining'      => $c['days_remaining'],
+        'is_active'           => $c['is_active'],
     ];
 }
 

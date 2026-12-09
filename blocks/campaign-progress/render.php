@@ -12,22 +12,20 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 use Starter_Shelter\Helpers;
-use Starter_Shelter\Blocks;
 
 // Get campaign ID. Cast: the editor's preview sends a number attribute as
 // a float (#114).
 $campaign_id = (int) ( $attributes['campaignId'] ?? 0 );
 
-if ( ! $campaign_id ) {
+// The campaign's figures, from the campaign-progress ability: a donation
+// drive in dollars, a membership drive in members (#117).
+$figures = $campaign_id ? Helpers\campaign_figures( $campaign_id ) : null;
+
+if ( ! $figures ) {
     return;
 }
 
-// Get campaign term.
-$campaign = get_term( $campaign_id, 'skdon_campaign' );
-
-if ( ! $campaign || is_wp_error( $campaign ) ) {
-    return;
-}
+$is_members = 'members' === $figures['goal_unit'];
 
 // Block attributes.
 $show_title       = $attributes['showTitle'] ?? true;
@@ -40,25 +38,14 @@ $bar_color        = Helpers\block_color( null, $attributes['progressBarColor'] ?
 $layout           = $attributes['layout'] ?? 'horizontal';
 $refresh_interval = $attributes['refreshInterval'] ?? 0;
 
-// Get campaign data.
-$goal = (float) get_term_meta( $campaign->term_id, '_skdon_goal', true );
-$end_date = get_term_meta( $campaign->term_id, '_skdon_end_date', true );
-
-// Calculate raised amount.
-$raised = Blocks\calculate_campaign_raised( $campaign->term_id );
-$donor_count = Blocks\calculate_campaign_donors( $campaign->term_id );
-
-// Calculate progress.
-$progress = $goal > 0 ? min( 100, ( $raised / $goal ) * 100 ) : 0;
+$goal     = (float) $figures['goal'];
+$progress = (float) $figures['progress'];
 
 // Is campaign active? Through its end date, in the site's time zone (#93).
-$is_active = Helpers\is_campaign_active( (string) $end_date );
+$is_active = (bool) $figures['is_active'];
 
-// Days remaining: 0 on the last day.
-$days_remaining = null;
-if ( $end_date && $is_active ) {
-    $days_remaining = max( 0, Helpers\get_days_until( (string) $end_date ) );
-}
+// Days remaining: 0 on the last day; null with no end date or once ended.
+$days_remaining = $figures['days_remaining'];
 
 // Context. The figures a refresh can change live here, ready to display,
 // so each directive is a plain path (the runtime can't follow
@@ -68,11 +55,11 @@ $context = [
     'campaignId'      => $campaign_id,
     'refreshInterval' => $refresh_interval,
     'campaign'        => [
-        'raisedFormatted' => Helpers\format_currency( $raised ),
-        'progress'        => (int) round( $progress ),
-        'progressLabel'   => round( $progress ) . '%',
-        'progressWidth'   => round( $progress, 1 ) . '%',
-        'donorCount'      => number_format_i18n( $donor_count ),
+        'totalFormatted' => $figures['total_formatted'],
+        'progress'       => (int) round( $progress ),
+        'progressLabel'  => round( $progress ) . '%',
+        'progressWidth'  => round( $progress, 1 ) . '%',
+        'donorCount'     => number_format_i18n( (int) $figures['donor_count'] ),
     ],
 ];
 
@@ -100,11 +87,11 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_attrs );
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup from get_block_wrapper_attributes(); JSON attrs are escaped by that function. ?>>
     
     <?php if ( $show_title ) : ?>
-    <h3 class="sd-campaign-title"><?php echo esc_html( $campaign->name ); ?></h3>
+    <h3 class="sd-campaign-title"><?php echo esc_html( $figures['name'] ); ?></h3>
     <?php endif; ?>
 
-    <?php if ( $show_description && $campaign->description ) : ?>
-    <p class="sd-campaign-description"><?php echo esc_html( $campaign->description ); ?></p>
+    <?php if ( $show_description && $figures['description'] ) : ?>
+    <p class="sd-campaign-description"><?php echo esc_html( $figures['description'] ); ?></p>
     <?php endif; ?>
 
     <!-- Progress Bar -->
@@ -139,24 +126,29 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_attrs );
     <!-- Stats -->
     <div class="sd-campaign-stats">
         <div class="sd-stat sd-stat-raised">
-            <span class="sd-stat-value" data-wp-text="context.campaign.raisedFormatted">
-                <?php echo esc_html( Helpers\format_currency( $raised ) ); ?>
+            <span class="sd-stat-value" data-wp-text="context.campaign.totalFormatted">
+                <?php echo esc_html( $figures['total_formatted'] ); ?>
             </span>
+            <?php if ( $is_members ) : ?>
+            <span class="sd-stat-label"><?php /* translators: follows the number of members who joined a membership drive, as in "12 joined of 50 goal". */ echo esc_html_x( 'joined', 'membership drive', 'shelterkit-donations' ); ?></span>
+            <?php else : ?>
             <span class="sd-stat-label"><?php esc_html_e( 'raised', 'shelterkit-donations' ); ?></span>
+            <?php endif; ?>
         </div>
 
         <div class="sd-stat sd-stat-goal">
             <span class="sd-stat-label"><?php esc_html_e( 'of', 'shelterkit-donations' ); ?></span>
             <span class="sd-stat-value">
-                <?php echo esc_html( Helpers\format_currency( $goal ) ); ?>
+                <?php echo esc_html( $is_members ? number_format_i18n( (int) $goal ) : Helpers\format_currency( $goal ) ); ?>
             </span>
             <span class="sd-stat-label"><?php esc_html_e( 'goal', 'shelterkit-donations' ); ?></span>
         </div>
 
-        <?php if ( $show_donors ) : ?>
+        <?php // A membership drive counts members, so it has no donors to show, as on Campaign Card. ?>
+        <?php if ( $show_donors && ! $is_members ) : ?>
         <div class="sd-stat sd-stat-donors">
             <span class="sd-stat-value" data-wp-text="context.campaign.donorCount">
-                <?php echo esc_html( number_format_i18n( $donor_count ) ); ?>
+                <?php echo esc_html( number_format_i18n( (int) $figures['donor_count'] ) ); ?>
             </span>
             <span class="sd-stat-label"><?php esc_html_e( 'donors', 'shelterkit-donations' ); ?></span>
         </div>
