@@ -169,8 +169,13 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist
 
+      # Install only when it's missing. Written without the braces, the shell
+      # read this as (which || update) && install, so it installed every time.
+      # When Ubuntu had a newer MySQL than the runner's image, that upgraded
+      # the image's mysql-server too, whose setup script fails, and the job
+      # failed before running a test.
       - name: Ensure MySQL client is available
-        run: which mysqladmin || sudo apt-get update && sudo apt-get install -y mysql-client
+        run: which mysqladmin || { sudo apt-get update && sudo apt-get install -y mysql-client; }
 
       # Downloads WP core + the wordpress-develop test library via curl (no
       # svn) and creates the test database. An explicit version, not
@@ -239,7 +244,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist
 
       - name: Ensure MySQL client is available
-        run: which mysqladmin || sudo apt-get update && sudo apt-get install -y mysql-client
+        run: which mysqladmin || { sudo apt-get update && sudo apt-get install -y mysql-client; }
 
       - name: Install WP test suite
         run: bash bin/install-wp-tests.sh wordpress_test root root "127.0.0.1:3306" ${{ matrix.wp }}
