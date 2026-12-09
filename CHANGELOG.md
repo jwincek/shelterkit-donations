@@ -15,6 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it in every file. `bin/build-dist.sh` now fails on any built PHP file
   without one.
 
+### Removed
+- **The check for a site still on 2.x or 3.0.** Since 4.0 the plugin read
+  the 2.x option `sd_products_created`, and where it found it, stayed paused
+  with a notice to install 3.2.1 first. WordPress.org's review flags a read
+  of another prefix's option, and every known site has long since moved. A
+  site on 2.x or 3.0 must still install 3.2.1 before any 4.x release: 4.2.1
+  would find no data under the new names, show an empty plugin, and create
+  its WooCommerce products again.
+
 ## [4.2.0] - 2026-12-06
 
 ### Added

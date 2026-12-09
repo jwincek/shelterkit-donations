@@ -52,9 +52,6 @@ final class PrefixGuardTest extends TestCase {
 		'sd_dashboard_widget',
 		// The candle cookie's name before 4.0, named in a comment.
 		'sd_candles',
-		// Read, never written, to recognise a site whose data still uses the
-		// 2.x names: 4.0 stays inert there and says to install 3.2.1 first.
-		'sd_products_created',
 	];
 
 	/** Shipped code. Docs, tests and history keep the old names on purpose. */
