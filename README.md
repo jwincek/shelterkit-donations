@@ -136,9 +136,11 @@ For cross-cutting patterns (autoloader, security, REST routes, block development
 
 ShelterKit is a family of plugins for animal shelters — Pets, Donations, and
 Events. Each works standalone. They share the shelter's own identity (name,
-address, contact details, tax ID) through `includes/shelterkit/`, a small class
-copied into each plugin and loaded by highest version. See
-[RELEASING.md](RELEASING.md) for the rules that govern those copies.
+address, contact details, tax ID, brand color) through `includes/shelterkit/`,
+a small class copied into each plugin from
+[shelterkit-profile](https://github.com/jwincek/shelterkit-profile) and loaded
+by highest version. See [RELEASING.md](RELEASING.md) for the rules that govern
+those copies.
 
 ## Releasing
 

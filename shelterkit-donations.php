@@ -567,7 +567,7 @@ register_deactivation_hook( __FILE__, 'starter_shelter_deactivate' );
 // what the negotiation compares. It cannot reference the constant (the class
 // is not loaded yet), so bin/check-versions.sh checks the two agree (#24).
 require_once STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile-versions.php';
-ShelterKit_Profile_Versions::register( '1.3.0', STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile.php' );
+ShelterKit_Profile_Versions::register( '1.4.0', STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile.php' );
 
 // Register the WP-CLI `wp shelterkit-donations validate` contract-checker.
 // Loaded only when WP-CLI is active to keep production overhead at zero.

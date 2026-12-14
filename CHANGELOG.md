@@ -5,6 +5,25 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **The Shelter Details Brand color colors the form and wall blocks** (#140).
+  The Donation, Membership and Memorial Forms and the Memorial Wall use it
+  for buttons, selected options and highlights when no Accent is chosen
+  under Styles → Accent. A block's own Accent still wins, and with neither
+  set the blocks look exactly as before. Shelter Details gains the Brand
+  color field itself, with a color picker and a warning when white text on
+  the color is hard to read.
+
+### Changed
+- **The shared Shelter Details code is now synced from its own repository**
+  (#140). `includes/shelterkit/` is profile 1.4.0, made by
+  `bin/sync-shelter-profile.sh` from a
+  [shelterkit-profile](https://github.com/jwincek/shelterkit-profile)
+  release, and a CI job fails if the copy differs from that release. It was
+  1.3.0, copied by hand.
+
 ## [4.2.2] - 2026-12-09
 
 ### Fixed

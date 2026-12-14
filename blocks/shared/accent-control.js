@@ -36,7 +36,7 @@
                         } ],
                     },
                         el( 'p', { className: 'components-base-control__help' },
-                            __( 'Buttons, selected options and highlights. With none chosen, the block keeps its own colors.', 'shelterkit-donations' )
+                            __( 'Buttons, selected options and highlights. With none chosen, the block uses the Brand color from Shelter Details, or its own colors if none is set.', 'shelterkit-donations' )
                         ),
                         accent ? el( ContrastChecker, { backgroundColor: accent, textColor: '#ffffff' } ) : null
                     )

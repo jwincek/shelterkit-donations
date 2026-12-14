@@ -6,7 +6,8 @@
  * The Donation, Membership and Memorial forms and the Memorial Wall take an
  * accent under Styles → Accent. A palette color is stored as its slug and a
  * custom one as a hex color. Either becomes --sd-accent on the block's
- * wrapper, which its stylesheet reads. With none chosen, nothing is set.
+ * wrapper, which its stylesheet reads. With none chosen, the Brand color from
+ * Shelter Details stands in. With neither, nothing is set.
  *
  * Every color reaches the style attribute through Helpers\block_color(),
  * the Campaign blocks' progress-bar color included. Before 4.1 that one was
@@ -72,6 +73,30 @@ final class AccentColorTest extends WP_UnitTestCase {
 			$this->assertContains( '--sd-accent:var(--wp--preset--color--accent-3)', $this->declarations( $this->wrapper_style( $block, [ 'accentColor' => 'accent-3' ] ) ), $block );
 			$this->assertContains( '--sd-accent:#b4235a', $this->declarations( $this->wrapper_style( $block, [ 'customAccentColor' => '#b4235a' ] ) ), $block );
 			$this->assertStringNotContainsString( '--sd-accent', $this->wrapper_style( $block, [ 'customAccentColor' => '#b4235a;position:fixed' ] ), $block );
+		}
+	}
+
+	public function test_with_no_accent_chosen_the_brand_color_stands_in(): void {
+		\ShelterKit_Profile::save( [ 'brand_color' => '#B4235A' ] );
+		foreach ( array_keys( self::BLOCKS ) as $block ) {
+			$this->assertContains( '--sd-accent:#b4235a', $this->declarations( $this->wrapper_style( $block ) ), $block );
+		}
+	}
+
+	public function test_a_blocks_own_accent_wins_over_the_brand_color(): void {
+		\ShelterKit_Profile::save( [ 'brand_color' => '#b4235a' ] );
+		foreach ( array_keys( self::BLOCKS ) as $block ) {
+			$style = $this->wrapper_style( $block, [ 'accentColor' => 'accent-3' ] );
+			$this->assertContains( '--sd-accent:var(--wp--preset--color--accent-3)', $this->declarations( $style ), $block );
+			$this->assertStringNotContainsString( '#b4235a', $style, $block );
+		}
+	}
+
+	public function test_a_stored_brand_color_that_is_not_a_hex_color_is_ignored(): void {
+		// Written past the profile's sanitiser, as an import or another plugin could.
+		update_option( \ShelterKit_Profile::OPTION, [ 'brand_color' => '#b4235a;position:fixed' ] );
+		foreach ( array_keys( self::BLOCKS ) as $block ) {
+			$this->assertStringNotContainsString( '--sd-accent', $this->wrapper_style( $block ), $block );
 		}
 	}
 

@@ -168,7 +168,9 @@ URL parameters).
 
 ## The shared ShelterKit files
 
-`includes/shelterkit/` is carried by every ShelterKit plugin and is
-single-sourced. Copy it unchanged **except for the text domain**, which must be
-this plugin's slug — Plugin Check treats a foreign domain as an error, and
-`make-pot` extracts by domain. `RELEASING.md` has the details.
+`includes/shelterkit/` is carried by every ShelterKit plugin. Never edit it
+here: its source is
+[shelterkit-profile](https://github.com/jwincek/shelterkit-profile), and
+`bin/sync-shelter-profile.sh vX.Y.Z` makes the copy from a release, with this
+plugin's text domain. CI fails on any other difference. `RELEASING.md` has the
+details.

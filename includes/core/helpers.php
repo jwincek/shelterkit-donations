@@ -1813,10 +1813,13 @@ function block_color( $slug, $custom ): string {
  * The style that gives a block the accent chosen under Styles → Accent.
  *
  * Sets --sd-accent, which the block's stylesheet reads for its buttons,
- * selected options and highlights. With no accent chosen it sets nothing,
- * and the block keeps its own colors.
+ * selected options and highlights. With no accent chosen, the shelter's
+ * Brand color from Shelter Details stands in, exactly as if it had been
+ * chosen as the block's accent. With neither, it sets nothing, and the block
+ * keeps its own colors.
  *
  * @since 4.1.0
+ * @since 4.3.0 Falls back to the Shelter Details Brand color.
  *
  * @param array<string, mixed> $attributes Block attributes.
  * @return string A declaration ending in `;`, as get_block_wrapper_attributes()
@@ -1824,7 +1827,31 @@ function block_color( $slug, $custom ): string {
  */
 function accent_style( array $attributes ): string {
     $color = block_color( $attributes['accentColor'] ?? null, $attributes['customAccentColor'] ?? null );
+    if ( '' === $color ) {
+        $color = brand_color();
+    }
     return '' === $color ? '' : '--sd-accent:' . $color . ';';
+}
+
+/**
+ * The shelter's Brand color, from Shelter Details.
+ *
+ * Read through the profile's own sanitiser even though it was sanitised on
+ * save: the option can be written by other means, and the value goes into a
+ * style attribute, where anything but a hex color could add declarations.
+ *
+ * This plugin registers profile 1.4.0, where the field and the sanitiser
+ * arrived, and the registry loads the highest copy present, so both exist.
+ *
+ * @since 4.3.0
+ *
+ * @return string A lowercase hex color, or '' when none is set.
+ */
+function brand_color(): string {
+    if ( ! class_exists( 'ShelterKit_Profile' ) ) {
+        return '';
+    }
+    return \ShelterKit_Profile::sanitize_color( \ShelterKit_Profile::get( 'brand_color' ) );
 }
 
 /**

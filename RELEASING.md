@@ -64,9 +64,23 @@ highest version present is the one that loads. That is Action Scheduler's
 pattern, and it means no plugin in the family depends on a sibling being
 installed.
 
-**Copy these files unchanged — with exactly one exception.** The text domain
-must be the host plugin's own slug. Two separate things break otherwise, and
-neither is obvious:
+**Never edit these files here.** Their source is
+[shelterkit-profile](https://github.com/jwincek/shelterkit-profile), and
+`bin/sync-shelter-profile.sh` makes the copy from a tagged release:
+
+```sh
+bin/sync-shelter-profile.sh v1.4.0   # take a release
+bin/sync-shelter-profile.sh --check  # what CI runs
+```
+
+The sync rewrites the source's placeholder text domain to this plugin's own
+and sets the version passed to `register()` in `shelterkit-donations.php`.
+Regenerate the POT afterwards. The "Shared profile matches its release" CI job
+re-makes the copy from the release it claims to be and fails on any
+difference.
+
+The text domain is the one difference from the source, and it must be this
+plugin's slug. Two separate things break otherwise, and neither is obvious:
 
 - Plugin Check treats a foreign text domain as an **error**, not a warning, so
   a copy carrying a sibling's domain cannot pass WordPress.org review at all.
@@ -75,9 +89,9 @@ neither is obvious:
 - `wp i18n make-pot` extracts by domain, so a foreign one silently leaves every
   label in the file out of the POT — untranslatable in *both* plugins.
 
-The rest of the file is single-sourced. If you change its logic, change it in
-one plugin and copy it to the others, bumping `VERSION` so the negotiation
-picks up the newer copy.
+To change the profile, change shelterkit-profile, tag a release, and sync it
+into each plugin. Version numbers come only from there, so two plugins never
+ship different code under the same version.
 
 ### Which plugin renders the Shelter Details screen
 
