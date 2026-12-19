@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 4.2.2
+Stable tag: 4.3.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -32,7 +32,7 @@ The plugin requires WordPress 6.9 because its operations are registered through 
 
 = Part of ShelterKit =
 
-ShelterKit is a family of plugins for animal shelters. **ShelterKit Pets** puts your adoptable animals on your own site; **ShelterKit Donations** handles contributions, memberships and memorials; a companion plugin covers events. Each one works on its own, and they share a single "Shelter Details" screen — your shelter's name, address, contact details, tax ID and brand color are entered once and used by whichever of them is installed. The family was originally built for and battle-tested on [vcpahumane.org](https://vcpahumane.org), the Venango County Humane Society, and is designed so any shelter can use it.
+ShelterKit is a family of plugins for animal shelters. **ShelterKit Pets** puts your adoptable animals on your own site; **ShelterKit Donations** handles contributions, memberships and memorials; a companion plugin covers events. Each one works on its own, and they share a single "Shelter Details" screen under Settings — your shelter's name, address, contact details, tax ID and brand color are entered once and used by whichever of them is installed. The family was originally built for and battle-tested on [vcpahumane.org](https://vcpahumane.org), the Venango County Humane Society, and is designed so any shelter can use it.
 
 = Privacy =
 
@@ -134,6 +134,11 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 11. A day of Square sales at an event, imported from Square's own export. Gifts go to the fund their item is named after; merchandise and other sales are left out, and importing the same days again adds nothing.
 
 == Changelog ==
+
+= 4.3.0 =
+* Shelter Details has moved to Settings → Shelter Details. It used to sit under the Donations menu, or under Pets on a site with ShelterKit Pets too, and could move between them as either plugin updated. Old links lead to the new place.
+* New Brand color in Shelter Details. The Donation, Membership and Memorial Forms and the Memorial Wall use it for buttons, selected options and highlights, unless a block has its own Accent under Styles. With neither set, they look as before.
+* Paragraphs, headings and buttons can show the shelter's name, address, phone, email, website or Tax ID, and follow Shelter Details when it changes. Three new patterns in a "Shelter" category use them: contact details, contact buttons, and a copyright line with the Tax ID.
 
 = 4.2.2 =
 * After an update, the forms, the Memorial Wall and Donor Stats keep working for visitors who had been to the site before. Their browsers could pair a new script with an old copy of the plugin's shared scripts, and the block did nothing. Purge any page cache after updating.
@@ -244,6 +249,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.3.0 =
+Shelter Details moves to Settings → Shelter Details, and old links lead there. New: a Brand color for the forms and the Memorial Wall, and Shelter patterns that show your shelter's contact details anywhere on the site.
 
 = 4.2.2 =
 Purge any page cache after updating: pages cached before the update load the new scripts without what they need, and the plugin's forms and other interactive blocks on them stop working until it's purged. A Membership Form set to Cards with the benefits off now shows cards.

@@ -1840,8 +1840,9 @@ function accent_style( array $attributes ): string {
  * save: the option can be written by other means, and the value goes into a
  * style attribute, where anything but a hex color could add declarations.
  *
- * This plugin registers profile 1.4.0, where the field and the sanitiser
- * arrived, and the registry loads the highest copy present, so both exist.
+ * This plugin registers profile 1.5.0, and the field and the sanitiser
+ * arrived in 1.4.0. The registry loads the highest copy present, so both
+ * exist.
  *
  * @since 4.3.0
  *
