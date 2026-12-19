@@ -69,12 +69,16 @@ installed.
 `bin/sync-shelter-profile.sh` makes the copy from a tagged release:
 
 ```sh
-bin/sync-shelter-profile.sh v1.4.0   # take a release
+bin/sync-shelter-profile.sh v1.5.0   # take a release
 bin/sync-shelter-profile.sh --check  # what CI runs
 ```
 
-The sync rewrites the source's placeholder text domain to this plugin's own
-and sets the version passed to `register()` in `shelterkit-donations.php`.
+The sync copies every file in the release's `src/`, rewrites the source's
+placeholder text domain to this plugin's own, and sets the version passed to
+`register()` in `shelterkit-donations.php`. It also replaces this script with
+the release's own copy, and `--check` fails if the two differ.
+(Releases before 1.5.0 did not: moving from 1.4.0, copy the script by hand
+once.)
 Regenerate the POT afterwards. The "Shared profile matches its release" CI job
 re-makes the copy from the release it claims to be and fails on any
 difference.
@@ -93,20 +97,20 @@ To change the profile, change shelterkit-profile, tag a release, and sync it
 into each plugin. Version numbers come only from there, so two plugins never
 ship different code under the same version.
 
-### Which plugin renders the Shelter Details screen
+### Where the Shelter Details screen lives
 
-Whichever one's copy won. Gate the registration on
-`ShelterKit_Profile_Versions::winner()` matching this plugin's own path —
-**not** on `class_exists( 'ShelterKit_Profile' )`, which is true in every
-plugin carrying a copy and therefore registers one menu entry per installed
-ShelterKit plugin, all editing the same option.
+At **Settings → Shelter Details**, registered by whichever copy loaded.
+Since 1.5.0 no plugin registers it: don't add a call here.
+`ShelterKit_Profile::add_settings_page()` still exists for plugins on older
+copies, and ignores the menu it is given. Before 1.5.0 the screen sat in the
+menu of the plugin whose copy won; its old addresses redirect to Settings.
 
 ### Current versions
 
 | Plugin | Profile copy |
 | --- | --- |
-| ShelterKit Donations | 1.3.0 — adds `tax_id`, merges on save |
-| ShelterKit Pets | 1.1.0 — sync when convenient |
+| ShelterKit Donations | 1.5.0 — Settings → Shelter Details, block bindings, Shelter patterns |
+| ShelterKit Pets | 1.5.0 (3.3.0, unreleased) |
 
 A lower copy is not a bug: the highest present wins, and nothing in Pets reads
 `tax_id`. As of 1.3.0 `save()` merges into the stored option rather than

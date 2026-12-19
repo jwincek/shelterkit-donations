@@ -252,19 +252,9 @@ function starter_shelter_admin_init(): void {
     // Initialize main admin menu (must be first).
     Starter_Shelter\Admin\Menu::init();
 
-    // Host the shared Shelter Details screen, but only if THIS plugin's copy of
-    // the profile class is the one that won the version negotiation. Testing
-    // class_exists() instead would be true in every plugin carrying a copy, so
-    // each would register the screen and the shelter would see one "Shelter
-    // Details" entry per installed ShelterKit plugin — all editing the same
-    // option. Comparing against winner() is what makes exactly one host it.
-    if ( class_exists( 'ShelterKit_Profile_Versions' )
-        && ShelterKit_Profile_Versions::winner() === STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile.php'
-    ) {
-        add_action( 'admin_menu', static function (): void {
-            ShelterKit_Profile::add_settings_page( Starter_Shelter\Admin\Menu::MENU_SLUG );
-        } );
-    }
+    // Shelter Details is not registered here. Since profile 1.5.0 the copy
+    // that loads puts it at Settings → Shelter Details itself, whichever
+    // ShelterKit plugin carries that copy.
 
     // Initialize settings page.
     Starter_Shelter\Admin\Settings::init();
@@ -567,7 +557,7 @@ register_deactivation_hook( __FILE__, 'starter_shelter_deactivate' );
 // what the negotiation compares. It cannot reference the constant (the class
 // is not loaded yet), so bin/check-versions.sh checks the two agree (#24).
 require_once STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile-versions.php';
-ShelterKit_Profile_Versions::register( '1.4.0', STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile.php' );
+ShelterKit_Profile_Versions::register( '1.5.0', STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile.php' );
 
 // Register the WP-CLI `wp shelterkit-donations validate` contract-checker.
 // Loaded only when WP-CLI is active to keep production overhead at zero.

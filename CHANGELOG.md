@@ -15,14 +15,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   set the blocks look exactly as before. Shelter Details gains the Brand
   color field itself, with a color picker and a warning when white text on
   the color is hard to read.
+- **The shelter's details in any block.** Paragraphs, headings and buttons
+  can show the shelter's name, address, phone, email, website or Tax ID,
+  through the "Shelter Details" binding in the block's settings. The text
+  follows Shelter Details when it changes, and a block bound to a detail
+  that is blank is left out of the page. Three patterns in a new "Shelter"
+  category use it: contact details, contact buttons, and a copyright line
+  with the Tax ID. This came with the shared Shelter Details code, release
+  1.5.0.
 
 ### Changed
 - **The shared Shelter Details code is now synced from its own repository**
-  (#140). `includes/shelterkit/` is profile 1.4.0, made by
+  (#140). `includes/shelterkit/` is profile 1.5.0, made by
   `bin/sync-shelter-profile.sh` from a
   [shelterkit-profile](https://github.com/jwincek/shelterkit-profile)
   release, and a CI job fails if the copy differs from that release. It was
   1.3.0, copied by hand.
+- **Shelter Details moved to Settings → Shelter Details.** It used to sit in
+  the menu of whichever ShelterKit plugin carried the newest shared code, so
+  on a site with Donations and Pets it could move between Donations and
+  Pets as either updated. It now always lives under Settings, and its old
+  addresses lead there.
 
 ## [4.2.2] - 2026-12-09
 
