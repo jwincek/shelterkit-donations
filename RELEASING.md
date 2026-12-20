@@ -23,17 +23,33 @@ composer test
 
 ## Publishing
 
-Publishing is driven entirely by pushing a version tag:
+Publishing is driven entirely by pushing a version tag, from `main` after the
+release pull request is merged:
 
 ```sh
+git checkout main && git pull
 git tag v2.1.0 && git push origin v2.1.0
 ```
 
-`.github/workflows/release.yml` validates the metadata, re-runs the gates,
-builds the package, deploys to SVN, and attaches an installable zip to the
-GitHub release. The SVN step is skipped until the `SVN_USERNAME` and
-`SVN_PASSWORD` repository secrets exist, so the workflow is safe to merge
-before the plugin is approved.
+`.github/workflows/release.yml` validates the metadata and re-runs the gates.
+It then calls the release steps the ShelterKit plugins share, `release-plugin.yml`
+in [jwincek/shelterkit-dev](https://github.com/jwincek/shelterkit-dev), at the
+version `release.yml` pins. Those:
+
+1. refuse a tag that is not on `main`, or that disagrees with the plugin header
+   or `readme.txt`'s `Stable tag`;
+2. build the package and make the zip;
+3. create the GitHub release with the zip attached;
+4. deploy the same files to SVN, last, so a failed deploy still leaves an
+   installable zip. This step is skipped until the `SVN_USERNAME` and
+   `SVN_PASSWORD` repository secrets exist, so the workflow is safe before the
+   plugin is approved.
+
+If a run fails after the tag is correct, re-run it from the Actions tab with the
+tag as input. Every step is safe to repeat.
+
+A pull request that changes the release setup or the version (the release PR
+included) runs the checks and the build as a dry run, publishing nothing.
 
 ## Things that bite
 

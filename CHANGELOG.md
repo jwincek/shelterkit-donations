@@ -5,6 +5,17 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- The release steps are now shared with the other ShelterKit plugins, in
+  `release-plugin.yml` from jwincek/shelterkit-dev, which `release.yml` calls
+  at a pinned version after this plugin's own checks. The GitHub release is
+  now created before the WordPress.org deploy rather than after, so a failed
+  deploy still leaves an installable zip. A tag must be on `main`, a failed
+  release can be re-run from the Actions tab, and a pull request that changes
+  the release setup or the version gets a dry run that publishes nothing.
+
 ## [4.3.0] - 2026-12-19
 
 ### Added
