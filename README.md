@@ -34,7 +34,7 @@ composer lint:fix
 wp shelterkit-donations validate
 ```
 
-CI runs on every pull request and every push to `main`: version consistency, PHPCS, a PHP 8.1/8.2/8.3 syntax check, unit and integration tests on each of those versions, WooCommerce integration tests, a check that the translation template is up to date, and Plugin Check.
+CI runs on every pull request and every push to `main`, mostly through the workflow the ShelterKit plugins share from jwincek/shelterkit-dev: version consistency, PHPCS, a syntax check on every PHP version from 8.1 to 8.6, unit and integration tests on PHP 8.1 with WordPress 6.9, 7.1 and 7.2 and on PHP 8.6 with WordPress 7.2, WooCommerce integration tests, a check that the translation template is up to date, and Plugin Check. Branch protection requires only the "CI passed" job, which fails when any of them fails.
 
 ## Architecture
 

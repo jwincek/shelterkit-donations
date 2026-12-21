@@ -58,8 +58,8 @@ Run on PHP 8.2 or 8.3 — PHPUnit 9.6 predates PHP 8.4.
   `$TMPDIR/wordpress-tests-lib`).
 - `WP_CORE_DIR` — throwaway WP core location (default `$TMPDIR/wordpress`).
 
-CI (`.github/workflows/ci.yml`, `integration-tests` job) runs the same
-script against a MySQL service container.
+CI (the "Shared CI / PHPUnit" jobs, from shelterkit-dev's `ci-plugin.yml`)
+runs the same script against a MySQL service container.
 
 ## WooCommerce suite (`tests/wc/`)
 
