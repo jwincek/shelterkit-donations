@@ -57,16 +57,16 @@
 }
 
 .sd-tab-button.sd-tab-active {
-    color: var(--wp--preset--color--primary, #28a745);
+    color: var(--shelterkit-accent, #28a745);
     font-weight: 600;
 }
 
 .sd-tab-button.sd-tab-active::after {
-    background: var(--wp--preset--color--primary, #28a745);
+    background: var(--shelterkit-accent, #28a745);
 }
 
 .sd-tab-button:focus-visible {
-    outline: 2px solid var(--wp--preset--color--primary, #28a745);
+    outline: 2px solid var(--shelterkit-accent, #28a745);
     outline-offset: -2px;
     border-radius: 4px;
 }
@@ -140,9 +140,9 @@
 }
 
 .sd-tabs-editor-tab.sd-tab-active {
-    color: #28a745;
+    color: var(--shelterkit-accent, #28a745);
     font-weight: 600;
-    border-bottom: 3px solid #28a745;
+    border-bottom: 3px solid var(--shelterkit-accent, #28a745);
     margin-bottom: -2px;
 }
 

@@ -34,13 +34,24 @@
 
 /*
  * Accent: a color chosen under Styles → Accent sets --sd-accent on the block.
- * With none chosen it is unset, so these shades are invalid and every
- * var(--sd-accent…, …) falls back to the block's own color.
+ * With none chosen it is unset. The dark shade is then invalid, so rules fall
+ * back to the shared --shelterkit-accent-hover, and the light shade and ring
+ * mix the shared --shelterkit-accent that Shelter Details prints: the Brand
+ * color, or the theme's button color. With neither, every shade is invalid
+ * and every var(--sd-accent…, …) falls back to the block's own color.
  */
 .sd-memorial-wall {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
-    --sd-accent-light: color-mix(in srgb, var(--sd-accent) 10%, #fff);
-    --sd-accent-ring: color-mix(in srgb, var(--sd-accent) 10%, transparent);
+    --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, #fff);
+    --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
+}
+
+/*
+ * The wall's own Accent gets white text: the Accent panel checks it against
+ * white. Without one, text on the accent is the shared --shelterkit-on-accent.
+ */
+.sd-memorial-wall[style*="--sd-accent"] {
+    --sd-on-accent: #fff;
 }
 
 /* ─── Root ─────────────────────────────────────────────────────────── */
@@ -97,8 +108,8 @@
 
 .sd-search-input:focus {
     outline: none;
-    border-color: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
-    box-shadow: 0 0 0 1px var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
+    border-color: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    box-shadow: 0 0 0 1px var(--sd-accent, var(--shelterkit-accent, #0073aa));
 }
 
 /* Remove WebKit search cancel button that conflicts with padding */
@@ -117,8 +128,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
-    border: 1px solid var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
+    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    border: 1px solid var(--sd-accent, var(--shelterkit-accent, #0073aa));
     border-radius: 0 4px 4px 0;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -128,12 +139,12 @@
 .sd-search-button svg {
     width: 18px;
     height: 18px;
-    color: #fff;
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
 }
 
 .sd-search-button:hover {
-    background: var(--sd-accent-dark, var(--wp--preset--color--primary-dark, #005a87));
-    border-color: var(--sd-accent-dark, var(--wp--preset--color--primary-dark, #005a87));
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));
+    border-color: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));
 }
 
 /* Filters */
@@ -157,8 +168,8 @@
 
 .sd-filter-select:focus {
     outline: none;
-    border-color: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
-    box-shadow: 0 0 0 1px var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
+    border-color: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    box-shadow: 0 0 0 1px var(--sd-accent, var(--shelterkit-accent, #0073aa));
 }
 
 /* Filter controls while a filter/navigation is in flight. Inputs are
@@ -247,7 +258,7 @@
     width: 20px;
     height: 20px;
     border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
-    border-top-color: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
+    border-top-color: var(--sd-accent, var(--shelterkit-accent, #0073aa));
     border-radius: 50%;
     animation: sd-spin 0.8s linear infinite;
     vertical-align: middle;
@@ -553,8 +564,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
-    color: #fff;
+    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
     padding: 0.75rem 2rem;
     border: none;
     border-radius: 4px;
@@ -565,7 +576,7 @@
 }
 
 .sd-load-more:hover:not(:disabled) {
-    background: var(--sd-accent-dark, var(--wp--preset--color--primary-dark, #005a87));
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));
 }
 
 .sd-load-more:disabled {
@@ -576,18 +587,19 @@
 /*
  * Load More and the Previous / Next links are also wp-element-buttons. A
  * theme's button style ties with the rules above and prints after them, so on
- * Twenty Twenty-Five these are the theme's buttons at rest. With an accent
- * chosen, they take it, at rest and on hover, with the white text the Accent
- * panel checks it against. With none, the theme's buttons stay, as before: an
- * unset var() here would reset the background instead.
+ * Twenty Twenty-Five these would be the theme's buttons at rest. This rule
+ * wins the tie, so they take the wall's Accent, or the shared accent from
+ * Shelter Details: the Brand color, or with none, the theme's own button
+ * colors, which look the same as the theme's buttons. On a classic theme,
+ * where Shelter Details prints no accent, they take the blue Load More has.
  */
-.sd-memorial-wall[style*="--sd-accent"] :is(.sd-load-more, .sd-pagination-link) {
-    background: var(--sd-accent);
-    color: #fff;
+.sd-memorial-wall :is(.sd-load-more, .sd-pagination-link) {
+    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
 }
 
-.sd-memorial-wall[style*="--sd-accent"] :is(.sd-load-more, .sd-pagination-link):hover:not(:disabled) {
-    background: var(--sd-accent-dark);
+.sd-memorial-wall :is(.sd-load-more, .sd-pagination-link):hover:not(:disabled) {
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));
 }
 
 /* ─── Layout: List (mobile-first) ─────────────────────────────────── */
@@ -741,9 +753,9 @@
 }
 
 .sd-noscript-pagination .page-numbers.current {
-    background: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
-    color: #fff;
-    border-color: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
+    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
+    border-color: var(--sd-accent, var(--shelterkit-accent, #0073aa));
 }
 
 /* ─── Responsive ───────────────────────────────────────────────────── */

@@ -1135,7 +1135,7 @@ class My_Account {
 .sd-account-subnav { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid #e0e0e0; margin: 0 0 24px; }
 .sd-account-subnav__link { padding: 8px 14px; text-decoration: none; color: #555; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .sd-account-subnav__link:hover { color: #1e1e1e; }
-.sd-account-subnav__link.is-active { color: #1e1e1e; font-weight: 600; border-bottom-color: var(--wp--preset--color--primary, #0073aa); }
+.sd-account-subnav__link.is-active { color: #1e1e1e; font-weight: 600; border-bottom-color: var(--shelterkit-accent, #0073aa); }
 
 /* Dashboard stats — clickable cards */
 .sd-dashboard-stats { display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap; }

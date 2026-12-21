@@ -1784,75 +1784,57 @@ function query_param( string $key, string $default = '' ): string {
 /**
  * A color chosen in a block attribute, as a CSS value.
  *
- * A palette color is stored as its slug and written as the palette's custom
- * property, so it follows the theme when the palette changes. A custom color
- * must be a hex color. The value goes into a style attribute, and neither
- * esc_attr() nor get_block_wrapper_attributes() stops a `;` from adding
- * declarations of its own.
+ * Hands over to ShelterKit_Profile::block_color(), which every ShelterKit
+ * plugin shares and which behaves exactly as this did.
  *
  * @since 4.1.0
+ * @deprecated 4.4.0 Use ShelterKit_Profile::block_color().
  *
  * @param mixed $slug   Palette slug, as withColors() stores it.
  * @param mixed $custom Custom color.
  * @return string A CSS color, or '' when neither is a color.
  */
 function block_color( $slug, $custom ): string {
-    if ( is_string( $slug ) && '' !== $slug ) {
-        $slug = _wp_to_kebab_case( $slug );
-        if ( 1 === preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
-            return 'var(--wp--preset--color--' . $slug . ')';
-        }
-    }
-    if ( is_string( $custom ) && 1 === preg_match( '/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $custom ) ) {
-        return $custom;
-    }
-    return '';
+    return \ShelterKit_Profile::block_color( $slug, $custom );
 }
 
 /**
  * The style that gives a block the accent chosen under Styles → Accent.
  *
  * Sets --sd-accent, which the block's stylesheet reads for its buttons,
- * selected options and highlights. With no accent chosen, the shelter's
- * Brand color from Shelter Details stands in, exactly as if it had been
- * chosen as the block's accent. With neither, it sets nothing, and the block
- * keeps its own colors.
+ * selected options and highlights. With no accent chosen it sets nothing, and
+ * the stylesheet falls back to the shared --shelterkit-accent that Shelter
+ * Details prints on every page: the Brand color, or with none, the theme's
+ * button colors.
  *
  * @since 4.1.0
  * @since 4.3.0 Falls back to the Shelter Details Brand color.
+ * @since 4.4.0 No longer falls back: the shared accent stands in, in CSS.
  *
  * @param array<string, mixed> $attributes Block attributes.
  * @return string A declaration ending in `;`, as get_block_wrapper_attributes()
  *                joins extra styles to its own with a bare space, or ''.
  */
 function accent_style( array $attributes ): string {
-    $color = block_color( $attributes['accentColor'] ?? null, $attributes['customAccentColor'] ?? null );
-    if ( '' === $color ) {
-        $color = brand_color();
-    }
+    $color = \ShelterKit_Profile::block_color( $attributes['accentColor'] ?? null, $attributes['customAccentColor'] ?? null );
     return '' === $color ? '' : '--sd-accent:' . $color . ';';
 }
 
 /**
  * The shelter's Brand color, from Shelter Details.
  *
- * Read through the profile's own sanitiser even though it was sanitised on
- * save: the option can be written by other means, and the value goes into a
- * style attribute, where anything but a hex color could add declarations.
- *
- * This plugin registers profile 1.5.0, and the field and the sanitiser
- * arrived in 1.4.0. The registry loads the highest copy present, so both
- * exist.
+ * Hands over to ShelterKit_Profile::brand_color(). This plugin registers
+ * profile 1.6.0, where it arrived, and the registry loads the highest copy
+ * present, so it exists.
  *
  * @since 4.3.0
+ * @deprecated 4.4.0 Use ShelterKit_Profile::brand_color(). Nothing here calls
+ *             this any more.
  *
  * @return string A lowercase hex color, or '' when none is set.
  */
 function brand_color(): string {
-    if ( ! class_exists( 'ShelterKit_Profile' ) ) {
-        return '';
-    }
-    return \ShelterKit_Profile::sanitize_color( \ShelterKit_Profile::get( 'brand_color' ) );
+    return \ShelterKit_Profile::brand_color();
 }
 
 /**

@@ -61,14 +61,14 @@
 }
 
 .sd-amount-button:hover {
-    border-color: var(--sd-amount-color, var(--sd-accent, var(--wp--preset--color--primary, #28a745)));
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #28a745)));
     background: var(--wp--preset--color--contrast-4, #f8f9fa);
 }
 
 .sd-amount-button.selected {
-    border-color: var(--sd-amount-color, var(--sd-accent, var(--wp--preset--color--primary, #28a745)));
-    background: var(--sd-amount-color, var(--sd-accent, var(--wp--preset--color--primary, #28a745)));
-    color: #fff;
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #28a745)));
+    background: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #28a745)));
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
 }
 
 /* Custom Amount */
@@ -112,7 +112,7 @@
 }
 
 .sd-input-wrapper:focus-within {
-    border-color: var(--sd-amount-color, var(--sd-accent, var(--wp--preset--color--primary, #28a745)));
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #28a745)));
 }
 
 /* Responsive */

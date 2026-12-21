@@ -94,7 +94,7 @@ a.sd-bs-tile:focus-visible .sd-bs-name {
 .sd-bs-arrow:focus-visible,
 .sd-bs-play:focus-visible,
 .sd-bs-dot:focus-visible {
-    outline: 2px solid var(--wp--preset--color--primary, #0073aa);
+    outline: 2px solid var(--shelterkit-accent, #0073aa);
     outline-offset: 2px;
 }
 
@@ -121,7 +121,7 @@ a.sd-bs-tile:focus-visible .sd-bs-name {
 }
 
 .sd-bs-dot.is-active {
-    background: var(--wp--preset--color--primary, #0073aa);
+    background: var(--shelterkit-accent, #0073aa);
     transform: scale(1.25);
 }
 

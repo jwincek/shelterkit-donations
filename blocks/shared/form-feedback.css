@@ -158,8 +158,8 @@
 .sd-submit-button {
     width: 100%;
     padding: 1rem 2rem;
-    background: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
-    color: #fff;
+    background: var(--sd-accent, var(--shelterkit-accent, #28a745));
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
     border: none;
     border-radius: 4px;
     font-size: calc(1.1 * var(--sd-base-size));
@@ -174,20 +174,31 @@
 }
 
 /*
- * The button is also a wp-element-button. A theme's button style ties with
- * the rule above and prints after it, so on Twenty Twenty-Five the button at
- * rest is the theme's. With an accent chosen, the button takes it, at rest
- * and on hover, with the white text the Accent panel checks it against. With
- * none, the theme's button stays, as before: an unset var() here would reset
- * the background instead.
+ * A form's own Accent, chosen under Styles, gets white text: the Accent panel
+ * checks it against white. Without one, text on the accent is the shared
+ * --shelterkit-on-accent from Shelter Details, white or black, whichever
+ * reads on the Brand color or the theme's button color.
  */
-:is(.sd-donation-form, .sd-membership-form, .sd-memorial-form)[style*="--sd-accent"] .sd-submit-button {
-    background: var(--sd-accent);
-    color: #fff;
+:is(.sd-donation-form, .sd-membership-form, .sd-memorial-form)[style*="--sd-accent"] {
+    --sd-on-accent: #fff;
 }
 
-:is(.sd-donation-form, .sd-membership-form, .sd-memorial-form)[style*="--sd-accent"] .sd-submit-button:hover:not(:disabled) {
-    background: var(--sd-accent-dark);
+/*
+ * The button is also a wp-element-button. A theme's button style ties with
+ * the rule above and prints after it, so on Twenty Twenty-Five the button at
+ * rest would be the theme's. This rule wins the tie, so the button takes the
+ * form's Accent, or the shared accent from Shelter Details: the Brand color,
+ * or with none, the theme's own button colors, which look the same as the
+ * theme's button. Each var() ends in a color, so on a classic theme, where
+ * Shelter Details prints no accent, the button keeps the green above.
+ */
+:is(.sd-donation-form, .sd-membership-form, .sd-memorial-form) .sd-submit-button {
+    background: var(--sd-accent, var(--shelterkit-accent, #28a745));
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
+}
+
+:is(.sd-donation-form, .sd-membership-form, .sd-memorial-form) .sd-submit-button:hover:not(:disabled) {
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #218838));
 }
 
 .sd-submit-button:disabled {

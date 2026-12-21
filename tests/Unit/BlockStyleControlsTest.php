@@ -118,12 +118,13 @@ final class BlockStyleControlsTest extends TestCase {
 			foreach ( $this->shared_sheets( $name ) as $file ) {
 				$sheets[ $file ] = (string) file_get_contents( self::ROOT . '/' . $file );
 			}
-			// The theme's primary color is each accented block's own color: it may
-			// appear only as the fallback of the chosen accent.
+			// The shared accent from Shelter Details stands in for the block's own
+			// Accent, so it may appear only as the chosen accent's fallback. The
+			// theme's primary color, which it replaced, may not appear at all.
 			foreach ( $sheets as $file => $text ) {
 				foreach ( explode( "\n", $text ) as $i => $line ) {
-					$bare = preg_replace( '/var\(--sd-accent(-dark)?, var\(--wp--preset--color--primary/', '', $line );
-					if ( str_contains( (string) $bare, 'var(--wp--preset--color--primary' ) ) {
+					$bare = preg_replace( '/var\(--sd-accent(-dark)?, var\(--shelterkit-accent/', '', $line );
+					if ( str_contains( (string) $bare, 'var(--shelterkit-accent' ) || str_contains( $line, '--wp--preset--color--primary' ) ) {
 						$found[] = $file . ':' . ( $i + 1 ) . ' ' . trim( $line );
 					}
 				}
