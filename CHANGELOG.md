@@ -47,7 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on each version from 8.1 to 8.6. Plugin Check runs on WordPress 7.2, and the
   release checks that every built PHP file parses on PHP 8.1.
   `bin/versions.php` reads the WordPress versions CI tests from `ci.yml`'s
-  `wp-versions`.
+  `wp-versions`. Both workflows' shelterkit-dev pins move to v1.4.0.
 
 ## [4.3.0] - 2026-12-19
 
