@@ -5,7 +5,7 @@
 | Command | Catches |
 | --- | --- |
 | `bin/versions.php check` | The version recorded in the plugin header, the `STARTER_SHELTER_VERSION` constant, `readme.txt`'s `Stable tag` and changelog, `CHANGELOG.md` and the `.pot` disagreeing — plus `Requires at least`, `Requires PHP`, composer's PHP floor, and the WordPress versions CI tests |
-| `bin/build-dist.sh` | A development file reaching the package, or a runtime file going missing |
+| `bin/build-dist.sh` | A file reaching the package that git doesn't track or `build-allow` doesn't list, a PHP file without its direct-access guard, or a required file going missing |
 | `bin/check-screenshots.sh` | `screenshot-N` files not lining up with the readme's captions |
 | `composer lint` | WordPress coding standards, with every `WordPress.Security.*` sniff enabled |
 | `composer test` | The pure-function unit suite |
@@ -15,7 +15,7 @@ Run the whole chain locally before tagging:
 
 ```sh
 bin/versions.php check
-bin/build-dist.sh build
+bin/build-dist.sh
 bin/check-screenshots.sh
 composer lint
 composer test
@@ -146,9 +146,9 @@ it does not declare — the copies no longer have to be kept in lockstep.
 
 ### The shared scripts
 
-`bin/install-wp-tests.sh`, `bin/check-screenshots.sh`, `bin/versions.php` and
-`bin/sync-shelterkit-dev.sh` are copies of the scripts in
-[shelterkit-dev](https://github.com/jwincek/shelterkit-dev), taken from the
+`bin/install-wp-tests.sh`, `bin/check-screenshots.sh`, `bin/versions.php`,
+`bin/build-dist.sh` and `bin/sync-shelterkit-dev.sh` are copies of the scripts
+in [shelterkit-dev](https://github.com/jwincek/shelterkit-dev), taken from the
 release that `release.yml` pins. **Never edit them here either**: change
 shelterkit-dev, tag a release, then sync it:
 
@@ -163,6 +163,11 @@ lost executable bit, or copies from a different release than the pins, so a
 Dependabot pull request that moves the pins needs the sync run on its branch.
 Each shared script starts with a notice saying where it lives; a script in
 `bin/` without that notice belongs to this plugin.
+
+`bin/build-dist.sh` reads its settings from `extra.shelterkit-dev` in
+`composer.json`: `build-allow` lists the top-level files and folders the
+package may contain, and `build-require` the paths it must contain. A new
+top-level runtime folder needs adding to `build-allow`, or the build fails.
 
 ## Security sniff baseline
 

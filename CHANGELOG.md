@@ -29,6 +29,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   also counts `.jpg`, `.jpeg` and `.gif` files, leaves translated screenshots
   alone, and fails on two files for one number or an upper-case name. The
   release workflow's pin moves to v1.1.0, which changes nothing in it.
+- `bin/build-dist.sh` is now the build script shared in jwincek/shelterkit-dev
+  v1.3.0. It builds the same files as before and takes no argument, so
+  `bin/build-dist.sh build` becomes `bin/build-dist.sh`. The top-level
+  allowlist and the required files move to `build-allow` and `build-require`
+  in `composer.json`. It no longer checks the shared profile's text domain,
+  which `bin/sync-shelter-profile.sh --check` already covers. The release
+  workflow's pin moves to v1.3.0.
 
 ## [4.3.0] - 2026-12-19
 

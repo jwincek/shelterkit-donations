@@ -28,7 +28,7 @@ Run the whole chain before opening a PR:
 bin/versions.php check    # version metadata agrees with itself
 composer lint             # WordPress coding standards
 composer test             # unit suite
-bin/build-dist.sh build   # packaging, with its leak guard
+bin/build-dist.sh         # packaging, with its leak guard
 ```
 
 `RELEASING.md` explains what each gate exists to catch and how to publish.
@@ -93,7 +93,7 @@ The gate WordPress.org actually applies. Run it against the **built** package,
 never the repository:
 
 ```sh
-bin/build-dist.sh build
+bin/build-dist.sh
 wp plugin check build/shelterkit-donations --slug=shelterkit-donations
 ```
 

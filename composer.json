@@ -36,7 +36,27 @@
 	},
 	"extra": {
 		"shelterkit-dev": {
-			"block-versions": "own"
+			"block-versions": "own",
+			"build-allow": [
+				"uninstall.php",
+				"LICENSE",
+				"assets",
+				"blocks",
+				"config",
+				"includes",
+				"languages",
+				"templates"
+			],
+			"build-require": [
+				"uninstall.php",
+				"LICENSE",
+				"includes",
+				"blocks",
+				"templates",
+				"config",
+				"assets",
+				"languages/shelterkit-donations.pot"
+			]
 		}
 	},
 	"scripts": {

@@ -342,7 +342,7 @@ jobs:
       # packaging actually produced. bin/build-dist.sh reads .distignore, which
       # keeps this identical to the package the release workflow publishes.
       - name: Build distribution copy
-        run: bin/build-dist.sh build
+        run: bin/build-dist.sh
 
       - name: Run Plugin Check
         uses: WordPress/plugin-check-action@v1
