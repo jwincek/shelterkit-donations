@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T17:15:27+00:00\n"
+"POT-Creation-Date: 2026-12-21T23:21:08+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -1971,7 +1971,7 @@ msgid "REST API"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:2227
-#: includes/shelterkit/class-shelterkit-profile.php:173
+#: includes/shelterkit/class-shelterkit-profile.php:203
 msgid "Website"
 msgstr ""
 
@@ -2815,7 +2815,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1356
 #: includes/admin/class-reports.php:1382
 #: includes/admin/class-settings.php:647
-#: includes/shelterkit/class-shelterkit-profile.php:172
+#: includes/shelterkit/class-shelterkit-profile.php:202
 msgid "Email"
 msgstr ""
 
@@ -3528,7 +3528,7 @@ msgid "Last name"
 msgstr ""
 
 #: includes/admin/class-privacy.php:129
-#: includes/shelterkit/class-shelterkit-profile.php:171
+#: includes/shelterkit/class-shelterkit-profile.php:201
 #: templates/myaccount/donor-dashboard.php:130
 msgid "Phone"
 msgstr ""
@@ -5703,140 +5703,140 @@ msgstr ""
 msgid "Failed to generate statement."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:165
+#: includes/shelterkit/class-shelterkit-profile.php:195
 msgid "Shelter name"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:166
+#: includes/shelterkit/class-shelterkit-profile.php:196
 #: templates/myaccount/donor-dashboard.php:135
 msgid "Street address"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:167
+#: includes/shelterkit/class-shelterkit-profile.php:197
 msgid "Town or city"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:168
+#: includes/shelterkit/class-shelterkit-profile.php:198
 msgid "State or county"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:169
+#: includes/shelterkit/class-shelterkit-profile.php:199
 msgid "Postal code"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:170
+#: includes/shelterkit/class-shelterkit-profile.php:200
 #: templates/myaccount/donor-dashboard.php:154
 msgid "Country"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:174
+#: includes/shelterkit/class-shelterkit-profile.php:204
 msgid "Tax ID (EIN)"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:175
+#: includes/shelterkit/class-shelterkit-profile.php:205
 msgid "Brand color"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:342
-#: includes/shelterkit/class-shelterkit-profile.php:343
-#: includes/shelterkit/class-shelterkit-profile.php:455
-#: includes/shelterkit/class-shelterkit-profile.php:763
-#: includes/shelterkit/class-shelterkit-profile.php:834
+#: includes/shelterkit/class-shelterkit-profile.php:364
+#: includes/shelterkit/class-shelterkit-profile.php:365
+#: includes/shelterkit/class-shelterkit-profile.php:477
+#: includes/shelterkit/class-shelterkit-profile.php:785
+#: includes/shelterkit/class-shelterkit-profile.php:856
 msgid "Shelter Details"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:424
+#: includes/shelterkit/class-shelterkit-profile.php:446
 msgid "You are not allowed to edit the shelter details."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:458
+#: includes/shelterkit/class-shelterkit-profile.php:480
 msgid "Entered once and used everywhere the shelter identifies itself — printed kennel cards, and anything else in the ShelterKit family that needs an address."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:462
+#: includes/shelterkit/class-shelterkit-profile.php:484
 msgid "Shelter details saved."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:485
+#: includes/shelterkit/class-shelterkit-profile.php:507
 msgid "Leave blank to use the site title."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:487
-msgid "Buttons, links and highlights in ShelterKit blocks. A block's own Accent color, under Styles, wins over it. Leave blank to keep the colors the blocks have now."
+#: includes/shelterkit/class-shelterkit-profile.php:509
+msgid "Buttons, links and highlights in ShelterKit blocks. A block's own Accent color, under Styles, wins over it. Leave blank to use the theme's button colors, or the blocks' own colors where the theme has none."
 msgstr ""
 
 #. translators: %s: contrast ratio, such as 3.2
-#: includes/shelterkit/class-shelterkit-profile.php:494
+#: includes/shelterkit/class-shelterkit-profile.php:515
 #, php-format
-msgid "White text on this color is %s:1, below the 4.5:1 guideline, so text on buttons may be hard to read. A darker shade is easier."
+msgid "White text on this color is %s:1, below the 4.5:1 guideline, so ShelterKit blocks put black text on it."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:521
+#: includes/shelterkit/class-shelterkit-profile.php:541
 msgid "Save shelter details"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:567
+#: includes/shelterkit/class-shelterkit-profile.php:589
 msgid "Address, on one line"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:577
+#: includes/shelterkit/class-shelterkit-profile.php:599
 msgid "Tax ID, with its label"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:578
+#: includes/shelterkit/class-shelterkit-profile.php:600
 msgid "Copyright line: the year and the shelter name"
 msgstr ""
 
 #. translators: 1: the current year, 2: the shelter's name.
-#: includes/shelterkit/class-shelterkit-profile.php:604
+#: includes/shelterkit/class-shelterkit-profile.php:626
 #, php-format
 msgid "© %1$s %2$s"
 msgstr ""
 
 #. translators: %s: the shelter's tax ID, such as an EIN.
-#: includes/shelterkit/class-shelterkit-profile.php:616
+#: includes/shelterkit/class-shelterkit-profile.php:638
 #, php-format
 msgid "Tax ID: %s"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:872
+#: includes/shelterkit/class-shelterkit-profile.php:894
 msgid "Shelter"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:897
+#: includes/shelterkit/class-shelterkit-profile.php:919
 msgid "Shelter contact details"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:898
+#: includes/shelterkit/class-shelterkit-profile.php:920
 msgid "The shelter name, address, phone and email from Shelter Details, with a button for directions."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:911
-#: includes/shelterkit/class-shelterkit-profile.php:926
+#: includes/shelterkit/class-shelterkit-profile.php:933
+#: includes/shelterkit/class-shelterkit-profile.php:948
 msgid "Get directions"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:918
+#: includes/shelterkit/class-shelterkit-profile.php:940
 msgid "Shelter contact buttons"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:919
+#: includes/shelterkit/class-shelterkit-profile.php:941
 msgid "Call, email and directions buttons that use Shelter Details."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:924
+#: includes/shelterkit/class-shelterkit-profile.php:946
 msgid "Call us"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:925
+#: includes/shelterkit/class-shelterkit-profile.php:947
 msgid "Email us"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:932
+#: includes/shelterkit/class-shelterkit-profile.php:954
 msgid "Shelter copyright and tax ID"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:933
+#: includes/shelterkit/class-shelterkit-profile.php:955
 msgid "A copyright line with the shelter name and the tax ID from Shelter Details."
 msgstr ""
 
@@ -8527,7 +8527,7 @@ msgid "Accent"
 msgstr ""
 
 #: blocks/shared/accent-control.js:39
-msgid "Buttons, selected options and highlights. With none chosen, the block uses the Brand color from Shelter Details, or its own colors if none is set."
+msgid "Buttons, selected options and highlights. With none chosen, the block uses the Brand color from Shelter Details. With none set, it uses the theme's button colors, or its own colors where the theme has none."
 msgstr ""
 
 #: blocks/business-slideshow/block.json

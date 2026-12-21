@@ -6,12 +6,14 @@
  * The Donation, Membership and Memorial forms and the Memorial Wall take an
  * accent under Styles → Accent. A palette color is stored as its slug and a
  * custom one as a hex color. Either becomes --sd-accent on the block's
- * wrapper, which its stylesheet reads. With none chosen, the Brand color from
- * Shelter Details stands in. With neither, nothing is set.
+ * wrapper, which its stylesheet reads. With none chosen, nothing is set, and
+ * the stylesheets fall back to the shared accent Shelter Details prints on
+ * every page: the Brand color, or with none, the theme's button colors.
  *
- * Every color reaches the style attribute through Helpers\block_color(),
- * the Campaign blocks' progress-bar color included. Before 4.1 that one was
- * printed with esc_attr() alone, which lets a `;` add declarations of its own.
+ * Every color reaches the style attribute through
+ * ShelterKit_Profile::block_color(), the Campaign blocks' progress-bar color
+ * included. Before 4.1 that one was printed with esc_attr() alone, which lets
+ * a `;` add declarations of its own.
  *
  * @package Starter_Shelter
  */
@@ -23,6 +25,7 @@ namespace Starter_Shelter\Tests\Integration;
 use WP_HTML_Tag_Processor;
 use WP_UnitTestCase;
 use function Starter_Shelter\Helpers\block_color;
+use function Starter_Shelter\Helpers\brand_color;
 
 final class AccentColorTest extends WP_UnitTestCase {
 
@@ -76,11 +79,18 @@ final class AccentColorTest extends WP_UnitTestCase {
 		}
 	}
 
-	public function test_with_no_accent_chosen_the_brand_color_stands_in(): void {
+	/**
+	 * The Brand color no longer goes on each block. Shelter Details, which
+	 * this plugin carries at 1.6.0, prints it once as the shared accent.
+	 */
+	public function test_the_brand_color_is_printed_once_not_on_each_block(): void {
 		\ShelterKit_Profile::save( [ 'brand_color' => '#B4235A' ] );
 		foreach ( array_keys( self::BLOCKS ) as $block ) {
-			$this->assertContains( '--sd-accent:#b4235a', $this->declarations( $this->wrapper_style( $block ) ), $block );
+			$this->assertStringNotContainsString( '--sd-accent', $this->wrapper_style( $block ), $block );
 		}
+
+		$this->assertTrue( version_compare( \ShelterKit_Profile::VERSION, '1.6.0', '>=' ) );
+		$this->assertStringContainsString( ':root{--shelterkit-accent:#b4235a;', $this->accent_style() );
 	}
 
 	public function test_a_blocks_own_accent_wins_over_the_brand_color(): void {
@@ -98,6 +108,7 @@ final class AccentColorTest extends WP_UnitTestCase {
 		foreach ( array_keys( self::BLOCKS ) as $block ) {
 			$this->assertStringNotContainsString( '--sd-accent', $this->wrapper_style( $block ), $block );
 		}
+		$this->assertStringNotContainsString( 'position', $this->accent_style() );
 	}
 
 	public function test_the_accent_and_the_blocks_own_styles_stay_separate_declarations(): void {
@@ -113,6 +124,136 @@ final class AccentColorTest extends WP_UnitTestCase {
 	/** @return string[] The declarations of a style attribute, trimmed. */
 	private function declarations( string $style ): array {
 		return array_values( array_filter( array_map( 'trim', explode( ';', $style ) ) ) );
+	}
+
+	/** The inline style Shelter Details prints for the shared accent. */
+	private function accent_style(): string {
+		wp_styles()->remove( \ShelterKit_Profile::ACCENT_STYLE );
+		\ShelterKit_Profile::enqueue_accent_style();
+		return implode( '', (array) wp_styles()->get_data( \ShelterKit_Profile::ACCENT_STYLE, 'after' ) );
+	}
+
+	// ─── The stylesheets ───────────────────────────────────────────────────
+
+	/**
+	 * Every block stylesheet, the shared ones, and the My Account sub-menu's
+	 * inline style.
+	 *
+	 * @return array<string, string> Contents, by path inside the plugin.
+	 */
+	private function sheets(): array {
+		$paths  = array_merge(
+			glob( STARTER_SHELTER_PATH . 'blocks/*/style.css' ),
+			glob( STARTER_SHELTER_PATH . 'blocks/shared/*.css' ),
+			[ STARTER_SHELTER_PATH . 'includes/woocommerce/class-my-account.php' ]
+		);
+		$sheets = [];
+		foreach ( $paths as $path ) {
+			$file            = substr( $path, strlen( STARTER_SHELTER_PATH ) );
+			$sheets[ $file ] = $this->css( $file );
+		}
+		return $sheets;
+	}
+
+	private function css( string $file ): string {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file inside this plugin.
+		return (string) file_get_contents( STARTER_SHELTER_PATH . $file );
+	}
+
+	/**
+	 * The shared accent replaces the theme's "primary" color, which the
+	 * default themes don't have and Twenty Twenty-Three makes a light lime.
+	 */
+	public function test_no_stylesheet_reads_the_themes_primary_color(): void {
+		foreach ( $this->sheets() as $file => $css ) {
+			$this->assertStringNotContainsString( '--wp--preset--color--primary', $css, $file );
+		}
+	}
+
+	/**
+	 * Every rule that puts text on the accent takes the text color chosen
+	 * for it, white or black, not a fixed white.
+	 */
+	public function test_text_on_the_accent_uses_the_text_chosen_for_it(): void {
+		$on      = 'var(--sd-on-accent, var(--shelterkit-on-accent, #fff))';
+		$checked = 0;
+		// The accent itself, or its hover shade, not the light tint or the ring.
+		foreach ( $this->sheets() as $file => $css ) {
+			preg_match_all( '/([^{}]+)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER );
+			foreach ( $rules as $rule ) {
+				if ( ! preg_match( '/background(?:-color)?\s*:[^;]*--(?:sd-accent(?:-dark)?|shelterkit-accent(?:-hover)?|sd-membership-color|sd-memorial-color|sd-amount-color)(?![\w-])/', $rule[2] ) ) {
+					continue;
+				}
+				if ( ! preg_match( '/(?<![-\w])color\s*:\s*([^;]+);/', $rule[2], $color ) ) {
+					continue;
+				}
+				$this->assertSame( $on, trim( $color[1] ), $file . ': ' . trim( $rule[1] ) );
+				++$checked;
+			}
+		}
+		$this->assertGreaterThanOrEqual( 11, $checked );
+		$this->assertStringContainsString( ".sd-search-button svg {\n    width: 18px;\n    height: 18px;\n    color: {$on};", $this->css( 'blocks/memorial-wall/style.css' ) );
+	}
+
+	/** A block's own Accent keeps white text, which the Accent panel checks. */
+	public function test_a_blocks_own_accent_keeps_white_text(): void {
+		$this->assertMatchesRegularExpression(
+			'/:is\(\.sd-donation-form, \.sd-membership-form, \.sd-memorial-form\)\[style\*="--sd-accent"\] \{\s*--sd-on-accent: #fff;\s*\}/',
+			$this->css( 'blocks/shared/form-feedback.css' )
+		);
+		$this->assertMatchesRegularExpression(
+			'/\.sd-memorial-wall\[style\*="--sd-accent"\] \{\s*--sd-on-accent: #fff;\s*\}/',
+			$this->css( 'blocks/memorial-wall/style.css' )
+		);
+	}
+
+	/**
+	 * The submit buttons and the wall's Load More and Previous / Next are
+	 * also theme buttons. Their rules win the tie with the theme's button
+	 * style for the shared accent too, so the Brand color reaches them, and
+	 * each var() ends in a color: an unset one would clear the background.
+	 */
+	public function test_buttons_take_the_shared_accent_over_the_themes_button_style(): void {
+		$forms = $this->css( 'blocks/shared/form-feedback.css' );
+		$wall  = $this->css( 'blocks/memorial-wall/style.css' );
+
+		$this->assertStringContainsString( ":is(.sd-donation-form, .sd-membership-form, .sd-memorial-form) .sd-submit-button {\n    background: var(--sd-accent, var(--shelterkit-accent, #28a745));", $forms );
+		$this->assertStringContainsString( ":is(.sd-donation-form, .sd-membership-form, .sd-memorial-form) .sd-submit-button:hover:not(:disabled) {\n    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #218838));", $forms );
+		$this->assertStringContainsString( ".sd-memorial-wall :is(.sd-load-more, .sd-pagination-link) {\n    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));", $wall );
+		$this->assertStringContainsString( ".sd-memorial-wall :is(.sd-load-more, .sd-pagination-link):hover:not(:disabled) {\n    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));", $wall );
+		foreach ( [ $forms, $wall ] as $css ) {
+			$this->assertDoesNotMatchRegularExpression( '/background:\s*var\(--sd-accent(?:-dark)?\);/', $css );
+		}
+	}
+
+	/**
+	 * The light tint and the focus ring mix the shared accent when a block
+	 * has no Accent of its own, and the Membership and Memorial forms' own
+	 * blue and rose give way to it, as the Brand color did before.
+	 */
+	public function test_the_shades_and_the_forms_own_colors_follow_the_shared_accent(): void {
+		foreach ( self::BLOCKS as $block => $wrapper ) {
+			$css = $this->css( "blocks/{$block}/style.css" );
+			$this->assertStringContainsString( '--sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, #fff);', $css, $block );
+			$this->assertStringContainsString( '--sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);', $css, $block );
+		}
+		$this->assertStringContainsString( '--sd-membership-color: var(--sd-accent, var(--shelterkit-accent, #2563eb));', $this->css( 'blocks/membership-form/style.css' ) );
+		$this->assertStringContainsString( '--sd-memorial-color: var(--sd-accent, var(--shelterkit-accent, #8b5a5a));', $this->css( 'blocks/memorial-form/style.css' ) );
+	}
+
+	/** The Contribution Tabs' active tab follows the shared accent (#144). */
+	public function test_the_contribution_tabs_follow_the_shared_accent(): void {
+		$css = $this->css( 'blocks/contribution-tabs/style.css' );
+
+		$this->assertSame( 5, substr_count( $css, 'var(--shelterkit-accent, #28a745)' ), 'The active tab, its underline and focus ring, and the editor\'s active tab.' );
+		$this->assertSame( 5, substr_count( $css, '#28a745' ), 'Green only where there is no accent at all.' );
+	}
+
+	public function test_the_deprecated_helpers_hand_over_to_shelter_details(): void {
+		\ShelterKit_Profile::save( [ 'brand_color' => '#B4235A' ] );
+
+		$this->assertSame( '#b4235a', brand_color() );
+		$this->assertSame( \ShelterKit_Profile::block_color( 'vividRed', null ), block_color( 'vividRed', null ) );
 	}
 
 	public function test_a_progress_bar_color_cannot_add_declarations(): void {

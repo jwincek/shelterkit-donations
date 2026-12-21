@@ -31,13 +31,16 @@
 
 /*
  * Accent: a color chosen under Styles → Accent sets --sd-accent on the block.
- * With none chosen it is unset, so these shades are invalid and every
- * var(--sd-accent…, …) falls back to the block's own color.
+ * With none chosen it is unset. The dark shade is then invalid, so rules fall
+ * back to the shared --shelterkit-accent-hover, and the light shade and ring
+ * mix the shared --shelterkit-accent that Shelter Details prints: the Brand
+ * color, or the theme's button color. With neither, every shade is invalid
+ * and every var(--sd-accent…, …) falls back to the block's own color.
  */
 .sd-donation-form {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
-    --sd-accent-light: color-mix(in srgb, var(--sd-accent) 10%, #fff);
-    --sd-accent-ring: color-mix(in srgb, var(--sd-accent) 10%, transparent);
+    --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, #fff);
+    --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
 }
 
 .sd-donation-form {
@@ -64,8 +67,8 @@
 
 .sd-donation-form .sd-campaign-badge {
     display: inline-block;
-    background: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
-    color: #fff;
+    background: var(--sd-accent, var(--shelterkit-accent, #28a745));
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
     padding: 0.5rem 1rem;
     border-radius: 4px;
     font-size: calc(0.85 * var(--sd-base-size));
@@ -102,7 +105,7 @@
 .sd-select:focus,
 .sd-text-input:focus {
     outline: none;
-    border-color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
+    border-color: var(--sd-accent, var(--shelterkit-accent, #28a745));
 }
 
 /* Checkbox */
@@ -143,15 +146,15 @@
 .sd-summary-amount {
     font-size: calc(1.5 * var(--sd-base-size));
     font-weight: 700;
-    color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
+    color: var(--sd-accent, var(--shelterkit-accent, #28a745));
 }
 
 /* Submit Button */
 .sd-submit-button {
     width: 100%;
     padding: 1rem 2rem;
-    background: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
-    color: #fff;
+    background: var(--sd-accent, var(--shelterkit-accent, #28a745));
+    color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
     border: none;
     border-radius: 4px;
     font-size: calc(1.1 * var(--sd-base-size));
@@ -161,7 +164,7 @@
 }
 
 .sd-submit-button:hover:not(:disabled) {
-    background: var(--sd-accent-dark, var(--wp--preset--color--primary-dark, #218838));
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #218838));
     transform: translateY(-1px);
 }
 

@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- The blocks share one accent with every ShelterKit block. Shelter Details
+  1.6.0 prints it on every page and in the editor: the Brand color, or with
+  none, the theme's own button colors (jwincek/shelterkit-profile#12). The
+  forms and the Memorial Wall no longer write the Brand color into each
+  block's style; a block's own Accent still wins inside it. The Contribution
+  Tabs, Donor Dashboard, Members Wall, Business Slideshow and the My Account
+  sub-menu use the shared accent too, in place of the theme's "primary" color.
+- Without a Brand color the blocks change color on a theme with a
+  `theme.json`: buttons, selected options and highlights take its button
+  colors instead of its "primary" color or each block's own green, blue or
+  rose. On Twenty Twenty-Five and Twenty Twenty-Four that is near-black, on
+  Twenty Twenty-Three lime with black text, on Ipsum dark grey. A classic
+  theme, where Shelter Details prints no accent, gets each block's own colors
+  even if its palette has a "primary" color, and the Memorial Wall's Previous
+  and Next links there take the blue of its Load More button.
+- Shelter Details is now 1.6.0. Its Brand color help and the Accent panel's
+  help say what a block uses with no color chosen, and the translation
+  template has both.
 - `bin/check-versions.sh` is replaced by `bin/versions.php`, the version script
   the ShelterKit plugins share from jwincek/shelterkit-dev v1.2.0. CI and the
   release run `bin/versions.php check`, which checks everything the old script
@@ -49,7 +67,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `bin/versions.php` reads the WordPress versions CI tests from `ci.yml`'s
   `wp-versions`. Both workflows' shelterkit-dev pins move to v1.4.0.
 
+### Deprecated
+- `Starter_Shelter\Helpers\block_color()` and `brand_color()`. Use
+  `ShelterKit_Profile::block_color()` and `ShelterKit_Profile::brand_color()`,
+  which every ShelterKit plugin shares. Both hand over to them, and nothing
+  here calls `brand_color()` any more.
+
 ### Fixed
+- The Contribution Tabs' active tab follows the Brand color, or the theme's
+  button color, instead of staying green (#144).
+- Text on the accent is readable on any Brand color. Buttons, selected
+  amounts and badges put white text on a dark color and black text on a light
+  one, chosen to reach 4.5:1 on the color and on its hover shade. They were
+  always white, which a light Brand color made unreadable. A block's own
+  Accent keeps white text.
 - The Activity Log screen and CSV export no longer trigger PHP 8.5
   deprecation notices for entries outside an import or tool run.
 
