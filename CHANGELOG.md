@@ -43,11 +43,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   require only that one. The WooCommerce integration tests stay Donations'
   own, now named by WordPress version. Following jwincek/shelterkit-profile#16,
   PHPUnit runs on PHP 8.1 with WordPress 6.9, 7.1 and 7.2 and on PHP 8.6 with
-  7.2, in place of PHP 8.1, 8.2 and 8.3; `php -l` runs on every PHP file on
-  each version from 8.1 to 8.6, and PHPCS's PHPCompatibility scan covers the
-  versions between. Plugin Check runs on WordPress 7.2, and the release checks
-  that every built PHP file parses on PHP 8.1. `bin/versions.php` reads the
-  WordPress versions CI tests from `ci.yml`'s `wp-versions`.
+  7.2, in place of PHP 8.1, 8.2 and 8.3, and `php -l` runs on every PHP file
+  on each version from 8.1 to 8.6. Plugin Check runs on WordPress 7.2, and the
+  release checks that every built PHP file parses on PHP 8.1.
+  `bin/versions.php` reads the WordPress versions CI tests from `ci.yml`'s
+  `wp-versions`.
 
 ## [4.3.0] - 2026-12-19
 

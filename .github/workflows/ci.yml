@@ -21,8 +21,8 @@ jobs:
   # - the copies of shelterkit-dev's scripts and of the Shelter Details code
   #   match their releases;
   # - bin/versions.php check (its settings are in composer.json);
-  # - composer lint, PHPCompatibility included, and php -l on every PHP
-  #   version from Requires PHP to the newest;
+  # - composer lint, and php -l on every PHP version from Requires PHP to the
+  #   newest;
   # - PHPUnit, unit and integration, on Requires PHP with each WordPress
   #   version below, and on the newest PHP with the newest WordPress;
   # - the translation template matches the code;
