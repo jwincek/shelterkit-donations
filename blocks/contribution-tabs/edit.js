@@ -25,8 +25,8 @@
 	];
 
 	const Edit = function( props ) {
-		const { attributes, setAttributes } = props;
-		const blockProps = useBlockProps( { className: 'sd-contribution-tabs' } );
+		const { attributes, setAttributes, accentColor } = props;
+		const blockProps = useBlockProps( { className: 'sd-contribution-tabs', style: accentStyle( accentColor ) } );
 
 		const innerBlocksProps = useInnerBlocksProps(
 			{ className: 'sd-tabs-editor-panels' },
@@ -98,8 +98,13 @@
 		);
 	};
 
+	function accentStyle( accentColor ) {
+		const color = ( accentColor && accentColor.color ) || window.skdonTabsBrandColor;
+		return color ? { '--sd-accent': color } : {};
+	}
+
 	wp.blocks.registerBlockType( 'shelter-donations/contribution-tabs', {
-		edit: Edit,
+		edit: window.skdonWithAccent( Edit ),
 		save: function() {
 			return el( wp.blockEditor.InnerBlocks.Content );
 		},

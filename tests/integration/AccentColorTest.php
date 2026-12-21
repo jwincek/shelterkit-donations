@@ -27,6 +27,7 @@ use function Starter_Shelter\Helpers\block_color;
 final class AccentColorTest extends WP_UnitTestCase {
 
 	private const BLOCKS = [
+		'contribution-tabs' => 'sd-contribution-tabs',
 		'donation-form'   => 'sd-donation-form',
 		'membership-form' => 'sd-membership-form',
 		'memorial-form'   => 'sd-memorial-form',

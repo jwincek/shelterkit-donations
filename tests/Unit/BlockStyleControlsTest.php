@@ -91,6 +91,14 @@ final class BlockStyleControlsTest extends TestCase {
 		$this->assertSame( [], $found, 'Core reads selectors only under root and style feature names.' );
 	}
 
+	public function test_contribution_tabs_follow_the_accent(): void {
+		$css = (string) file_get_contents( self::ROOT . '/blocks/contribution-tabs/style.css' );
+		$this->assertStringContainsString( 'color: var(--sd-accent,', $css );
+		$this->assertStringContainsString( 'background: var(--sd-accent,', $css );
+		$this->assertStringContainsString( 'outline: 2px solid var(--sd-accent,', $css );
+		$this->assertStringContainsString( 'border-bottom: 3px solid var(--sd-accent,', $css );
+	}
+
 	public function test_a_block_with_an_accent_is_wired_through(): void {
 		$found = [];
 		foreach ( $this->blocks() as $name => $block ) {

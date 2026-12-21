@@ -567,3 +567,14 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
         \Starter_Shelter\Cli\Validate_Command::class
     );
 }
+
+// The tabs preview runs in the editor rather than rendering on the server.
+add_action( 'enqueue_block_editor_assets', static function () {
+    if ( function_exists( 'Starter_Shelter\Helpers\brand_color' ) ) {
+        wp_add_inline_script(
+            'skdon-accent-control',
+            'window.skdonTabsBrandColor = ' . wp_json_encode( Starter_Shelter\Helpers\brand_color() ) . ';',
+            'before'
+        );
+    }
+} );

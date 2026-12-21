@@ -33,6 +33,12 @@
         }
     },
     "attributes": {
+        "accentColor": {
+            "type": "string"
+        },
+        "customAccentColor": {
+            "type": "string"
+        },
         "tabLabels": {
             "type": "array",
             "default": ["Give a Gift", "Become a Member", "Honor a Loved One"]

@@ -34,10 +34,10 @@ $context = wp_json_encode( [
 	'blockId'  => $block_id,
 	'tabCount' => count( $tab_labels ),
 ] );
-
 $wrapper = get_block_wrapper_attributes( [
 	'class'               => 'sd-contribution-tabs',
 	'id'                  => $block_id,
+	'style'               => \Starter_Shelter\Helpers\accent_style( $attributes ),
 	'data-wp-interactive' => '{"namespace":"shelter-donations/contribution-tabs"}',
 	'data-wp-context'     => $context,
 ] );

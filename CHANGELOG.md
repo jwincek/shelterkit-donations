@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `wp-versions`. Both workflows' shelterkit-dev pins move to v1.4.0.
 
 ### Fixed
+- Contribution Tabs use the Brand color for the active tab and focus outline unless you choose a block Accent (#144).
 - The Activity Log screen and CSV export no longer trigger PHP 8.5
   deprecation notices for entries outside an import or tool run.
 
