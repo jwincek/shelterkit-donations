@@ -555,7 +555,7 @@ register_deactivation_hook( __FILE__, 'starter_shelter_deactivate' );
 //
 // The version string must equal ShelterKit_Profile::VERSION, because it is
 // what the negotiation compares. It cannot reference the constant (the class
-// is not loaded yet), so bin/check-versions.sh checks the two agree (#24).
+// is not loaded yet), so bin/sync-shelter-profile.sh --check checks the two agree (#24).
 require_once STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile-versions.php';
 ShelterKit_Profile_Versions::register( '1.5.0', STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile.php' );
 

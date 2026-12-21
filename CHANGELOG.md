@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- `bin/check-versions.sh` is replaced by `bin/versions.php`, the version script
+  the ShelterKit plugins share from jwincek/shelterkit-dev v1.2.0. CI and the
+  release run `bin/versions.php check`, which checks everything the old script
+  did except the shared profile's version, which
+  `bin/sync-shelter-profile.sh --check` already covers. It also checks
+  composer's platform PHP, and that no `.asset.php` hard-codes a version.
+  `bin/versions.php set X.Y.Z` sets the version for a release; the blocks keep
+  their own.
 - The release steps are now shared with the other ShelterKit plugins, in
   `release-plugin.yml` from jwincek/shelterkit-dev, which `release.yml` calls
   at a pinned version after this plugin's own checks. The GitHub release is
