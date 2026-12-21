@@ -29,7 +29,7 @@ on:
       - .distignore
       - bin/build-dist.sh
       - bin/check-screenshots.sh
-      - bin/check-versions.sh
+      - bin/versions.php
       - readme.txt
       - shelterkit-donations.php
 
@@ -49,18 +49,6 @@ jobs:
           # The tag being released, on a manual re-run as well.
           ref: ${{ inputs.tag }}
 
-      # Refuse to publish a tag whose version metadata disagrees with itself.
-      # WordPress.org serves whatever `Stable tag` points at, so a mismatch
-      # ships the wrong version with no error anywhere.
-      - name: Check version consistency
-        run: bin/check-versions.sh "$TAG"
-
-      # Screenshot files pair with readme captions by position, not by name,
-      # so a gap fails silently on the listing page. Block the release rather
-      # than discover it after publishing.
-      - name: Check screenshots match their captions
-        run: bin/check-screenshots.sh
-
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -71,6 +59,18 @@ jobs:
           php-version: '8.1'
           coverage: none
           tools: composer
+
+      # Refuse to publish a tag whose version metadata disagrees with itself.
+      # WordPress.org serves whatever `Stable tag` points at, so a mismatch
+      # ships the wrong version with no error anywhere.
+      - name: Check version consistency
+        run: bin/versions.php check "$TAG"
+
+      # Screenshot files pair with readme captions by position, not by name,
+      # so a gap fails silently on the listing page. Block the release rather
+      # than discover it after publishing.
+      - name: Check screenshots match their captions
+        run: bin/check-screenshots.sh
 
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist
@@ -87,11 +87,11 @@ jobs:
     if: github.event_name == 'pull_request'
     # An exact tag of jwincek/shelterkit-dev, never @main: Dependabot
     # proposes newer ones. See that repository's README and CHANGELOG.
-    uses: jwincek/shelterkit-dev/.github/workflows/release-plugin.yml@v1.1.0
+    uses: jwincek/shelterkit-dev/.github/workflows/release-plugin.yml@v1.2.0
     with:
       slug: shelterkit-donations
       dry-run: true
-      pre-build-command: bin/check-versions.sh && bin/check-screenshots.sh
+      pre-build-command: bin/versions.php check && bin/check-screenshots.sh
 
   publish:
     name: Release
@@ -99,7 +99,7 @@ jobs:
     if: github.event_name != 'pull_request'
     permissions:
       contents: write
-    uses: jwincek/shelterkit-dev/.github/workflows/release-plugin.yml@v1.1.0
+    uses: jwincek/shelterkit-dev/.github/workflows/release-plugin.yml@v1.2.0
     with:
       slug: shelterkit-donations
       tag: ${{ inputs.tag }}

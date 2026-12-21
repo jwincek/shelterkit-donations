@@ -7,16 +7,21 @@ on:
     branches: [main]
 
 jobs:
-  # The plugin records its version in four places and its minimum requirements
-  # in three. WordPress.org serves the build named by `Stable tag`, and Plugin
-  # Check fails a header/readme requirement mismatch, so drift is caught here
-  # rather than after a release.
+  # The plugin records its version in several places and its minimum
+  # requirements in three. WordPress.org serves the build named by `Stable
+  # tag`, and Plugin Check fails a header/readme requirement mismatch, so drift
+  # is caught here rather than after a release. bin/versions.php is shared
+  # from shelterkit-dev; its settings are in composer.json.
   versions:
     name: Version consistency
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: bin/check-versions.sh
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+          coverage: none
+      - run: bin/versions.php check
 
   # includes/shelterkit is a copy of a shelterkit-profile release, made by
   # bin/sync-shelter-profile.sh. Re-make it from the release it claims to be
@@ -141,7 +146,7 @@ jobs:
     # "Tested up to" (7.2) on every PHP version, and "Requires at least" (6.9)
     # on the lowest. 7.1 runs too, as the release many sites stay on for weeks
     # after a new one. Until 4.2.1 everything ran on 7.0 alone, so the floor
-    # was asserted rather than tested. bin/check-versions.sh fails when the
+    # was asserted rather than tested. bin/versions.php fails when the
     # readme's versions are missing here.
     strategy:
       fail-fast: false

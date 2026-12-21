@@ -4,7 +4,7 @@
 
 | Command | Catches |
 | --- | --- |
-| `bin/check-versions.sh` | The version recorded in the plugin header, the `STARTER_SHELTER_VERSION` constant, `readme.txt`'s `Stable tag`, `CHANGELOG.md` and the `.pot` disagreeing — plus `Requires at least`, `Requires PHP` and composer's platform floor |
+| `bin/versions.php check` | The version recorded in the plugin header, the `STARTER_SHELTER_VERSION` constant, `readme.txt`'s `Stable tag` and changelog, `CHANGELOG.md` and the `.pot` disagreeing — plus `Requires at least`, `Requires PHP`, composer's PHP floor, and the WordPress versions CI tests |
 | `bin/build-dist.sh` | A development file reaching the package, or a runtime file going missing |
 | `bin/check-screenshots.sh` | `screenshot-N` files not lining up with the readme's captions |
 | `composer lint` | WordPress coding standards, with every `WordPress.Security.*` sniff enabled |
@@ -14,7 +14,7 @@
 Run the whole chain locally before tagging:
 
 ```sh
-bin/check-versions.sh
+bin/versions.php check
 bin/build-dist.sh build
 bin/check-screenshots.sh
 composer lint
@@ -22,6 +22,17 @@ composer test
 ```
 
 ## Publishing
+
+The release pull request sets the version everywhere it is recorded and turns
+`CHANGELOG.md`'s `## [Unreleased]` into the release:
+
+```sh
+bin/versions.php set X.Y.Z --dry-run   # what it would change
+bin/versions.php set X.Y.Z             # then add readme.txt's "= X.Y.Z =" section
+```
+
+The blocks keep their own versions (`block-versions: own` in `composer.json`),
+so `set` leaves `block.json` alone.
 
 Publishing is driven entirely by pushing a version tag, from `main` after the
 release pull request is merged:
@@ -135,7 +146,7 @@ it does not declare — the copies no longer have to be kept in lockstep.
 
 ### The shared scripts
 
-`bin/install-wp-tests.sh`, `bin/check-screenshots.sh` and
+`bin/install-wp-tests.sh`, `bin/check-screenshots.sh`, `bin/versions.php` and
 `bin/sync-shelterkit-dev.sh` are copies of the scripts in
 [shelterkit-dev](https://github.com/jwincek/shelterkit-dev), taken from the
 release that `release.yml` pins. **Never edit them here either**: change

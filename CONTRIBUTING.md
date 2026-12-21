@@ -25,7 +25,7 @@ in the repository is what runs.
 Run the whole chain before opening a PR:
 
 ```sh
-bin/check-versions.sh     # version metadata agrees with itself
+bin/versions.php check    # version metadata agrees with itself
 composer lint             # WordPress coding standards
 composer test             # unit suite
 bin/build-dist.sh build   # packaging, with its leak guard
