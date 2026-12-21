@@ -6,7 +6,7 @@
 | --- | --- |
 | `bin/check-versions.sh` | The version recorded in the plugin header, the `STARTER_SHELTER_VERSION` constant, `readme.txt`'s `Stable tag`, `CHANGELOG.md` and the `.pot` disagreeing — plus `Requires at least`, `Requires PHP` and composer's platform floor |
 | `bin/build-dist.sh` | A development file reaching the package, or a runtime file going missing |
-| `bin/check-screenshots.sh` | `screenshot-N.png` files not lining up with the readme's captions |
+| `bin/check-screenshots.sh` | `screenshot-N` files not lining up with the readme's captions |
 | `composer lint` | WordPress coding standards, with every `WordPress.Security.*` sniff enabled |
 | `composer test` | The pure-function unit suite |
 | Plugin Check (CI) | What WordPress.org's own review tooling reports, run against the **built** package |
@@ -132,6 +132,26 @@ A lower copy is not a bug: the highest present wins, and nothing in Pets reads
 `tax_id`. As of 1.3.0 `save()` merges into the stored option rather than
 replacing it, so an older copy winning the negotiation no longer drops fields
 it does not declare — the copies no longer have to be kept in lockstep.
+
+### The shared scripts
+
+`bin/install-wp-tests.sh`, `bin/check-screenshots.sh` and
+`bin/sync-shelterkit-dev.sh` are copies of the scripts in
+[shelterkit-dev](https://github.com/jwincek/shelterkit-dev), taken from the
+release that `release.yml` pins. **Never edit them here either**: change
+shelterkit-dev, tag a release, then sync it:
+
+```sh
+bin/sync-shelterkit-dev.sh vX.Y.Z   # take a release; moves the release.yml pins to it
+bin/sync-shelterkit-dev.sh          # after Dependabot moves the pins: copy what they name
+bin/sync-shelterkit-dev.sh --check  # what CI runs
+```
+
+The "Shared scripts match shelterkit-dev" CI job fails on an edited copy, a
+lost executable bit, or copies from a different release than the pins, so a
+Dependabot pull request that moves the pins needs the sync run on its branch.
+Each shared script starts with a notice saying where it lives; a script in
+`bin/` without that notice belongs to this plugin.
 
 ## Security sniff baseline
 
