@@ -1592,7 +1592,7 @@ class Activity_Log {
                         <td class="column-message">
                             <?php echo esc_html( self::render_message( $log ) ); ?>
                             <?php self::print_links( $log ); ?>
-                            <?php if ( isset( $run_labels[ $log->run_id ] ) && ! in_array( $log->event_type, self::RUN_TYPES, true ) ) : ?>
+                            <?php if ( $log->run_id && isset( $run_labels[ $log->run_id ] ) && ! in_array( $log->event_type, self::RUN_TYPES, true ) ) : ?>
                             <br><span class="description">
                                 <?php
                                 /* translators: %s: the import or tool run the entry belongs to. */
@@ -1600,7 +1600,7 @@ class Activity_Log {
                                 ?>
                             </span>
                             <?php endif; ?>
-                            <?php if ( ! empty( $run_sizes[ $log->run_id ] ) && in_array( $log->event_type, self::RUN_TYPES, true ) ) : ?>
+                            <?php if ( $log->run_id && ! empty( $run_sizes[ $log->run_id ] ) && in_array( $log->event_type, self::RUN_TYPES, true ) ) : ?>
                             <a href="<?php echo esc_url( add_query_arg( 'run', $log->run_id, remove_query_arg( 'paged' ) ) ); ?>" class="sd-log-link">
                                 <?php
                                 echo esc_html( sprintf(
@@ -2198,7 +2198,7 @@ class Activity_Log {
                     $row->object_id ? self::type_label( (string) $row->object_type ) . ' #' . $row->object_id : '',
                     $order,
                     self::user_label( $row ),
-                    in_array( $row->event_type, self::RUN_TYPES, true ) ? '' : ( $runs[ $row->run_id ] ?? '' ),
+                    in_array( $row->event_type, self::RUN_TYPES, true ) ? '' : ( $runs[ (string) $row->run_id ] ?? '' ),
                     $row->event_type,
                     (string) $row->meta,
                 ] );

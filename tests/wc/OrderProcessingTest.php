@@ -143,7 +143,6 @@ final class OrderProcessingTest extends WP_UnitTestCase {
         // object cache is stale. Exercise that reader directly.
         $order  = $this->make_shelter_order( 'shelter-donations', 5.00 );
         $method = new \ReflectionMethod( Order_Handler::class, 'is_processed_in_db' );
-        $method->setAccessible( true );
 
         $this->assertFalse( $method->invoke( null, $order->get_id() ), 'Not processed yet.' );
 

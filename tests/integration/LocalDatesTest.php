@@ -96,7 +96,6 @@ final class LocalDatesTest extends WP_UnitTestCase {
 	public function test_the_editor_shows_the_stored_time(): void {
 		$id     = $this->record( 'skdon_donation', '2025-12-20 08:04:00' );
 		$render = new \ReflectionMethod( Meta_Boxes::class, 'render_field' );
-		$render->setAccessible( true );
 
 		ob_start();
 		$render->invoke( null, 'donation_date', [ 'type' => 'datetime', 'label' => 'Date' ], [ 'donation_date' => '2025-12-20 08:04:00' ], get_post( $id ) );
@@ -184,7 +183,6 @@ final class LocalDatesTest extends WP_UnitTestCase {
 
 	public function test_a_csv_date_is_imported_as_written(): void {
 		$cast = new \ReflectionMethod( \Starter_Shelter\Admin\Import_Export\CSV_Importer::class, 'cast_value' );
-		$cast->setAccessible( true );
 
 		$this->assertSame( '2026-03-01 00:00:00', $cast->invoke( null, '2026-03-01', 'date' ), 'It became "2026-02-28 19:00:00".' );
 		$this->assertSame( '2026-03-15 00:00:00', $cast->invoke( null, '03/15/2026', 'date' ) );
@@ -192,7 +190,6 @@ final class LocalDatesTest extends WP_UnitTestCase {
 
 	public function test_extending_a_membership_adds_thirty_days(): void {
 		$extend = new \ReflectionMethod( \Starter_Shelter\Admin\Quick_Actions::class, 'thirty_days_on' );
-		$extend->setAccessible( true );
 		$future = Helpers\local_date( 'today' )->modify( '+10 days' );
 
 		$this->assertSame( $future->modify( '+30 days' )->format( 'Y-m-d' ), $extend->invoke( null, $future->format( 'Y-m-d' ) ), 'From the end date, not a day short.' );

@@ -80,7 +80,6 @@ final class AnnualStatementPrintTest extends WP_UnitTestCase {
      */
     private function default_year( int $donor_id ): int {
         $m = new \ReflectionMethod( My_Account::class, 'default_statement_year' );
-        $m->setAccessible( true );
         return (int) $m->invoke( null, $donor_id );
     }
 

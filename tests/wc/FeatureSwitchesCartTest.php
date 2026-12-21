@@ -43,7 +43,6 @@ final class FeatureSwitchesCartTest extends WP_UnitTestCase {
 	/** What a form posts with every choice ticked. */
 	private function cart_item( string $type, array $posted = [] ): array {
 		$build = new \ReflectionMethod( Cart_Handler::class, 'build_cart_item_data' );
-		$build->setAccessible( true );
 		return $build->invoke( null, $posted + [
 			'amount'                => 25,
 			'is_anonymous'          => '1',

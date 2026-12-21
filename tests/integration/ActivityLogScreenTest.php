@@ -136,6 +136,33 @@ final class ActivityLogScreenTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'name="action" value="skdon_export_activity_log"', $html, 'With an export of this view.' );
 	}
 
+	public function test_entry_outside_a_run_has_no_run_label_or_csv_value(): void {
+		Activity_Log::record( 'settings_changed', 'admin', [ 'changed_fields' => [ 'x' ] ] );
+
+		$notices = [];
+		set_error_handler( static function ( $level, $message, $file ) use ( &$notices ) {
+			if ( 'class-activity-log.php' === basename( $file ) ) {
+				$notices[] = $message;
+				return true;
+			}
+			return false;
+		}, E_DEPRECATED );
+
+		try {
+			ob_start();
+			Activity_Log::render_page();
+			$html = (string) ob_get_clean();
+			$rows = $this->csv( [] );
+		} finally {
+			restore_error_handler();
+		}
+
+		$this->assertSame( [], $notices );
+		$this->assertStringContainsString( 'class="column-message"', $html );
+		$this->assertStringNotContainsString( 'Part of:', $html );
+		$this->assertSame( '', $rows[1][7] );
+	}
+
 	private function csv( array $query ): array {
 		$handle = fopen( 'php://memory', 'w+' );
 		Activity_Log::write_csv( $handle, Activity_Log::request_filters( $query ) );

@@ -109,7 +109,6 @@ final class MemorialDisplaySurfacingTest extends WP_UnitTestCase {
         $entity      = Entity_Hydrator::get( 'skdon_memorial', $memorial_id );
 
         $resolve = new ReflectionMethod( Csv_Exporter::class, 'resolve_column_value' );
-        $resolve->setAccessible( true );
 
         $value = $resolve->invoke(
             null,

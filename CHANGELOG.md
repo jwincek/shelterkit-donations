@@ -49,6 +49,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `bin/versions.php` reads the WordPress versions CI tests from `ci.yml`'s
   `wp-versions`. Both workflows' shelterkit-dev pins move to v1.4.0.
 
+### Fixed
+- The Activity Log screen and CSV export no longer trigger PHP 8.5
+  deprecation notices for entries outside an import or tool run.
+
 ## [4.3.0] - 2026-12-19
 
 ### Added
