@@ -39,6 +39,8 @@
 
 .sd-campaign-progress {
     --sd-progress-muted: var(--sd-text-muted);
+    /* Text on the bar: render.php sets it for the bar's color; black is the default green's (#157). */
+    --sd-on-progress: #000;
 
     box-sizing: border-box;
     background: var(--wp--preset--color--base, #fff);
@@ -101,8 +103,7 @@
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
-    color: #fff;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    color: var(--sd-on-progress);
     font-variant-numeric: tabular-nums;
 }
 

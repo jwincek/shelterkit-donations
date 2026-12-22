@@ -117,6 +117,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tokens. Its two error messages, for settings that didn't load and for a
   screen that failed to draw, are now translatable and are added as text,
   so an error message is never read as HTML (#158).
+- Campaign Card and Campaign Progress text reads at 4.5:1 on every theme
+  and with any bar color (#157). The percentage and the amount raised are
+  in the text color instead of the bar color, and the Donate button and
+  the label inside the bar are white or black, whichever reads on the bar
+  color; the button's hover shade keeps it readable. On the default green,
+  where white read at 3.8:1, that text is now black.
 
 ## [4.3.0] - 2026-12-19
 

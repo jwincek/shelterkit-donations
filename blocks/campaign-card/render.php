@@ -127,6 +127,7 @@ $show_donors      = $attributes['showDonors'] ?? true;
 $show_end_date    = $attributes['showEndDate'] ?? true;
 $show_donate_btn  = $attributes['showDonateButton'] ?? true;
 $progress_color   = \ShelterKit_Profile::block_color( null, $attributes['progressBarColor'] ?? null ) ?: '#059669';
+$progress_text_on = \Starter_Shelter\Helpers\text_on_color( $progress_color );
 
 // Generate unique ID for animations.
 $block_id = 'campaign-card-' . wp_unique_id();
@@ -159,7 +160,9 @@ $wrapper_classes = [
 $wrapper_attributes = get_block_wrapper_attributes( [
     'class'               => implode( ' ', $wrapper_classes ),
     'id'                  => $block_id,
-    'style'               => '--sd-progress-color: ' . esc_attr( $progress_color ),
+    'style'               => '--sd-progress-color: ' . esc_attr( $progress_color )
+        . '; --sd-on-progress: ' . esc_attr( $progress_text_on['on'] )
+        . '; --sd-progress-away: ' . esc_attr( $progress_text_on['away'] ),
     'data-wp-interactive' => 'shelter-donations/campaign-card',
     'data-wp-init'        => 'callbacks.init',
 ] );
