@@ -5,12 +5,17 @@
  * Uses the Interactivity API's store merging — calling store() with
  * the same namespace merges actions/callbacks into the existing store.
  *
- * @package Starter_Shelter
  * @since 2.1.0
  */
 
 import { store, getContext } from '@wordpress/interactivity';
-import { getSharedConfig, formatCurrency, parseAmount, __, sprintf } from '@shelterkit-donations/utils';
+import {
+	getSharedConfig,
+	formatCurrency,
+	parseAmount,
+	__,
+	sprintf,
+} from '@shelterkit-donations/utils';
 
 /**
  * Submit timeout in milliseconds.
@@ -32,8 +37,17 @@ const SUBMIT_TIMEOUT = 30000;
  * Fire this BEFORE the fetch, then fire refreshCartFragments() on success.
  */
 function signalAddingToCart() {
-	if ( typeof document !== 'undefined' && document.body && typeof CustomEvent === 'function' ) {
-		document.body.dispatchEvent( new CustomEvent( 'wc-blocks_adding_to_cart', { bubbles: true, cancelable: true } ) );
+	if (
+		typeof document !== 'undefined' &&
+		document.body &&
+		typeof CustomEvent === 'function'
+	) {
+		document.body.dispatchEvent(
+			new CustomEvent( 'wc-blocks_adding_to_cart', {
+				bubbles: true,
+				cancelable: true,
+			} )
+		);
 	}
 }
 
@@ -61,17 +75,26 @@ function refreshCartFragments() {
 		jQuery( document.body ).trigger( 'wc_fragment_refresh' );
 	}
 
-	if ( typeof document !== 'undefined' && document.body && typeof CustomEvent === 'function' ) {
-		document.body.dispatchEvent( new CustomEvent( 'wc-blocks_added_to_cart', {
-			bubbles: true,
-			cancelable: true,
-			detail: { preserveCartData: false },
-		} ) );
+	if (
+		typeof document !== 'undefined' &&
+		document.body &&
+		typeof CustomEvent === 'function'
+	) {
+		document.body.dispatchEvent(
+			new CustomEvent( 'wc-blocks_added_to_cart', {
+				bubbles: true,
+				cancelable: true,
+				detail: { preserveCartData: false },
+			} )
+		);
 	}
 
 	if ( window.wp?.data?.dispatch ) {
 		const cartStore = window.wp.data.dispatch( 'wc/store/cart' );
-		if ( cartStore && typeof cartStore.invalidateResolutionForStore === 'function' ) {
+		if (
+			cartStore &&
+			typeof cartStore.invalidateResolutionForStore === 'function'
+		) {
 			cartStore.invalidateResolutionForStore();
 		}
 	}
@@ -80,15 +103,19 @@ function refreshCartFragments() {
 /**
  * Scroll the first field with an error into view.
  *
- * @param {string} formId The form instance ID.
+ * @param {string} formId      The form instance ID.
  * @param {Object} fieldErrors Map of field names to error messages.
  */
 function scrollToFirstError( formId, fieldErrors ) {
 	const formEl = document.getElementById( formId );
-	if ( ! formEl ) return;
+	if ( ! formEl ) {
+		return;
+	}
 
 	const firstField = Object.keys( fieldErrors )[ 0 ];
-	if ( ! firstField ) return;
+	if ( ! firstField ) {
+		return;
+	}
 
 	// Try to find the input by common ID/name patterns.
 	const selector = [
@@ -101,8 +128,12 @@ function scrollToFirstError( formId, fieldErrors ) {
 	if ( el ) {
 		el.scrollIntoView( { behavior: 'smooth', block: 'center' } );
 		// Focus the input if possible.
-		const input = el.matches( 'input, textarea, select' ) ? el : el.querySelector( 'input, textarea, select' );
-		if ( input ) input.focus( { preventScroll: true } );
+		const input = el.matches( 'input, textarea, select' )
+			? el
+			: el.querySelector( 'input, textarea, select' );
+		if ( input ) {
+			input.focus( { preventScroll: true } );
+		}
 	}
 }
 
@@ -126,7 +157,7 @@ let freshCartNonce = '';
  * answered a bare -1.
  *
  * @param {*} result The parsed reply.
- * @returns {boolean} Whether the nonce was refused.
+ * @return {boolean} Whether the nonce was refused.
  */
 function isStaleNonce( result ) {
 	return -1 === result || 'stale_nonce' === result?.data?.code;
@@ -140,7 +171,7 @@ function isStaleNonce( result ) {
  *
  * @param {string}      ajaxUrl admin-ajax.php.
  * @param {AbortSignal} signal  The submission's timeout.
- * @returns {Promise<string>} The nonce, or '' when none came.
+ * @return {Promise<string>} The nonce, or '' when none came.
  */
 async function fetchCartNonce( ajaxUrl, signal ) {
 	const body = new FormData();
@@ -154,7 +185,9 @@ async function fetchCartNonce( ajaxUrl, signal ) {
 			signal,
 		} );
 		const result = await response.json();
-		return result?.success && result.data?.nonce ? String( result.data.nonce ) : '';
+		return result?.success && result.data?.nonce
+			? String( result.data.nonce )
+			: '';
 	} catch ( error ) {
 		if ( error.name === 'AbortError' ) {
 			throw error;
@@ -182,11 +215,13 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 	const form = stateRef.forms[ ctx.formId ];
 	const config = {
 		...getSharedConfig(),
-		ajaxUrl:   ctx.ajaxUrl,
+		ajaxUrl: ctx.ajaxUrl,
 		cartNonce: freshCartNonce || ctx.cartNonce,
 	};
 
-	if ( ! form || form.isProcessing ) return;
+	if ( ! form || form.isProcessing ) {
+		return;
+	}
 
 	// Clear previous field errors.
 	form.fieldErrors = {};
@@ -211,6 +246,8 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 	form.showSuccess = false;
 
 	const controller = new AbortController();
+	// The timer has to start before the request; finally clears it.
+	// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 	const timeoutId = setTimeout( () => controller.abort(), SUBMIT_TIMEOUT );
 
 	try {
@@ -220,19 +257,23 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 		// success handler fires wc-blocks_added_to_cart.
 		signalAddingToCart();
 
-		const send = () => fetch( config.ajaxUrl, {
-			method: 'POST',
-			body: formData,
-			credentials: 'same-origin',
-			signal: controller.signal,
-		} );
+		const send = () =>
+			fetch( config.ajaxUrl, {
+				method: 'POST',
+				body: formData,
+				credentials: 'same-origin',
+				signal: controller.signal,
+			} );
 
 		let result = yield ( yield send() ).json();
 
 		// The page's nonce has died, as it does a day after a cache stored
 		// the page: get a fresh one and try once more (#88).
 		if ( isStaleNonce( result ) ) {
-			const fresh = yield fetchCartNonce( config.ajaxUrl, controller.signal );
+			const fresh = yield fetchCartNonce(
+				config.ajaxUrl,
+				controller.signal
+			);
 			if ( fresh ) {
 				freshCartNonce = fresh;
 				formData.set( 'nonce', fresh );
@@ -241,7 +282,8 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 		}
 
 		if ( result.success ) {
-			form.success = result.data?.message || __( 'addedToCart', 'Added to cart!' );
+			form.success =
+				result.data?.message || __( 'addedToCart', 'Added to cart!' );
 			form.showSuccess = true;
 
 			// Refresh WooCommerce cart widgets.
@@ -256,15 +298,28 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 				resetForm( form, ctx );
 			}
 		} else if ( isStaleNonce( result ) ) {
-			form.error = result.data?.message || __( 'errorStalePage', 'This page is out of date. Please reload it and try again.' );
+			form.error =
+				result.data?.message ||
+				__(
+					'errorStalePage',
+					'This page is out of date. Please reload it and try again.'
+				);
 		} else {
-			form.error = result.data?.message || __( 'errorGeneric', 'Could not add to cart.' );
+			form.error =
+				result.data?.message ||
+				__( 'errorGeneric', 'Could not add to cart.' );
 		}
 	} catch ( error ) {
 		if ( error.name === 'AbortError' ) {
-			form.error = __( 'errorTimeout', 'Request timed out. Please try again.' );
+			form.error = __(
+				'errorTimeout',
+				'Request timed out. Please try again.'
+			);
 		} else {
-			form.error = __( 'errorNetwork', 'Network error. Please try again.' );
+			form.error = __(
+				'errorNetwork',
+				'Network error. Please try again.'
+			);
 		}
 	} finally {
 		clearTimeout( timeoutId );
@@ -338,20 +393,26 @@ export function registerAmountCallbacks( namespace, stateRef ) {
 			getEffectiveAmount() {
 				const ctx = getContext();
 				const form = stateRef.forms[ ctx.formId ];
-				return form ? ( form.amount || parseAmount( form.customAmount ) ) : 0;
+				return form
+					? form.amount || parseAmount( form.customAmount )
+					: 0;
 			},
 
 			getDisplayAmount() {
 				const ctx = getContext();
 				const form = stateRef.forms[ ctx.formId ];
-				const amount = form ? ( form.amount || parseAmount( form.customAmount ) ) : 0;
+				const amount = form
+					? form.amount || parseAmount( form.customAmount )
+					: 0;
 				return formatCurrency( amount );
 			},
 
 			isAmountSelected() {
 				const ctx = getContext();
 				const form = stateRef.forms[ ctx.formId ];
-				return form?.amount === ctx.buttonAmount && ! form?.customAmount;
+				return (
+					form?.amount === ctx.buttonAmount && ! form?.customAmount
+				);
 			},
 		},
 	} );
@@ -424,16 +485,22 @@ export function registerFieldErrorCallbacks( namespace, stateRef ) {
  *
  * @param {number} amount The effective amount.
  * @param {Object} ctx    The block context.
- * @returns {string|null} Error message or null if valid.
+ * @return {string|null} Error message or null if valid.
  */
 export function validateAmount( amount, ctx ) {
 	const min = ctx.minAmount || 1;
 	if ( amount < min ) {
-		return sprintf( __( 'minAmountIs', 'The minimum gift amount is %s.' ), formatCurrency( min ) );
+		return sprintf(
+			__( 'minAmountIs', 'The minimum gift amount is %s.' ),
+			formatCurrency( min )
+		);
 	}
 	const max = ctx.maxAmount || 100000;
 	if ( amount > max ) {
-		return sprintf( __( 'maxAmountIs', 'The maximum gift amount is %s.' ), formatCurrency( max ) );
+		return sprintf(
+			__( 'maxAmountIs', 'The maximum gift amount is %s.' ),
+			formatCurrency( max )
+		);
 	}
 	return null;
 }
@@ -443,7 +510,7 @@ export function validateAmount( amount, ctx ) {
  *
  * @param {string} productType The product type identifier.
  * @param {Object} config      The shared config.
- * @returns {FormData} FormData with action, nonce, and product_type set.
+ * @return {FormData} FormData with action, nonce, and product_type set.
  */
 export function createBaseFormData( productType, config ) {
 	const formData = new FormData();

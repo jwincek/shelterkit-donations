@@ -43,6 +43,7 @@ jobs:
       shared-profile: true
       pot-exclude: tests,vendor,node_modules,build,migration-scripts
       plugin-check-ignore-warnings: true
+      js-lint: true
 
   # Donations' own checks.
 

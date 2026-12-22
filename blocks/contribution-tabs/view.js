@@ -1,7 +1,6 @@
 /**
  * Contribution Tabs Block - Frontend Interactivity
  *
- * @package Starter_Shelter
  * @since 2.1.0
  */
 

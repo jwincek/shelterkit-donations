@@ -4,7 +4,6 @@
  * Handles general donation form state and cart submission.
  * Multi-instance capable via form IDs.
  *
- * @package Starter_Shelter
  * @since 2.0.0
  */
 
@@ -32,7 +31,9 @@ const { state, actions } = store( NAMESPACE, {
 		get canProceed() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form || form.isProcessing ) return false;
+			if ( ! form || form.isProcessing ) {
+				return false;
+			}
 			const amount = form.amount || parseAmount( form.customAmount );
 			return amount >= ( ctx.minAmount || 1 ) && ctx.productConfigured;
 		},
@@ -95,22 +96,33 @@ const { state, actions } = store( NAMESPACE, {
 			yield* submitToCart(
 				state,
 				( form, ctx ) => {
-					const amount = form.amount || parseAmount( form.customAmount );
+					const amount =
+						form.amount || parseAmount( form.customAmount );
 					const amountErr = validateAmount( amount, ctx );
 					if ( amountErr ) {
-						return { error: amountErr, fieldErrors: { amount: amountErr } };
+						return {
+							error: amountErr,
+							fieldErrors: { amount: amountErr },
+						};
 					}
 					return null;
 				},
 				( form, ctx, config ) => {
-					const amount = form.amount || parseAmount( form.customAmount );
+					const amount =
+						form.amount || parseAmount( form.customAmount );
 					const formData = createBaseFormData( 'donation', config );
 					formData.append( 'amount', amount );
 					formData.append( 'allocation', form.allocation );
 
-					if ( form.campaignId ) formData.append( 'campaign_id', form.campaignId );
-					if ( form.isAnonymous ) formData.append( 'is_anonymous', '1' );
-					if ( form.dedication ) formData.append( 'dedication', form.dedication );
+					if ( form.campaignId ) {
+						formData.append( 'campaign_id', form.campaignId );
+					}
+					if ( form.isAnonymous ) {
+						formData.append( 'is_anonymous', '1' );
+					}
+					if ( form.dedication ) {
+						formData.append( 'dedication', form.dedication );
+					}
 					return formData;
 				},
 				( form, ctx ) => {

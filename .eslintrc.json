@@ -1,0 +1,61 @@
+{
+	"extends": [
+		"plugin:@wordpress/eslint-plugin/recommended"
+	],
+	"env": {
+		"browser": true
+	},
+	"globals": {
+		"jQuery": "readonly",
+		"skdonDataIntegrity": "readonly",
+		"skdonImportExport": "readonly",
+		"skdonLegacySync": "readonly",
+		"skdonLogoMod": "readonly",
+		"skdonMetaBoxes": "readonly",
+		"skdonQuickAdd": "readonly",
+		"skdonReports": "readonly"
+	},
+	"settings": {
+		"import/core-modules": [
+			"@shelterkit-donations/campaigns",
+			"@shelterkit-donations/donation-form",
+			"@shelterkit-donations/form-base",
+			"@shelterkit-donations/membership-form",
+			"@shelterkit-donations/memorial-form",
+			"@shelterkit-donations/memorials",
+			"@shelterkit-donations/utils"
+		]
+	},
+	"rules": {
+		"no-console": [
+			"error",
+			{
+				"allow": [
+					"error",
+					"warn"
+				]
+			}
+		],
+		"jsdoc/require-param-type": "off",
+		"jsdoc/require-param": "off"
+	},
+	"overrides": [
+		{
+			"files": [
+				"assets/js/stores/*.js",
+				"blocks/*/view.js"
+			],
+			"rules": {
+				"@wordpress/valid-sprintf": "off"
+			}
+		},
+		{
+			"files": [
+				"assets/js/admin-*.js"
+			],
+			"rules": {
+				"no-alert": "off"
+			}
+		}
+	]
+}

@@ -12,36 +12,61 @@
  * Buttons and badges print white text on the accent, and a few amounts
  * print the accent on white, so the panel checks the accent against white.
  *
- * @package Starter_Shelter
  * @since 4.1.0
  */
-( function( wp ) {
-    const { createElement: el, Fragment } = wp.element;
-    const { InspectorControls, PanelColorSettings, ContrastChecker, withColors } = wp.blockEditor;
-    const { __ } = wp.i18n;
+( function ( wp ) {
+	const { createElement: el, Fragment } = wp.element;
+	const {
+		InspectorControls,
+		PanelColorSettings,
+		ContrastChecker,
+		withColors,
+	} = wp.blockEditor;
+	const { __ } = wp.i18n;
 
-    window.skdonWithAccent = function( Edit ) {
-        return withColors( { accentColor: 'color' } )( function( props ) {
-            const accent = props.accentColor && props.accentColor.color;
+	window.skdonWithAccent = function ( Edit ) {
+		return withColors( { accentColor: 'color' } )( function ( props ) {
+			const accent = props.accentColor && props.accentColor.color;
 
-            return el( Fragment, {},
-                el( Edit, props ),
-                el( InspectorControls, { group: 'styles' },
-                    el( PanelColorSettings, {
-                        title: __( 'Accent', 'shelterkit-donations' ),
-                        colorSettings: [ {
-                            value: accent,
-                            onChange: props.setAccentColor,
-                            label: __( 'Accent', 'shelterkit-donations' ),
-                        } ],
-                    },
-                        el( 'p', { className: 'components-base-control__help' },
-                            __( 'Buttons, selected options and highlights. With none chosen, the block uses the Brand color from Shelter Details. With none set, it uses the theme\'s button colors, or its own colors where the theme has none.', 'shelterkit-donations' )
-                        ),
-                        accent ? el( ContrastChecker, { backgroundColor: accent, textColor: '#ffffff' } ) : null
-                    )
-                )
-            );
-        } );
-    };
+			return el(
+				Fragment,
+				{},
+				el( Edit, props ),
+				el(
+					InspectorControls,
+					{ group: 'styles' },
+					el(
+						PanelColorSettings,
+						{
+							title: __( 'Accent', 'shelterkit-donations' ),
+							colorSettings: [
+								{
+									value: accent,
+									onChange: props.setAccentColor,
+									label: __(
+										'Accent',
+										'shelterkit-donations'
+									),
+								},
+							],
+						},
+						el(
+							'p',
+							{ className: 'components-base-control__help' },
+							__(
+								"Buttons, selected options and highlights. With none chosen, the block uses the Brand color from Shelter Details. With none set, it uses the theme's button colors, or its own colors where the theme has none.",
+								'shelterkit-donations'
+							)
+						),
+						accent
+							? el( ContrastChecker, {
+									backgroundColor: accent,
+									textColor: '#ffffff',
+							  } )
+							: null
+					)
+				)
+			);
+		} );
+	};
 } )( window.wp );

@@ -1,0 +1,19 @@
+{
+	"name": "shelterkit-donations",
+	"version": "4.3.0",
+	"description": "Donations, memberships and memorials for animal shelters, built on WooCommerce checkout.",
+	"private": true,
+	"scripts": {
+		"lint:js": "wp-scripts lint-js assets/js/ blocks/",
+		"lint:css": "wp-scripts lint-style 'assets/css/**/*.css' 'blocks/**/*.css'"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	},
+	"overrides": {
+		"typescript": "^6.0.0"
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}

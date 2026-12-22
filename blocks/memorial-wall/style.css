@@ -66,10 +66,15 @@
  * Media queries below override these at narrower viewports.
  * Using data attributes avoids inline style specificity conflicts. */
 .sd-memorial-wall[data-sd-columns="1"] { --sd-columns: 1; }
+
 .sd-memorial-wall[data-sd-columns="2"] { --sd-columns: 2; }
+
 .sd-memorial-wall[data-sd-columns="3"] { --sd-columns: 3; }
+
 .sd-memorial-wall[data-sd-columns="4"] { --sd-columns: 4; }
+
 .sd-memorial-wall[data-sd-columns="5"] { --sd-columns: 5; }
+
 .sd-memorial-wall[data-sd-columns="6"] { --sd-columns: 6; }
 
 /* ─── Controls (search + filters bar) ──────────────────────────────── */
@@ -100,6 +105,7 @@
     background: var(--wp--preset--color--base, #fff);
     color: var(--wp--preset--color--contrast, currentcolor);
     transition: border-color 0.2s, box-shadow 0.2s;
+
     /* Reset mobile browser styling */
     -webkit-appearance: none;
     appearance: none;
@@ -267,6 +273,7 @@
 }
 
 @keyframes sd-spin {
+
     to { transform: rotate(360deg); }
 }
 
@@ -351,6 +358,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
+
     /* Muted default — person style fallback. */
     background: var(--sd-badge-person-bg, hsl(0 20% 93%));
     color: var(--sd-badge-person-color, hsl(0 20% 40%));
@@ -364,20 +372,25 @@
 
 /* Show heart for person, paw for pet — explicitly toggle both */
 .sd-type-badge .sd-icon-paw { display: none; }
+
 .sd-type-badge .sd-icon-heart { display: block; }
 
 .sd-type-badge.type-person {
     background: var(--sd-badge-person-bg, hsl(0 20% 93%));
     color: var(--sd-badge-person-color, hsl(0 20% 40%));
 }
+
 .sd-type-badge.type-person .sd-icon-paw { display: none; }
+
 .sd-type-badge.type-person .sd-icon-heart { display: block; }
 
 .sd-type-badge.type-pet {
     background: var(--sd-badge-pet-bg, hsl(140 18% 91%));
     color: var(--sd-badge-pet-color, hsl(140 22% 35%));
 }
+
 .sd-type-badge.type-pet .sd-icon-paw { display: block; }
+
 .sd-type-badge.type-pet .sd-icon-heart { display: none; }
 
 /* Inline badge variant — used when no image is shown */
@@ -397,6 +410,7 @@
     color: hsl(0 20% 38%);
     backdrop-filter: blur(4px);
 }
+
 .sd-memorial-image .sd-type-badge.type-pet {
     color: hsl(140 22% 32%);
 }
@@ -523,6 +537,7 @@
 
 .sd-pagination-prev,
 .sd-pagination-next {
+
     /* Directional specificity inherits from .sd-pagination-link */
 }
 
@@ -682,6 +697,7 @@
 
 /* Tablet: more breathing room */
 @media (min-width: 601px) {
+
     .sd-layout--list .sd-memorial-grid {
         gap: 0.625rem;
     }
@@ -706,6 +722,7 @@
 
 /* Desktop: generous layout */
 @media (min-width: 901px) {
+
     .sd-layout--list .sd-memorial-grid {
         gap: 0.75rem;
     }
@@ -765,6 +782,7 @@
 
 /* Tablet landscape / small desktop */
 @media (max-width: 900px) {
+
     .sd-memorial-wall {
         --sd-columns: 2;
     }
@@ -776,6 +794,7 @@
 
 /* Tablet portrait */
 @media (max-width: 700px) {
+
     .sd-memorial-controls {
         gap: 0.75rem;
         margin-bottom: 1rem;
@@ -795,6 +814,7 @@
 
 /* Phone landscape / large phone portrait */
 @media (max-width: 600px) {
+
     .sd-memorial-wall {
         --sd-columns: 1;
     }
@@ -915,6 +935,7 @@
 
 /* Small phone — tightest layout */
 @media (max-width: 400px) {
+
     .sd-layout--grid .sd-memorial-link {
         grid-template-columns: auto 1fr;
     }
@@ -943,6 +964,7 @@
 
 /* Touch device: prefer active state over hover */
 @media (hover: none) {
+
     .sd-memorial-card:hover {
         transform: none;
         box-shadow: none;
@@ -1015,7 +1037,9 @@
 }
 
 @keyframes sd-candle-glow {
+
     from { filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.4)); }
+
     to   { filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.8)); }
 }
 

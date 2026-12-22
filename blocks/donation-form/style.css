@@ -193,6 +193,7 @@
 }
 
 @keyframes sd-spin {
+
     to { transform: rotate(360deg); }
 }
 
@@ -233,6 +234,7 @@
 
 /* Responsive */
 @media (max-width: 480px) {
+
     .sd-donation-form {
         padding: 1.5rem;
     }

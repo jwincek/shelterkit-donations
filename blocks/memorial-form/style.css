@@ -220,6 +220,7 @@
 
 /* Responsive */
 @media (max-width: 480px) {
+
     /* Stack toggle buttons vertically */
     .sd-toggle-buttons {
         flex-direction: column;

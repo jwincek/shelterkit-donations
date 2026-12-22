@@ -39,6 +39,7 @@
 
 .sd-campaign-progress {
     --sd-progress-muted: var(--sd-text-muted);
+
     /* Text on the bar: render.php sets it for the bar's color; black is the default green's (#157). */
     --sd-on-progress: #000;
 
@@ -78,7 +79,7 @@
 .sd-campaign-progress .sd-progress-bar {
     container-type: size;
     overflow: hidden;
-    background: color-mix(in srgb, currentColor 12%, transparent);
+    background: color-mix(in srgb, currentcolor 12%, transparent);
     border-radius: 9999px;
 }
 
@@ -109,6 +110,7 @@
 
 /* A bar too thin for its label shows none rather than clip it. */
 @container (max-height: 14px) {
+
     .sd-campaign-progress .sd-progress-label {
         display: none;
     }
@@ -235,6 +237,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .sd-campaign-progress .sd-progress-fill {
         transition: none;
     }

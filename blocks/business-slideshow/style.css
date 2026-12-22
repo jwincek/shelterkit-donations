@@ -115,6 +115,7 @@ a.sd-bs-tile:focus-visible .sd-bs-name {
     padding: 0;
     border: none;
     border-radius: 50%;
+
     /* A button's text is the browser's black unless it inherits; the dot is a share of the page's text. */
     color: inherit;
     background: var(--sd-border-strong);
@@ -136,6 +137,7 @@ a.sd-bs-tile:focus-visible .sd-bs-name {
 /* Honor reduced-motion: no sliding animation (autoplay is also skipped in
    view.js when this is set). */
 @media (prefers-reduced-motion: reduce) {
+
     .sd-bs-track {
         transition: none;
     }

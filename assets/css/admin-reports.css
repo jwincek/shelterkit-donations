@@ -140,9 +140,13 @@
     letter-spacing: 0.025em;
     line-height: 1.4;
 }
+
 .sd-pill--donation   { background: #d1fae5; color: #065f46; }
+
 .sd-pill--membership { background: #dbeafe; color: #1e40af; }
+
 .sd-pill--active     { background: #d1fae5; color: #065f46; }
+
 .sd-pill--ended      { background: #f3f4f6; color: #6b7280; }
 
 /* Inline goal/progress text for the Campaigns table — keeps the
@@ -160,6 +164,7 @@
 
 /* Responsive */
 @media screen and (max-width: 782px) {
+
     .sd-reports-filters form {
         flex-wrap: wrap;
     }
@@ -179,6 +184,7 @@
 }
 
 @media screen and (max-width: 480px) {
+
     .sd-stats-cards {
         grid-template-columns: 1fr;
     }

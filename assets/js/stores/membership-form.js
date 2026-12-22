@@ -4,7 +4,6 @@
  * Handles both individual and business membership forms.
  * Tier selection with price display and cart submission.
  *
- * @package Starter_Shelter
  * @since 2.0.0
  */
 
@@ -34,9 +33,13 @@ const { state, actions } = store( NAMESPACE, {
 		get canProceed() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form || form.isProcessing ) return false;
+			if ( ! form || form.isProcessing ) {
+				return false;
+			}
 			const hasTier = !! form.selectedTier;
-			const businessValid = form.membershipType !== 'business' || form.donorName.trim().length > 0;
+			const businessValid =
+				form.membershipType !== 'business' ||
+				form.donorName.trim().length > 0;
 			return hasTier && businessValid && ctx.productConfigured;
 		},
 		get hasTierSelected() {
@@ -47,7 +50,10 @@ const { state, actions } = store( NAMESPACE, {
 		get isFamilyTier() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			return form?.membershipType === 'individual' && form?.selectedTier === 'family';
+			return (
+				form?.membershipType === 'individual' &&
+				form?.selectedTier === 'family'
+			);
 		},
 		get hasLogo() {
 			const ctx = getContext();
@@ -87,7 +93,12 @@ const { state, actions } = store( NAMESPACE, {
 	actions: {
 		initForm() {
 			const ctx = getContext();
-			const { formId, membershipType = 'individual', defaultTier = null, campaignId = null } = ctx;
+			const {
+				formId,
+				membershipType = 'individual',
+				defaultTier = null,
+				campaignId = null,
+			} = ctx;
 
 			if ( ! state.forms[ formId ] ) {
 				state.forms[ formId ] = {
@@ -127,27 +138,41 @@ const { state, actions } = store( NAMESPACE, {
 		setDonorName( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.donorName = sanitizeText( event.target.value ).substring( 0, 200 );
+			if ( form ) {
+				form.donorName = sanitizeText( event.target.value ).substring(
+					0,
+					200
+				);
+			}
 		},
 
 		triggerLogoInput( event ) {
 			// Prevent the click from bubbling if it's on the remove button.
-			if ( event.target.closest( '.sd-logo-remove' ) ) return;
+			if ( event.target.closest( '.sd-logo-remove' ) ) {
+				return;
+			}
 			const ctx = getContext();
 			const input = document.getElementById( ctx.formId + '-logo' );
-			if ( input ) input.click();
+			if ( input ) {
+				input.click();
+			}
 		},
 
 		setLogo( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
 			const file = event.target.files?.[ 0 ];
-			if ( ! form || ! file ) return;
+			if ( ! form || ! file ) {
+				return;
+			}
 
 			// Validate file type and size (2MB max).
 			const allowed = [ 'image/png', 'image/jpeg' ];
 			if ( ! allowed.includes( file.type ) ) {
-				form.error = __( 'errorLogoType', 'Please upload a PNG or JPG file.' );
+				form.error = __(
+					'errorLogoType',
+					'Please upload a PNG or JPG file.'
+				);
 				return;
 			}
 			if ( file.size > 2 * 1024 * 1024 ) {
@@ -166,11 +191,15 @@ const { state, actions } = store( NAMESPACE, {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
 			if ( form ) {
-				if ( form.logoPreview ) URL.revokeObjectURL( form.logoPreview );
+				if ( form.logoPreview ) {
+					URL.revokeObjectURL( form.logoPreview );
+				}
 				logoFiles.delete( ctx.formId );
 				form.logoPreview = '';
 				const input = document.getElementById( ctx.formId + '-logo' );
-				if ( input ) input.value = '';
+				if ( input ) {
+					input.value = '';
+				}
 			}
 		},
 
@@ -180,14 +209,26 @@ const { state, actions } = store( NAMESPACE, {
 				( form, ctx ) => {
 					const fieldErrors = {};
 					if ( ! form.selectedTier ) {
-						fieldErrors.tier = __( 'errorSelectTier', 'Please select a membership level.' );
+						fieldErrors.tier = __(
+							'errorSelectTier',
+							'Please select a membership level.'
+						);
 					}
-					if ( form.membershipType === 'business' && ! form.donorName.trim() ) {
-						fieldErrors.donorName = __( 'errorBusinessName', 'Please enter your business name.' );
+					if (
+						form.membershipType === 'business' &&
+						! form.donorName.trim()
+					) {
+						fieldErrors.donorName = __(
+							'errorBusinessName',
+							'Please enter your business name.'
+						);
 					}
 					const tiers = ctx.tiers?.[ form.membershipType ] || {};
 					if ( form.selectedTier && ! tiers[ form.selectedTier ] ) {
-						fieldErrors.tier = __( 'errorInvalidTier', 'Selected tier is not available.' );
+						fieldErrors.tier = __(
+							'errorInvalidTier',
+							'Selected tier is not available.'
+						);
 					}
 
 					if ( Object.keys( fieldErrors ).length ) {
@@ -197,7 +238,10 @@ const { state, actions } = store( NAMESPACE, {
 					return null;
 				},
 				( form, ctx, config ) => {
-					const productType = form.membershipType === 'business' ? 'business_membership' : 'membership';
+					const productType =
+						form.membershipType === 'business'
+							? 'business_membership'
+							: 'membership';
 					const tiers = ctx.tiers?.[ form.membershipType ] || {};
 					const tier = tiers[ form.selectedTier ];
 
@@ -205,8 +249,12 @@ const { state, actions } = store( NAMESPACE, {
 					formData.append( 'amount', tier.price || tier.amount || 0 );
 					formData.append( 'tier', form.selectedTier );
 
-					if ( form.campaignId ) formData.append( 'campaign_id', form.campaignId );
-					if ( form.isAnonymous ) formData.append( 'is_anonymous', '1' );
+					if ( form.campaignId ) {
+						formData.append( 'campaign_id', form.campaignId );
+					}
+					if ( form.isAnonymous ) {
+						formData.append( 'is_anonymous', '1' );
+					}
 					if ( form.donorName ) {
 						formData.append( 'donor_name', form.donorName );
 						// For business memberships, donorName IS the business name.
@@ -234,7 +282,9 @@ const { state, actions } = store( NAMESPACE, {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
 			if ( form ) {
-				if ( form.logoPreview ) URL.revokeObjectURL( form.logoPreview );
+				if ( form.logoPreview ) {
+					URL.revokeObjectURL( form.logoPreview );
+				}
 				logoFiles.delete( ctx.formId );
 				Object.assign( form, {
 					selectedTier: ctx.defaultTier || null,
@@ -255,7 +305,9 @@ const { state, actions } = store( NAMESPACE, {
 		getSelectedTier() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form?.selectedTier ) return null;
+			if ( ! form?.selectedTier ) {
+				return null;
+			}
 			const tiers = ctx.tiers?.[ form.membershipType ] || {};
 			return tiers[ form.selectedTier ] || null;
 		},
@@ -263,7 +315,9 @@ const { state, actions } = store( NAMESPACE, {
 		getDisplayPrice() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form?.selectedTier ) return formatCurrency( 0 );
+			if ( ! form?.selectedTier ) {
+				return formatCurrency( 0 );
+			}
 			const tiers = ctx.tiers?.[ form.membershipType ] || {};
 			const tier = tiers[ form.selectedTier ];
 			return formatCurrency( tier?.price || tier?.amount || 0 );
@@ -272,7 +326,9 @@ const { state, actions } = store( NAMESPACE, {
 		getSelectedTierName() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form?.selectedTier ) return '';
+			if ( ! form?.selectedTier ) {
+				return '';
+			}
 			const tiers = ctx.tiers?.[ form.membershipType ] || {};
 			const tier = tiers[ form.selectedTier ];
 			return tier?.name || tier?.label || '';
@@ -295,7 +351,8 @@ const { state, actions } = store( NAMESPACE, {
 		getTierPrice() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			const tiers = ctx.tiers?.[ form?.membershipType || 'individual' ] || {};
+			const tiers =
+				ctx.tiers?.[ form?.membershipType || 'individual' ] || {};
 			const tier = tiers[ ctx.tierSlug ];
 			return formatCurrency( tier?.price || tier?.amount || 0 );
 		},
@@ -303,7 +360,8 @@ const { state, actions } = store( NAMESPACE, {
 		getTierBenefits() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			const tiers = ctx.tiers?.[ form?.membershipType || 'individual' ] || {};
+			const tiers =
+				ctx.tiers?.[ form?.membershipType || 'individual' ] || {};
 			const tier = tiers[ ctx.tierSlug ];
 			return tier?.benefits || [];
 		},
@@ -332,8 +390,14 @@ const { state, actions } = store( NAMESPACE, {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
 			return form?.membershipType === 'business'
-				? __( 'businessNameHelp', 'Your business name as it will appear on our website.' )
-				: __( 'yourNameHelp', 'How your name will appear on our membership records.' );
+				? __(
+						'businessNameHelp',
+						'Your business name as it will appear on our website.'
+				  )
+				: __(
+						'yourNameHelp',
+						'How your name will appear on our membership records.'
+				  );
 		},
 
 		hasLogo() {

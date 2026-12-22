@@ -72,7 +72,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: currentColor;
+    background: currentcolor;
     opacity: 0.1;
 }
 
@@ -122,7 +122,9 @@
 }
 
 @keyframes sd-pulse {
+
     0%, 100% { opacity: 1; }
+
     50% { opacity: 0.7; }
 }
 
@@ -136,6 +138,7 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+
     .sd-donor-stats .sd-stat-card {
         flex: 1 1 calc(50% - var(--sd-stat-gap));
         max-width: none;
@@ -143,6 +146,7 @@
 }
 
 @media (max-width: 480px) {
+
     .sd-donor-stats .sd-stat-card {
         flex: 1 1 100%;
     }
