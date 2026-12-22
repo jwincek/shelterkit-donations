@@ -27,10 +27,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   instead of theme colors that only some themes define (#139). A new shared
   stylesheet, `blocks/shared/tokens.css`, defines them once as shares of the
   text color, the way Twenty Twenty-Five and Ipsum define their own. Secondary
-  text is 90% of it, hairlines 20%, field edges 64%, panels 4% and hover fills
-  8%; ShelterKit Pets uses the same shares but 60% for field edges. On a light
-  theme, secondary text is darker than before, nearly the body text, and text
-  fields, selects and the logo drop zone have a clearly darker edge.
+  text is 90% of it, hairlines 20%, field edges 70%, panels 4% and hover fills
+  8%, the same shares ShelterKit Pets uses. Field edges at 70% reach the 3:1
+  WCAG asks for controls in 23 of the 25 color variations of Twenty
+  Twenty-Four, Twenty Twenty-Five and Ipsum; Twenty Twenty-Five's Afternoon
+  and Morning stay just short, because their own body text is low-contrast.
+  On a light theme, secondary text is darker than before, nearly the body
+  text, and text fields, selects and the logo drop zone have a clearly darker
+  edge.
 - On a dark theme style, the blocks follow it: Campaign Card, Donor Stats,
   fields, the amount buttons and the panels take the theme's own background
   instead of white or light grey, and a selected option's tint is mixed with
