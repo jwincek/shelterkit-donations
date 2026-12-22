@@ -108,6 +108,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the same themes, as WCAG asks for controls. It was 1.3:1.
 - The submit button's spinner takes the button's text color, so it shows on
   a light accent with black text.
+- The Settings screen's tests no longer make WordPress raise two PHP
+  deprecation notices in the test run: they now set the admin page globals
+  a real visit sets, and fail if rendering the screen raises the notice
+  again.
 
 ## [4.3.0] - 2026-12-19
 
