@@ -1,0 +1,440 @@
+/**
+ * The donor screens under My Account: Overview, Giving History,
+ * Memberships, Memorials, Candles and Annual Statement (#166).
+ *
+ * The colors come from blocks/shared/tokens.css, as the blocks' do since
+ * #139: panels are a share of the text color, secondary text and borders
+ * are too, and status text mixes its color with the text color. So the
+ * screens follow the theme's text color and its dark styles. Fixed light
+ * panels with the theme's own light text read at 1.5:1 on a dark style.
+ *
+ * Every rule is scoped to WooCommerce's account content. The blocks use
+ * some of the same class names (.sd-stat-value, .sd-field,
+ * .sd-candle-flame), and unscoped rules would restyle a block placed on
+ * the My Account page.
+ */
+
+/* Donor area sub-navigation */
+.woocommerce-MyAccount-content .sd-account-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    border-bottom: 1px solid var(--sd-border);
+    margin: 0 0 24px;
+}
+
+.woocommerce-MyAccount-content .sd-account-subnav__link {
+    padding: 8px 14px;
+    text-decoration: none;
+    color: var(--sd-text-muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.woocommerce-MyAccount-content .sd-account-subnav__link:hover {
+    color: inherit;
+}
+
+.woocommerce-MyAccount-content .sd-account-subnav__link.is-active {
+    color: inherit;
+    font-weight: 600;
+    border-bottom-color: var(--shelterkit-accent, #2271b1);
+}
+
+/* Dashboard stats: clickable cards */
+.woocommerce-MyAccount-content .sd-dashboard-stats {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.woocommerce-MyAccount-content .sd-stat {
+    flex: 1;
+    min-width: 120px;
+    background: var(--sd-surface);
+    padding: 20px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.woocommerce-MyAccount-content .sd-stat-link {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    display: block;
+}
+
+.woocommerce-MyAccount-content .sd-stat-link:hover {
+    background: var(--sd-surface-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.woocommerce-MyAccount-content .sd-stat-value {
+    display: block;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.woocommerce-MyAccount-content .sd-stat-label {
+    display: block;
+    color: var(--sd-text-muted);
+    margin-top: 5px;
+}
+
+/* Public recognition and renewal reminder preferences */
+.woocommerce-MyAccount-content .sd-recognition-pref,
+.woocommerce-MyAccount-content .sd-reminders-pref {
+    background: var(--sd-surface);
+    padding: 20px;
+    margin: 0 0 24px;
+    border-radius: 4px;
+}
+
+.woocommerce-MyAccount-content .sd-recognition-pref h3,
+.woocommerce-MyAccount-content .sd-reminders-pref h3 {
+    margin-top: 0;
+}
+
+.woocommerce-MyAccount-content .sd-recognition-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.woocommerce-MyAccount-content .sd-recognition-help {
+    color: var(--sd-text-muted);
+    margin: 6px 0 12px;
+    font-size: 0.9em;
+}
+
+/* Membership self-service actions (renew / cancel) */
+.woocommerce-MyAccount-content .sd-membership-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.woocommerce-MyAccount-content .sd-membership-actions form {
+    margin: 0;
+}
+
+/*
+ * Cancel is outlined, on the panel. On a block theme the account screen's
+ * buttons keep the browser's light grey face, and a red that follows a dark
+ * style's light text can't be read on it.
+ */
+.woocommerce-MyAccount-content .sd-cancel-btn {
+    color: var(--sd-text-error);
+    background: transparent;
+    border: 1px solid currentcolor;
+}
+
+/* Contact details edit form */
+.woocommerce-MyAccount-content .sd-profile-edit {
+    background: var(--sd-surface);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.woocommerce-MyAccount-content .sd-profile-edit h3 {
+    margin-top: 0;
+}
+
+.woocommerce-MyAccount-content .sd-profile-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+}
+
+.woocommerce-MyAccount-content .sd-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 100%;
+    margin: 0;
+}
+
+.woocommerce-MyAccount-content .sd-field--half {
+    flex: 1 1 calc(50% - 16px);
+}
+
+.woocommerce-MyAccount-content .sd-field--actions {
+    flex-basis: 100%;
+}
+
+.woocommerce-MyAccount-content .sd-field label {
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-bottom: 4px;
+}
+
+.woocommerce-MyAccount-content .sd-field input {
+    width: 100%;
+}
+
+/*
+ * Membership status. An expiring membership keeps its amber edge and a
+ * faint amber tint, mixed over the page so it stays dark on a dark style.
+ * The tint is 6%: stronger, it pulls the text inside below 4.5:1 on some
+ * dark styles, and the edge already marks the panel.
+ */
+.woocommerce-MyAccount-content .sd-membership-status,
+.woocommerce-MyAccount-content .sd-recent-donations {
+    background: var(--sd-surface);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.woocommerce-MyAccount-content .sd-membership-status.sd-expiring {
+    background: color-mix(in srgb, #f0c33c 6%, transparent);
+    border: 1px solid #f0c33c;
+}
+
+.woocommerce-MyAccount-content .sd-expiry-warning {
+    color: var(--sd-text-warning);
+    font-weight: 600;
+}
+
+.woocommerce-MyAccount-content .sd-renew-btn {
+    margin-top: 10px;
+}
+
+/* Membership cards */
+.woocommerce-MyAccount-content .sd-membership-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--sd-surface);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 4px;
+    border-left: 4px solid var(--shelterkit-accent, #2271b1);
+}
+
+.woocommerce-MyAccount-content .sd-membership-card.sd-active {
+    border-left-color: #00a32a;
+}
+
+.woocommerce-MyAccount-content .sd-membership-card.sd-expired {
+    border-left-color: var(--sd-border-strong);
+    opacity: 0.8;
+}
+
+.woocommerce-MyAccount-content .sd-membership-card.sd-expiring {
+    border-left-color: #dba617;
+    background: color-mix(in srgb, #f0c33c 6%, transparent);
+}
+
+.woocommerce-MyAccount-content .sd-membership-info h4 {
+    margin: 0 0 4px;
+}
+
+.woocommerce-MyAccount-content .sd-membership-info p {
+    margin: 0;
+}
+
+.woocommerce-MyAccount-content .sd-membership-amount {
+    color: var(--sd-text-muted);
+    font-size: 0.9em;
+    margin-top: 4px !important;
+}
+
+/* Memorial cards */
+.woocommerce-MyAccount-content .sd-memorials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.woocommerce-MyAccount-content .sd-memorial-card {
+    background: var(--sd-surface);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.woocommerce-MyAccount-content .sd-memorial-card:hover {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.woocommerce-MyAccount-content .sd-memorial-photo img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.woocommerce-MyAccount-content .sd-memorial-content {
+    padding: 16px;
+}
+
+/* The type badge brings its own background, so its text is fixed with it. */
+.woocommerce-MyAccount-content .sd-memorial-type-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #8b5a5a;
+    background: #f5ebe9;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+}
+
+.woocommerce-MyAccount-content .sd-memorial-content h4 {
+    margin: 0 0 8px;
+    font-size: 1.1em;
+}
+
+.woocommerce-MyAccount-content .sd-memorial-excerpt {
+    color: var(--sd-text-muted);
+    font-style: italic;
+    font-size: 0.9em;
+    margin: 0 0 8px;
+}
+
+.woocommerce-MyAccount-content .sd-memorial-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85em;
+    color: var(--sd-text-muted);
+    margin-bottom: 8px;
+}
+
+.woocommerce-MyAccount-content .sd-memorial-link {
+    font-size: 0.9em;
+}
+
+/* Giving history */
+.woocommerce-MyAccount-content .sd-page-total td {
+    border-top: 2px solid var(--sd-border-strong) !important;
+}
+
+.woocommerce-MyAccount-content .sd-year-filter {
+    margin-bottom: 20px;
+}
+
+/* Pagination */
+.woocommerce-MyAccount-content .sd-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sd-border);
+}
+
+.woocommerce-MyAccount-content .sd-page-link {
+    text-decoration: none;
+}
+
+.woocommerce-MyAccount-content .sd-page-info {
+    color: var(--sd-text-muted);
+    font-size: 0.9em;
+}
+
+/*
+ * Statement. Outlined rather than on white, so it takes the theme's own
+ * background and text; the printable statement is a page of its own.
+ */
+.woocommerce-MyAccount-content .sd-statement-content {
+    border: 1px solid var(--sd-border);
+    padding: 40px;
+    margin-top: 20px;
+}
+
+.woocommerce-MyAccount-content .sd-statement-summary {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+.woocommerce-MyAccount-content .sd-statement-summary td {
+    padding: 10px;
+    border-bottom: 1px solid var(--sd-border);
+}
+
+.woocommerce-MyAccount-content .sd-statement-summary .sd-total td {
+    border-top: 2px solid var(--sd-border-strong);
+    font-size: 1.1em;
+}
+
+.woocommerce-MyAccount-content .sd-statement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* No donor */
+.woocommerce-MyAccount-content .sd-no-donor {
+    text-align: center;
+    padding: 40px;
+    background: var(--sd-surface);
+    border-radius: 4px;
+}
+
+/* My Candles */
+.woocommerce-MyAccount-content .sd-candles-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.woocommerce-MyAccount-content .sd-candle-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--sd-surface);
+    padding: 14px 18px;
+    margin: 0 0 10px;
+    border-radius: 6px;
+    border-left: 4px solid #dba617;
+}
+
+.woocommerce-MyAccount-content .sd-candle-flame {
+    font-size: 1.6em;
+    line-height: 1;
+}
+
+.woocommerce-MyAccount-content .sd-candle-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.woocommerce-MyAccount-content .sd-candle-dedication {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sd-text-muted);
+}
+
+.woocommerce-MyAccount-content .sd-candle-name {
+    margin: 2px 0 0;
+    font-size: 1.05em;
+}
+
+.woocommerce-MyAccount-content .sd-candle-name a {
+    text-decoration: none;
+}
+
+.woocommerce-MyAccount-content .sd-candle-count {
+    color: var(--sd-text-muted);
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+.woocommerce-MyAccount-content .sd-candles-empty {
+    text-align: center;
+    padding: 40px;
+    background: var(--sd-surface);
+    border-radius: 4px;
+}

@@ -47,6 +47,14 @@ class My_Account {
     private const DONOR_CACHE_GROUP = 'skdon_user_donor';
 
     /**
+     * Handle of the My Account screens' stylesheet.
+     *
+     * @since 4.4.0
+     * @var string
+     */
+    public const STYLE_HANDLE = 'sd-my-account';
+
+    /**
      * Initialize My Account integration.
      *
      * @since 1.0.0
@@ -1112,117 +1120,26 @@ class My_Account {
     /**
      * Enqueue My Account styles.
      *
+     * The screens read the blocks' color tokens, so they follow the theme's
+     * text color and its dark styles (#166). The stylesheet has its own
+     * handle rather than riding on woocommerce-general, which a theme can
+     * leave out.
+     *
      * @since 1.0.0
+     * @since 4.4.0 A stylesheet of its own, assets/css/my-account.css, that
+     *              depends on sd-tokens, instead of inline styles.
      */
     public static function enqueue_styles(): void {
         if ( ! is_account_page() ) {
             return;
         }
 
-        wp_add_inline_style( 'woocommerce-general', self::get_styles() );
-    }
-
-    /**
-     * Get inline styles.
-     *
-     * @since 1.0.0
-     *
-     * @return string CSS code.
-     */
-    private static function get_styles(): string {
-        return '
-/* Donor area sub-navigation */
-.sd-account-subnav { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid #e0e0e0; margin: 0 0 24px; }
-.sd-account-subnav__link { padding: 8px 14px; text-decoration: none; color: #555; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.sd-account-subnav__link:hover { color: #1e1e1e; }
-.sd-account-subnav__link.is-active { color: #1e1e1e; font-weight: 600; border-bottom-color: var(--shelterkit-accent, #0073aa); }
-
-/* Dashboard stats — clickable cards */
-.sd-dashboard-stats { display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap; }
-.sd-stat { flex: 1; min-width: 120px; background: #f8f8f8; padding: 20px; text-align: center; border-radius: 4px; }
-.sd-stat-link { text-decoration: none; color: inherit; transition: all 0.2s ease; display: block; }
-.sd-stat-link:hover { background: #eef; transform: translateY(-2px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-.sd-stat-value { display: block; font-size: 1.8em; font-weight: bold; color: #1e1e1e; }
-.sd-stat-label { display: block; color: #666; margin-top: 5px; }
-
-/* Public recognition and renewal reminder preferences */
-.sd-recognition-pref, .sd-reminders-pref { background: #f8f8f8; padding: 20px; margin: 0 0 24px; border-radius: 4px; }
-.sd-recognition-pref h3, .sd-reminders-pref h3 { margin-top: 0; }
-.sd-recognition-toggle { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
-.sd-recognition-help { color: #666; margin: 6px 0 12px; font-size: 0.9em; }
-
-/* Membership self-service actions (renew / cancel) */
-.sd-membership-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
-.sd-membership-actions form { margin: 0; }
-.sd-cancel-btn { color: #b32d2e; }
-
-/* Contact details edit form */
-.sd-profile-edit { background: #f8f8f8; padding: 20px; margin: 20px 0; border-radius: 4px; }
-.sd-profile-edit h3 { margin-top: 0; }
-.sd-profile-form { display: flex; flex-wrap: wrap; gap: 12px 16px; }
-.sd-field { display: flex; flex-direction: column; flex: 1 1 100%; margin: 0; }
-.sd-field--half { flex: 1 1 calc(50% - 16px); }
-.sd-field--actions { flex-basis: 100%; }
-.sd-field label { font-weight: 600; font-size: 0.9em; margin-bottom: 4px; }
-.sd-field input { width: 100%; }
-
-/* Membership status */
-.sd-membership-status, .sd-recent-donations { background: #f8f8f8; padding: 20px; margin: 20px 0; border-radius: 4px; }
-.sd-membership-status.sd-expiring { background: #fff8e5; border: 1px solid #f0c33c; }
-.sd-expiry-warning { color: #996800; font-weight: 600; }
-.sd-renew-btn { margin-top: 10px; }
-
-/* Membership cards */
-.sd-membership-card { display: flex; justify-content: space-between; align-items: center; background: #f8f8f8; padding: 20px; margin: 15px 0; border-radius: 4px; border-left: 4px solid #2271b1; }
-.sd-membership-card.sd-active { border-left-color: #00a32a; }
-.sd-membership-card.sd-expired { border-left-color: #c3c4c7; opacity: 0.8; }
-.sd-membership-card.sd-expiring { border-left-color: #dba617; background: #fff8e5; }
-.sd-membership-info h4 { margin: 0 0 4px; }
-.sd-membership-info p { margin: 0; }
-.sd-membership-amount { color: #666; font-size: 0.9em; margin-top: 4px !important; }
-
-/* Memorial cards */
-.sd-memorials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-.sd-memorial-card { background: #f8f8f8; border-radius: 8px; overflow: hidden; transition: box-shadow 0.2s ease; }
-.sd-memorial-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
-.sd-memorial-photo img { width: 100%; height: 160px; object-fit: cover; }
-.sd-memorial-content { padding: 16px; }
-.sd-memorial-type-badge { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; color: #8b5a5a; background: #f5ebe9; padding: 2px 8px; border-radius: 3px; margin-bottom: 8px; }
-.sd-memorial-content h4 { margin: 0 0 8px; font-size: 1.1em; }
-.sd-memorial-excerpt { color: #555; font-style: italic; font-size: 0.9em; margin: 0 0 8px; }
-.sd-memorial-meta { display: flex; justify-content: space-between; font-size: 0.85em; color: #888; margin-bottom: 8px; }
-.sd-memorial-link { font-size: 0.9em; }
-
-/* Giving history */
-.sd-page-total td { border-top: 2px solid #333 !important; }
-.sd-year-filter { margin-bottom: 20px; }
-
-/* Pagination */
-.sd-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #ddd; }
-.sd-page-link { text-decoration: none; }
-.sd-page-info { color: #666; font-size: 0.9em; }
-
-/* Statement */
-.sd-statement-content { background: #fff; border: 1px solid #ddd; padding: 40px; margin-top: 20px; }
-.sd-statement-summary { width: 100%; margin: 20px 0; border-collapse: collapse; }
-.sd-statement-summary td { padding: 10px; border-bottom: 1px solid #ddd; }
-.sd-statement-summary .sd-total td { border-top: 2px solid #333; font-size: 1.1em; }
-.sd-statement-header { display: flex; justify-content: space-between; align-items: center; }
-
-/* No donor */
-.sd-no-donor { text-align: center; padding: 40px; background: #f8f8f8; border-radius: 4px; }
-
-/* My Candles */
-.sd-candles-list { list-style: none; margin: 0; padding: 0; }
-.sd-candle-row { display: flex; align-items: center; gap: 14px; background: #f8f8f8; padding: 14px 18px; margin: 0 0 10px; border-radius: 6px; border-left: 4px solid #dba617; }
-.sd-candle-flame { font-size: 1.6em; line-height: 1; }
-.sd-candle-body { flex: 1; min-width: 0; }
-.sd-candle-dedication { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #8b5a5a; }
-.sd-candle-name { margin: 2px 0 0; font-size: 1.05em; }
-.sd-candle-name a { text-decoration: none; }
-.sd-candle-count { color: #666; font-size: 0.85em; white-space: nowrap; }
-.sd-candles-empty { text-align: center; padding: 40px; background: #f8f8f8; border-radius: 4px; }
-';
+        wp_enqueue_style(
+            self::STYLE_HANDLE,
+            STARTER_SHELTER_URL . 'assets/css/my-account.css',
+            [ 'sd-tokens' ],
+            STARTER_SHELTER_VERSION
+        );
     }
 
     /**

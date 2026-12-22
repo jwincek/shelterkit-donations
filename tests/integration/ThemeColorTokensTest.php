@@ -30,6 +30,10 @@
  * in one token. The form blocks, which can set their own accent, define it
  * again from theirs.
  *
+ * Issue #166 moved the My Account screens' inline styles into
+ * assets/css/my-account.css, which reads the same tokens, so it is checked
+ * with the block stylesheets.
+ *
  * @package Starter_Shelter
  */
 
@@ -68,6 +72,7 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 		'sd-text-error',
 		'sd-text-lit',
 		'sd-text-success',
+		'sd-text-warning',
 	];
 
 	/** The block stylesheets that set their own --sd-accent and use the accent as text. */
@@ -89,6 +94,8 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 		[ 'blocks/memorial-wall/style.css', '.sd-candle-button.sd-candle-lit', 'color', 'sd-text-lit' ],
 		[ 'blocks/memorial-wall/style.css', '.sd-candle-button:hover', 'color', 'sd-text-lit' ],
 		[ 'blocks/membership-form/style.css', '.sd-logo-status', 'color', 'sd-text-success' ],
+		[ 'assets/css/my-account.css', '.woocommerce-MyAccount-content .sd-cancel-btn', 'color', 'sd-text-error' ],
+		[ 'assets/css/my-account.css', '.woocommerce-MyAccount-content .sd-expiry-warning', 'color', 'sd-text-warning' ],
 	];
 
 	/**
@@ -112,7 +119,7 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 	 */
 	private function sheets(): array {
 		$sheets = [];
-		foreach ( array_merge( glob( STARTER_SHELTER_PATH . 'blocks/*/style.css' ), glob( STARTER_SHELTER_PATH . 'blocks/shared/*.css' ) ) as $path ) {
+		foreach ( array_merge( glob( STARTER_SHELTER_PATH . 'blocks/*/style.css' ), glob( STARTER_SHELTER_PATH . 'blocks/shared/*.css' ), [ STARTER_SHELTER_PATH . 'assets/css/my-account.css' ] ) as $path ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a stylesheet inside this plugin.
 			$css = (string) file_get_contents( $path );
 
@@ -196,7 +203,7 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 	public function test_the_tokens_used_are_the_tokens_defined(): void {
 		$used = [];
 		foreach ( $this->sheets() as $file => $css ) {
-			preg_match_all( '/var\(\s*--(sd-(?:text-(?:muted|error|lit|success)|accent-text|border(?:-strong)?|surface(?:-strong)?))\s*\)/', $css, $m );
+			preg_match_all( '/var\(\s*--(sd-(?:text-(?:muted|error|lit|success|warning)|accent-text|border(?:-strong)?|surface(?:-strong)?))\s*\)/', $css, $m );
 			$used = array_merge( $used, $m[1] );
 		}
 		$used = array_values( array_unique( $used ) );

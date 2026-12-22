@@ -57,7 +57,8 @@
 
     /*
      * Status text: a required mark, an error message and a field's error
-     * edge; a lit candle; a finished upload. A fixed red, amber or green
+     * edge; a lit candle; a finished upload; on the My Account screens, a
+     * membership about to expire (#166). A fixed red, amber or green
      * reads on a white page but not on a dark style or a tinted page, so
      * each is half the status color and half the element's own text color,
      * which darkens it on a light theme and lightens it on a dark one
@@ -72,6 +73,7 @@
     --sd-text-error: color-mix(in srgb, #dc2626 50%, currentcolor);
     --sd-text-lit: color-mix(in srgb, #b45309 50%, currentcolor);
     --sd-text-success: color-mix(in srgb, #059669 50%, currentcolor);
+    --sd-text-warning: color-mix(in srgb, #b45309 50%, currentcolor);
 
     /*
      * The accent as text: a selected tab, an amount, a price, a link. The

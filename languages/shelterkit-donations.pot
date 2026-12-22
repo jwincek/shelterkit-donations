@@ -136,7 +136,7 @@ msgid "Join Now"
 msgstr ""
 
 #: blocks/campaign-card/render.php:264
-#: includes/woocommerce/class-my-account.php:1106
+#: includes/woocommerce/class-my-account.php:1114
 msgid "Donate Now"
 msgstr ""
 
@@ -773,7 +773,7 @@ msgstr[1] ""
 #: includes/admin/class-dashboard-widget.php:459
 #: includes/admin/class-data-integrity.php:64
 #: includes/admin/class-reports.php:162
-#: includes/woocommerce/class-my-account.php:1050
+#: includes/woocommerce/class-my-account.php:1058
 #: templates/myaccount/annual-statement.php:46
 #: templates/myaccount/donor-dashboard.php:59
 #: assets/js/admin-import-export.js:1919
@@ -1905,7 +1905,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1108
 #: includes/admin/class-reports.php:1257
 #: includes/admin/class-reports.php:1354
-#: includes/woocommerce/class-my-account.php:247
+#: includes/woocommerce/class-my-account.php:255
 #: templates/emails/donation-receipt.php:49
 #: templates/emails/memorial-confirmation.php:80
 #: templates/myaccount/giving-history.php:54
@@ -2161,7 +2161,7 @@ msgstr ""
 #: includes/admin/class-data-integrity.php:63
 #: includes/admin/class-reports.php:158
 #: includes/admin/class-settings.php:179
-#: includes/woocommerce/class-my-account.php:1049
+#: includes/woocommerce/class-my-account.php:1057
 #: templates/emails/donor-annual-summary.php:72
 #: templates/myaccount/annual-statement.php:47
 #: assets/js/admin-import-export.js:1860
@@ -2604,7 +2604,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1258
 #: includes/admin/class-reports.php:1357
 #: includes/admin/class-reports.php:1388
-#: includes/woocommerce/class-my-account.php:249
+#: includes/woocommerce/class-my-account.php:257
 #: templates/emails/donation-receipt.php:45
 #: templates/emails/donor-annual-summary.php:94
 #: templates/myaccount/giving-history.php:54
@@ -5927,144 +5927,144 @@ msgstr ""
 msgid "The maximum donation amount is %s."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:172
+#: includes/woocommerce/class-my-account.php:180
 msgid "No goods or services were provided in exchange for these contributions. Please retain this statement for your tax records."
 msgstr ""
 
 #. translators: %s: honoree name
-#: includes/woocommerce/class-my-account.php:189
+#: includes/woocommerce/class-my-account.php:197
 #, php-format
 msgid "Memorial tribute — %s"
 msgstr ""
 
 #. translators: %s: tier
-#: includes/woocommerce/class-my-account.php:197
+#: includes/woocommerce/class-my-account.php:205
 #, php-format
 msgid "Membership — %s"
 msgstr ""
 
 #. translators: %1$s: organization name; %2$d: tax year.
-#: includes/woocommerce/class-my-account.php:209
+#: includes/woocommerce/class-my-account.php:217
 #, php-format
 msgid "%1$s Contribution Statement %2$d"
 msgstr ""
 
 #. translators: %d: tax year.
-#: includes/woocommerce/class-my-account.php:232
+#: includes/woocommerce/class-my-account.php:240
 #, php-format
 msgid "Charitable Contribution Statement — %d"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:248
+#: includes/woocommerce/class-my-account.php:256
 msgid "Description"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:254
+#: includes/woocommerce/class-my-account.php:262
 msgid "No contributions recorded for this year."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:267
+#: includes/woocommerce/class-my-account.php:275
 msgid "Total contributions"
 msgstr ""
 
 #. translators: %s: date the statement was issued.
-#: includes/woocommerce/class-my-account.php:274
+#: includes/woocommerce/class-my-account.php:282
 #, php-format
 msgid "Issued %s"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:276
+#: includes/woocommerce/class-my-account.php:284
 #: templates/myaccount/annual-statement.php:35
 msgid "Print / Save as PDF"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:368
+#: includes/woocommerce/class-my-account.php:376
 msgid "Your contact details have been updated."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:406
+#: includes/woocommerce/class-my-account.php:414
 msgid "Saved. Your name will be listed on the public members wall."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:407
+#: includes/woocommerce/class-my-account.php:415
 msgid "Saved. Your name will be hidden from the public members wall."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:428
+#: includes/woocommerce/class-my-account.php:436
 msgid "That membership could not be found on your account."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:433
+#: includes/woocommerce/class-my-account.php:441
 msgid "Cancelled by member from My Account."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:440
+#: includes/woocommerce/class-my-account.php:448
 msgid "Your membership has been cancelled."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:463
+#: includes/woocommerce/class-my-account.php:471
 msgid "Saved. We'll email you before your membership ends."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:465
+#: includes/woocommerce/class-my-account.php:473
 msgid "Saved. We won't send you renewal reminders."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:492
+#: includes/woocommerce/class-my-account.php:500
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:618
+#: includes/woocommerce/class-my-account.php:626
 msgid "My Giving"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:643
+#: includes/woocommerce/class-my-account.php:651
 #: templates/emails/donor-annual-summary.php:133
 #: templates/emails/membership-renewed.php:118
 #: templates/emails/membership-welcome.php:97
 msgid "Donor Dashboard"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:644
-#: includes/woocommerce/class-my-account.php:1048
+#: includes/woocommerce/class-my-account.php:652
+#: includes/woocommerce/class-my-account.php:1056
 msgid "Giving History"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:645
+#: includes/woocommerce/class-my-account.php:653
 msgid "My Memberships"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:646
+#: includes/woocommerce/class-my-account.php:654
 msgid "My Memorials"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:647
+#: includes/woocommerce/class-my-account.php:655
 msgid "My Candles"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:648
-#: includes/woocommerce/class-my-account.php:1052
+#: includes/woocommerce/class-my-account.php:656
+#: includes/woocommerce/class-my-account.php:1060
 msgid "Annual Statement"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:933
+#: includes/woocommerce/class-my-account.php:941
 msgid "Statement generation is temporarily unavailable."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:1047
+#: includes/woocommerce/class-my-account.php:1055
 #: assets/js/admin-legacy-sync.js:999
 msgid "Overview"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:1051
+#: includes/woocommerce/class-my-account.php:1059
 msgid "Candles"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:1055
+#: includes/woocommerce/class-my-account.php:1063
 msgid "Donor account sections"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:1104
+#: includes/woocommerce/class-my-account.php:1112
 msgid "You don't have a donor profile yet. Make your first donation to get started!"
 msgstr ""
 
