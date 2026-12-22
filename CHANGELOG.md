@@ -112,6 +112,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   deprecation notices in the test run: they now set the admin page globals
   a real visit sets, and fail if rendering the screen raises the notice
   again.
+- The Import/Export screen no longer writes debug lines to the browser
+  console on every visit, among them its settings with their security
+  tokens. Its two error messages, for settings that didn't load and for a
+  screen that failed to draw, are now translatable and are added as text,
+  so an error message is never read as HTML (#158).
 
 ## [4.3.0] - 2026-12-19
 
