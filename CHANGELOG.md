@@ -80,6 +80,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   release checks that every built PHP file parses on PHP 8.1.
   `bin/versions.php` reads the WordPress versions CI tests from `ci.yml`'s
   `wp-versions`. Both workflows' shelterkit-dev pins move to v1.4.0.
+- CI now lints JavaScript and CSS with `@wordpress/scripts`, as Pets does
+  (`npm run lint:js` and `npm run lint:css`), and the scripts and styles are
+  reformatted to the WordPress style, with unused code removed (#158).
+  Seven translatable strings use "…" in place of "...", "30–60 seconds"
+  uses an en dash, and "Required:", "Optional:" and "Notification sent:"
+  lose their trailing space, so their translations need updating.
+  `package.json` and the lint configs stay out of the plugin zip.
 
 ### Deprecated
 - `Starter_Shelter\Helpers\block_color()` and `brand_color()`. Use

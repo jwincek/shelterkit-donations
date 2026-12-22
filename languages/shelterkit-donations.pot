@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T04:23:59+00:00\n"
+"POT-Creation-Date: 2026-12-22T18:04:30+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -122,7 +122,7 @@ msgstr ""
 #: blocks/campaign-card/render.php:239
 #: includes/admin/class-dashboard-widget.php:457
 #: includes/admin/class-data-integrity.php:65
-#: assets/js/admin-import-export.js:1079
+#: assets/js/admin-import-export.js:1902
 msgid "Donors"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgstr ""
 #: includes/woocommerce/class-cart-handler.php:630
 #: includes/woocommerce/class-cart-handler.php:664
 #: templates/emails/donation-receipt.php:58
-#: assets/js/memorial-panel.js:128
+#: assets/js/memorial-panel.js:146
 msgid "Dedication"
 msgstr ""
 
@@ -348,7 +348,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1255
 #: includes/admin/class-reports.php:1355
 #: includes/admin/class-settings.php:633
-#: assets/js/admin-legacy-sync.js:301
+#: assets/js/admin-legacy-sync.js:471
 msgid "Donor"
 msgstr ""
 
@@ -465,7 +465,7 @@ msgstr ""
 #: includes/admin/class-membership-quick-add.php:314
 #: includes/admin/class-quick-actions.php:727
 #: includes/admin/legacy-sync/class-order-scanner.php:443
-#: blocks/membership-form/edit.js:45
+#: blocks/membership-form/edit.js:76
 msgid "Individual"
 msgstr ""
 
@@ -582,9 +582,9 @@ msgstr ""
 #: includes/core/helpers.php:873
 #: includes/woocommerce/class-cart-handler.php:625
 #: templates/emails/memorial-confirmation.php:62
-#: assets/js/admin-import-export.js:907
-#: assets/js/memorial-panel.js:131
-#: blocks/memorial-form/edit.js:71
+#: assets/js/admin-import-export.js:1502
+#: assets/js/memorial-panel.js:151
+#: blocks/memorial-form/edit.js:127
 msgid "In Memory Of"
 msgstr ""
 
@@ -597,8 +597,8 @@ msgstr ""
 #: templates/emails/memorial-confirmation.php:62
 #: templates/emails/memorial-family-notification-plain.php:68
 #: templates/emails/memorial-family-notification.php:89
-#: assets/js/memorial-panel.js:132
-#: blocks/memorial-form/edit.js:72
+#: assets/js/memorial-panel.js:155
+#: blocks/memorial-form/edit.js:134
 msgid "In Honor Of"
 msgstr ""
 
@@ -615,8 +615,8 @@ msgstr ""
 #: includes/blocks/register-stores.php:139
 #: includes/core/helpers.php:817
 #: includes/woocommerce/class-cart-handler.php:637
-#: assets/js/memorial-panel.js:141
-#: blocks/memorial-form/edit.js:80
+#: assets/js/memorial-panel.js:169
+#: blocks/memorial-form/edit.js:153
 msgid "Person"
 msgstr ""
 
@@ -630,8 +630,8 @@ msgstr ""
 #: includes/blocks/register-stores.php:140
 #: includes/core/helpers.php:816
 #: includes/woocommerce/class-cart-handler.php:638
-#: assets/js/memorial-panel.js:142
-#: blocks/memorial-form/edit.js:81
+#: assets/js/memorial-panel.js:173
+#: blocks/memorial-form/edit.js:157
 msgid "Pet"
 msgstr ""
 
@@ -662,7 +662,7 @@ msgstr ""
 
 #: blocks/memorial-form/render.php:168
 #: includes/woocommerce/class-cart-handler.php:655
-#: assets/js/memorial-panel.js:163
+#: assets/js/memorial-panel.js:221
 msgid "Tribute Message"
 msgstr ""
 
@@ -679,7 +679,7 @@ msgid "Family Contact Name"
 msgstr ""
 
 #: blocks/memorial-form/render.php:195
-#: assets/js/memorial-panel.js:427
+#: assets/js/memorial-panel.js:563
 msgid "Family Email"
 msgstr ""
 
@@ -726,18 +726,18 @@ msgstr ""
 #: blocks/memorial-wall/render.php:293
 #: includes/admin/class-quick-actions.php:726
 #: includes/admin/class-quick-actions.php:743
-#: assets/js/admin-legacy-sync.js:101
+#: assets/js/admin-legacy-sync.js:131
 msgid "All Types"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:294
-#: blocks/contribution-tabs/edit.js:10
-#: blocks/memorial-wall/edit.js:151
+#: blocks/contribution-tabs/edit.js:11
+#: blocks/memorial-wall/edit.js:232
 msgid "People"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:295
-#: blocks/memorial-wall/edit.js:152
+#: blocks/memorial-wall/edit.js:236
 msgid "Pets"
 msgstr ""
 
@@ -776,9 +776,9 @@ msgstr[1] ""
 #: includes/woocommerce/class-my-account.php:1050
 #: templates/myaccount/annual-statement.php:46
 #: templates/myaccount/donor-dashboard.php:59
-#: assets/js/admin-import-export.js:1088
-#: assets/js/admin-legacy-sync.js:104
-#: assets/js/admin-legacy-sync.js:370
+#: assets/js/admin-import-export.js:1919
+#: assets/js/admin-legacy-sync.js:143
+#: assets/js/admin-legacy-sync.js:562
 msgid "Memorials"
 msgstr ""
 
@@ -1338,7 +1338,7 @@ msgstr[1] ""
 
 #. translators: %d: number of records the import created.
 #: includes/admin/class-activity-log.php:1339
-#: assets/js/admin-import-export.js:526
+#: assets/js/admin-import-export.js:805
 #, js-format,php-format
 msgid "%d created"
 msgid_plural "%d created"
@@ -1347,7 +1347,7 @@ msgstr[1] ""
 
 #. translators: %d: number of records the import updated.
 #: includes/admin/class-activity-log.php:1341
-#: assets/js/admin-import-export.js:532
+#: assets/js/admin-import-export.js:816
 #, js-format,php-format
 msgid "%d updated"
 msgid_plural "%d updated"
@@ -1356,7 +1356,7 @@ msgstr[1] ""
 
 #. translators: %d: number of rows the import left as they were, such as donors already on file.
 #: includes/admin/class-activity-log.php:1343
-#: assets/js/admin-import-export.js:546
+#: assets/js/admin-import-export.js:841
 #, js-format,php-format
 msgid "%d skipped"
 msgid_plural "%d skipped"
@@ -1429,8 +1429,8 @@ msgstr ""
 
 #: includes/admin/class-activity-log.php:1468
 #: includes/admin/class-reports.php:195
-#: assets/js/admin-import-export.js:1057
-#: blocks/donor-stats/edit.js:36
+#: assets/js/admin-import-export.js:1833
+#: blocks/donor-stats/edit.js:70
 msgid "All Time"
 msgstr ""
 
@@ -1464,7 +1464,7 @@ msgstr ""
 
 #: includes/admin/class-activity-log.php:1510
 #: includes/admin/class-reports.php:225
-#: assets/js/admin-import-export.js:111
+#: assets/js/admin-import-export.js:167
 msgid "Export CSV"
 msgstr ""
 
@@ -1909,8 +1909,8 @@ msgstr ""
 #: templates/emails/donation-receipt.php:49
 #: templates/emails/memorial-confirmation.php:80
 #: templates/myaccount/giving-history.php:54
-#: assets/js/admin-legacy-sync.js:195
-#: assets/js/memorial-panel.js:386
+#: assets/js/admin-legacy-sync.js:295
+#: assets/js/memorial-panel.js:509
 msgid "Date"
 msgstr ""
 
@@ -1925,7 +1925,7 @@ msgstr ""
 #: includes/admin/class-data-integrity.php:637
 #: includes/admin/class-data-integrity.php:678
 #: includes/admin/class-privacy.php:161
-#: assets/js/admin-legacy-sync.js:194
+#: assets/js/admin-legacy-sync.js:294
 msgid "Order"
 msgstr ""
 
@@ -2050,13 +2050,13 @@ msgid "Week"
 msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:137
-#: assets/js/admin-import-export.js:910
+#: assets/js/admin-import-export.js:1526
 msgid "Month"
 msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:138
 #: includes/admin/class-statements-page.php:204
-#: assets/js/admin-import-export.js:844
+#: assets/js/admin-import-export.js:1364
 msgid "Year"
 msgstr ""
 
@@ -2093,14 +2093,14 @@ msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:259
 #: includes/admin/class-reports.php:183
-#: blocks/donor-stats/edit.js:33
+#: blocks/donor-stats/edit.js:49
 msgid "This Month"
 msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:260
 #: includes/admin/class-reports.php:189
-#: assets/js/admin-import-export.js:1058
-#: blocks/donor-stats/edit.js:34
+#: assets/js/admin-import-export.js:1840
+#: blocks/donor-stats/edit.js:56
 msgid "This Year"
 msgstr ""
 
@@ -2115,7 +2115,7 @@ msgstr ""
 #: includes/admin/class-reports.php:700
 #: includes/admin/class-reports.php:1114
 #: includes/woocommerce/class-cart-handler.php:680
-#: assets/js/memorial-panel.js:395
+#: assets/js/memorial-panel.js:520
 msgid "Anonymous"
 msgstr ""
 
@@ -2144,9 +2144,9 @@ msgstr ""
 #: templates/emails/donor-annual-summary.php:58
 #: templates/myaccount/annual-statement.php:45
 #: templates/myaccount/donor-dashboard.php:55
-#: assets/js/admin-import-export.js:1053
-#: assets/js/admin-legacy-sync.js:102
-#: assets/js/admin-legacy-sync.js:360
+#: assets/js/admin-import-export.js:1821
+#: assets/js/admin-legacy-sync.js:135
+#: assets/js/admin-legacy-sync.js:552
 msgid "Donations"
 msgstr ""
 
@@ -2164,9 +2164,9 @@ msgstr ""
 #: includes/woocommerce/class-my-account.php:1049
 #: templates/emails/donor-annual-summary.php:72
 #: templates/myaccount/annual-statement.php:47
-#: assets/js/admin-import-export.js:1066
-#: assets/js/admin-legacy-sync.js:103
-#: assets/js/admin-legacy-sync.js:365
+#: assets/js/admin-import-export.js:1860
+#: assets/js/admin-legacy-sync.js:139
+#: assets/js/admin-legacy-sync.js:557
 msgid "Memberships"
 msgstr ""
 
@@ -2608,7 +2608,7 @@ msgstr ""
 #: templates/emails/donation-receipt.php:45
 #: templates/emails/donor-annual-summary.php:94
 #: templates/myaccount/giving-history.php:54
-#: assets/js/memorial-panel.js:375
+#: assets/js/memorial-panel.js:494
 msgid "Amount"
 msgstr ""
 
@@ -2632,7 +2632,7 @@ msgstr ""
 
 #: includes/admin/class-import-export-page.php:76
 #: includes/admin/class-import-export-page.php:77
-#: assets/js/admin-import-export.js:1031
+#: assets/js/admin-import-export.js:1780
 msgid "Import / Export"
 msgstr ""
 
@@ -2739,11 +2739,11 @@ msgstr ""
 #: includes/admin/class-reports.php:769
 #: includes/admin/class-reports.php:1113
 #: includes/woocommerce/class-cart-handler.php:614
-#: assets/js/admin-import-export.js:1168
-#: blocks/campaign-card/edit.js:24
-#: blocks/campaign-progress/edit.js:25
-#: blocks/donation-form/edit.js:91
-#: blocks/membership-form/edit.js:110
+#: assets/js/admin-import-export.js:2110
+#: blocks/campaign-card/edit.js:40
+#: blocks/campaign-progress/edit.js:43
+#: blocks/donation-form/edit.js:197
+#: blocks/membership-form/edit.js:211
 msgid "Campaign"
 msgstr ""
 
@@ -2767,7 +2767,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1335
 #: includes/admin/class-reports.php:1384
 #: templates/emails/membership-welcome.php:58
-#: assets/js/admin-import-export.js:909
+#: assets/js/admin-import-export.js:1518
 msgid "Type"
 msgstr ""
 
@@ -2778,8 +2778,8 @@ msgstr ""
 #: includes/admin/class-reports.php:1202
 #: includes/admin/class-reports.php:1387
 #: includes/admin/class-settings.php:1061
-#: assets/js/admin-import-export.js:207
-#: assets/js/admin-legacy-sync.js:199
+#: assets/js/admin-import-export.js:322
+#: assets/js/admin-legacy-sync.js:299
 msgid "Status"
 msgstr ""
 
@@ -2854,7 +2854,7 @@ msgstr ""
 #: includes/admin/class-reports.php:835
 #: includes/admin/class-reports.php:1237
 #: includes/admin/class-reports.php:1402
-#: assets/js/admin-import-export.js:1071
+#: assets/js/admin-import-export.js:1880
 msgid "Active"
 msgstr ""
 
@@ -2867,7 +2867,7 @@ msgstr ""
 #: includes/admin/class-reports.php:583
 #: includes/admin/class-reports.php:1237
 #: includes/admin/class-reports.php:1403
-#: assets/js/admin-import-export.js:1072
+#: assets/js/admin-import-export.js:1888
 msgid "Expired"
 msgstr ""
 
@@ -2920,8 +2920,8 @@ msgstr ""
 
 #: includes/admin/class-list-columns.php:565
 #: includes/admin/class-quick-add.php:889
-#: blocks/contribution-tabs/edit.js:12
-#: blocks/membership-form/edit.js:63
+#: blocks/contribution-tabs/edit.js:13
+#: blocks/membership-form/edit.js:115
 msgid "None"
 msgstr ""
 
@@ -2948,7 +2948,7 @@ msgid "View Tribute"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:757
-#: assets/js/memorial-panel.js:414
+#: assets/js/memorial-panel.js:543
 msgid "Notify Family"
 msgstr ""
 
@@ -3076,8 +3076,8 @@ msgid "Additional notes (optional)..."
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:356
-#: assets/js/admin-import-export.js:976
-#: assets/js/memorial-panel.js:323
+#: assets/js/admin-import-export.js:1704
+#: assets/js/memorial-panel.js:422
 msgid "Cancel"
 msgstr ""
 
@@ -3095,7 +3095,7 @@ msgid "Logo approved successfully."
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:548
-#: assets/js/memorial-panel.js:157
+#: assets/js/memorial-panel.js:212
 msgid "Other"
 msgstr ""
 
@@ -3473,7 +3473,7 @@ msgstr ""
 
 #: includes/admin/class-meta-boxes.php:209
 #: includes/admin/class-settings.php:323
-#: assets/js/memorial-panel.js:151
+#: assets/js/memorial-panel.js:188
 msgid "— Select —"
 msgstr ""
 
@@ -3488,7 +3488,7 @@ msgstr ""
 
 #: includes/admin/class-meta-boxes.php:263
 #: includes/admin/class-quick-add.php:813
-#: assets/js/admin-import-export.js:155
+#: assets/js/admin-import-export.js:235
 msgid "Remove"
 msgstr ""
 
@@ -3744,7 +3744,7 @@ msgstr ""
 
 #: includes/admin/class-product-sync-checker.php:862
 #: includes/admin/import-export/class-csv-importer.php:595
-#: assets/js/admin-import-export.js:225
+#: assets/js/admin-import-export.js:377
 msgid "Error"
 msgstr ""
 
@@ -4120,7 +4120,7 @@ msgid "This Quarter"
 msgstr ""
 
 #: includes/admin/class-reports.php:192
-#: blocks/donor-stats/edit.js:35
+#: blocks/donor-stats/edit.js:63
 msgid "Fiscal Year"
 msgstr ""
 
@@ -4164,7 +4164,7 @@ msgstr ""
 
 #: includes/admin/class-reports.php:347
 #: templates/myaccount/annual-statement.php:48
-#: assets/js/admin-legacy-sync.js:198
+#: assets/js/admin-legacy-sync.js:298
 msgid "Total"
 msgstr ""
 
@@ -4281,7 +4281,7 @@ msgstr ""
 #: includes/admin/class-reports.php:775
 #: includes/admin/class-settings.php:651
 #: includes/admin/class-settings.php:1063
-#: assets/js/admin-legacy-sync.js:200
+#: assets/js/admin-legacy-sync.js:300
 msgid "Actions"
 msgstr ""
 
@@ -4640,7 +4640,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:742
 #: includes/admin/class-settings.php:843
-#: assets/js/memorial-panel.js:366
+#: assets/js/memorial-panel.js:480
 msgid "Display Name"
 msgstr ""
 
@@ -4700,7 +4700,7 @@ msgid "Membership levels for business/corporate supporters."
 msgstr ""
 
 #: includes/admin/class-settings.php:837
-#: assets/js/memorial-panel.js:148
+#: assets/js/memorial-panel.js:183
 msgid "Pet Species"
 msgstr ""
 
@@ -4757,7 +4757,7 @@ msgid "Creates variable WooCommerce products with standard variations for any mi
 msgstr ""
 
 #: includes/admin/class-settings.php:1060
-#: assets/js/admin-legacy-sync.js:97
+#: assets/js/admin-legacy-sync.js:125
 msgid "Product Type"
 msgstr ""
 
@@ -5318,8 +5318,8 @@ msgid "Membership Tier Data"
 msgstr ""
 
 #: includes/blocks/register-editor.php:76
-#: blocks/campaign-card/edit.js:28
-#: blocks/campaign-progress/edit.js:29
+#: blocks/campaign-card/edit.js:49
+#: blocks/campaign-progress/edit.js:52
 msgid "— Select Campaign —"
 msgstr ""
 
@@ -5885,12 +5885,12 @@ msgid "Could not find a matching product variation."
 msgstr ""
 
 #: includes/woocommerce/class-cart-handler.php:641
-#: assets/js/memorial-panel.js:138
+#: assets/js/memorial-panel.js:164
 msgid "Honoree Type"
 msgstr ""
 
 #: includes/woocommerce/class-cart-handler.php:672
-#: assets/js/memorial-panel.js:338
+#: assets/js/memorial-panel.js:440
 msgid "Donor Name"
 msgstr ""
 
@@ -6052,7 +6052,7 @@ msgid "Statement generation is temporarily unavailable."
 msgstr ""
 
 #: includes/woocommerce/class-my-account.php:1047
-#: assets/js/admin-legacy-sync.js:734
+#: assets/js/admin-legacy-sync.js:999
 msgid "Overview"
 msgstr ""
 
@@ -6125,8 +6125,8 @@ msgid "Memorial #%1$d created for %2$s"
 msgstr ""
 
 #: includes/woocommerce/class-order-handler.php:485
-#: assets/js/admin-legacy-sync.js:165
-#: assets/js/admin-legacy-sync.js:355
+#: assets/js/admin-legacy-sync.js:235
+#: assets/js/admin-legacy-sync.js:547
 msgid "Processed"
 msgstr ""
 
@@ -6761,7 +6761,7 @@ msgstr ""
 
 #: templates/emails/memorial-confirmation-plain.php:42
 #: templates/emails/memorial-confirmation.php:57
-#: assets/js/memorial-panel.js:115
+#: assets/js/memorial-panel.js:128
 msgid "Memorial Details"
 msgstr ""
 
@@ -7147,34 +7147,35 @@ msgstr ""
 msgid "View Memorial →"
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:85
+#: assets/js/admin-data-integrity.js:89
 msgid "Something went wrong."
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:89
-#: assets/js/admin-data-integrity.js:121
+#: assets/js/admin-data-integrity.js:99
+#: assets/js/admin-data-integrity.js:144
 msgid "Request failed."
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:105
+#: assets/js/admin-data-integrity.js:118
+#: assets/js/admin-legacy-sync.js:208
 msgid "Scanning…"
 msgstr ""
 
 #. translators: %d: number of records.
-#: assets/js/admin-data-integrity.js:135
-#: assets/js/admin-data-integrity.js:168
+#: assets/js/admin-data-integrity.js:166
+#: assets/js/admin-data-integrity.js:260
 #, js-format
 msgid "%d record"
 msgid_plural "%d records"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin-data-integrity.js:138
+#: assets/js/admin-data-integrity.js:181
 msgid "All records look good — no missing fields found."
 msgstr ""
 
 #. translators: %d: number of records missing this field.
-#: assets/js/admin-data-integrity.js:147
+#: assets/js/admin-data-integrity.js:200
 #, js-format
 msgid "%d record missing"
 msgid_plural "%d records missing"
@@ -7182,161 +7183,161 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: comma-separated list of record IDs.
-#: assets/js/admin-data-integrity.js:150
+#: assets/js/admin-data-integrity.js:215
 #, js-format
 msgid "(e.g. IDs: %s)"
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:159
+#: assets/js/admin-data-integrity.js:231
 msgid "Missing memorial year taxonomy"
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:160
+#: assets/js/admin-data-integrity.js:235
 msgid "Missing import dedup hash"
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:161
+#: assets/js/admin-data-integrity.js:239
 msgid "Donor display name is an email (on memorials)"
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:162
+#: assets/js/admin-data-integrity.js:243
 msgid "Display name is an email (on donors)"
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:163
+#: assets/js/admin-data-integrity.js:247
 msgid "Memorial date does not match order date"
 msgstr ""
 
 #. translators: %1$d: number of records checked; %2$d: number of missing fields filled in.
-#: assets/js/admin-data-integrity.js:200
+#: assets/js/admin-data-integrity.js:302
 #, js-format
 msgid "Complete! Records checked: %1$d. Fields filled in: %2$d."
 msgstr ""
 
 #. translators: %1$s: record type, such as Donors; %2$d: number of records checked so far.
-#: assets/js/admin-data-integrity.js:228
+#: assets/js/admin-data-integrity.js:344
 #, js-format
 msgid "Backfilling %1$s… Checked: %2$d."
 msgstr ""
 
 #. translators: %s: the error message.
-#: assets/js/admin-data-integrity.js:240
-#: assets/js/admin-data-integrity.js:309
-#: assets/js/admin-data-integrity.js:478
+#: assets/js/admin-data-integrity.js:365
+#: assets/js/admin-data-integrity.js:482
+#: assets/js/admin-data-integrity.js:736
 #, js-format
 msgid "Error: %s"
 msgstr ""
 
 #. translators: %1$s: record type, such as Donors; %2$d: records checked so far; %3$d: total records; %4$d: missing fields filled in so far.
-#: assets/js/admin-data-integrity.js:253
+#: assets/js/admin-data-integrity.js:386
 #, js-format
 msgid "Backfilling %1$s… %2$d of %3$d. Fields filled in: %4$d."
 msgstr ""
 
 #. translators: %s: record type, such as Donors.
-#: assets/js/admin-data-integrity.js:264
+#: assets/js/admin-data-integrity.js:408
 #, js-format
 msgid "Request failed while backfilling %s."
 msgstr ""
 
 #. translators: %1$s: record type, such as Donors; %2$d: number of records.
-#: assets/js/admin-data-integrity.js:281
+#: assets/js/admin-data-integrity.js:432
 #, js-format
 msgid "This will permanently delete all %1$s (%2$d). This cannot be undone."
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:287
+#: assets/js/admin-data-integrity.js:446
 msgid "Type the post type slug to confirm:"
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:289
+#: assets/js/admin-data-integrity.js:455
 msgid "The slug did not match. Nothing was deleted."
 msgstr ""
 
 #. translators: %1$s: record type, such as Donors; %2$d: number of records deleted.
-#: assets/js/admin-data-integrity.js:321
+#: assets/js/admin-data-integrity.js:499
 #, js-format
 msgid "Complete! %1$s deleted: %2$d."
 msgstr ""
 
 #. translators: %1$s: record type, such as Donors; %2$d: records deleted so far; %3$d: records left.
-#: assets/js/admin-data-integrity.js:340
+#: assets/js/admin-data-integrity.js:530
 #, js-format
 msgid "Deleting %1$s… Deleted: %2$d. Remaining: %3$d."
 msgstr ""
 
 #. translators: %s: record type, such as Donors.
-#: assets/js/admin-data-integrity.js:347
+#: assets/js/admin-data-integrity.js:547
 #, js-format
 msgid "Request failed while deleting %s."
 msgstr ""
 
 #. translators: %s: record type, such as Donors.
-#: assets/js/admin-data-integrity.js:353
+#: assets/js/admin-data-integrity.js:561
 #, js-format
 msgid "Deleting %s…"
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:360
+#: assets/js/admin-data-integrity.js:572
 msgid "Reset sync flags on all WooCommerce orders? This allows them to be re-processed by Legacy Order Sync."
 msgstr ""
 
 #. translators: %1$d: donors recalculated so far; %2$d: total donors; %3$d: donors whose totals changed so far.
-#: assets/js/admin-data-integrity.js:491
+#: assets/js/admin-data-integrity.js:757
 #, js-format
 msgid "Recalculating donors… %1$d of %2$d. Changed: %3$d."
 msgstr ""
 
 #. translators: %1$d: number of donors recalculated; %2$d: number of donors whose totals changed.
-#: assets/js/admin-data-integrity.js:498
+#: assets/js/admin-data-integrity.js:772
 #, js-format
 msgid "Complete! Donors recalculated: %1$d. Changed: %2$d."
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:506
+#: assets/js/admin-data-integrity.js:788
 msgid "Request failed while recalculating donors."
 msgstr ""
 
-#: assets/js/admin-data-integrity.js:511
+#: assets/js/admin-data-integrity.js:799
 msgid "Recalculating donors…"
 msgstr ""
 
-#: assets/js/admin-import-export.js:83
+#: assets/js/admin-import-export.js:110
 msgid "records"
 msgstr ""
 
-#: assets/js/admin-import-export.js:168
+#: assets/js/admin-import-export.js:263
 msgid "Drag and drop a CSV file here"
 msgstr ""
 
-#: assets/js/admin-import-export.js:178
+#: assets/js/admin-import-export.js:278
 msgid "Select File"
 msgstr ""
 
 #. translators: %d: number of additional rows not shown.
-#: assets/js/admin-import-export.js:234
+#: assets/js/admin-import-export.js:400
 #, js-format
-msgid "... and %d more rows"
+msgid "… and %d more rows"
 msgstr ""
 
-#: assets/js/admin-import-export.js:354
-#: assets/js/admin-import-export.js:360
+#: assets/js/admin-import-export.js:528
+#: assets/js/admin-import-export.js:539
 msgid "The file could not be read."
 msgstr ""
 
 #. translators: %1$d: current row number being processed; %2$d: total number of rows.
-#: assets/js/admin-import-export.js:501
+#: assets/js/admin-import-export.js:740
 #, js-format
-msgid "Processing row %1$d of %2$d..."
+msgid "Processing row %1$d of %2$d…"
 msgstr ""
 
-#: assets/js/admin-import-export.js:522
-#: assets/js/admin-import-export.js:950
+#: assets/js/admin-import-export.js:797
+#: assets/js/admin-import-export.js:1624
 msgid "Import Complete!"
 msgstr ""
 
 #. translators: %d: number of rows the import left out because they were imported before.
-#: assets/js/admin-import-export.js:540
+#: assets/js/admin-import-export.js:829
 #, js-format
 msgid "%d already imported"
 msgid_plural "%d already imported"
@@ -7344,1199 +7345,1195 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rows that could not be imported.
-#: assets/js/admin-import-export.js:552
+#: assets/js/admin-import-export.js:853
 #, js-format
 msgid "%d not imported"
 msgid_plural "%d not imported"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin-import-export.js:557
+#: assets/js/admin-import-export.js:872
 msgid "The error report lists each row that was not imported, with the reason. Correct those rows and import them again."
 msgstr ""
 
-#: assets/js/admin-import-export.js:563
+#: assets/js/admin-import-export.js:892
 msgid "Download Error Report (CSV)"
 msgstr ""
 
-#: assets/js/admin-import-export.js:581
-msgid "Required: "
+#: assets/js/admin-import-export.js:923
+msgid "Required:"
 msgstr ""
 
-#: assets/js/admin-import-export.js:585
-msgid "Optional: "
+#: assets/js/admin-import-export.js:935
+msgid "Optional:"
 msgstr ""
 
-#: assets/js/admin-import-export.js:625
-msgid "Analyzing file..."
+#: assets/js/admin-import-export.js:1006
+msgid "Analyzing file…"
 msgstr ""
 
 #. translators: %1$d: total number of rows found; %2$d: number of valid rows.
-#: assets/js/admin-import-export.js:636
+#: assets/js/admin-import-export.js:1044
 #, js-format
 msgid "Preview: %1$d rows found, %2$d valid"
 msgstr ""
 
-#: assets/js/admin-import-export.js:666
+#: assets/js/admin-import-export.js:1094
 msgid "Download Template"
 msgstr ""
 
-#: assets/js/admin-import-export.js:673
-#: assets/js/admin-import-export.js:983
-msgid "Importing..."
+#: assets/js/admin-import-export.js:1110
+#: assets/js/admin-import-export.js:1715
+msgid "Importing…"
 msgstr ""
 
 #. translators: %d: number of rows to import.
-#: assets/js/admin-import-export.js:676
+#: assets/js/admin-import-export.js:1113
 #, js-format
 msgid "Import %d Rows"
 msgstr ""
 
-#: assets/js/admin-import-export.js:751
+#: assets/js/admin-import-export.js:1198
 msgid "The preview failed."
 msgstr ""
 
 #. translators: %1$d: number of memorials to import; %2$d: target year.
-#: assets/js/admin-import-export.js:767
+#: assets/js/admin-import-export.js:1222
 #, js-format
 msgid "Import %1$d memorials for year %2$d?"
 msgstr ""
 
-#: assets/js/admin-import-export.js:796
+#: assets/js/admin-import-export.js:1263
 msgid "The import failed."
 msgstr ""
 
 #. translators: %s: the error message.
-#: assets/js/admin-import-export.js:803
+#: assets/js/admin-import-export.js:1276
 #, js-format
 msgid "The import failed: %s"
 msgstr ""
 
-#: assets/js/admin-import-export.js:820
+#: assets/js/admin-import-export.js:1314
 msgid "Legacy Memorial Import"
 msgstr ""
 
-#: assets/js/admin-import-export.js:832
+#: assets/js/admin-import-export.js:1335
 msgid "Shelter Format"
 msgstr ""
 
-#: assets/js/admin-import-export.js:838
+#: assets/js/admin-import-export.js:1346
 msgid "Import memorials from the shelter's legacy CSV format (In Memory Of, By, pet columns with month headers)."
 msgstr ""
 
-#: assets/js/admin-import-export.js:853
+#: assets/js/admin-import-export.js:1384
 msgid "Default Amount ($)"
 msgstr ""
 
-#: assets/js/admin-import-export.js:866
+#: assets/js/admin-import-export.js:1402
 msgid "Skip duplicate honoree/donor combinations"
 msgstr ""
 
-#: assets/js/admin-import-export.js:880
-msgid "Parsing file..."
+#: assets/js/admin-import-export.js:1427
+msgid "Parsing file…"
 msgstr ""
 
 #. translators: %d: number of memorials found in the file.
-#: assets/js/admin-import-export.js:887
+#: assets/js/admin-import-export.js:1446
 #, js-format
 msgid "Found %d memorials"
 msgstr ""
 
 #. translators: %1$d: number of people; %2$d: number of pets; %3$s: comma-separated list of months found.
-#: assets/js/admin-import-export.js:891
+#: assets/js/admin-import-export.js:1463
 #, js-format
 msgid "%1$d people, %2$d pets • Months: %3$s"
 msgstr ""
 
-#: assets/js/admin-import-export.js:908
+#: assets/js/admin-import-export.js:1510
 msgid "By"
 msgstr ""
 
 #. translators: %d: number of additional rows not shown.
-#: assets/js/admin-import-export.js:938
+#: assets/js/admin-import-export.js:1597
 #, js-format
-msgid "... and %d more"
+msgid "… and %d more"
 msgstr ""
 
 #. translators: %d: number of memorials created.
-#: assets/js/admin-import-export.js:953
+#: assets/js/admin-import-export.js:1637
 #, js-format
 msgid "Created: %d memorials"
 msgstr ""
 
 #. translators: %d: number of duplicate memorials skipped.
-#: assets/js/admin-import-export.js:955
+#: assets/js/admin-import-export.js:1649
 #, js-format
 msgid "Skipped: %d duplicates"
 msgstr ""
 
 #. translators: %d: number of new donor records created.
-#: assets/js/admin-import-export.js:957
+#: assets/js/admin-import-export.js:1661
 #, js-format
 msgid "New donors created: %d"
 msgstr ""
 
 #. translators: %d: number of errors encountered during import.
-#: assets/js/admin-import-export.js:960
+#: assets/js/admin-import-export.js:1674
 #, js-format
 msgid "Errors: %d"
 msgstr ""
 
 #. translators: %d: number of memorials to import.
-#: assets/js/admin-import-export.js:986
+#: assets/js/admin-import-export.js:1718
 #, js-format
 msgid "Import %d Memorials"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1026
+#: assets/js/admin-import-export.js:1766
 msgid "Export Data"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1027
+#: assets/js/admin-import-export.js:1770
 msgid "Import Data"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1042
+#: assets/js/admin-import-export.js:1804
 msgid "Export your shelter data to CSV files."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1054
+#: assets/js/admin-import-export.js:1825
 msgid "All donation records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1059
+#: assets/js/admin-import-export.js:1847
 msgid "Last Year"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1067
+#: assets/js/admin-import-export.js:1864
 msgid "Membership records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1070
-#: assets/js/admin-legacy-sync.js:88
-#: blocks/memorial-wall/edit.js:150
+#: assets/js/admin-import-export.js:1872
+#: assets/js/admin-legacy-sync.js:102
+#: blocks/memorial-wall/edit.js:228
 msgid "All"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1080
+#: assets/js/admin-import-export.js:1906
 msgid "Donor profiles."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1089
+#: assets/js/admin-import-export.js:1923
 msgid "Memorial tributes."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1100
+#: assets/js/admin-import-export.js:1948
 msgid "Import data from CSV files."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1111
+#: assets/js/admin-import-export.js:1965
 msgid "Import Donors"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1112
+#: assets/js/admin-import-export.js:1969
 msgid "Import donor records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1119
+#: assets/js/admin-import-export.js:1994
 msgid "Update existing donors"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1124
+#: assets/js/admin-import-export.js:2004
 msgid "Import Donations"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1125
+#: assets/js/admin-import-export.js:2008
 msgid "Import donation records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1132
-#: assets/js/admin-import-export.js:1174
-#: assets/js/admin-import-export.js:1193
-#: assets/js/admin-import-export.js:1212
+#: assets/js/admin-import-export.js:2031
+#: assets/js/admin-import-export.js:2124
+#: assets/js/admin-import-export.js:2180
+#: assets/js/admin-import-export.js:2233
 msgid "Create donors if not found"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1135
-#: assets/js/admin-import-export.js:1177
-#: assets/js/admin-import-export.js:1196
-#: assets/js/admin-import-export.js:1215
+#: assets/js/admin-import-export.js:2039
+#: assets/js/admin-import-export.js:2132
+#: assets/js/admin-import-export.js:2188
+#: assets/js/admin-import-export.js:2241
 msgid "Skip rows already imported"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1136
+#: assets/js/admin-import-export.js:2043
 msgid "A row with a transaction_id is matched by its transaction ID, amount and fund. A row without one is matched by email, amount, date and fund, so two such gifts that match on all four count once."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1143
+#: assets/js/admin-import-export.js:2053
 msgid "Import Donations from Square"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1144
+#: assets/js/admin-import-export.js:2057
 msgid "Square's Item Detail export, from Reports → Item sales → Export. Its donations are imported; other sales are left out."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1154
+#: assets/js/admin-import-export.js:2084
 msgid "Donation category in Square"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1155
+#: assets/js/admin-import-export.js:2088
 msgid "Items in this category are donations, and so are items or variations named after one of your funds, which go to that fund. Leave it empty if donations have no category of their own."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1161
+#: assets/js/admin-import-export.js:2097
 msgid "Custom amounts are donations"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1162
+#: assets/js/admin-import-export.js:2101
 msgid "Check this when amounts typed in at the register, not rung up as an item, were all donations."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1169
+#: assets/js/admin-import-export.js:2114
 msgid "Adds every gift in the file to this campaign, such as the event it was taken at. A new name creates the campaign."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1178
+#: assets/js/admin-import-export.js:2136
 msgid "A gift is matched by its Square Transaction ID, amount and fund, so exporting the same days again adds nothing."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1185
+#: assets/js/admin-import-export.js:2146
 msgid "Import Memorials"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1186
+#: assets/js/admin-import-export.js:2150
 msgid "Import memorial donations (in memory/honor)."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1197
+#: assets/js/admin-import-export.js:2192
 msgid "A row is matched by email, honoree, amount and date, so two gifts that match on all four count once."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1204
+#: assets/js/admin-import-export.js:2202
 msgid "Import Memberships"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1205
+#: assets/js/admin-import-export.js:2206
 msgid "Import membership records (individual, family, business)."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1216
+#: assets/js/admin-import-export.js:2245
 msgid "A row is matched by email, membership type, tier, amount and start date, so two memberships that match on all five count once."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1259
+#: assets/js/admin-import-export.js:2297
 msgid "Import/Export configuration not loaded. Please refresh the page."
 msgstr ""
 
 #. translators: %s: the error message the browser gave.
-#: assets/js/admin-import-export.js:1271
+#: assets/js/admin-import-export.js:2313
 #, js-format
 msgid "Error loading Import/Export UI: %s"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:57
+#: assets/js/admin-legacy-sync.js:62
 msgid "Total Orders"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:62
-#: assets/js/admin-legacy-sync.js:163
+#: assets/js/admin-legacy-sync.js:67
+#: assets/js/admin-legacy-sync.js:233
 msgid "Unsynced"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:67
+#: assets/js/admin-legacy-sync.js:72
 msgid "Legacy Synced"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:72
+#: assets/js/admin-legacy-sync.js:77
 msgid "Auto Processed"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:84
+#: assets/js/admin-legacy-sync.js:96
 msgid "Order Status"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:89
+#: assets/js/admin-legacy-sync.js:106
 msgid "Completed"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:90
+#: assets/js/admin-legacy-sync.js:110
 msgid "Processing"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:111
+#: assets/js/admin-legacy-sync.js:155
 msgid "Date From"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:120
+#: assets/js/admin-legacy-sync.js:167
 msgid "Date To"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:130
+#: assets/js/admin-legacy-sync.js:183
 msgid "Include already synced"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:143
-msgid "Scanning..."
-msgstr ""
-
-#: assets/js/admin-legacy-sync.js:143
-#: assets/js/admin-legacy-sync.js:761
+#: assets/js/admin-legacy-sync.js:209
+#: assets/js/admin-legacy-sync.js:1046
 msgid "Scan Orders"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:164
+#: assets/js/admin-legacy-sync.js:234
 msgid "Synced"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:196
+#: assets/js/admin-legacy-sync.js:296
 msgid "Customer"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:197
+#: assets/js/admin-legacy-sync.js:297
 msgid "Items"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:246
+#: assets/js/admin-legacy-sync.js:392
 msgid "Preview"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:280
-#: assets/js/admin-legacy-sync.js:284
+#: assets/js/admin-legacy-sync.js:429
+#: assets/js/admin-legacy-sync.js:438
 msgid "Failed to load preview."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:292
+#: assets/js/admin-legacy-sync.js:450
 msgid "Sync Preview"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:297
-msgid "Loading preview..."
+#: assets/js/admin-legacy-sync.js:462
+msgid "Loading preview…"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:314
+#: assets/js/admin-legacy-sync.js:491
 msgid "✓ Existing donor record"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:318
+#: assets/js/admin-legacy-sync.js:501
 msgid "Records to Create"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:350
+#: assets/js/admin-legacy-sync.js:537
 msgid "Sync Results"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:375
+#: assets/js/admin-legacy-sync.js:568
 msgid "Updated"
 msgstr ""
 
 #. translators: %d: number of orders skipped because they were already synced.
-#: assets/js/admin-legacy-sync.js:385
+#: assets/js/admin-legacy-sync.js:581
 #, js-format
 msgid "%d order(s) skipped (already synced)."
 msgstr ""
 
 #. translators: %d: number of errors that occurred during sync.
-#: assets/js/admin-legacy-sync.js:395
+#: assets/js/admin-legacy-sync.js:597
 #, js-format
 msgid "%d error(s) occurred during sync."
 msgstr ""
 
 #. translators: %d: number of orders found containing shelter products.
-#: assets/js/admin-legacy-sync.js:479
+#: assets/js/admin-legacy-sync.js:684
 #, js-format
 msgid "Found %d order(s) with shelter products."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:486
-#: assets/js/admin-legacy-sync.js:493
+#: assets/js/admin-legacy-sync.js:696
+#: assets/js/admin-legacy-sync.js:703
 msgid "Scan failed."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:516
+#: assets/js/admin-legacy-sync.js:726
 msgid "Please select orders to sync."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:522
+#: assets/js/admin-legacy-sync.js:735
 msgid "Are you sure you want to re-sync these orders? This may create DUPLICATE records if the orders were previously synced."
 msgstr ""
 
 #. translators: %d: number of orders successfully synced.
-#: assets/js/admin-legacy-sync.js:562
+#: assets/js/admin-legacy-sync.js:778
 #, js-format
 msgid "Synced %d order(s) successfully."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:569
-#: assets/js/admin-legacy-sync.js:576
-#: assets/js/admin-legacy-sync.js:672
-#: assets/js/admin-legacy-sync.js:680
+#: assets/js/admin-legacy-sync.js:790
+#: assets/js/admin-legacy-sync.js:797
+#: assets/js/admin-legacy-sync.js:913
+#: assets/js/admin-legacy-sync.js:924
 msgid "Sync failed."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:587
+#: assets/js/admin-legacy-sync.js:808
 msgid "Are you sure you want to re-sync ALL matching orders? This may create DUPLICATE records."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:588
+#: assets/js/admin-legacy-sync.js:812
 msgid "Are you sure you want to sync ALL matching orders? This may take a while for large datasets."
 msgstr ""
 
 #. translators: %d: total number of orders processed.
-#: assets/js/admin-legacy-sync.js:660
+#: assets/js/admin-legacy-sync.js:893
 #, js-format
 msgid "Sync complete! Processed %d order(s)."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:716
+#: assets/js/admin-legacy-sync.js:965
 msgid "Reset failed."
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:740
+#: assets/js/admin-legacy-sync.js:1011
 msgid "Refresh"
 msgstr ""
 
 #. translators: %s: date/time of the last scan.
-#: assets/js/admin-legacy-sync.js:754
+#: assets/js/admin-legacy-sync.js:1032
 #, js-format
 msgid "Last scan: %s"
 msgstr ""
 
 #. translators: %d: number of orders found.
-#: assets/js/admin-legacy-sync.js:794
+#: assets/js/admin-legacy-sync.js:1101
 #, js-format
 msgid "%d Order(s) Found (showing first 50)"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:801
+#: assets/js/admin-legacy-sync.js:1115
 msgid "Force re-sync (creates duplicates!)"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:816
+#: assets/js/admin-legacy-sync.js:1135
 msgid "Re-Sync All Matching"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:817
+#: assets/js/admin-legacy-sync.js:1139
 msgid "Sync All Matching"
 msgstr ""
 
 #. translators: %d: number of selected orders.
-#: assets/js/admin-legacy-sync.js:826
+#: assets/js/admin-legacy-sync.js:1156
 #, js-format
 msgid "Sync Selected (%d)"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:833
+#: assets/js/admin-legacy-sync.js:1171
 msgid "Reset All"
 msgstr ""
 
 #. translators: %d: percent of the sync completed (0-100).
-#: assets/js/admin-legacy-sync.js:864
+#: assets/js/admin-legacy-sync.js:1213
 #, js-format
 msgid "%d%% complete"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:870
+#: assets/js/admin-legacy-sync.js:1229
 msgid "Warning: Force re-sync is enabled. This will create new records even for already-synced orders, potentially creating duplicates. Use with caution!"
 msgstr ""
 
-#: assets/js/admin-legacy-sync.js:887
+#: assets/js/admin-legacy-sync.js:1265
 msgid "Click \"Scan Orders\" to find orders with shelter products."
 msgstr ""
 
-#: assets/js/memorial-panel.js:118
+#: assets/js/memorial-panel.js:131
 msgid "Honoree Name"
 msgstr ""
 
-#: assets/js/memorial-panel.js:121
+#: assets/js/memorial-panel.js:136
 msgid "Also used as the post title."
 msgstr ""
 
-#: assets/js/memorial-panel.js:152
+#: assets/js/memorial-panel.js:192
 msgid "Dog"
 msgstr ""
 
-#: assets/js/memorial-panel.js:153
+#: assets/js/memorial-panel.js:196
 msgid "Cat"
 msgstr ""
 
-#: assets/js/memorial-panel.js:154
+#: assets/js/memorial-panel.js:200
 msgid "Bird"
 msgstr ""
 
-#: assets/js/memorial-panel.js:155
+#: assets/js/memorial-panel.js:204
 msgid "Horse"
 msgstr ""
 
-#: assets/js/memorial-panel.js:156
+#: assets/js/memorial-panel.js:208
 msgid "Rabbit"
 msgstr ""
 
-#: assets/js/memorial-panel.js:213
+#: assets/js/memorial-panel.js:278
 msgid "(unknown donor)"
 msgstr ""
 
-#: assets/js/memorial-panel.js:280
+#: assets/js/memorial-panel.js:361
 msgid "New donor created."
 msgstr ""
 
-#: assets/js/memorial-panel.js:281
+#: assets/js/memorial-panel.js:362
 msgid "Linked to existing donor."
 msgstr ""
 
-#: assets/js/memorial-panel.js:294
+#: assets/js/memorial-panel.js:381
 msgid "Failed to create donor."
 msgstr ""
 
-#: assets/js/memorial-panel.js:302
+#: assets/js/memorial-panel.js:394
 msgid "Donation Info"
 msgstr ""
 
-#: assets/js/memorial-panel.js:306
+#: assets/js/memorial-panel.js:398
 msgid "Donated By"
 msgstr ""
 
-#: assets/js/memorial-panel.js:324
+#: assets/js/memorial-panel.js:423
 msgid "+ New Donor"
 msgstr ""
 
-#: assets/js/memorial-panel.js:341
+#: assets/js/memorial-panel.js:443
 msgid "e.g. John & Mary Smith"
 msgstr ""
 
-#: assets/js/memorial-panel.js:356
+#: assets/js/memorial-panel.js:464
 msgid "Create Donor"
 msgstr ""
 
-#: assets/js/memorial-panel.js:369
+#: assets/js/memorial-panel.js:485
 msgid "Name shown on the memorial wall. Leave empty to pull from donor record."
 msgstr ""
 
-#: assets/js/memorial-panel.js:411
+#: assets/js/memorial-panel.js:540
 msgid "Family Notification"
 msgstr ""
 
-#: assets/js/memorial-panel.js:421
+#: assets/js/memorial-panel.js:555
 msgid "Family Name"
 msgstr ""
 
-#: assets/js/memorial-panel.js:437
-msgid "Notification sent: "
+#: assets/js/memorial-panel.js:582
+msgid "Notification sent:"
 msgstr ""
 
-#: assets/js/memorial-panel.js:451
+#: assets/js/memorial-panel.js:601
 msgid "Honoree Name is required."
 msgstr ""
 
-#: assets/js/memorial-panel.js:454
+#: assets/js/memorial-panel.js:606
 msgid "Memorial Type is required."
 msgstr ""
 
-#: assets/js/memorial-panel.js:462
+#: assets/js/memorial-panel.js:617
 msgid "Memorial: Missing Fields"
 msgstr ""
 
-#: blocks/business-slideshow/edit.js:15
+#: blocks/business-slideshow/edit.js:24
 msgid "Slideshow"
 msgstr ""
 
-#: blocks/business-slideshow/edit.js:17
+#: blocks/business-slideshow/edit.js:28
 msgid "Show business name"
 msgstr ""
 
-#: blocks/business-slideshow/edit.js:20
+#: blocks/business-slideshow/edit.js:36
 msgid "Caption each logo with the business name."
 msgstr ""
 
-#: blocks/business-slideshow/edit.js:23
+#: blocks/business-slideshow/edit.js:42
 msgid "Autoplay"
 msgstr ""
 
-#: blocks/business-slideshow/edit.js:26
+#: blocks/business-slideshow/edit.js:47
 msgid "Auto-advance slides. Pauses on hover/focus and respects reduced-motion settings."
 msgstr ""
 
-#: blocks/business-slideshow/edit.js:29
+#: blocks/business-slideshow/edit.js:53
 msgid "Autoplay interval (seconds)"
 msgstr ""
 
-#: blocks/business-slideshow/edit.js:37
-#: blocks/members-wall/edit.js:35
+#: blocks/business-slideshow/edit.js:68
+#: blocks/members-wall/edit.js:59
 msgid "Maximum members shown"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:11
-#: blocks/campaign-progress/edit.js:12
+#: blocks/campaign-card/edit.js:18
+#: blocks/campaign-progress/edit.js:21
 msgid "Shelter Green"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:12
-#: blocks/campaign-progress/edit.js:13
+#: blocks/campaign-card/edit.js:21
+#: blocks/campaign-progress/edit.js:24
 msgid "Ocean"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:13
-#: blocks/campaign-progress/edit.js:14
+#: blocks/campaign-card/edit.js:22
+#: blocks/campaign-progress/edit.js:25
 msgid "Sunset"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:14
-#: blocks/campaign-progress/edit.js:15
+#: blocks/campaign-card/edit.js:23
+#: blocks/campaign-progress/edit.js:26
 msgid "Rose"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:15
-#: blocks/campaign-progress/edit.js:16
+#: blocks/campaign-card/edit.js:24
+#: blocks/campaign-progress/edit.js:27
 msgid "Slate"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:26
-#: blocks/campaign-progress/edit.js:27
+#: blocks/campaign-card/edit.js:44
+#: blocks/campaign-progress/edit.js:47
 msgid "Select Campaign"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:33
+#: blocks/campaign-card/edit.js:61
 msgid "Leave blank to auto-select the first active campaign at render time."
 msgstr ""
 
-#: blocks/campaign-card/edit.js:36
-#: blocks/campaign-progress/edit.js:33
-#: blocks/donation-form/edit.js:69
-#: blocks/donor-dashboard/edit.js:14
-#: blocks/memorial-form/edit.js:86
-#: blocks/memorial-wall/edit.js:169
+#: blocks/campaign-card/edit.js:70
+#: blocks/campaign-progress/edit.js:68
+#: blocks/donation-form/edit.js:149
+#: blocks/donor-dashboard/edit.js:27
+#: blocks/memorial-form/edit.js:168
+#: blocks/memorial-wall/edit.js:269
 msgid "Display Options"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:38
+#: blocks/campaign-card/edit.js:74
 msgid "Show Goal"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:43
+#: blocks/campaign-card/edit.js:81
 msgid "Show Raised / Joined"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:46
+#: blocks/campaign-card/edit.js:89
 msgid "Donation drives show $ raised; membership drives show count joined."
 msgstr ""
 
-#: blocks/campaign-card/edit.js:49
-#: blocks/campaign-progress/edit.js:55
+#: blocks/campaign-card/edit.js:95
+#: blocks/campaign-progress/edit.js:110
 msgid "Show Donor Count"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:52
+#: blocks/campaign-card/edit.js:100
 msgid "Hidden automatically on membership drives."
 msgstr ""
 
-#: blocks/campaign-card/edit.js:55
-#: blocks/campaign-progress/edit.js:60
+#: blocks/campaign-card/edit.js:106
+#: blocks/campaign-progress/edit.js:117
 msgid "Show End Date"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:60
+#: blocks/campaign-card/edit.js:113
 msgid "Show Donate Button"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:65
-#: blocks/campaign-progress/edit.js:70
+#: blocks/campaign-card/edit.js:126
+#: blocks/campaign-progress/edit.js:134
 msgid "Progress Bar"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:67
-#: blocks/campaign-progress/edit.js:79
+#: blocks/campaign-card/edit.js:135
+#: blocks/campaign-progress/edit.js:152
 msgid "Bar Color"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:85
+#: blocks/campaign-card/edit.js:162
 msgid "Campaign Card"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:86
+#: blocks/campaign-card/edit.js:167
 msgid "Select a campaign in the sidebar. If left blank, the block renders the first active campaign at view time."
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:35
-#: blocks/donor-dashboard/edit.js:16
-#: blocks/membership-form/edit.js:77
-#: blocks/memorial-wall/edit.js:100
+#: blocks/campaign-progress/edit.js:72
+#: blocks/donor-dashboard/edit.js:31
+#: blocks/membership-form/edit.js:144
+#: blocks/memorial-wall/edit.js:135
 msgid "Layout"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:38
+#: blocks/campaign-progress/edit.js:77
 msgid "Horizontal"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:39
+#: blocks/campaign-progress/edit.js:84
 msgid "Vertical"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:40
-#: blocks/donor-dashboard/edit.js:21
+#: blocks/campaign-progress/edit.js:88
+#: blocks/donor-dashboard/edit.js:44
 msgid "Compact"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:45
+#: blocks/campaign-progress/edit.js:96
 msgid "Show Title"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:50
+#: blocks/campaign-progress/edit.js:103
 msgid "Show Description"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:65
+#: blocks/campaign-progress/edit.js:124
 msgid "Show Percentage"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:72
+#: blocks/campaign-progress/edit.js:138
 msgid "Bar Height (px)"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:88
-#: blocks/memorial-wall/edit.js:233
+#: blocks/campaign-progress/edit.js:169
+#: blocks/memorial-wall/edit.js:372
 msgid "Advanced"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:90
-#: blocks/donor-stats/edit.js:48
+#: blocks/campaign-progress/edit.js:174
+#: blocks/donor-stats/edit.js:106
 msgid "Auto-Refresh Interval (seconds)"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:94
-#: blocks/donor-stats/edit.js:52
-msgid "Set to 0 to disable. Recommended: 30-60 seconds."
+#: blocks/campaign-progress/edit.js:186
+#: blocks/donor-stats/edit.js:118
+msgid "Set to 0 to disable. Recommended: 30–60 seconds."
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:106
+#: blocks/campaign-progress/edit.js:206
 msgid "Campaign Progress"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:107
+#: blocks/campaign-progress/edit.js:211
 msgid "Select a campaign in the sidebar."
 msgstr ""
 
-#: blocks/contribution-tabs/edit.js:9
+#: blocks/contribution-tabs/edit.js:10
 msgid "Heart"
 msgstr ""
 
-#: blocks/contribution-tabs/edit.js:11
+#: blocks/contribution-tabs/edit.js:12
 msgid "Quote"
 msgstr ""
 
-#: blocks/contribution-tabs/edit.js:46
+#: blocks/contribution-tabs/edit.js:56
 msgid "Tab Settings"
 msgstr ""
 
 #. translators: %d: the tab's position, 1 for the first.
-#: blocks/contribution-tabs/edit.js:51
+#: blocks/contribution-tabs/edit.js:66
 #, js-format
 msgid "Tab %d Label"
 msgstr ""
 
 #. translators: %d: the tab's position, 1 for the first.
-#: blocks/contribution-tabs/edit.js:62
+#: blocks/contribution-tabs/edit.js:83
 #, js-format
 msgid "Tab %d Icon"
 msgstr ""
 
-#: blocks/contribution-tabs/edit.js:75
+#: blocks/contribution-tabs/edit.js:102
 msgid "Default Tab"
 msgstr ""
 
-#: blocks/donation-form/edit.js:16
-#: blocks/membership-form/edit.js:23
-#: blocks/memorial-form/edit.js:14
+#: blocks/donation-form/edit.js:29
+#: blocks/membership-form/edit.js:36
+#: blocks/memorial-form/edit.js:28
 msgid "Form Settings"
 msgstr ""
 
-#: blocks/donation-form/edit.js:18
-#: blocks/membership-form/edit.js:25
-#: blocks/memorial-form/edit.js:16
+#: blocks/donation-form/edit.js:33
+#: blocks/membership-form/edit.js:40
+#: blocks/memorial-form/edit.js:32
 msgid "Title"
 msgstr ""
 
-#: blocks/donation-form/edit.js:23
-#: blocks/membership-form/edit.js:30
-#: blocks/memorial-form/edit.js:21
+#: blocks/donation-form/edit.js:40
+#: blocks/membership-form/edit.js:47
+#: blocks/memorial-form/edit.js:39
 msgid "Subtitle"
 msgstr ""
 
-#: blocks/donation-form/edit.js:28
-#: blocks/membership-form/edit.js:35
-#: blocks/memorial-form/edit.js:26
+#: blocks/donation-form/edit.js:47
+#: blocks/membership-form/edit.js:54
+#: blocks/memorial-form/edit.js:46
 msgid "Submit Button Text"
 msgstr ""
 
-#: blocks/donation-form/edit.js:33
-#: blocks/memorial-form/edit.js:31
+#: blocks/donation-form/edit.js:60
+#: blocks/memorial-form/edit.js:59
 msgid "Amount Options"
 msgstr ""
 
-#: blocks/donation-form/edit.js:35
-#: blocks/memorial-form/edit.js:33
+#: blocks/donation-form/edit.js:64
+#: blocks/memorial-form/edit.js:63
 msgid "Preset Amounts (comma-separated)"
 msgstr ""
 
-#: blocks/donation-form/edit.js:43
+#: blocks/donation-form/edit.js:80
 msgid "Example: 25, 50, 100, 250, 500"
 msgstr ""
 
-#: blocks/donation-form/edit.js:46
-#: blocks/donation-form/edit.js:51
-#: blocks/memorial-form/edit.js:43
+#: blocks/donation-form/edit.js:87
+#: blocks/donation-form/edit.js:101
+#: blocks/memorial-form/edit.js:81
 msgid "Default Amount"
 msgstr ""
 
-#: blocks/donation-form/edit.js:57
-#: blocks/memorial-form/edit.js:50
+#: blocks/donation-form/edit.js:116
+#: blocks/memorial-form/edit.js:90
 msgid "Minimum Amount"
 msgstr ""
 
-#: blocks/donation-form/edit.js:63
-#: blocks/memorial-form/edit.js:59
+#: blocks/donation-form/edit.js:131
+#: blocks/memorial-form/edit.js:101
 msgid "Maximum Amount"
 msgstr ""
 
-#: blocks/donation-form/edit.js:71
+#: blocks/donation-form/edit.js:153
 msgid "Show Allocation Selector"
 msgstr ""
 
-#: blocks/donation-form/edit.js:76
-#: blocks/membership-form/edit.js:102
-#: blocks/memorial-form/edit.js:88
+#: blocks/donation-form/edit.js:163
+#: blocks/membership-form/edit.js:194
+#: blocks/memorial-form/edit.js:172
 msgid "Show Anonymous Option"
 msgstr ""
 
-#: blocks/donation-form/edit.js:81
+#: blocks/donation-form/edit.js:173
 msgid "Show Dedication Line"
 msgstr ""
 
-#: blocks/donation-form/edit.js:86
+#: blocks/donation-form/edit.js:183
 msgid "Show Secure Badge"
 msgstr ""
 
-#: blocks/donation-form/edit.js:93
-#: blocks/membership-form/edit.js:112
+#: blocks/donation-form/edit.js:201
+#: blocks/membership-form/edit.js:215
 msgid "Link to Campaign"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:19
-#: blocks/membership-form/edit.js:82
+#: blocks/donor-dashboard/edit.js:36
+#: blocks/membership-form/edit.js:153
 msgid "Cards"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:20
-#: blocks/memorial-wall/edit.js:109
+#: blocks/donor-dashboard/edit.js:40
+#: blocks/memorial-wall/edit.js:152
 msgid "List"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:26
+#: blocks/donor-dashboard/edit.js:52
 msgid "Show Stats"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:31
+#: blocks/donor-dashboard/edit.js:59
 msgid "Show Recent Gifts"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:36
+#: blocks/donor-dashboard/edit.js:69
 msgid "Show Membership"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:41
+#: blocks/donor-dashboard/edit.js:76
 msgid "Show Donor Level"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:46
-#: blocks/memorial-wall/edit.js:136
+#: blocks/donor-dashboard/edit.js:86
+#: blocks/memorial-wall/edit.js:207
 msgid "Content"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:48
+#: blocks/donor-dashboard/edit.js:90
 msgid "Recent Gifts Count"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:55
+#: blocks/donor-dashboard/edit.js:102
 msgid "Guest Message"
 msgstr ""
 
-#: blocks/donor-dashboard/edit.js:58
+#: blocks/donor-dashboard/edit.js:107
 msgid "Message shown to logged-out visitors."
 msgstr ""
 
-#: blocks/donor-stats/edit.js:28
+#: blocks/donor-stats/edit.js:40
 msgid "Statistics"
 msgstr ""
 
-#: blocks/donor-stats/edit.js:30
+#: blocks/donor-stats/edit.js:44
 msgid "Period"
 msgstr ""
 
-#: blocks/donor-stats/edit.js:40
+#: blocks/donor-stats/edit.js:79
 msgid "Show Total Raised"
 msgstr ""
 
-#: blocks/donor-stats/edit.js:41
+#: blocks/donor-stats/edit.js:83
 msgid "Show Number of Donations"
 msgstr ""
 
-#: blocks/donor-stats/edit.js:42
+#: blocks/donor-stats/edit.js:87
 msgid "Show Number of Donors"
 msgstr ""
 
-#: blocks/donor-stats/edit.js:43
+#: blocks/donor-stats/edit.js:91
 msgid "Show Active Members"
 msgstr ""
 
-#: blocks/donor-stats/edit.js:45
+#: blocks/donor-stats/edit.js:97
 msgid "Behavior"
 msgstr ""
 
-#: blocks/donor-stats/edit.js:46
+#: blocks/donor-stats/edit.js:102
 msgid "Animate Numbers"
 msgstr ""
 
-#: blocks/members-wall/edit.js:14
+#: blocks/members-wall/edit.js:21
 msgid "Members Wall"
 msgstr ""
 
-#: blocks/members-wall/edit.js:16
+#: blocks/members-wall/edit.js:25
 msgid "Group by tier"
 msgstr ""
 
-#: blocks/members-wall/edit.js:19
+#: blocks/members-wall/edit.js:30
 msgid "Show members under their membership-level heading, highest first."
 msgstr ""
 
-#: blocks/members-wall/edit.js:22
+#: blocks/members-wall/edit.js:36
 msgid "Show business logos"
 msgstr ""
 
-#: blocks/members-wall/edit.js:25
+#: blocks/members-wall/edit.js:44
 msgid "Business members show their approved logo; individuals always show their name."
 msgstr ""
 
-#: blocks/members-wall/edit.js:28
-#: blocks/memorial-wall/edit.js:115
+#: blocks/members-wall/edit.js:50
+#: blocks/memorial-wall/edit.js:165
 msgid "Columns"
 msgstr ""
 
-#: blocks/membership-form/edit.js:40
+#: blocks/membership-form/edit.js:67
 msgid "Membership Type"
 msgstr ""
 
-#: blocks/membership-form/edit.js:42
+#: blocks/membership-form/edit.js:71
 msgid "Default Type"
 msgstr ""
 
-#: blocks/membership-form/edit.js:46
+#: blocks/membership-form/edit.js:83
 msgid "Business / Sponsor"
 msgstr ""
 
-#: blocks/membership-form/edit.js:60
+#: blocks/membership-form/edit.js:104
 msgid "Default Level"
 msgstr ""
 
-#: blocks/membership-form/edit.js:61
+#: blocks/membership-form/edit.js:105
 msgid "The level selected when the form loads."
 msgstr ""
 
-#: blocks/membership-form/edit.js:71
+#: blocks/membership-form/edit.js:130
 msgid "Show Type Toggle"
 msgstr ""
 
-#: blocks/membership-form/edit.js:72
+#: blocks/membership-form/edit.js:131
 msgid "Allow users to switch between individual and business."
 msgstr ""
 
-#: blocks/membership-form/edit.js:79
+#: blocks/membership-form/edit.js:148
 msgid "Tier Display"
 msgstr ""
 
-#: blocks/membership-form/edit.js:83
+#: blocks/membership-form/edit.js:157
 msgid "Simple List"
 msgstr ""
 
-#: blocks/membership-form/edit.js:88
+#: blocks/membership-form/edit.js:168
 msgid "Columns (Cards)"
 msgstr ""
 
-#: blocks/membership-form/edit.js:95
+#: blocks/membership-form/edit.js:177
 msgid "Show Benefits List"
 msgstr ""
 
-#: blocks/membership-form/edit.js:100
+#: blocks/membership-form/edit.js:190
 msgid "Options"
 msgstr ""
 
-#: blocks/membership-form/edit.js:116
+#: blocks/membership-form/edit.js:227
 msgid "When set, every signup through this form attaches to the campaign. Leave unset to let the form auto-tag from ?campaign={id} in the URL."
 msgstr ""
 
-#: blocks/memorial-form/edit.js:66
+#: blocks/memorial-form/edit.js:115
 msgid "Default Values"
 msgstr ""
 
-#: blocks/memorial-form/edit.js:68
+#: blocks/memorial-form/edit.js:119
 msgid "Default Dedication Type"
 msgstr ""
 
-#: blocks/memorial-form/edit.js:77
+#: blocks/memorial-form/edit.js:145
 msgid "Default Honoree Type"
 msgstr ""
 
-#: blocks/memorial-form/edit.js:93
+#: blocks/memorial-form/edit.js:182
 msgid "Show Family Notification"
 msgstr ""
 
-#: blocks/memorial-form/edit.js:98
+#: blocks/memorial-form/edit.js:192
 msgid "Show Send Card Option"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:68
+#: blocks/memorial-wall/edit.js:88
 msgid "Grid Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:74
+#: blocks/memorial-wall/edit.js:96
 msgid "Masonry Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:80
+#: blocks/memorial-wall/edit.js:104
 msgid "List Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:95
+#: blocks/memorial-wall/edit.js:125
 msgid "Visitors can search by honoree name. Use the toolbar to quickly switch layouts."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:104
+#: blocks/memorial-wall/edit.js:139
 msgid "Layout Style"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:107
+#: blocks/memorial-wall/edit.js:144
 msgid "Grid"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:108
+#: blocks/memorial-wall/edit.js:148
 msgid "Masonry"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:112
+#: blocks/memorial-wall/edit.js:158
 msgid "Grid: uniform cards. Masonry: variable heights. List: single column."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:120
+#: blocks/memorial-wall/edit.js:172
 msgid "Number of columns on desktop. Adjusts responsively on smaller screens."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:123
+#: blocks/memorial-wall/edit.js:178
 msgid "Card Style"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:126
+#: blocks/memorial-wall/edit.js:183
 msgid "Elevated (Shadow)"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:127
+#: blocks/memorial-wall/edit.js:190
 msgid "Flat"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:128
+#: blocks/memorial-wall/edit.js:194
 msgid "Bordered"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:140
+#: blocks/memorial-wall/edit.js:211
 msgid "Items Per Page"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:147
+#: blocks/memorial-wall/edit.js:220
 msgid "Default Type Filter"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:155
+#: blocks/memorial-wall/edit.js:242
 msgid "Which memorials to show when the page first loads."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:158
+#: blocks/memorial-wall/edit.js:248
 msgid "Truncate Tribute (characters)"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:163
+#: blocks/memorial-wall/edit.js:258
 msgid "Maximum characters shown in card. Full text visible on single memorial page."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:173
+#: blocks/memorial-wall/edit.js:273
 msgid "Show Search"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:176
+#: blocks/memorial-wall/edit.js:278
 msgid "Allow visitors to search tributes by honoree or donor name."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:179
+#: blocks/memorial-wall/edit.js:284
 msgid "Show Filters"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:185
+#: blocks/memorial-wall/edit.js:293
 msgid "Show Year Filter"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:190
+#: blocks/memorial-wall/edit.js:303
 msgid "Show Pagination"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:195
+#: blocks/memorial-wall/edit.js:310
 msgid "Show Images"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:200
+#: blocks/memorial-wall/edit.js:317
 msgid "Show Donor Name"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:205
+#: blocks/memorial-wall/edit.js:324
 msgid "Show Date"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:213
+#: blocks/memorial-wall/edit.js:336
 msgid "Pagination"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:217
+#: blocks/memorial-wall/edit.js:340
 msgid "Pagination Style"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:220
+#: blocks/memorial-wall/edit.js:345
 msgid "Previous / Next"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:221
+#: blocks/memorial-wall/edit.js:352
 msgid "Load More Button"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:224
+#: blocks/memorial-wall/edit.js:361
 msgid "Previous/Next updates the page via smooth navigation. Load More appends items without page reload."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:237
+#: blocks/memorial-wall/edit.js:376
 msgid "Empty Message"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:240
+#: blocks/memorial-wall/edit.js:381
 msgid "Custom message when no memorials match. Default: \"No tributes found.\""
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:256
+#: blocks/memorial-wall/edit.js:404
 msgid "Memorial Wall"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:257
+#: blocks/memorial-wall/edit.js:408
 msgid "No memorial tributes have been created yet. Once donors submit tributes through the Memorial Form block or WooCommerce checkout, they will appear here."
 msgstr ""
 
-#: blocks/shared/accent-control.js:31
-#: blocks/shared/accent-control.js:35
+#: blocks/shared/accent-control.js:41
+#: blocks/shared/accent-control.js:46
 msgid "Accent"
 msgstr ""
 
-#: blocks/shared/accent-control.js:39
+#: blocks/shared/accent-control.js:56
 msgid "Buttons, selected options and highlights. With none chosen, the block uses the Brand color from Shelter Details. With none set, it uses the theme's button colors, or its own colors where the theme has none."
 msgstr ""
 
