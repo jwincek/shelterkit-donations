@@ -217,10 +217,10 @@ final class AccentColorTest extends WP_UnitTestCase {
 		$forms = $this->css( 'blocks/shared/form-feedback.css' );
 		$wall  = $this->css( 'blocks/memorial-wall/style.css' );
 
-		$this->assertStringContainsString( ":is(.sd-donation-form, .sd-membership-form, .sd-memorial-form) .sd-submit-button {\n    background: var(--sd-accent, var(--shelterkit-accent, #28a745));", $forms );
-		$this->assertStringContainsString( ":is(.sd-donation-form, .sd-membership-form, .sd-memorial-form) .sd-submit-button:hover:not(:disabled) {\n    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #218838));", $forms );
-		$this->assertStringContainsString( ".sd-memorial-wall :is(.sd-load-more, .sd-pagination-link) {\n    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));", $wall );
-		$this->assertStringContainsString( ".sd-memorial-wall :is(.sd-load-more, .sd-pagination-link):hover:not(:disabled) {\n    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));", $wall );
+		$this->assertStringContainsString( ":is(.sd-donation-form, .sd-membership-form, .sd-memorial-form) .sd-submit-button {\n    background: var(--sd-accent, var(--shelterkit-accent, #2271b1));", $forms );
+		$this->assertStringContainsString( ":is(.sd-donation-form, .sd-membership-form, .sd-memorial-form) .sd-submit-button:hover:not(:disabled) {\n    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #135e96));", $forms );
+		$this->assertStringContainsString( ".sd-memorial-wall :is(.sd-load-more, .sd-pagination-link) {\n    background: var(--sd-accent, var(--shelterkit-accent, #2271b1));", $wall );
+		$this->assertStringContainsString( ".sd-memorial-wall :is(.sd-load-more, .sd-pagination-link):hover:not(:disabled) {\n    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #135e96));", $wall );
 		foreach ( [ $forms, $wall ] as $css ) {
 			$this->assertDoesNotMatchRegularExpression( '/background:\s*var\(--sd-accent(?:-dark)?\);/', $css );
 		}
@@ -228,25 +228,27 @@ final class AccentColorTest extends WP_UnitTestCase {
 
 	/**
 	 * The light tint and the focus ring mix the shared accent when a block
-	 * has no Accent of its own, and the Membership and Memorial forms' own
-	 * blue and rose give way to it, as the Brand color did before.
+	 * has no Accent of its own, and the Membership and Memorial forms' colors
+	 * give way to it, as the Brand color did before. The tint mixes with the
+	 * theme's base, so it stays dark on a dark theme (#139), and with no
+	 * accent at all every block falls back to the same blue.
 	 */
 	public function test_the_shades_and_the_forms_own_colors_follow_the_shared_accent(): void {
 		foreach ( self::BLOCKS as $block => $wrapper ) {
 			$css = $this->css( "blocks/{$block}/style.css" );
-			$this->assertStringContainsString( '--sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, #fff);', $css, $block );
+			$this->assertStringContainsString( '--sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, var(--wp--preset--color--base, #fff));', $css, $block );
 			$this->assertStringContainsString( '--sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);', $css, $block );
 		}
-		$this->assertStringContainsString( '--sd-membership-color: var(--sd-accent, var(--shelterkit-accent, #2563eb));', $this->css( 'blocks/membership-form/style.css' ) );
-		$this->assertStringContainsString( '--sd-memorial-color: var(--sd-accent, var(--shelterkit-accent, #8b5a5a));', $this->css( 'blocks/memorial-form/style.css' ) );
+		$this->assertStringContainsString( '--sd-membership-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));', $this->css( 'blocks/membership-form/style.css' ) );
+		$this->assertStringContainsString( '--sd-memorial-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));', $this->css( 'blocks/memorial-form/style.css' ) );
 	}
 
 	/** The Contribution Tabs' active tab follows the shared accent (#144). */
 	public function test_the_contribution_tabs_follow_the_shared_accent(): void {
 		$css = $this->css( 'blocks/contribution-tabs/style.css' );
 
-		$this->assertSame( 5, substr_count( $css, 'var(--shelterkit-accent, #28a745)' ), 'The active tab, its underline and focus ring, and the editor\'s active tab.' );
-		$this->assertSame( 5, substr_count( $css, '#28a745' ), 'Green only where there is no accent at all.' );
+		$this->assertSame( 5, substr_count( $css, 'var(--shelterkit-accent, #2271b1)' ), 'The active tab, its underline and focus ring, and the editor\'s active tab.' );
+		$this->assertSame( 5, substr_count( $css, '#2271b1' ), 'The default blue only where there is no accent at all.' );
 	}
 
 	public function test_the_deprecated_helpers_hand_over_to_shelter_details(): void {

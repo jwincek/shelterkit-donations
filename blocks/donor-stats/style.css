@@ -9,8 +9,8 @@
     --sd-stat-gap: 1.5rem;
     --sd-stat-padding: 1.5rem;
     --sd-stat-radius: 12px;
-    --sd-stat-bg: #fff;
-    --sd-stat-border: #e5e7eb;
+    --sd-stat-bg: var(--wp--preset--color--base, #fff);
+    --sd-stat-border: var(--sd-border);
     --sd-accent-total: #059669;
     --sd-accent-count: #3b82f6;
     --sd-accent-donors: #8b5cf6;
@@ -81,20 +81,23 @@
     opacity: 1;
 }
 
-/* Color variants */
-.sd-donor-stats .sd-stat-total {
+/*
+ * Color variants. They color the icon only, so the card's text and its
+ * muted label stay the theme's.
+ */
+.sd-donor-stats .sd-stat-total .sd-stat-icon {
     color: var(--sd-accent-total);
 }
 
-.sd-donor-stats .sd-stat-count {
+.sd-donor-stats .sd-stat-count .sd-stat-icon {
     color: var(--sd-accent-count);
 }
 
-.sd-donor-stats .sd-stat-donors {
+.sd-donor-stats .sd-stat-donors .sd-stat-icon {
     color: var(--sd-accent-donors);
 }
 
-.sd-donor-stats .sd-stat-members {
+.sd-donor-stats .sd-stat-members .sd-stat-icon {
     color: var(--sd-accent-members);
 }
 
@@ -110,7 +113,7 @@
     font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.2;
-    color: #1f2937;
+    color: var(--wp--preset--color--contrast, #1e1e1e);
     font-variant-numeric: tabular-nums;
 }
 
@@ -125,26 +128,10 @@
 
 .sd-donor-stats .sd-stat-label {
     font-size: 0.875rem;
-    color: #6b7280;
+    color: var(--sd-text-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-    .sd-donor-stats {
-        --sd-stat-bg: #1f2937;
-        --sd-stat-border: #374151;
-    }
-    
-    .sd-donor-stats .sd-stat-value {
-        color: #f9fafb;
-    }
-    
-    .sd-donor-stats .sd-stat-label {
-        color: #9ca3af;
-    }
 }
 
 /* Responsive */

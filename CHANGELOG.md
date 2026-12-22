@@ -20,9 +20,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   colors instead of its "primary" color or each block's own green, blue or
   rose. On Twenty Twenty-Five and Twenty Twenty-Four that is near-black, on
   Twenty Twenty-Three lime with black text, on Ipsum dark grey. A classic
-  theme, where Shelter Details prints no accent, gets each block's own colors
-  even if its palette has a "primary" color, and the Memorial Wall's Previous
-  and Next links there take the blue of its Load More button.
+  theme, where Shelter Details prints no accent, gets one blue in every block,
+  the WordPress admin blue `#2271b1` that ShelterKit Pets also uses, even if
+  its palette has a "primary" color (#139).
+- The blocks' greys, borders and panels come from the theme's text color
+  instead of theme colors that only some themes define (#139). A new shared
+  stylesheet, `blocks/shared/tokens.css`, defines them once as shares of the
+  text color, the way Twenty Twenty-Five and Ipsum define their own. Secondary
+  text is 90% of it, hairlines 20%, field edges 64%, panels 4% and hover fills
+  8%; ShelterKit Pets uses the same shares but 60% for field edges. On a light
+  theme, secondary text is darker than before, nearly the body text, and text
+  fields, selects and the logo drop zone have a clearly darker edge.
+- On a dark theme style, the blocks follow it: Campaign Card, Donor Stats,
+  fields, the amount buttons and the panels take the theme's own background
+  instead of white or light grey, and a selected option's tint is mixed with
+  that background rather than with white. Campaign Card and Donor Stats no
+  longer switch to dark cards by the visitor's system setting, which put dark
+  cards on light sites.
 - Shelter Details is now 1.6.0. Its Brand color help and the Accent panel's
   help say what a block uses with no color chosen, and the translation
   template has both.
@@ -83,6 +97,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Accent keeps white text.
 - The Activity Log screen and CSV export no longer trigger PHP 8.5
   deprecation notices for entries outside an import or tool run.
+- Help, captions, counts and other secondary text reach 4.5:1 on Twenty
+  Twenty-Four, Twenty Twenty-Five, Ipsum and their dark styles (#139). On
+  Twenty Twenty-Four the forms' help text took its lightest grey and read at
+  2.37:1; elsewhere `#999` fallbacks read at 2.85:1. On a dark style, text on
+  the light fallback panels read at 1.5:1, and text fields, selects and the
+  amount buttons kept the browser's black text on the theme's dark
+  background.
+- Text fields and selects have an edge of at least 3:1 against the page on
+  the same themes, as WCAG asks for controls. It was 1.3:1.
+- The submit button's spinner takes the button's text color, so it shows on
+  a light accent with black text.
 
 ## [4.3.0] - 2026-12-19
 

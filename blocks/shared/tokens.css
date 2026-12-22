@@ -1,0 +1,53 @@
+/**
+ * The plugin's greys, borders and surfaces, by role (#139).
+ *
+ * Every block stylesheet depends on this one. Each value is a share of
+ * currentcolor, the text color of the element that uses it, so it follows
+ * the theme's text color, its dark style variations and any section with
+ * its own colors. The themes do the same: Twenty Twenty-Five's border color
+ * is its text at 20%, and Ipsum's surface and border are its text at 3% and
+ * 20%. No theme color slug is shared by every theme with the same meaning:
+ * `contrast-3` is Twenty Twenty-Four's lightest grey and undefined in
+ * Twenty Twenty-Five and Ipsum, so none is named here. ShelterKit Pets uses
+ * the same shares under its own names.
+ *
+ * Keep these unregistered. currentcolor in an unregistered custom property
+ * resolves on the element that uses the property. Registered with @property
+ * as a <color>, it would resolve once, on :root, to the page's text color.
+ *
+ * An opaque ground (cards, fields, the amount buttons) uses the theme's base
+ * color, var(--wp--preset--color--base, #fff), directly in each rule: base
+ * is the one background every block theme defines. A field or button on it
+ * also takes var(--wp--preset--color--contrast, currentcolor), base's text
+ * color, because its own text would otherwise be the browser's black, which
+ * a dark theme's base cannot carry.
+ */
+:root {
+
+    /*
+     * Secondary text: help, captions, counts, labels. 90% is the least whole
+     * percentage that keeps 4.5:1 on the page and on either surface below on
+     * Twenty Twenty-Four, Twenty Twenty-Five and its Evening style, Ipsum
+     * and its After Hours style, and Twenty Twenty-One. After Hours on a
+     * surface-strong panel is the closest, at 4.51:1.
+     */
+    --sd-text-muted: color-mix(in srgb, currentcolor 90%, transparent);
+
+    /* Hairlines: card edges, separators, option cards, outlined buttons. */
+    --sd-border: color-mix(in srgb, currentcolor 20%, transparent);
+
+    /*
+     * The edge of a text field, select or drop zone, which is what shows it
+     * is one, and a border darkening on hover. 64% is the least whole
+     * percentage that keeps WCAG's 3:1 for controls against the page and a
+     * surface on the same six themes; After Hours on a surface is the
+     * closest, at 3.09:1. At 60%, which ShelterKit Pets uses, it is 2.88:1.
+     */
+    --sd-border-strong: color-mix(in srgb, currentcolor 64%, transparent);
+
+    /* A panel or summary set off from the page. */
+    --sd-surface: color-mix(in srgb, currentcolor 4%, transparent);
+
+    /* Hover fills, a segmented control's track, image placeholders. */
+    --sd-surface-strong: color-mix(in srgb, currentcolor 8%, transparent);
+}

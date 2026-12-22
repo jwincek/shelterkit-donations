@@ -76,7 +76,7 @@ a.sd-bs-tile:focus-visible .sd-bs-name {
     width: 2.25rem;
     height: 2.25rem;
     padding: 0;
-    border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
+    border: 1px solid var(--sd-border);
     border-radius: 50%;
     background: var(--wp--preset--color--base, #fff);
     color: var(--wp--preset--color--contrast, #1e1e1e);
@@ -88,13 +88,13 @@ a.sd-bs-tile:focus-visible .sd-bs-name {
 
 .sd-bs-arrow:hover,
 .sd-bs-play:hover {
-    background: var(--wp--preset--color--contrast-4, #f0f0f0);
+    background: var(--sd-surface-strong);
 }
 
 .sd-bs-arrow:focus-visible,
 .sd-bs-play:focus-visible,
 .sd-bs-dot:focus-visible {
-    outline: 2px solid var(--shelterkit-accent, #0073aa);
+    outline: 2px solid var(--shelterkit-accent, #2271b1);
     outline-offset: 2px;
 }
 
@@ -115,19 +115,21 @@ a.sd-bs-tile:focus-visible .sd-bs-name {
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: var(--wp--preset--color--contrast-3, #ccc);
+    /* A button's text is the browser's black unless it inherits; the dot is a share of the page's text. */
+    color: inherit;
+    background: var(--sd-border-strong);
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s;
 }
 
 .sd-bs-dot.is-active {
-    background: var(--shelterkit-accent, #0073aa);
+    background: var(--shelterkit-accent, #2271b1);
     transform: scale(1.25);
 }
 
 .sd-bs-empty {
     text-align: center;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     font-style: italic;
 }
 

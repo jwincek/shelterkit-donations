@@ -39,19 +39,19 @@
  */
 .sd-membership-form {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
-    --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, #fff);
+    --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, var(--wp--preset--color--base, #fff));
     --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
 }
 
 .sd-membership-form {
-    --sd-membership-color: var(--sd-accent, var(--shelterkit-accent, #2563eb));
-    --sd-membership-color-light: var(--sd-accent-light, #eff6ff);
+    --sd-membership-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));
+    --sd-membership-color-light: var(--sd-accent-light, #e9f1f7);
 }
 
 /* Type Toggle */
 .sd-type-toggle {
     display: inline-flex;
-    background: var(--wp--preset--color--base-2, #f3f4f6);
+    background: var(--sd-surface-strong);
     border-radius: 9999px;
     padding: 4px;
 }
@@ -76,7 +76,7 @@
 }
 
 .sd-type-option input:checked + .sd-type-label {
-    background: white;
+    background: var(--wp--preset--color--base, #fff);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
@@ -95,11 +95,12 @@
     width: 100%;
     box-sizing: border-box;
     padding: 0.75rem 1rem;
-    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border: 2px solid var(--sd-border-strong);
     border-radius: 4px;
     font-family: inherit;
     font-size: max(1rem, var(--sd-base-size));
     background: var(--wp--preset--color--base, #fff);
+    color: var(--wp--preset--color--contrast, currentcolor);
     transition: border-color 0.2s ease;
 }
 
@@ -147,7 +148,7 @@
     justify-content: space-between;
     width: 100%;
     padding: 0.875rem 1rem;
-    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border: 2px solid var(--sd-border);
     border-radius: 8px;
     transition: all 0.2s ease;
 }
@@ -160,7 +161,7 @@
 .sd-tier-option.selected .sd-tier-option-content {
     border-color: var(--sd-membership-color);
     background: var(--sd-membership-color-light);
-    box-shadow: 0 0 0 3px var(--sd-accent-ring, rgba(37, 99, 235, 0.1));
+    box-shadow: 0 0 0 3px var(--sd-accent-ring, rgba(34, 113, 177, 0.1));
 }
 
 .sd-tier-option .sd-radio:focus-visible + .sd-tier-option-content {
@@ -183,7 +184,8 @@
 .sd-tier-option-period {
     font-size: calc(0.75 * var(--sd-base-size));
     font-weight: 400;
-    color: var(--wp--preset--color--contrast-3, #666);
+    /* Inside the price, whose color is the accent: muted from the theme's text instead. */
+    color: color-mix(in srgb, var(--wp--preset--color--contrast, #1e1e1e) 90%, transparent);
 }
 
 /* Family tier note */
@@ -203,14 +205,14 @@
 /* Tier Card */
 .sd-tier-card {
     position: relative;
-    border: 2px solid var(--wp--preset--color--contrast-2, #e5e7eb);
+    border: 2px solid var(--sd-border);
     border-radius: 12px;
     overflow: hidden;
     transition: all 0.2s ease;
 }
 
 .sd-tier-card:hover {
-    border-color: var(--wp--preset--color--contrast-3, #9ca3af);
+    border-color: var(--sd-border-strong);
 }
 
 .sd-tier-card.selected {
@@ -289,7 +291,7 @@
 
 .sd-price-period {
     font-size: calc(0.875 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-3, #666);
+    color: var(--sd-text-muted);
 }
 
 /* Benefits List */
@@ -297,7 +299,7 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--wp--preset--color--contrast-2, #e5e7eb);
+    border-top: 1px solid var(--sd-border);
     padding-top: 1rem;
 }
 
@@ -307,7 +309,7 @@
     gap: 0.5rem;
     padding: 0.375rem 0;
     font-size: calc(0.875 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-2, #4b5563);
+    color: var(--sd-text-muted);
 }
 
 .sd-tier-benefits svg {
@@ -327,11 +329,11 @@
 
 /* Inherited from lower tiers — muted */
 .sd-benefit-inherited {
-    color: var(--wp--preset--color--contrast-3, #9ca3af);
+    color: var(--sd-text-muted);
 }
 
 .sd-benefit-inherited svg {
-    color: var(--wp--preset--color--contrast-3, #9ca3af);
+    color: var(--sd-text-muted);
 }
 
 /* Logo Upload */
@@ -341,7 +343,7 @@
 
 .sd-logo-dropzone {
     position: relative;
-    border: 2px dashed var(--wp--preset--color--contrast-3, #d0d0d0);
+    border: 2px dashed var(--sd-border-strong);
     border-radius: 8px;
     padding: 1.5rem;
     text-align: center;
@@ -372,11 +374,11 @@
     flex-direction: column;
     align-items: center;
     gap: 0.375rem;
-    color: var(--wp--preset--color--contrast-3, #999);
+    color: var(--sd-text-muted);
 }
 
 .sd-logo-placeholder svg {
-    color: var(--wp--preset--color--contrast-3, #ccc);
+    color: var(--sd-text-muted);
 }
 
 .sd-logo-formats {
@@ -405,7 +407,7 @@
 
 .sd-logo-note {
     font-size: calc(0.75 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-3, #666);
+    color: var(--sd-text-muted);
 }
 
 .sd-logo-img {
@@ -416,7 +418,7 @@
 }
 
 .sd-logo-remove {
-    background: var(--wp--preset--color--contrast-4, #f0f0f0);
+    background: var(--sd-surface-strong);
     border: none;
     border-radius: 50%;
     width: 28px;
@@ -424,7 +426,7 @@
     font-size: calc(1.25 * var(--sd-base-size));
     line-height: 1;
     cursor: pointer;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     transition: all 0.2s ease;
     flex-shrink: 0;
 }
@@ -459,5 +461,5 @@
 }
 
 .sd-summary-period {
-    color: var(--wp--preset--color--contrast-3, #666);
+    color: var(--sd-text-muted);
 }

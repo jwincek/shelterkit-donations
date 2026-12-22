@@ -4823,7 +4823,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1283
 #: includes/core/class-family-notification.php:144
-#: shelterkit-donations.php:522
+#: shelterkit-donations.php:546
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -6230,11 +6230,11 @@ msgstr ""
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:523
+#: shelterkit-donations.php:547
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:524
+#: shelterkit-donations.php:548
 msgid "Set up products"
 msgstr ""
 
