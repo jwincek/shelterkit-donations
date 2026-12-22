@@ -38,12 +38,16 @@
 
     /*
      * The edge of a text field, select or drop zone, which is what shows it
-     * is one, and a border darkening on hover. 64% is the least whole
-     * percentage that keeps WCAG's 3:1 for controls against the page and a
-     * surface on the same six themes; After Hours on a surface is the
-     * closest, at 3.09:1. At 60%, which ShelterKit Pets uses, it is 2.88:1.
+     * is one, and a border darkening on hover. WCAG asks for 3:1 between a
+     * control's edge and what is around it. 70% keeps that on the page and
+     * on a surface in 23 of the 25 color variations of Twenty Twenty-Four,
+     * Twenty Twenty-Five and Ipsum, and on Twenty Twenty-One; Twenty
+     * Twenty-Five's Noon is the closest, at 3.02:1. Its Afternoon and
+     * Morning stay short, at 2.85 and 2.64:1: their body text itself reads
+     * at only 5.3 and 4.7:1, and a share of the text can't be stronger than
+     * the text. ShelterKit Pets' field edges use the same share.
      */
-    --sd-border-strong: color-mix(in srgb, currentcolor 64%, transparent);
+    --sd-border-strong: color-mix(in srgb, currentcolor 70%, transparent);
 
     /* A panel or summary set off from the page. */
     --sd-surface: color-mix(in srgb, currentcolor 4%, transparent);
