@@ -8,7 +8,6 @@
  * (includes/blocks/script-modules.php), so the block editor, which renders
  * blocks too, has it in its import map as well.
  *
- * @package Starter_Shelter
  * @since   2.1.0
  */
 

@@ -63,7 +63,9 @@
 }
 
 @keyframes sd-fade-in {
+
     from { opacity: 0; transform: translateY( 8px ); }
+
     to   { opacity: 1; transform: translateY( 0 ); }
 }
 
@@ -105,13 +107,13 @@
 /* ── Required / optional indicators ────────────────────────────────── */
 .sd-required {
     color: #dc2626;
-    font-weight: normal;
+    font-weight: 400;
 }
 
 .sd-optional {
     color: var(--sd-text-muted);
     font-size: 0.85em;
-    font-weight: normal;
+    font-weight: 400;
 }
 
 /* ── Anonymous explainer ───────────────────────────────────────────── */
@@ -226,6 +228,7 @@
 }
 
 @keyframes sd-spin {
+
     to { transform: rotate(360deg); }
 }
 

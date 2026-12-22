@@ -71,9 +71,13 @@
 }
 
 .sd-level-new { background: #e3e3e3; color: #555; }
+
 .sd-level-bronze { background: #cd7f32; color: #fff; }
+
 .sd-level-silver { background: #c0c0c0; color: #333; }
+
 .sd-level-gold { background: #ffd700; color: #333; }
+
 .sd-level-platinum { background: #e5e4e2; color: #333; }
 
 /* Stats Grid */
@@ -215,10 +219,12 @@
     border: 1px solid var(--sd-border);
     border-radius: 8px;
     overflow: hidden;
+
     /* A theme's list indent offset every row but the first's border. */
     list-style: none;
     margin: 0;
     padding: 0;
+
     /* One set of columns for every row: amount, type, date. */
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -324,6 +330,7 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+
     .sd-stats-grid {
         grid-template-columns: 1fr;
     }

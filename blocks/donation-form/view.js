@@ -3,7 +3,6 @@
  *
  * Imports the donation form store for focused functionality.
  *
- * @package Starter_Shelter
  * @since 2.0.0
  */
 

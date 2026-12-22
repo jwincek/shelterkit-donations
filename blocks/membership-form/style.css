@@ -116,10 +116,13 @@
 }
 
 .sd-tiers-grid.sd-columns-2 { grid-template-columns: repeat(2, 1fr); }
+
 .sd-tiers-grid.sd-columns-3 { grid-template-columns: repeat(3, 1fr); }
+
 .sd-tiers-grid.sd-columns-4 { grid-template-columns: repeat(4, 1fr); }
 
 @media (max-width: 768px) {
+
     .sd-tiers-grid { grid-template-columns: 1fr; }
 }
 
@@ -184,6 +187,7 @@
 .sd-tier-option-period {
     font-size: calc(0.75 * var(--sd-base-size));
     font-weight: 400;
+
     /* Inside the price, whose color is the accent: muted from the theme's text instead. */
     color: color-mix(in srgb, var(--wp--preset--color--contrast, #1e1e1e) 90%, transparent);
 }

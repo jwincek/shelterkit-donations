@@ -31,6 +31,7 @@
 
 .sd-campaign-card {
     --sd-progress-color: #059669;
+
     /*
      * Text on the bar color, and the other of black and white for its hover
      * shade. render.php sets both for the card's color; these are the
@@ -131,6 +132,7 @@
     flex-shrink: 0;
     font-size: calc(0.875 * var(--sd-base-size));
     font-weight: 600;
+
     /* The bar carries the color; the figure stays in the text color (#157). */
     color: var(--wp--preset--color--contrast, currentcolor);
     min-width: 3rem;
@@ -232,6 +234,7 @@
 
 /* Responsive */
 @media (max-width: 480px) {
+
     .sd-campaign-card {
         padding: 1rem;
     }

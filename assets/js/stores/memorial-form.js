@@ -4,12 +4,16 @@
  * Handles memorial/tribute donation form state.
  * Dedicated form for In Memory Of / In Honor Of gifts.
  *
- * @package Starter_Shelter
  * @since 2.0.0
  */
 
 import { store, getContext } from '@wordpress/interactivity';
-import { parseAmount, __, sanitizeText, isValidEmail } from '@shelterkit-donations/utils';
+import {
+	parseAmount,
+	__,
+	sanitizeText,
+	isValidEmail,
+} from '@shelterkit-donations/utils';
 import {
 	submitToCart,
 	registerAmountActions,
@@ -32,13 +36,21 @@ const { state, actions } = store( NAMESPACE, {
 		get canProceed() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form || form.isProcessing ) return false;
+			if ( ! form || form.isProcessing ) {
+				return false;
+			}
 
 			const amount = form.amount || parseAmount( form.customAmount );
 			const hasHonoree = form.honoreeName.trim().length > 0;
-			const familyValid = ! form.notifyFamily || form.familyName.trim().length > 0;
+			const familyValid =
+				! form.notifyFamily || form.familyName.trim().length > 0;
 
-			return amount >= ( ctx.minAmount || 1 ) && hasHonoree && familyValid && ctx.productConfigured;
+			return (
+				amount >= ( ctx.minAmount || 1 ) &&
+				hasHonoree &&
+				familyValid &&
+				ctx.productConfigured
+			);
 		},
 
 		/**
@@ -108,26 +120,35 @@ const { state, actions } = store( NAMESPACE, {
 		setDedicationType( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.dedicationType = event.target.value;
+			if ( form ) {
+				form.dedicationType = event.target.value;
+			}
 		},
 
 		setHonoreeType( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.honoreeType = event.target.value;
+			if ( form ) {
+				form.honoreeType = event.target.value;
+			}
 		},
 
 		setPetSpecies( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.petSpecies = String( event.target.value || '' );
+			if ( form ) {
+				form.petSpecies = String( event.target.value || '' );
+			}
 		},
 
 		setHonoreeName( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
 			if ( form ) {
-				form.honoreeName = sanitizeText( event.target.value ).substring( 0, 100 );
+				form.honoreeName = sanitizeText( event.target.value ).substring(
+					0,
+					100
+				);
 				form.error = null;
 			}
 		},
@@ -136,7 +157,9 @@ const { state, actions } = store( NAMESPACE, {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
 			if ( form ) {
-				form.tributeMessage = sanitizeText( event.target.value ).substring( 0, 500 );
+				form.tributeMessage = sanitizeText(
+					event.target.value
+				).substring( 0, 500 );
 			}
 		},
 
@@ -144,37 +167,57 @@ const { state, actions } = store( NAMESPACE, {
 		toggleNotifyFamily() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.notifyFamily = ! form.notifyFamily;
+			if ( form ) {
+				form.notifyFamily = ! form.notifyFamily;
+			}
 		},
 
 		setFamilyName( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.familyName = sanitizeText( event.target.value ).substring( 0, 100 );
+			if ( form ) {
+				form.familyName = sanitizeText( event.target.value ).substring(
+					0,
+					100
+				);
+			}
 		},
 
 		setFamilyEmail( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.familyEmail = event.target.value.trim();
+			if ( form ) {
+				form.familyEmail = event.target.value.trim();
+			}
 		},
 
 		setFamilyAddress( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.familyAddress = sanitizeText( event.target.value ).substring( 0, 500 );
+			if ( form ) {
+				form.familyAddress = sanitizeText(
+					event.target.value
+				).substring( 0, 500 );
+			}
 		},
 
 		toggleSendCard() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.sendCard = ! form.sendCard;
+			if ( form ) {
+				form.sendCard = ! form.sendCard;
+			}
 		},
 
 		setDonorName( event ) {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( form ) form.donorName = sanitizeText( event.target.value ).substring( 0, 200 );
+			if ( form ) {
+				form.donorName = sanitizeText( event.target.value ).substring(
+					0,
+					200
+				);
+			}
 		},
 
 		*submitToCart() {
@@ -182,18 +225,34 @@ const { state, actions } = store( NAMESPACE, {
 				state,
 				( form, ctx ) => {
 					const fieldErrors = {};
-					const amount = form.amount || parseAmount( form.customAmount );
+					const amount =
+						form.amount || parseAmount( form.customAmount );
 					const amountErr = validateAmount( amount, ctx );
-					if ( amountErr ) fieldErrors.amount = amountErr;
+					if ( amountErr ) {
+						fieldErrors.amount = amountErr;
+					}
 
 					if ( ! form.honoreeName.trim() ) {
-						fieldErrors.honoree = __( 'errorHonoreeName', 'Please enter the name of who this gift honors.' );
+						fieldErrors.honoree = __(
+							'errorHonoreeName',
+							'Please enter the name of who this gift honors.'
+						);
 					}
 					if ( form.notifyFamily && ! form.familyName.trim() ) {
-						fieldErrors.familyName = __( 'errorFamilyName', 'Please enter the family contact name.' );
+						fieldErrors.familyName = __(
+							'errorFamilyName',
+							'Please enter the family contact name.'
+						);
 					}
-					if ( form.notifyFamily && form.familyEmail && ! isValidEmail( form.familyEmail ) ) {
-						fieldErrors.familyEmail = __( 'errorInvalidEmail', 'Please enter a valid email address.' );
+					if (
+						form.notifyFamily &&
+						form.familyEmail &&
+						! isValidEmail( form.familyEmail )
+					) {
+						fieldErrors.familyEmail = __(
+							'errorInvalidEmail',
+							'Please enter a valid email address.'
+						);
 					}
 
 					if ( Object.keys( fieldErrors ).length ) {
@@ -203,12 +262,17 @@ const { state, actions } = store( NAMESPACE, {
 					return null;
 				},
 				( form, ctx, config ) => {
-					const amount = form.amount || parseAmount( form.customAmount );
+					const amount =
+						form.amount || parseAmount( form.customAmount );
 					const formData = createBaseFormData( 'memorial', config );
 					formData.append( 'amount', amount );
 
-					if ( form.isAnonymous ) formData.append( 'is_anonymous', '1' );
-					if ( form.donorName ) formData.append( 'donor_name', form.donorName );
+					if ( form.isAnonymous ) {
+						formData.append( 'is_anonymous', '1' );
+					}
+					if ( form.donorName ) {
+						formData.append( 'donor_name', form.donorName );
+					}
 
 					formData.append( 'dedication_enabled', '1' );
 					formData.append( 'dedication_type', form.dedicationType );
@@ -216,19 +280,41 @@ const { state, actions } = store( NAMESPACE, {
 					formData.append( 'honoree_type', form.honoreeType );
 					// The species for a pet (#57). It used to be a checkout field,
 					// which the block checkout never shows.
-					if ( 'pet' === form.honoreeType && form.petSpecies ) formData.append( 'pet_species', form.petSpecies );
+					if ( 'pet' === form.honoreeType && form.petSpecies ) {
+						formData.append( 'pet_species', form.petSpecies );
+					}
 
-					if ( form.tributeMessage ) formData.append( 'tribute_message', form.tributeMessage );
+					if ( form.tributeMessage ) {
+						formData.append(
+							'tribute_message',
+							form.tributeMessage
+						);
+					}
 
 					if ( form.notifyFamily ) {
 						// POST keys match the skdon_memorial entity's flat
 						// notify_family_* fields (closes the audit-CC-2
 						// cart/entity meta-key divergence).
 						formData.append( 'notify_family_enabled', '1' );
-						formData.append( 'notify_family_name', form.familyName );
-						if ( form.familyEmail ) formData.append( 'notify_family_email', form.familyEmail );
-						if ( form.familyAddress ) formData.append( 'notify_family_address', form.familyAddress );
-						if ( form.sendCard ) formData.append( 'notify_family_send_card', '1' );
+						formData.append(
+							'notify_family_name',
+							form.familyName
+						);
+						if ( form.familyEmail ) {
+							formData.append(
+								'notify_family_email',
+								form.familyEmail
+							);
+						}
+						if ( form.familyAddress ) {
+							formData.append(
+								'notify_family_address',
+								form.familyAddress
+							);
+						}
+						if ( form.sendCard ) {
+							formData.append( 'notify_family_send_card', '1' );
+						}
 					}
 					return formData;
 				},
@@ -295,7 +381,9 @@ const { state, actions } = store( NAMESPACE, {
 		getHonoreeLabel() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form ) return __( 'personName', "Person's Name" );
+			if ( ! form ) {
+				return __( 'personName', "Person's Name" );
+			}
 			return form.honoreeType === 'pet'
 				? __( 'petName', "Pet's Name" )
 				: __( 'personName', "Person's Name" );
@@ -310,12 +398,16 @@ const { state, actions } = store( NAMESPACE, {
 		getDedicationSummary() {
 			const ctx = getContext();
 			const form = state.forms[ ctx.formId ];
-			if ( ! form || ! form.honoreeName ) return '';
+			if ( ! form || ! form.honoreeName ) {
+				return '';
+			}
 
-			const typeLabel = form.dedicationType === 'memory'
-				? __( 'inMemoryOf', 'In Memory Of' )
-				: __( 'inHonorOf', 'In Honor Of' );
-			const honoreeLabel = form.honoreeType === 'pet' ? ` (${ __( 'pet', 'Pet' ) })` : '';
+			const typeLabel =
+				form.dedicationType === 'memory'
+					? __( 'inMemoryOf', 'In Memory Of' )
+					: __( 'inHonorOf', 'In Honor Of' );
+			const honoreeLabel =
+				form.honoreeType === 'pet' ? ` (${ __( 'pet', 'Pet' ) })` : '';
 
 			return `${ typeLabel }: ${ form.honoreeName }${ honoreeLabel }`;
 		},

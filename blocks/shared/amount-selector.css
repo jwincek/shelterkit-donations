@@ -118,6 +118,7 @@
 
 /* Responsive */
 @media (max-width: 480px) {
+
     .sd-preset-amounts {
         grid-template-columns: repeat(3, 1fr);
     }

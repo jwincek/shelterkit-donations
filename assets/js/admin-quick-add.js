@@ -30,8 +30,15 @@
 					url: cfg.ajaxUrl,
 					dataType: 'json',
 					delay: 250,
-					data: ( params ) => ( { action: cfg.searchAction, nonce: cfg.searchNonce, term: params.term } ),
-					processResults: ( response ) => ( { results: response && response.success ? response.data : [] } ),
+					data: ( params ) => ( {
+						action: cfg.searchAction,
+						nonce: cfg.searchNonce,
+						term: params.term,
+					} ),
+					processResults: ( response ) => ( {
+						results:
+							response && response.success ? response.data : [],
+					} ),
 				},
 				language: {
 					inputTooShort: () => cfg.i18n.typeMore,
@@ -46,10 +53,16 @@
 	function sync( $row ) {
 		// A donation with no donor named needs none of the donor's fields.
 		const noDonor = $row.find( '.sd-qa-no-donor-toggle' ).is( ':checked' );
-		$row.find( '.sd-qa-donor-fields' ).toggleClass( 'sd-qa-hidden', noDonor );
+		$row.find( '.sd-qa-donor-fields' ).toggleClass(
+			'sd-qa-hidden',
+			noDonor
+		);
 
 		const onFile = !! $row.find( '.sd-qa-donor' ).val();
-		$row.find( '.sd-qa-new-donor' ).toggleClass( 'sd-qa-hidden', onFile ).find( 'input' ).prop( 'disabled', onFile );
+		$row.find( '.sd-qa-new-donor' )
+			.toggleClass( 'sd-qa-hidden', onFile )
+			.find( 'input' )
+			.prop( 'disabled', onFile );
 
 		const pet = $row.find( '.sd-qa-type-input:checked' ).val() === 'pet';
 		$row.find( '.sd-qa-species' ).toggleClass( 'sd-qa-hidden', ! pet );
@@ -62,16 +75,25 @@
 		const $level = $row.find( '.sd-qa-level option:selected' );
 		if ( $level.length ) {
 			const business = $level.data( 'type' ) === 'business';
-			$row.find( '.sd-qa-business' ).toggleClass( 'sd-qa-hidden', ! business );
+			$row.find( '.sd-qa-business' ).toggleClass(
+				'sd-qa-hidden',
+				! business
+			);
 			$row.find( '.sd-qa-business input' ).prop( 'disabled', ! business );
-			$row.find( '.sd-qa-amount' ).attr( 'placeholder', String( $level.data( 'price' ) || '' ) );
+			$row.find( '.sd-qa-amount' ).attr(
+				'placeholder',
+				String( $level.data( 'price' ) || '' )
+			);
 		}
 	}
 
 	function renumber() {
 		const $all = $rows.children( '.sd-qa-row' );
 		$all.each( function ( n ) {
-			$( this ).find( '.sd-qa-number' ).first().text( String( n + 1 ) );
+			$( this )
+				.find( '.sd-qa-number' )
+				.first()
+				.text( String( n + 1 ) );
 		} );
 		$all.find( '.sd-qa-remove' ).prop( 'hidden', $all.length < 2 );
 	}
@@ -79,7 +101,10 @@
 	let next = $rows.children( '.sd-qa-row' ).length;
 
 	$( '.sd-qa-add-row' ).on( 'click', function () {
-		const html = template.innerHTML.replace( /__INDEX__/g, String( next++ ) );
+		const html = template.innerHTML.replace(
+			/__INDEX__/g,
+			String( next++ )
+		);
 		const $row = $( html ).appendTo( $rows );
 		initDonorSearch( $row );
 		sync( $row );
@@ -101,4 +126,4 @@
 		sync( $( this ) );
 	} );
 	renumber();
-}( jQuery ) );
+} )( jQuery );
