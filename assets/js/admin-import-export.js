@@ -1226,37 +1226,52 @@
         );
     }
 
+    /**
+     * Shows an error notice in place of the screen.
+     *
+     * The message goes in as text, so nothing in it is read as HTML.
+     *
+     * @param {Element} container The screen's root element.
+     * @param {string}  message   The message to show.
+     */
+    function showError( container, message ) {
+        var notice = document.createElement( 'div' );
+        var paragraph = document.createElement( 'p' );
+
+        notice.className = 'notice notice-error';
+        paragraph.textContent = message;
+        notice.appendChild( paragraph );
+        container.textContent = '';
+        container.appendChild( notice );
+    }
+
     // Initialize
     function init() {
         var container = document.getElementById( 'sd-import-export-root' );
-        
-        // Debug output
-        console.log( 'ShelterKit Donations Import/Export: Initializing...' );
-        console.log( 'Container found:', !!container );
-        console.log( 'skdonImportExport defined:', typeof skdonImportExport !== 'undefined' );
-        
-        if ( typeof skdonImportExport !== 'undefined' ) {
-            console.log( 'Config:', skdonImportExport );
-        }
-        
+
         if ( ! container ) {
             console.error( 'ShelterKit Donations: Could not find #sd-import-export-root element.' );
             return;
         }
-        
+
         if ( typeof skdonImportExport === 'undefined' ) {
             console.error( 'ShelterKit Donations: skdonImportExport config not defined. Script may not be properly enqueued.' );
-            container.innerHTML = '<div class="notice notice-error"><p>Import/Export configuration not loaded. Please refresh the page.</p></div>';
+            showError( container, __( 'Import/Export configuration not loaded. Please refresh the page.', 'shelterkit-donations' ) );
             return;
         }
-        
+
         try {
-            console.log( 'ShelterKit Donations: Rendering app...' );
             render( el( ImportExportApp ), container );
-            console.log( 'ShelterKit Donations: App rendered successfully.' );
         } catch ( e ) {
             console.error( 'ShelterKit Donations render error:', e );
-            container.innerHTML = '<div class="notice notice-error"><p>Error loading Import/Export UI: ' + e.message + '</p></div>';
+            showError(
+                container,
+                sprintf(
+                    /* translators: %s: the error message the browser gave. */
+                    __( 'Error loading Import/Export UI: %s', 'shelterkit-donations' ),
+                    e.message
+                )
+            );
         }
     }
 

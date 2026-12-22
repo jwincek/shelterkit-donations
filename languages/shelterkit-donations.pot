@@ -7624,6 +7624,16 @@ msgstr ""
 msgid "A row is matched by email, membership type, tier, amount and start date, so two memberships that match on all five count once."
 msgstr ""
 
+#: assets/js/admin-import-export.js:1259
+msgid "Import/Export configuration not loaded. Please refresh the page."
+msgstr ""
+
+#. translators: %s: the error message the browser gave.
+#: assets/js/admin-import-export.js:1271
+#, js-format
+msgid "Error loading Import/Export UI: %s"
+msgstr ""
+
 #: assets/js/admin-legacy-sync.js:57
 msgid "Total Orders"
 msgstr ""
