@@ -243,12 +243,18 @@ final class AccentColorTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( '--sd-memorial-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));', $this->css( 'blocks/memorial-form/style.css' ) );
 	}
 
-	/** The Contribution Tabs' active tab follows the shared accent (#144). */
+	/**
+	 * The Contribution Tabs' active tab follows the shared accent (#144): its
+	 * underline and focus ring in the accent, and its text, on the page and
+	 * in the editor, in the accent mixed with the text color (#165).
+	 */
 	public function test_the_contribution_tabs_follow_the_shared_accent(): void {
 		$css = $this->css( 'blocks/contribution-tabs/style.css' );
 
-		$this->assertSame( 5, substr_count( $css, 'var(--shelterkit-accent, #2271b1)' ), 'The active tab, its underline and focus ring, and the editor\'s active tab.' );
-		$this->assertSame( 5, substr_count( $css, '#2271b1' ), 'The default blue only where there is no accent at all.' );
+		$this->assertSame( 3, substr_count( $css, 'var(--shelterkit-accent, #2271b1)' ), 'The active tab\'s underline and focus ring, and the editor\'s underline.' );
+		$this->assertSame( 3, substr_count( $css, '#2271b1' ), 'The default blue only where there is no accent at all.' );
+		$this->assertStringContainsString( ".sd-tab-button.sd-tab-active {\n    color: var(--sd-accent-text);", $css );
+		$this->assertStringContainsString( ".sd-tabs-editor-tab.sd-tab-active {\n    color: var(--sd-accent-text);", $css );
 	}
 
 	public function test_the_deprecated_helpers_hand_over_to_shelter_details(): void {

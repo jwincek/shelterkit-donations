@@ -39,6 +39,7 @@
  */
 .sd-membership-form {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
+    --sd-accent-text: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent, #2271b1)) 70%, currentcolor);
     --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, var(--wp--preset--color--base, #fff));
     --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
 }
@@ -180,7 +181,7 @@
 .sd-tier-option-price {
     font-size: calc(1.25 * var(--sd-base-size));
     font-weight: 700;
-    color: var(--sd-membership-color);
+    color: var(--sd-accent-text);
     white-space: nowrap;
 }
 
@@ -195,7 +196,7 @@
 /* Family tier note */
 .sd-family-tier-note {
     font-size: calc(0.8125 * var(--sd-base-size));
-    color: var(--sd-membership-color);
+    color: var(--sd-accent-text);
     font-style: italic;
     margin: 0.375rem 0 0;
     padding: 0.5rem 0.75rem;
@@ -290,7 +291,7 @@
 .sd-price-amount {
     font-size: calc(2 * var(--sd-base-size));
     font-weight: 700;
-    color: var(--sd-membership-color);
+    color: var(--sd-accent-text);
 }
 
 .sd-price-period {
@@ -461,7 +462,7 @@
 .sd-summary-value {
     font-size: calc(1.5 * var(--sd-base-size));
     font-weight: 700;
-    color: var(--sd-membership-color);
+    color: var(--sd-accent-text);
 }
 
 .sd-summary-period {

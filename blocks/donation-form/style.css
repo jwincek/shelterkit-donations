@@ -39,6 +39,7 @@
  */
 .sd-donation-form {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
+    --sd-accent-text: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent, #2271b1)) 70%, currentcolor);
     --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, var(--wp--preset--color--base, #fff));
     --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
 }
@@ -147,7 +148,7 @@
 .sd-summary-amount {
     font-size: calc(1.5 * var(--sd-base-size));
     font-weight: 700;
-    color: var(--sd-accent, var(--shelterkit-accent, #2271b1));
+    color: var(--sd-accent-text);
 }
 
 /* Submit Button */
