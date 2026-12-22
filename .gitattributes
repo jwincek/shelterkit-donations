@@ -23,4 +23,8 @@
 /phpcs.xml.dist     export-ignore
 /composer.json      export-ignore
 /composer.lock      export-ignore
+/package.json       export-ignore
+/package-lock.json  export-ignore
+/.eslintrc.json     export-ignore
+/.stylelintrc.json  export-ignore
 AUDIT-*.md          export-ignore
