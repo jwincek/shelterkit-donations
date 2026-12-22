@@ -115,12 +115,47 @@ final class SettingsTabsTest extends WP_UnitTestCase {
 		$this->assertSame( 40, $this->saved()['renewal_reminder_days'] );
 	}
 
+	/**
+	 * The settings screen as an administrator sees it.
+	 *
+	 * On a real visit, admin.php?page=shelterkit-donations-settings sets
+	 * $pagenow and $plugin_page before the screen renders, and the screen's
+	 * title, get_admin_page_title(), reads them. Rendered without them,
+	 * WordPress passes null to preg_replace() in wp-admin/includes/plugin.php,
+	 * which PHP 8.1 and later report as deprecated.
+	 */
 	private function page( string $tab ): string {
+		global $pagenow, $plugin_page;
+
+		$saved       = [ $pagenow, $plugin_page ];
+		$pagenow     = 'admin.php';
+		$plugin_page = 'shelterkit-donations-settings';
 		$_GET['tab'] = $tab;
+
+		$notices = [];
+		set_error_handler( static function ( $level, $message, $file ) use ( &$notices ) {
+			if ( str_ends_with( $file, 'wp-admin/includes/plugin.php' ) ) {
+				$notices[] = $message;
+				return true;
+			}
+			return false;
+		}, E_DEPRECATED );
+
+		$buffers = ob_get_level();
 		ob_start();
-		Settings::render_settings_page();
-		$html = (string) ob_get_clean();
-		unset( $_GET['tab'] );
+		try {
+			Settings::render_settings_page();
+			$html = (string) ob_get_clean();
+		} finally {
+			while ( ob_get_level() > $buffers ) {
+				ob_end_clean();
+			}
+			restore_error_handler();
+			unset( $_GET['tab'] );
+			[ $pagenow, $plugin_page ] = $saved;
+		}
+
+		$this->assertSame( [], $notices );
 		return $html;
 	}
 }
