@@ -143,6 +143,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and the green at 2.8-3.8:1 on light themes; they now keep 4.5:1 on most
   color variations. Campaign Card's "Ended" badge has darker red text, and
   the Bronze donor level black text instead of white, so both reach 4.5:1.
+- Text in the accent reads on tinted classic theme pages and with lighter
+  theme accents (#165). Contribution Tabs' active tab, the donation, price
+  and tier amounts, the memorial dedication and the Donor Dashboard's
+  figures and links mix the accent 70% with the theme's text color instead
+  of using it as it is. On Twenty Twenty-One the blue fallback read at
+  3.6-3.9:1; it now reads at 5.2:1. A Brand color far from the page's own
+  lightness, such as a dark one on a dark style, can still fall short.
 
 ## [4.3.0] - 2026-12-19
 

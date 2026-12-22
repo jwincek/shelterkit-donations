@@ -41,6 +41,7 @@
  */
 .sd-memorial-form {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
+    --sd-accent-text: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent, #2271b1)) 70%, currentcolor);
     --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, var(--wp--preset--color--base, #fff));
     --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
 }
@@ -89,7 +90,7 @@
 .sd-toggle-button .sd-radio:checked + .sd-toggle-content {
     border-color: var(--sd-memorial-color);
     background: var(--sd-memorial-color-light);
-    color: var(--sd-memorial-color);
+    color: var(--sd-accent-text);
 }
 
 .sd-toggle-button .sd-radio:focus-visible + .sd-toggle-content {
@@ -188,7 +189,7 @@
 
 .sd-summary-dedication {
     font-weight: 600;
-    color: var(--sd-memorial-color);
+    color: var(--sd-accent-text);
     margin-bottom: 0.5rem;
 }
 

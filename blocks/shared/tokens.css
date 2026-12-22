@@ -72,4 +72,20 @@
     --sd-text-error: color-mix(in srgb, #dc2626 50%, currentcolor);
     --sd-text-lit: color-mix(in srgb, #b45309 50%, currentcolor);
     --sd-text-success: color-mix(in srgb, #059669 50%, currentcolor);
+
+    /*
+     * The accent as text: a selected tab, an amount, a price, a link. The
+     * accent itself is chosen to carry text on it, not to be text: on a
+     * tinted classic theme page the WordPress blue fallback read at 3.6-3.9:1
+     * (#165). 70% accent and 30% of the element's own text color keeps the
+     * accent's hue on a light theme while darkening it, and lightens it on a
+     * dark one. It brings Twenty Twenty-One to 5.2:1 and every theme accent
+     * of Twenty Twenty-Four, Twenty Twenty-Five and Ipsum to 4.5:1 except
+     * Twenty Twenty-Five's Morning, whose light blue button color is not a
+     * text color. A Brand color far from the page's own lightness, dark on a
+     * dark style or light on a light theme, can still fall short: mixing
+     * only goes part of the way. The form blocks, which can set their own
+     * --sd-accent, define this again from it.
+     */
+    --sd-accent-text: color-mix(in srgb, var(--shelterkit-accent, #2271b1) 70%, currentcolor);
 }

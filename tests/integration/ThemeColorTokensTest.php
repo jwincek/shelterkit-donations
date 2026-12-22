@@ -26,6 +26,10 @@
  * element's text color; the text set beside its own background, such as
  * Campaign Card's "Ended" badge, must reach 4.5:1 on that background.
  *
+ * Issue #165: the accent as text, mixed with the text color the same way,
+ * in one token. The form blocks, which can set their own accent, define it
+ * again from theirs.
+ *
  * @package Starter_Shelter
  */
 
@@ -64,6 +68,13 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 		'sd-text-error',
 		'sd-text-lit',
 		'sd-text-success',
+	];
+
+	/** The block stylesheets that set their own --sd-accent and use the accent as text. */
+	private const OWN_ACCENT_SHEETS = [
+		'blocks/donation-form/style.css',
+		'blocks/membership-form/style.css',
+		'blocks/memorial-form/style.css',
 	];
 
 	/**
@@ -165,11 +176,15 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 		$css = $this->sheets()['blocks/shared/tokens.css'];
 
 		preg_match_all( '/--(sd-[a-z-]+)\s*:\s*([^;]+);/', $css, $m, PREG_SET_ORDER );
-		$this->assertSame( array_merge( self::TOKENS, self::STATUS_TOKENS ), array_column( $m, 1 ) );
+		$this->assertSame( array_merge( self::TOKENS, self::STATUS_TOKENS, [ 'sd-accent-text' ] ), array_column( $m, 1 ) );
 		foreach ( $m as [ , $name, $value ] ) {
-			$pattern = in_array( $name, self::STATUS_TOKENS, true )
-				? '/^color-mix\(in srgb, #[0-9a-f]{6} \d+%, currentcolor\)$/'
-				: '/^color-mix\(in srgb, currentcolor \d+%, transparent\)$/';
+			if ( 'sd-accent-text' === $name ) {
+				$pattern = '/^color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) \d+%, currentcolor\)$/';
+			} elseif ( in_array( $name, self::STATUS_TOKENS, true ) ) {
+				$pattern = '/^color-mix\(in srgb, #[0-9a-f]{6} \d+%, currentcolor\)$/';
+			} else {
+				$pattern = '/^color-mix\(in srgb, currentcolor \d+%, transparent\)$/';
+			}
 			$this->assertMatchesRegularExpression( $pattern, trim( $value ), $name );
 		}
 		foreach ( $this->sheets() as $file => $sheet ) {
@@ -181,12 +196,12 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 	public function test_the_tokens_used_are_the_tokens_defined(): void {
 		$used = [];
 		foreach ( $this->sheets() as $file => $css ) {
-			preg_match_all( '/var\(\s*--(sd-(?:text-(?:muted|error|lit|success)|border(?:-strong)?|surface(?:-strong)?))\s*\)/', $css, $m );
+			preg_match_all( '/var\(\s*--(sd-(?:text-(?:muted|error|lit|success)|accent-text|border(?:-strong)?|surface(?:-strong)?))\s*\)/', $css, $m );
 			$used = array_merge( $used, $m[1] );
 		}
 		$used = array_values( array_unique( $used ) );
 		sort( $used );
-		$tokens = array_merge( self::TOKENS, self::STATUS_TOKENS );
+		$tokens = array_merge( self::TOKENS, self::STATUS_TOKENS, [ 'sd-accent-text' ] );
 		sort( $tokens );
 
 		$this->assertSame( $tokens, $used );
@@ -299,6 +314,52 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 			}
 		}
 		$this->assertGreaterThanOrEqual( 8, $checked, 'The donor level badges, the Ended badge and the message boxes are fixed pairs.' );
+	}
+
+	/**
+	 * Text in the accent reads --sd-accent-text, which mixes the accent with
+	 * the text around it (#165), never the accent itself: the accent is
+	 * chosen to carry text, and as text it read at 3.6-3.9:1 on Twenty
+	 * Twenty-One. Icons may keep the accent; they sit beside text.
+	 */
+	public function test_accent_text_reads_the_accent_text_token(): void {
+		$checked = 0;
+		foreach ( $this->sheets() as $file => $css ) {
+			foreach ( $this->rules( $css ) as [ $selector, $body ] ) {
+				if ( ! preg_match( '/(?:^|;)\s*color:\s*([^;]+)/', $body, $color ) ) {
+					continue;
+				}
+				if ( str_contains( $color[1], 'var(--sd-accent-text)' ) ) {
+					++$checked;
+					continue;
+				}
+				if ( preg_match( '/\bsvg$/', $selector ) ) {
+					continue;
+				}
+				$this->assertDoesNotMatchRegularExpression( '/^var\(--(?:sd-accent|shelterkit-accent)[,)]|^var\(--sd-(?:membership|memorial)-color\)/', trim( $color[1] ), "{$file}: {$selector} colors text with the accent; use var(--sd-accent-text)" );
+			}
+		}
+		$this->assertGreaterThanOrEqual( 12, $checked );
+	}
+
+	/**
+	 * A block's own accent is set on its wrapper, and a custom property's
+	 * var() resolves where the property is declared. So a block that can set
+	 * --sd-accent declares --sd-accent-text again on its wrapper, from its own
+	 * accent, at the same share as tokens.css.
+	 */
+	public function test_blocks_with_their_own_accent_mix_it_at_the_same_share(): void {
+		$sheets = $this->sheets();
+		$this->assertMatchesRegularExpression( '/--sd-accent-text:\s*color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) (\d+)%, currentcolor\);/', $sheets['blocks/shared/tokens.css'], 'tokens.css' );
+		preg_match( '/--sd-accent-text:\s*color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) (\d+)%/', $sheets['blocks/shared/tokens.css'], $share );
+
+		foreach ( self::OWN_ACCENT_SHEETS as $file ) {
+			$this->assertMatchesRegularExpression(
+				'/--sd-accent-text:\s*color-mix\(in srgb, var\(--sd-accent, var\(--shelterkit-accent, #2271b1\)\) ' . $share[1] . '%, currentcolor\);/',
+				$sheets[ $file ],
+				"{$file} must mix its own accent at {$share[1]}%"
+			);
+		}
 	}
 
 	/** WCAG contrast ratio between two hex colors. */

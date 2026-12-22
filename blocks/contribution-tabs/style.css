@@ -57,7 +57,7 @@
 }
 
 .sd-tab-button.sd-tab-active {
-    color: var(--shelterkit-accent, #2271b1);
+    color: var(--sd-accent-text);
     font-weight: 600;
 }
 
@@ -143,7 +143,7 @@
 }
 
 .sd-tabs-editor-tab.sd-tab-active {
-    color: var(--shelterkit-accent, #2271b1);
+    color: var(--sd-accent-text);
     font-weight: 600;
     border-bottom: 3px solid var(--shelterkit-accent, #2271b1);
     margin-bottom: -2px;
