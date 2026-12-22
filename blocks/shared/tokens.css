@@ -54,4 +54,22 @@
 
     /* Hover fills, a segmented control's track, image placeholders. */
     --sd-surface-strong: color-mix(in srgb, currentcolor 8%, transparent);
+
+    /*
+     * Status text: a required mark, an error message and a field's error
+     * edge; a lit candle; a finished upload. A fixed red, amber or green
+     * reads on a white page but not on a dark style or a tinted page, so
+     * each is half the status color and half the element's own text color,
+     * which darkens it on a light theme and lightens it on a dark one
+     * (#164). At 50% they keep 4.5:1 on the page and on a surface in 20-21
+     * of the 25 color variations of Twenty Twenty-Four, Twenty Twenty-Five
+     * and Ipsum, and on Twenty Twenty-One. The rest have body text that is
+     * itself low-contrast (Twenty Twenty-Five's Morning and Afternoon,
+     * Ipsum's After Hours) or a page whose own color clashes (Twenty
+     * Twenty-Four's Maelstrom, Twenty Twenty-Five's Midnight, Ipsum's
+     * Golden Hour).
+     */
+    --sd-text-error: color-mix(in srgb, #dc2626 50%, currentcolor);
+    --sd-text-lit: color-mix(in srgb, #b45309 50%, currentcolor);
+    --sd-text-success: color-mix(in srgb, #059669 50%, currentcolor);
 }

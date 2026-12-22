@@ -20,6 +20,12 @@
  * - no theme-specific grey preset or system dark mode comes back;
  * - a grey is only ever written beside the background it was chosen for.
  *
+ * Issue #164 did the same for status text. A fixed red, amber or green read
+ * at 3.4-3.9:1 on dark styles and Twenty Twenty-One, and the logo upload's
+ * green at 2.8-3.8:1 on light themes. The status tokens mix each with the
+ * element's text color; the text set beside its own background, such as
+ * Campaign Card's "Ended" badge, must reach 4.5:1 on that background.
+ *
  * @package Starter_Shelter
  */
 
@@ -35,24 +41,43 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 	/**
 	 * Color presets a block stylesheet may still name.
 	 *
-	 * Only base and contrast exist in every block theme. The vivid colors are
-	 * in core's default palette, which every site defines, so they are fixed
-	 * status colors in practice. The accent comes from Shelter Details'
-	 * --shelterkit-accent, not a theme color.
+	 * Only base and contrast exist in every block theme. Status colors come
+	 * from the status tokens (#164), and the accent from Shelter Details'
+	 * --shelterkit-accent, not from theme colors.
 	 */
 	private const ALLOWED_COLOR_PRESETS = [
 		'base',
 		'contrast',
-		'vivid-red',
 	];
 
-	/** The roles tokens.css defines. */
+	/** The grey roles tokens.css defines: shares of the text color. */
 	private const TOKENS = [
 		'sd-text-muted',
 		'sd-border',
 		'sd-border-strong',
 		'sd-surface',
 		'sd-surface-strong',
+	];
+
+	/** The status roles tokens.css defines: each status color mixed with the text color. */
+	private const STATUS_TOKENS = [
+		'sd-text-error',
+		'sd-text-lit',
+		'sd-text-success',
+	];
+
+	/**
+	 * The status text #164 measured, by stylesheet and rule: the property
+	 * and the status token it must read.
+	 */
+	private const STATUS_RULES = [
+		[ 'blocks/shared/form-feedback.css', '.sd-required', 'color', 'sd-text-error' ],
+		[ 'blocks/shared/form-feedback.css', '.sd-field-error-message', 'color', 'sd-text-error' ],
+		[ 'blocks/shared/form-feedback.css', '.sd-field-error .sd-text-input, .sd-field-error .sd-textarea, .sd-field-error .sd-custom-input, .sd-field-error .sd-select', 'border-color', 'sd-text-error' ],
+		[ 'blocks/campaign-progress/style.css', '.sd-campaign-progress .sd-stat-ended .sd-stat-label', 'color', 'sd-text-error' ],
+		[ 'blocks/memorial-wall/style.css', '.sd-candle-button.sd-candle-lit', 'color', 'sd-text-lit' ],
+		[ 'blocks/memorial-wall/style.css', '.sd-candle-button:hover', 'color', 'sd-text-lit' ],
+		[ 'blocks/membership-form/style.css', '.sd-logo-status', 'color', 'sd-text-success' ],
 	];
 
 	/**
@@ -140,12 +165,15 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 		$css = $this->sheets()['blocks/shared/tokens.css'];
 
 		preg_match_all( '/--(sd-[a-z-]+)\s*:\s*([^;]+);/', $css, $m, PREG_SET_ORDER );
-		$this->assertSame( self::TOKENS, array_column( $m, 1 ) );
+		$this->assertSame( array_merge( self::TOKENS, self::STATUS_TOKENS ), array_column( $m, 1 ) );
 		foreach ( $m as [ , $name, $value ] ) {
-			$this->assertMatchesRegularExpression( '/^color-mix\(in srgb, currentcolor \d+%, transparent\)$/', trim( $value ), $name );
+			$pattern = in_array( $name, self::STATUS_TOKENS, true )
+				? '/^color-mix\(in srgb, #[0-9a-f]{6} \d+%, currentcolor\)$/'
+				: '/^color-mix\(in srgb, currentcolor \d+%, transparent\)$/';
+			$this->assertMatchesRegularExpression( $pattern, trim( $value ), $name );
 		}
 		foreach ( $this->sheets() as $file => $sheet ) {
-			$this->assertDoesNotMatchRegularExpression( '/@property\s+--sd-(?:text-muted|border|surface)/', $sheet, $file );
+			$this->assertDoesNotMatchRegularExpression( '/@property\s+--sd-(?:text-|border|surface)/', $sheet, $file );
 		}
 	}
 
@@ -153,12 +181,12 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 	public function test_the_tokens_used_are_the_tokens_defined(): void {
 		$used = [];
 		foreach ( $this->sheets() as $file => $css ) {
-			preg_match_all( '/var\(\s*--(sd-(?:text-muted|border(?:-strong)?|surface(?:-strong)?))\s*\)/', $css, $m );
+			preg_match_all( '/var\(\s*--(sd-(?:text-(?:muted|error|lit|success)|border(?:-strong)?|surface(?:-strong)?))\s*\)/', $css, $m );
 			$used = array_merge( $used, $m[1] );
 		}
 		$used = array_values( array_unique( $used ) );
 		sort( $used );
-		$tokens = self::TOKENS;
+		$tokens = array_merge( self::TOKENS, self::STATUS_TOKENS );
 		sort( $tokens );
 
 		$this->assertSame( $tokens, $used );
@@ -237,5 +265,60 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 			}
 		}
 		$this->assertGreaterThanOrEqual( 6, $checked );
+	}
+
+	/**
+	 * The status text #164 measured reads a status token, which follows the
+	 * text color around it, instead of a fixed red, amber or green.
+	 */
+	public function test_status_text_follows_the_text_color(): void {
+		$sheets = $this->sheets();
+		foreach ( self::STATUS_RULES as [ $file, $selector, $prop, $token ] ) {
+			$found = array_values( array_filter( $this->rules( $sheets[ $file ] ), static fn( array $rule ): bool => $rule[0] === $selector ) );
+			$this->assertCount( 1, $found, "{$file}: one rule for {$selector}" );
+			$this->assertMatchesRegularExpression( '/(?:^|;)\s*' . preg_quote( $prop, '/' ) . ':\s*var\(--' . $token . '\)\s*(?:;|$)/', $found[0][1], "{$file}: {$selector} {$prop}" );
+		}
+	}
+
+	/**
+	 * Text with its own fixed background, such as a badge, reads the same on
+	 * every theme, so it must reach 4.5:1 on that background. Campaign Card's
+	 * "Ended" badge read at 4.41:1 and the Bronze donor level at 3.14:1.
+	 */
+	public function test_fixed_text_on_its_own_background_reaches_4_5_to_1(): void {
+		$checked = 0;
+		foreach ( $this->sheets() as $file => $css ) {
+			foreach ( $this->rules( $css ) as [ $selector, $body ] ) {
+				if ( ! preg_match( '/(?:^|;)\s*color:\s*(#[0-9a-f]{3}|#[0-9a-f]{6})\s*(?:;|$)/i', $body, $text )
+					|| ! preg_match( '/(?:^|;)\s*background(?:-color)?:\s*(#[0-9a-f]{3}|#[0-9a-f]{6})\s*(?:;|$)/i', $body, $ground ) ) {
+					continue;
+				}
+				++$checked;
+				$ratio = $this->contrast( $text[1], $ground[1] );
+				$this->assertGreaterThanOrEqual( 4.5, round( $ratio, 2 ), sprintf( '%s: %s puts %s on %s at %.2f:1', $file, $selector, $text[1], $ground[1], $ratio ) );
+			}
+		}
+		$this->assertGreaterThanOrEqual( 8, $checked, 'The donor level badges, the Ended badge and the message boxes are fixed pairs.' );
+	}
+
+	/** WCAG contrast ratio between two hex colors. */
+	private function contrast( string $a, string $b ): float {
+		$luminance = static function ( string $hex ): float {
+			$hex = ltrim( $hex, '#' );
+			if ( 3 === strlen( $hex ) ) {
+				$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+			}
+			$channels = array_map(
+				static function ( string $pair ): float {
+					$c = hexdec( $pair ) / 255;
+					return $c <= 0.04045 ? $c / 12.92 : ( ( $c + 0.055 ) / 1.055 ) ** 2.4;
+				},
+				str_split( $hex, 2 )
+			);
+			return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+		};
+		$la = $luminance( $a );
+		$lb = $luminance( $b );
+		return ( max( $la, $lb ) + 0.05 ) / ( min( $la, $lb ) + 0.05 );
 	}
 }

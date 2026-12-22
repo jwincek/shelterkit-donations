@@ -95,18 +95,18 @@
 .sd-field-error .sd-textarea,
 .sd-field-error .sd-custom-input,
 .sd-field-error .sd-select {
-    border-color: #ef4444;
+    border-color: var(--sd-text-error);
 }
 
 .sd-field-error-message {
     font-size: calc(0.8125 * var(--sd-base-size));
-    color: #dc2626;
+    color: var(--sd-text-error);
     margin-top: 0.25rem;
 }
 
 /* ── Required / optional indicators ────────────────────────────────── */
 .sd-required {
-    color: #dc2626;
+    color: var(--sd-text-error);
     font-weight: 400;
 }
 

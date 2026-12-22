@@ -162,7 +162,7 @@
 }
 
 .sd-campaign-progress .sd-stat-ended .sd-stat-label {
-    color: var(--wp--preset--color--vivid-red, #cf2e2e);
+    color: var(--sd-text-error);
 }
 
 /* Goal reached */
