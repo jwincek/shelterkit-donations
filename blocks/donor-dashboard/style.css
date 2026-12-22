@@ -16,7 +16,7 @@
 .sd-donor-dashboard.sd-no-profile {
     text-align: center;
     padding: 3rem;
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    background: var(--sd-surface);
 }
 
 .sd-login-prompt h3,
@@ -27,13 +27,13 @@
 
 .sd-login-prompt p,
 .sd-welcome-prompt p {
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     margin-bottom: 1.5rem;
 }
 
 .sd-login-button,
 .sd-donate-button {
-    background: var(--shelterkit-accent, #0073aa);
+    background: var(--shelterkit-accent, #2271b1);
     color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
     padding: 0.75rem 2rem;
     border-radius: 4px;
@@ -46,7 +46,7 @@
 .sd-dashboard-header {
     margin-bottom: 2rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border-bottom: 1px solid var(--sd-border);
 }
 
 .sd-welcome-message {
@@ -57,7 +57,7 @@
 
 .sd-donor-level {
     margin: 0;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
 }
 
 .sd-level-badge {
@@ -85,7 +85,7 @@
 }
 
 .sd-donor-dashboard .sd-stat-card {
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    background: var(--sd-surface);
     border-radius: 8px;
     padding: 1.25rem;
     text-align: center;
@@ -95,12 +95,12 @@
     display: block;
     font-size: 1.75rem;
     font-weight: 700;
-    color: var(--shelterkit-accent, #0073aa);
+    color: var(--shelterkit-accent, #2271b1);
 }
 
 .sd-donor-dashboard .sd-stat-label {
     font-size: 0.85rem;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     margin-top: 0.25rem;
 }
 
@@ -117,18 +117,18 @@
 }
 
 .sd-membership-card {
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    background: var(--sd-surface);
     border-radius: 8px;
     padding: 1.5rem;
 }
 
 .sd-membership-card.sd-active {
-    border-left: 4px solid var(--shelterkit-accent, #28a745);
+    border-left: 4px solid var(--shelterkit-accent, #2271b1);
 }
 
 .sd-membership-card.sd-inactive {
     text-align: center;
-    background: var(--wp--preset--color--contrast-4, #f5f5f5);
+    background: var(--sd-surface);
 }
 
 .sd-membership-badge {
@@ -144,12 +144,12 @@
 
 .sd-membership-type {
     font-size: 0.85rem;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
 }
 
 .sd-membership-dates {
     font-size: 0.9rem;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     margin: 0 0 0.75rem;
 }
 
@@ -160,7 +160,7 @@
 .sd-benefits-toggle summary {
     cursor: pointer;
     font-weight: 500;
-    color: var(--shelterkit-accent, #0073aa);
+    color: var(--shelterkit-accent, #2271b1);
 }
 
 .sd-benefits-list {
@@ -212,7 +212,7 @@
 
 .sd-gifts-list {
     background: var(--wp--preset--color--base, #fff);
-    border: 1px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border: 1px solid var(--sd-border);
     border-radius: 8px;
     overflow: hidden;
     /* A theme's list indent offset every row but the first's border. */
@@ -235,7 +235,7 @@
     gap: 1rem;
     align-items: center;
     padding: 1rem;
-    border-bottom: 1px solid var(--wp--preset--color--contrast-3, #e9ecef);
+    border-bottom: 1px solid var(--sd-border);
 }
 
 .sd-gift-item:last-child {
@@ -255,7 +255,7 @@
 
 .sd-gift-allocation {
     font-size: 0.85rem;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
 }
 
 .sd-gift-type {
@@ -269,7 +269,7 @@
 
 .sd-gift-amount {
     font-weight: 600;
-    color: var(--shelterkit-accent, #28a745);
+    color: var(--shelterkit-accent, #2271b1);
 }
 
 .sd-view-all {
@@ -278,7 +278,7 @@
 }
 
 .sd-view-all a {
-    color: var(--shelterkit-accent, #0073aa);
+    color: var(--shelterkit-accent, #2271b1);
     text-decoration: none;
     font-weight: 500;
 }
@@ -293,7 +293,7 @@
     flex-wrap: wrap;
     gap: 1rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border-top: 1px solid var(--sd-border);
 }
 
 .sd-action-button {
@@ -312,14 +312,14 @@
 }
 
 .sd-action-button.sd-primary {
-    background: var(--shelterkit-accent, #28a745);
+    background: var(--shelterkit-accent, #2271b1);
     color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
 }
 
 .sd-action-button.sd-secondary {
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    background: var(--sd-surface);
     color: var(--wp--preset--color--contrast, #1e1e1e);
-    border: 1px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border: 1px solid var(--sd-border);
 }
 
 /* Responsive */

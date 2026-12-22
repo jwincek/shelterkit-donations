@@ -50,9 +50,10 @@
 
 .sd-amount-button {
     padding: 1rem;
-    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border: 2px solid var(--sd-border);
     border-radius: 8px;
     background: var(--wp--preset--color--base, #fff);
+    color: var(--wp--preset--color--contrast, currentcolor);
     font-family: inherit;
     font-size: calc(1.1 * var(--sd-base-size));
     font-weight: 600;
@@ -61,13 +62,13 @@
 }
 
 .sd-amount-button:hover {
-    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #28a745)));
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #2271b1)));
+    background: var(--sd-surface-strong);
 }
 
 .sd-amount-button.selected {
-    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #28a745)));
-    background: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #28a745)));
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #2271b1)));
+    background: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #2271b1)));
     color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
 }
 
@@ -79,22 +80,22 @@
 .sd-custom-amount label {
     display: block;
     font-size: calc(0.9 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     margin-bottom: 0.5rem;
 }
 
 .sd-input-wrapper {
     display: flex;
     align-items: center;
-    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border: 2px solid var(--sd-border-strong);
     border-radius: 4px;
     overflow: hidden;
 }
 
 .sd-currency-symbol {
     padding: 0.75rem 1rem;
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
-    color: var(--wp--preset--color--contrast-2, #666);
+    background: var(--sd-surface);
+    color: var(--sd-text-muted);
     font-weight: 500;
 }
 
@@ -112,7 +113,7 @@
 }
 
 .sd-input-wrapper:focus-within {
-    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #28a745)));
+    border-color: var(--sd-amount-color, var(--sd-accent, var(--shelterkit-accent, #2271b1)));
 }
 
 /* Responsive */

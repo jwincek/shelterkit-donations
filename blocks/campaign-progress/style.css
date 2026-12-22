@@ -38,11 +38,11 @@
 }
 
 .sd-campaign-progress {
-    --sd-progress-muted: color-mix(in srgb, currentColor 68%, transparent);
+    --sd-progress-muted: var(--sd-text-muted);
 
     box-sizing: border-box;
     background: var(--wp--preset--color--base, #fff);
-    border: 1px solid var(--wp--preset--color--contrast-2, #e0e0e0);
+    border: 1px solid var(--sd-border);
     border-radius: 8px;
     padding: 1.5rem;
 }

@@ -39,7 +39,7 @@
  */
 .sd-donation-form {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
-    --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, #fff);
+    --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, var(--wp--preset--color--base, #fff));
     --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
 }
 
@@ -61,13 +61,13 @@
 }
 
 .sd-form-subtitle {
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     margin: 0 0 1rem;
 }
 
 .sd-donation-form .sd-campaign-badge {
     display: inline-block;
-    background: var(--sd-accent, var(--shelterkit-accent, #28a745));
+    background: var(--sd-accent, var(--shelterkit-accent, #2271b1));
     color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
     padding: 0.5rem 1rem;
     border-radius: 4px;
@@ -95,17 +95,18 @@
     width: 100%;
     box-sizing: border-box;
     padding: 0.75rem 1rem;
-    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border: 2px solid var(--sd-border-strong);
     border-radius: 4px;
     font-family: inherit;
     font-size: max(1rem, var(--sd-base-size));
-    background: #fff;
+    background: var(--wp--preset--color--base, #fff);
+    color: var(--wp--preset--color--contrast, currentcolor);
 }
 
 .sd-select:focus,
 .sd-text-input:focus {
     outline: none;
-    border-color: var(--sd-accent, var(--shelterkit-accent, #28a745));
+    border-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));
 }
 
 /* Checkbox */
@@ -124,7 +125,7 @@
 
 /* Summary */
 .sd-summary-section {
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    background: var(--sd-surface);
     padding: 1.5rem;
     border-radius: 8px;
     margin-left: -0.5rem;
@@ -146,14 +147,14 @@
 .sd-summary-amount {
     font-size: calc(1.5 * var(--sd-base-size));
     font-weight: 700;
-    color: var(--sd-accent, var(--shelterkit-accent, #28a745));
+    color: var(--sd-accent, var(--shelterkit-accent, #2271b1));
 }
 
 /* Submit Button */
 .sd-submit-button {
     width: 100%;
     padding: 1rem 2rem;
-    background: var(--sd-accent, var(--shelterkit-accent, #28a745));
+    background: var(--sd-accent, var(--shelterkit-accent, #2271b1));
     color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
     border: none;
     border-radius: 4px;
@@ -164,7 +165,7 @@
 }
 
 .sd-submit-button:hover:not(:disabled) {
-    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #218838));
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #135e96));
     transform: translateY(-1px);
 }
 
@@ -185,8 +186,8 @@
     width: 20px;
     height: 20px;
     margin-top: -10px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top-color: #fff;
+    border: 2px solid color-mix(in srgb, currentcolor 30%, transparent);
+    border-top-color: currentcolor;
     border-radius: 50%;
     animation: sd-spin 0.8s linear infinite;
 }
@@ -222,7 +223,7 @@
     justify-content: center;
     gap: 0.5rem;
     font-size: calc(0.85 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     margin: 0;
 }
 

@@ -365,12 +365,22 @@ function starter_shelter_register_blocks(): void {
         );
     } );
 
+    // The greys, borders and surfaces every block stylesheet reads, derived
+    // from the text color so they follow any theme and its dark styles
+    // (#139). Added to each block's styles below.
+    wp_register_style(
+        'sd-tokens',
+        STARTER_SHELTER_URL . 'blocks/shared/tokens.css',
+        [],
+        filemtime( STARTER_SHELTER_PATH . 'blocks/shared/tokens.css' )
+    );
+
     // Register shared form feedback styles (success/error messages, field
     // validation, anonymous explainer, submit button, form header).
     wp_register_style(
         'sd-form-feedback',
         STARTER_SHELTER_URL . 'blocks/shared/form-feedback.css',
-        [],
+        [ 'sd-tokens' ],
         filemtime( STARTER_SHELTER_PATH . 'blocks/shared/form-feedback.css' )
     );
 
@@ -379,7 +389,7 @@ function starter_shelter_register_blocks(): void {
     wp_register_style(
         'sd-amount-selector',
         STARTER_SHELTER_URL . 'blocks/shared/amount-selector.css',
-        [],
+        [ 'sd-tokens' ],
         filemtime( STARTER_SHELTER_PATH . 'blocks/shared/amount-selector.css' )
     );
 
@@ -426,6 +436,20 @@ function starter_shelter_register_blocks(): void {
         $style = wp_styles()->query( $handle );
         if ( $style ) {
             $style->deps = array_merge( $style->deps, $deps );
+        }
+    }
+
+    // Every block stylesheet, on the page and in the editor, reads the
+    // shared greys (#139), so each loads them.
+    foreach ( WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $block_type ) {
+        if ( ! str_starts_with( $name, 'shelter-donations/' ) ) {
+            continue;
+        }
+        foreach ( array_merge( $block_type->style_handles, $block_type->editor_style_handles ) as $handle ) {
+            $style = wp_styles()->query( $handle );
+            if ( $style && ! in_array( 'sd-tokens', $style->deps, true ) ) {
+                $style->deps[] = 'sd-tokens';
+            }
         }
     }
 }

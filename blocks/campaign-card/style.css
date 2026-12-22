@@ -31,11 +31,10 @@
 
 .sd-campaign-card {
     --sd-progress-color: #059669;
-    --sd-progress-bg: #e5e7eb;
-    --sd-card-bg: #fff;
-    --sd-card-border: #e5e7eb;
+    --sd-progress-bg: color-mix(in srgb, currentcolor 12%, transparent);
+    --sd-card-bg: var(--wp--preset--color--base, #fff);
+    --sd-card-border: var(--sd-border);
     --sd-card-radius: 12px;
-    --sd-text-muted: #6b7280;
 
     box-sizing: border-box;
     padding: 1.5rem;
@@ -74,7 +73,7 @@
     font-size: calc(1.25 * var(--sd-base-size));
     font-weight: 600;
     line-height: 1.3;
-    color: #1f2937;
+    color: var(--wp--preset--color--contrast, #1e1e1e);
 }
 
 .sd-campaign-card .sd-campaign-badge {
@@ -150,7 +149,7 @@
     display: block;
     font-size: calc(1.125 * var(--sd-base-size));
     font-weight: 600;
-    color: #1f2937;
+    color: var(--wp--preset--color--contrast, #1e1e1e);
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
 }
@@ -204,28 +203,13 @@
 }
 
 .sd-campaign-card.is-ended .sd-progress-fill {
-    background: #9ca3af;
+    background: var(--sd-border-strong);
 }
 
 /* Empty state */
 .sd-campaign-card--empty {
     text-align: center;
     color: var(--sd-text-muted);
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-    .sd-campaign-card {
-        --sd-card-bg: #1f2937;
-        --sd-card-border: #374151;
-        --sd-progress-bg: #374151;
-        --sd-text-muted: #9ca3af;
-    }
-    
-    .sd-campaign-card .sd-campaign-name,
-    .sd-campaign-card .sd-campaign-stat .sd-stat-value {
-        color: #f9fafb;
-    }
 }
 
 /* Alignment */

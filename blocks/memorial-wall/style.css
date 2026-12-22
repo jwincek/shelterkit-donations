@@ -42,7 +42,7 @@
  */
 .sd-memorial-wall {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
-    --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, #fff);
+    --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, var(--wp--preset--color--base, #fff));
     --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
 }
 
@@ -80,7 +80,7 @@
     gap: 1rem;
     margin-bottom: 1.5rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border-bottom: 1px solid var(--sd-border);
     align-items: center;
 }
 
@@ -94,10 +94,11 @@
 .sd-search-input {
     width: 100%;
     padding: 0.75rem 3rem 0.75rem 1rem;
-    border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
+    border: 1px solid var(--sd-border-strong);
     border-radius: 4px;
     font-size: max(1rem, var(--sd-base-size));
     background: var(--wp--preset--color--base, #fff);
+    color: var(--wp--preset--color--contrast, currentcolor);
     transition: border-color 0.2s, box-shadow 0.2s;
     /* Reset mobile browser styling */
     -webkit-appearance: none;
@@ -108,8 +109,8 @@
 
 .sd-search-input:focus {
     outline: none;
-    border-color: var(--sd-accent, var(--shelterkit-accent, #0073aa));
-    box-shadow: 0 0 0 1px var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    border-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));
+    box-shadow: 0 0 0 1px var(--sd-accent, var(--shelterkit-accent, #2271b1));
 }
 
 /* Remove WebKit search cancel button that conflicts with padding */
@@ -128,8 +129,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));
-    border: 1px solid var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    background: var(--sd-accent, var(--shelterkit-accent, #2271b1));
+    border: 1px solid var(--sd-accent, var(--shelterkit-accent, #2271b1));
     border-radius: 0 4px 4px 0;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -143,8 +144,8 @@
 }
 
 .sd-search-button:hover {
-    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));
-    border-color: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #135e96));
+    border-color: var(--sd-accent-dark, var(--shelterkit-accent-hover, #135e96));
 }
 
 /* Filters */
@@ -157,9 +158,10 @@
 
 .sd-filter-select {
     padding: 0.75rem 2rem 0.75rem 1rem;
-    border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
+    border: 1px solid var(--sd-border-strong);
     border-radius: 4px;
     background: var(--wp--preset--color--base, #fff);
+    color: var(--wp--preset--color--contrast, currentcolor);
     font-size: calc(0.9 * var(--sd-base-size));
     cursor: pointer;
     transition: border-color 0.2s;
@@ -168,8 +170,8 @@
 
 .sd-filter-select:focus {
     outline: none;
-    border-color: var(--sd-accent, var(--shelterkit-accent, #0073aa));
-    box-shadow: 0 0 0 1px var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    border-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));
+    box-shadow: 0 0 0 1px var(--sd-accent, var(--shelterkit-accent, #2271b1));
 }
 
 /* Filter controls while a filter/navigation is in flight. Inputs are
@@ -189,12 +191,12 @@
 
 .sd-clear-filters {
     padding: 0.5rem 1rem;
-    border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
+    border: 1px solid var(--sd-border);
     border-radius: 4px;
     background: transparent;
     font-size: calc(0.85 * var(--sd-base-size));
     cursor: pointer;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     transition: background-color 0.2s, color 0.2s, visibility 0s, opacity 0.2s;
     white-space: nowrap;
 }
@@ -206,7 +208,7 @@
 }
 
 .sd-clear-filters:hover {
-    background: var(--wp--preset--color--contrast-4, #f0f0f0);
+    background: var(--sd-surface-strong);
     color: var(--wp--preset--color--contrast, #1e1e1e);
 }
 
@@ -214,7 +216,7 @@
 
 .sd-memorial-count {
     font-size: 0.9em;
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     margin-bottom: 1rem;
 }
 
@@ -242,10 +244,10 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--wp--preset--color--base, #fff) 70%, transparent);
     z-index: 10;
     font-size: calc(0.9 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
 }
 
 /* Ensure hidden attribute works even with display:flex */
@@ -257,8 +259,8 @@
     display: inline-block;
     width: 20px;
     height: 20px;
-    border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
-    border-top-color: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    border: 2px solid var(--sd-border);
+    border-top-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));
     border-radius: 50%;
     animation: sd-spin 0.8s linear infinite;
     vertical-align: middle;
@@ -289,12 +291,12 @@
 }
 
 .sd-style--flat .sd-memorial-card {
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    background: var(--sd-surface);
 }
 
 .sd-style--bordered .sd-memorial-card {
     background: var(--wp--preset--color--base, #fff);
-    border: 1px solid var(--wp--preset--color--contrast-3, #e0e0e0);
+    border: 1px solid var(--sd-border);
 }
 
 /* Card link */
@@ -315,7 +317,7 @@
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: var(--wp--preset--color--contrast-4, #f0f0f0);
+    background: var(--sd-surface-strong);
 }
 
 .sd-memorial-image img {
@@ -413,7 +415,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     margin: 0 0 0.25rem;
-    color: var(--wp--preset--color--contrast-2, #555);
+    color: var(--sd-text-muted);
 }
 
 .sd-memorial-dedication:empty {
@@ -431,7 +433,7 @@
 .sd-memorial-tribute {
     font-style: italic;
     font-size: 0.9em;
-    color: var(--wp--preset--color--contrast-2, #555);
+    color: var(--sd-text-muted);
     margin: 0 0 0.75rem;
     line-height: 1.5;
 }
@@ -443,10 +445,10 @@
     flex-wrap: wrap;
     gap: 0.25rem 0.75rem;
     font-size: 0.8em;
-    color: var(--wp--preset--color--contrast-2, #595959);
+    color: var(--sd-text-muted);
     margin: 0;
     padding-top: 0.75rem;
-    border-top: 1px solid var(--wp--preset--color--contrast-4, #eee);
+    border-top: 1px solid var(--sd-border);
 }
 
 .sd-memorial-meta time,
@@ -456,9 +458,10 @@
     gap: 0.35rem;
 }
 
+/* Already muted by .sd-memorial-meta; muting it again would compound. */
 .sd-donor {
     font-weight: 500;
-    color: var(--wp--preset--color--contrast-1, #4a4a4a);
+    color: inherit;
 }
 
 .sd-meta-icon {
@@ -483,8 +486,8 @@
     grid-column: 1 / -1;
     text-align: center;
     padding: 3rem 1.5rem;
-    color: var(--wp--preset--color--contrast-2, #666);
-    background: var(--wp--preset--color--contrast-4, #f8f9fa);
+    color: var(--sd-text-muted);
+    background: var(--sd-surface);
     border-radius: 8px;
 }
 
@@ -550,7 +553,7 @@
 
 .sd-pagination-info {
     font-size: calc(0.85 * var(--sd-base-size));
-    color: var(--wp--preset--color--contrast-2, #666);
+    color: var(--sd-text-muted);
     margin: 0.5rem 0 0;
 }
 
@@ -564,7 +567,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    background: var(--sd-accent, var(--shelterkit-accent, #2271b1));
     color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
     padding: 0.75rem 2rem;
     border: none;
@@ -576,7 +579,7 @@
 }
 
 .sd-load-more:hover:not(:disabled) {
-    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #135e96));
 }
 
 .sd-load-more:disabled {
@@ -594,12 +597,12 @@
  * where Shelter Details prints no accent, they take the blue Load More has.
  */
 .sd-memorial-wall :is(.sd-load-more, .sd-pagination-link) {
-    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    background: var(--sd-accent, var(--shelterkit-accent, #2271b1));
     color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
 }
 
 .sd-memorial-wall :is(.sd-load-more, .sd-pagination-link):hover:not(:disabled) {
-    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #005a87));
+    background: var(--sd-accent-dark, var(--shelterkit-accent-hover, #135e96));
 }
 
 /* ─── Layout: List (mobile-first) ─────────────────────────────────── */
@@ -746,16 +749,16 @@
     display: inline-block;
     padding: 0.4rem 0.8rem;
     margin: 0 0.15rem;
-    border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
+    border: 1px solid var(--sd-border);
     border-radius: 3px;
     text-decoration: none;
     font-size: calc(0.9 * var(--sd-base-size));
 }
 
 .sd-noscript-pagination .page-numbers.current {
-    background: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    background: var(--sd-accent, var(--shelterkit-accent, #2271b1));
     color: var(--sd-on-accent, var(--shelterkit-on-accent, #fff));
-    border-color: var(--sd-accent, var(--shelterkit-accent, #0073aa));
+    border-color: var(--sd-accent, var(--shelterkit-accent, #2271b1));
 }
 
 /* ─── Responsive ───────────────────────────────────────────────────── */
@@ -963,7 +966,7 @@
 
 .sd-candle-action {
     padding: 8px 16px 12px;
-    border-top: 1px solid var(--sd-wall-border, rgba(0, 0, 0, 0.06));
+    border-top: 1px solid var(--sd-wall-border, var(--sd-border));
 }
 
 .sd-candle-button {
@@ -976,7 +979,7 @@
     border-radius: 4px;
     cursor: pointer;
     font-size: calc(0.8125 * var(--sd-base-size));
-    color: var(--sd-wall-text-muted, #888);
+    color: var(--sd-wall-text-muted, var(--sd-text-muted));
     transition: all 0.2s ease;
 }
 
@@ -992,7 +995,7 @@
 
 /* Flame SVG */
 .sd-candle-flame {
-    fill: #ccc;
+    fill: var(--sd-border-strong);
     transition: all 0.3s ease;
 }
 
