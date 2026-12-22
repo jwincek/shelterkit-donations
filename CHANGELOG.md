@@ -150,6 +150,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of using it as it is. On Twenty Twenty-One the blue fallback read at
   3.6-3.9:1; it now reads at 5.2:1. A Brand color far from the page's own
   lightness, such as a dark one on a dark style, can still fall short.
+- The My Account donor screens follow the theme's colors (#166). Their
+  panels, secondary text and borders come from the blocks' shared tokens
+  instead of fixed light greys, so on a dark style the panels stay dark:
+  their text read at 1.5-3.0:1 there, and the active sub-navigation link at
+  1.0:1. The memorial meta line, which read at 3.3:1 on every theme, is now
+  secondary text. The expiry warning uses the status colors, and an
+  expiring membership's amber tint is fainter so the text inside stays
+  readable on a dark style. Cancel membership is outlined in the error
+  color instead of red on the button's grey face, which a red that follows
+  a dark style's text can't be read on. The Annual Statement is outlined
+  instead of white. The styles
+  are scoped to the account content and load as a stylesheet of their own,
+  `assets/css/my-account.css`, instead of inline on WooCommerce's, which a
+  theme can leave out.
 
 ## [4.3.0] - 2026-12-19
 
