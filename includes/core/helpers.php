@@ -1838,6 +1838,29 @@ function brand_color(): string {
 }
 
 /**
+ * Text colors for a block's own color, such as a campaign's progress bar.
+ *
+ * The text is white when it reaches 4.5:1 on the color, and black
+ * otherwise: black always does when white does not, so any color a shelter
+ * picks can carry text (#157). `away` is the other of the two, for a hover
+ * shade mixed toward it: moving away from the text only adds contrast.
+ *
+ * @since 4.4.0
+ *
+ * @param string $color A hex color, as ShelterKit_Profile::block_color()
+ *                      returns it for a custom color.
+ * @return array{on: string, away: string} Each `#fff` or `#000`.
+ */
+function text_on_color( string $color ): array {
+    $white = \ShelterKit_Profile::white_text_contrast( $color ) >= 4.5;
+
+    return [
+        'on'   => $white ? '#fff' : '#000',
+        'away' => $white ? '#000' : '#fff',
+    ];
+}
+
+/**
  * Resolve a campaign ID from `?campaign=<id>` in the current request.
  *
  * Returns 0 unless the query var is present AND resolves to a valid

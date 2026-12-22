@@ -112,6 +112,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   deprecation notices in the test run: they now set the admin page globals
   a real visit sets, and fail if rendering the screen raises the notice
   again.
+- Campaign Card and Campaign Progress text reads at 4.5:1 on every theme
+  and with any bar color (#157). The percentage and the amount raised are
+  in the text color instead of the bar color, and the Donate button and
+  the label inside the bar are white or black, whichever reads on the bar
+  color; the button's hover shade keeps it readable. On the default green,
+  where white read at 3.8:1, that text is now black.
 
 ## [4.3.0] - 2026-12-19
 

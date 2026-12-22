@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T23:21:08+00:00\n"
+"POT-Creation-Date: 2026-12-22T04:23:59+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -96,22 +96,22 @@ msgstr ""
 msgid "No active campaign found."
 msgstr ""
 
-#: blocks/campaign-card/render.php:174
+#: blocks/campaign-card/render.php:177
 #: includes/admin/class-reports.php:836
 msgid "Ended"
 msgstr ""
 
-#: blocks/campaign-card/render.php:212
+#: blocks/campaign-card/render.php:215
 #: includes/admin/class-reports.php:1344
 msgid "Joined"
 msgstr ""
 
-#: blocks/campaign-card/render.php:217
+#: blocks/campaign-card/render.php:220
 #: includes/admin/class-reports.php:1342
 msgid "Raised"
 msgstr ""
 
-#: blocks/campaign-card/render.php:227
+#: blocks/campaign-card/render.php:230
 #: includes/admin/class-campaign-admin.php:178
 #: includes/admin/class-campaign-admin.php:220
 #: includes/admin/class-reports.php:771
@@ -119,68 +119,68 @@ msgstr ""
 msgid "Goal"
 msgstr ""
 
-#: blocks/campaign-card/render.php:236
+#: blocks/campaign-card/render.php:239
 #: includes/admin/class-dashboard-widget.php:457
 #: includes/admin/class-data-integrity.php:65
 #: assets/js/admin-import-export.js:1079
 msgid "Donors"
 msgstr ""
 
-#: blocks/campaign-card/render.php:245
+#: blocks/campaign-card/render.php:248
 msgid "Deadline"
 msgstr ""
 
-#: blocks/campaign-card/render.php:260
+#: blocks/campaign-card/render.php:263
 #: blocks/membership-form/render.php:31
 msgid "Join Now"
 msgstr ""
 
-#: blocks/campaign-card/render.php:261
+#: blocks/campaign-card/render.php:264
 #: includes/woocommerce/class-my-account.php:1106
 msgid "Donate Now"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:105
+#: blocks/campaign-progress/render.php:106
 msgid "Campaign progress"
 msgstr ""
 
 #. translators: follows the number of members who joined a membership drive, as in "12 joined of 50 goal".
-#: blocks/campaign-progress/render.php:133
+#: blocks/campaign-progress/render.php:134
 msgctxt "membership drive"
 msgid "joined"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:135
+#: blocks/campaign-progress/render.php:136
 msgid "raised"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:140
+#: blocks/campaign-progress/render.php:141
 msgid "of"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:144
+#: blocks/campaign-progress/render.php:145
 msgid "goal"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:153
+#: blocks/campaign-progress/render.php:154
 msgid "donors"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:159
+#: blocks/campaign-progress/render.php:160
 msgid "Last day"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:166
+#: blocks/campaign-progress/render.php:167
 msgid "day left"
 msgid_plural "days left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/campaign-progress/render.php:170
+#: blocks/campaign-progress/render.php:171
 msgid "Campaign ended"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:180
+#: blocks/campaign-progress/render.php:181
 msgid "Goal reached! Thank you!"
 msgstr ""
 

@@ -35,6 +35,7 @@ $show_end_date    = $attributes['showEndDate'] ?? true;
 $show_percentage  = $attributes['showPercentage'] ?? true;
 $bar_height       = $attributes['progressBarHeight'] ?? 24;
 $bar_color        = \ShelterKit_Profile::block_color( null, $attributes['progressBarColor'] ?? null ) ?: '#059669';
+$bar_text_on      = \Starter_Shelter\Helpers\text_on_color( $bar_color );
 $layout           = $attributes['layout'] ?? 'horizontal';
 $refresh_interval = $attributes['refreshInterval'] ?? 0;
 
@@ -108,7 +109,7 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_attrs );
         >
             <div 
                 class="sd-progress-fill"
-                style="width: <?php echo esc_attr( (string) round( $progress, 1 ) ); ?>%; background-color: <?php echo esc_attr( $bar_color ); ?>;"
+                style="width: <?php echo esc_attr( (string) round( $progress, 1 ) ); ?>%; background-color: <?php echo esc_attr( $bar_color ); ?>; --sd-on-progress: <?php echo esc_attr( $bar_text_on['on'] ); ?>;"
                 data-wp-style--width="context.campaign.progressWidth"
             >
                 <?php if ( $show_percentage ) : ?>

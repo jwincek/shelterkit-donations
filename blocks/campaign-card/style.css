@@ -31,6 +31,13 @@
 
 .sd-campaign-card {
     --sd-progress-color: #059669;
+    /*
+     * Text on the bar color, and the other of black and white for its hover
+     * shade. render.php sets both for the card's color; these are the
+     * default green's, which white text reads on at only 3.8:1 (#157).
+     */
+    --sd-on-progress: #000;
+    --sd-progress-away: #fff;
     --sd-progress-bg: color-mix(in srgb, currentcolor 12%, transparent);
     --sd-card-bg: var(--wp--preset--color--base, #fff);
     --sd-card-border: var(--sd-border);
@@ -124,7 +131,8 @@
     flex-shrink: 0;
     font-size: calc(0.875 * var(--sd-base-size));
     font-weight: 600;
-    color: var(--sd-progress-color);
+    /* The bar carries the color; the figure stays in the text color (#157). */
+    color: var(--wp--preset--color--contrast, currentcolor);
     min-width: 3rem;
     text-align: right;
     font-variant-numeric: tabular-nums;
@@ -163,11 +171,6 @@
     letter-spacing: 0.025em;
 }
 
-/* Stat variants */
-.sd-campaign-card .sd-stat-raised .sd-stat-value {
-    color: var(--sd-progress-color);
-}
-
 /* Action */
 .sd-campaign-card .sd-campaign-action {
     margin-top: 1rem;
@@ -180,7 +183,7 @@
     font-size: var(--sd-base-size);
     font-weight: 600;
     text-align: center;
-    color: #fff;
+    color: var(--sd-on-progress);
     background: var(--sd-progress-color);
     border: none;
     border-radius: 8px;
@@ -190,7 +193,7 @@
 }
 
 .sd-campaign-card .sd-donate-button:hover {
-    background: color-mix(in srgb, var(--sd-progress-color), #000 10%);
+    background: color-mix(in srgb, var(--sd-progress-color), var(--sd-progress-away) 10%);
 }
 
 .sd-campaign-card .sd-donate-button:active {
