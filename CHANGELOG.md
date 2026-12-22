@@ -134,6 +134,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the label inside the bar are white or black, whichever reads on the bar
   color; the button's hover shade keeps it readable. On the default green,
   where white read at 3.8:1, that text is now black.
+- Status text reads on dark styles and tinted pages (#164). The required
+  `*`, field error messages and a field's error edge, a lit candle, Campaign
+  Progress's "Campaign ended" and the Membership Form's "Logo selected" mix
+  their red, amber or green with the theme's text color, so they are darker
+  on a light theme and lighter on a dark one. They read at 3.4-3.9:1 on
+  Twenty Twenty-Five's Evening, Ipsum's After Hours and Twenty Twenty-One,
+  and the green at 2.8-3.8:1 on light themes; they now keep 4.5:1 on most
+  color variations. Campaign Card's "Ended" badge has darker red text, and
+  the Bronze donor level black text instead of white, so both reach 4.5:1.
 
 ## [4.3.0] - 2026-12-19
 

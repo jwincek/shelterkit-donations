@@ -406,7 +406,7 @@
 .sd-logo-status {
     font-weight: 600;
     font-size: calc(0.875 * var(--sd-base-size));
-    color: #059669;
+    color: var(--sd-text-success);
 }
 
 .sd-logo-note {

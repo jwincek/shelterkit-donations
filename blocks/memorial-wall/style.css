@@ -1007,11 +1007,11 @@
 
 .sd-candle-button:hover {
     background: rgba(251, 191, 36, 0.1);
-    color: #b45309;
+    color: var(--sd-text-lit);
 }
 
 .sd-candle-button:focus-visible {
-    outline: 2px solid #f59e0b;
+    outline: 2px solid var(--sd-text-lit);
     outline-offset: 2px;
 }
 
@@ -1027,7 +1027,7 @@
 
 /* Lit state */
 .sd-candle-button.sd-candle-lit {
-    color: #b45309;
+    color: var(--sd-text-lit);
 }
 
 .sd-candle-button.sd-candle-lit .sd-candle-flame {
