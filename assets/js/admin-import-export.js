@@ -19,7 +19,6 @@
 
 	const el = wp.element.createElement;
 	const useState = wp.element.useState;
-	const Fragment = wp.element.Fragment;
 	const render = wp.element.render;
 
 	const Button = wp.components.Button;
@@ -35,7 +34,6 @@
 	const Notice = wp.components.Notice;
 	const Spinner = wp.components.Spinner;
 	const TabPanel = wp.components.TabPanel;
-	const Icon = wp.components.Icon;
 	const DropZone = wp.components.DropZone;
 	const FormFileUpload = wp.components.FormFileUpload;
 

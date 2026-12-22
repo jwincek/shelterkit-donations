@@ -6,7 +6,6 @@
 		TextControl,
 		ToggleControl,
 		SelectControl,
-		RangeControl,
 		__experimentalNumberControl: NumberControl,
 	} = wp.components;
 	const { __ } = wp.i18n;

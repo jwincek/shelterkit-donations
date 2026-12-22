@@ -553,9 +553,11 @@ const { state, actions } = store( 'shelter-donations/memorials', {
 		 */
 		applyHighlights() {
 			const ctx = getContext();
+			// Both reads happen before any return, so this callback re-runs
+			// when the search or the items change (after navigation).
+			// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 			const search = ( ctx.filters?.search ?? '' ).trim();
-			// Read items to create a reactive dep — when items change
-			// (after navigation), this callback re-runs.
+			// eslint-disable-next-line no-unused-vars
 			const items = ctx.items;
 
 			const { ref } = getElement();
@@ -785,6 +787,8 @@ function* fetchAndRender( ctx ) {
 	const myNavId = ++navCounter;
 	ctx.isLoading = true;
 
+	// Built before the request, so the address matches what was asked for.
+	// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 	const newUrl = buildFilterUrl( ctx, ctx.page );
 
 	try {

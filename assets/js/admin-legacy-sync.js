@@ -25,15 +25,11 @@
 		CheckboxControl,
 		Flex,
 		FlexItem,
-		Icon,
 		Modal,
 		Notice,
-		Panel,
-		PanelBody,
 		SelectControl,
 		Spinner,
 		TextControl,
-		ToggleControl,
 	} = wp.components;
 	const { __, sprintf } = wp.i18n;
 
@@ -525,23 +521,6 @@
 						)
 					)
 				)
-		);
-	}
-
-	/**
-	 * Progress Bar Component
-	 */
-	function ProgressBar( { progress, total } ) {
-		const percent =
-			total > 0 ? Math.round( ( progress / total ) * 100 ) : 0;
-
-		return el(
-			'div',
-			{ className: 'sd-progress-bar' },
-			el( 'div', {
-				className: 'sd-progress-bar-fill',
-				style: { width: `${ percent }%` },
-			} )
 		);
 	}
 

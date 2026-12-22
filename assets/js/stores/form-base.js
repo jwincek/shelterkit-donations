@@ -246,6 +246,8 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 	form.showSuccess = false;
 
 	const controller = new AbortController();
+	// The timer has to start before the request; finally clears it.
+	// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 	const timeoutId = setTimeout( () => controller.abort(), SUBMIT_TIMEOUT );
 
 	try {

@@ -7,7 +7,6 @@
  * @since 2.0.0
  */
 
-/* global jQuery, wp, skdonDataIntegrity */
 ( function ( $ ) {
 	'use strict';
 
@@ -424,7 +423,6 @@
 	// ── Purge ───────────────────────────────────────────────────
 
 	$( document ).on( 'click', '.sd-purge-btn', function () {
-		const postType = $( this ).data( 'post-type' );
 		const label = $( this ).data( 'label' );
 		const count = $( this ).data( 'count' );
 
@@ -443,6 +441,7 @@
 		}
 
 		// Second confirmation: type the post type slug.
+		const postType = $( this ).data( 'post-type' );
 		const typed = prompt(
 			__(
 				'Type the post type slug to confirm:',

@@ -99,7 +99,7 @@
 					editPost.openGeneralSidebar( 'edit-post/document' );
 				}
 			},
-			[ postType ]
+			[ postType, editPost ]
 		);
 
 		if ( postType !== 'skdon_memorial' ) {
@@ -279,6 +279,8 @@
 						);
 					} );
 			}
+			// Runs once, when the panel opens: later changes come from the picker.
+			// eslint-disable-next-line react-hooks/exhaustive-deps
 		}, [] );
 
 		// Search donors as user types.

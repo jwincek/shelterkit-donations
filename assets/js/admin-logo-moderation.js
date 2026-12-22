@@ -85,12 +85,13 @@
 			e.preventDefault();
 
 			const $btn = $( e.currentTarget );
-			const $card = $btn.closest( '.sd-logo-card' );
-			const membershipId = $btn.data( 'id' );
 
 			if ( $btn.hasClass( 'disabled' ) ) {
 				return;
 			}
+
+			const $card = $btn.closest( '.sd-logo-card' );
+			const membershipId = $btn.data( 'id' );
 
 			// Show loading state.
 			$btn.addClass( 'disabled' ).text( skdonLogoMod.approving );
@@ -162,15 +163,16 @@
 		 * Handle rejection confirmation.
 		 */
 		handleReject() {
-			const membershipId = $( '#sd-reject-membership-id' ).val();
 			const reason = $( '#sd-reject-reason' ).val();
-			const notes = $( '#sd-reject-notes' ).val();
 
 			if ( ! reason ) {
 				alert( skdonLogoMod.selectReason );
 				$( '#sd-reject-reason' ).focus();
 				return;
 			}
+
+			const membershipId = $( '#sd-reject-membership-id' ).val();
+			const notes = $( '#sd-reject-notes' ).val();
 
 			const $confirmBtn = $( '.sd-modal-confirm' );
 			$confirmBtn.addClass( 'disabled' ).text( skdonLogoMod.rejecting );
