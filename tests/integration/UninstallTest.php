@@ -101,6 +101,23 @@ final class UninstallTest extends WP_UnitTestCase {
     }
 
     /**
+     * Shelter Details is shared by every ShelterKit plugin, so even a purge
+     * keeps the shelter's details and its "Search engines" setting (the
+     * profile's README, rule 7).
+     */
+    public function test_purge_keeps_shelter_details(): void {
+        update_option( 'shelterkit_organization', [ 'name' => 'Shared Shelter' ] );
+        update_option( 'shelterkit_structured_data', '1' );
+        update_option( 'starter_shelter_options', [ 'delete_data_on_uninstall' => true ] );
+
+        starter_shelter_run_uninstall();
+        wp_cache_flush();
+
+        $this->assertSame( [ 'name' => 'Shared Shelter' ], get_option( 'shelterkit_organization' ) );
+        $this->assertSame( '1', get_option( 'shelterkit_structured_data' ) );
+    }
+
+    /**
      * Every option, transient and per-user option the plugin stores, by
      * name. Until 4.0 the options added since 3.1 (the settings version, the
      * family-notification repair, the date repair) survived a purge.

@@ -186,7 +186,7 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 		$this->assertSame( array_merge( self::TOKENS, self::STATUS_TOKENS, [ 'sd-accent-text' ] ), array_column( $m, 1 ) );
 		foreach ( $m as [ , $name, $value ] ) {
 			if ( 'sd-accent-text' === $name ) {
-				$pattern = '/^color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) \d+%, currentcolor\)$/';
+				$pattern = '/^var\(--shelterkit-accent-text, color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) \d+%, currentcolor\)\)$/';
 			} elseif ( in_array( $name, self::STATUS_TOKENS, true ) ) {
 				$pattern = '/^color-mix\(in srgb, #[0-9a-f]{6} \d+%, currentcolor\)$/';
 			} else {
@@ -350,22 +350,28 @@ final class ThemeColorTokensTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The shared accent text is the one Shelter Details 1.7.0 works out for
+	 * the page (shelterkit-profile#21), else a share of the accent.
+	 *
 	 * A block's own accent is set on its wrapper, and a custom property's
 	 * var() resolves where the property is declared. So a block that can set
 	 * --sd-accent declares --sd-accent-text again on its wrapper, from its own
-	 * accent, at the same share as tokens.css.
+	 * accent, at the same share, for when no text color was worked out for
+	 * it. Only there: declared on every wrapper, it would hide the shared
+	 * one.
 	 */
 	public function test_blocks_with_their_own_accent_mix_it_at_the_same_share(): void {
 		$sheets = $this->sheets();
-		$this->assertMatchesRegularExpression( '/--sd-accent-text:\s*color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) (\d+)%, currentcolor\);/', $sheets['blocks/shared/tokens.css'], 'tokens.css' );
-		preg_match( '/--sd-accent-text:\s*color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) (\d+)%/', $sheets['blocks/shared/tokens.css'], $share );
+		$this->assertMatchesRegularExpression( '/--sd-accent-text:\s*var\(--shelterkit-accent-text, color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) (\d+)%, currentcolor\)\);/', $sheets['blocks/shared/tokens.css'], 'tokens.css' );
+		preg_match( '/--sd-accent-text:\s*var\(--shelterkit-accent-text, color-mix\(in srgb, var\(--shelterkit-accent, #2271b1\) (\d+)%/', $sheets['blocks/shared/tokens.css'], $share );
 
 		foreach ( self::OWN_ACCENT_SHEETS as $file ) {
 			$this->assertMatchesRegularExpression(
-				'/--sd-accent-text:\s*color-mix\(in srgb, var\(--sd-accent, var\(--shelterkit-accent, #2271b1\)\) ' . $share[1] . '%, currentcolor\);/',
+				'/\.sd-[a-z-]+\[style\*="--sd-accent"\]\s*\{\s*--sd-accent-text:\s*color-mix\(in srgb, var\(--sd-accent\) ' . $share[1] . '%, currentcolor\);\s*\}/',
 				$sheets[ $file ],
 				"{$file} must mix its own accent at {$share[1]}%"
 			);
+			$this->assertSame( 1, substr_count( $sheets[ $file ], '--sd-accent-text:' ), "{$file} declares the accent text only for its own accent" );
 		}
 	}
 

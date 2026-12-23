@@ -41,9 +41,19 @@
  */
 .sd-memorial-form {
     --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
-    --sd-accent-text: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent, #2271b1)) 70%, currentcolor);
     --sd-accent-light: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, var(--wp--preset--color--base, #fff));
     --sd-accent-ring: color-mix(in srgb, var(--sd-accent, var(--shelterkit-accent)) 10%, transparent);
+}
+
+/*
+ * Text in the accent. With no Accent of its own the block uses the shared
+ * --sd-accent-text. Its own Accent comes with a text color worked out for
+ * the page, which Helpers\accent_style() prints beside it and which wins
+ * over this; where none is known, 70% of the accent mixed with the text
+ * around it.
+ */
+.sd-memorial-form[style*="--sd-accent"] {
+    --sd-accent-text: color-mix(in srgb, var(--sd-accent) 70%, currentcolor);
 }
 
 .sd-memorial-form {
