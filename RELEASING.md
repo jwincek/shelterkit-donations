@@ -136,8 +136,9 @@ menu of the plugin whose copy won; its old addresses redirect to Settings.
 
 | Plugin | Profile copy |
 | --- | --- |
-| ShelterKit Donations | 1.5.0 — Settings → Shelter Details, block bindings, Shelter patterns |
-| ShelterKit Pets | 1.5.0 (3.3.0, unreleased) |
+| ShelterKit Donations | 1.8.0 (4.4.0) |
+| ShelterKit Pets | 1.8.0 (3.5.0) |
+| ShelterKit Shelter Details, the profile as a plugin of its own | 1.8.0 (not yet in the plugin directory) |
 
 A lower copy is not a bug: the highest present wins, and nothing in Pets reads
 `tax_id`. As of 1.3.0 `save()` merges into the stored option rather than

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T04:46:20+00:00\n"
-"Project-Id-Version: ShelterKit Donations 4.3.0\n"
+"POT-Creation-Date: 2026-12-23T20:58:24+00:00\n"
+"Project-Id-Version: ShelterKit Donations 4.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -5839,7 +5839,7 @@ msgid "You are not allowed to edit the shelter details."
 msgstr ""
 
 #: includes/shelterkit/class-shelterkit-profile.php:622
-msgid "Entered once and used everywhere the shelter identifies itself — printed kennel cards, and anything else in the ShelterKit family that needs an address."
+msgid "Entered once and used everywhere the shelter identifies itself: in blocks and patterns on your site, and in every ShelterKit plugin."
 msgstr ""
 
 #: includes/shelterkit/class-shelterkit-profile.php:626

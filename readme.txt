@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 4.3.0
+Stable tag: 4.4.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -135,6 +135,12 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.4.0 =
+* The blocks share one accent with ShelterKit Pets: your Brand color, or without one, your theme's button colors instead of green. Text on the accent is black or white, whichever reads.
+* Greys, borders, status colors and text in the accent follow your theme, and stay readable on dark styles and classic themes. So do Campaign Card, Campaign Progress and the My Account donor screens.
+* Shelter Details 1.8.0: social media profiles for the Social Icons block, a Site Health check for your contact details, and optional structured data for search engines.
+* For developers: `Starter_Shelter\Helpers\block_color()` and `brand_color()` are deprecated. Use `ShelterKit_Profile::block_color()` and `brand_color()`.
+
 = 4.3.0 =
 * Shelter Details has moved to Settings → Shelter Details. It used to sit under the Donations menu, or under Pets on a site with ShelterKit Pets too, and could move between them as either plugin updated. Old links lead to the new place.
 * New Brand color in Shelter Details. The Donation, Membership and Memorial Forms and the Memorial Wall use it for buttons, selected options and highlights, unless a block has its own Accent under Styles. With neither set, they look as before.
@@ -249,6 +255,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.4.0 =
+Without a Brand color, buttons and highlights take your theme's button colors instead of green; set one under Settings → Shelter Details to choose your own. Text and fields are easier to read, also on dark styles. Purge your page cache after updating.
 
 = 4.3.0 =
 Shelter Details moves to Settings → Shelter Details, and old links lead there. New: a Brand color for the forms and the Memorial Wall, and Shelter patterns that show your shelter's contact details anywhere on the site.
