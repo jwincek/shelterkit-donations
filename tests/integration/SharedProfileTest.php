@@ -43,12 +43,12 @@ final class SharedProfileTest extends WP_UnitTestCase {
 		parent::tear_down();
 	}
 
-	public function test_this_plugin_registers_release_1_6_0(): void {
+	public function test_this_plugin_registers_release_1_7_0(): void {
 		$this->assertSame(
 			STARTER_SHELTER_PATH . 'includes/shelterkit/class-shelterkit-profile.php',
-			ShelterKit_Profile_Versions::registered()['1.6.0'] ?? null
+			ShelterKit_Profile_Versions::registered()['1.7.0'] ?? null
 		);
-		$this->assertTrue( version_compare( ShelterKit_Profile::VERSION, '1.6.0', '>=' ) );
+		$this->assertTrue( version_compare( ShelterKit_Profile::VERSION, '1.7.0', '>=' ) );
 	}
 
 	/**

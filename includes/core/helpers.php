@@ -1802,14 +1802,17 @@ function block_color( $slug, $custom ): string {
  * The style that gives a block the accent chosen under Styles → Accent.
  *
  * Sets --sd-accent, which the block's stylesheet reads for its buttons,
- * selected options and highlights. With no accent chosen it sets nothing, and
- * the stylesheet falls back to the shared --shelterkit-accent that Shelter
- * Details prints on every page: the Brand color, or with none, the theme's
- * button colors.
+ * selected options and highlights, and --sd-accent-text, the accent as text
+ * on the page, when Shelter Details can work it out. With no accent chosen
+ * it sets nothing, and the stylesheet falls back to the shared
+ * --shelterkit-accent and --shelterkit-accent-text that Shelter Details
+ * prints on every page: the Brand color, or with none, the theme's button
+ * colors.
  *
  * @since 4.1.0
  * @since 4.3.0 Falls back to the Shelter Details Brand color.
  * @since 4.4.0 No longer falls back: the shared accent stands in, in CSS.
+ *              Adds --sd-accent-text, from Shelter Details 1.7.0.
  *
  * @param array<string, mixed> $attributes Block attributes.
  * @return string A declaration ending in `;`, as get_block_wrapper_attributes()
@@ -1817,7 +1820,12 @@ function block_color( $slug, $custom ): string {
  */
 function accent_style( array $attributes ): string {
     $color = \ShelterKit_Profile::block_color( $attributes['accentColor'] ?? null, $attributes['customAccentColor'] ?? null );
-    return '' === $color ? '' : '--sd-accent:' . $color . ';';
+    if ( '' === $color ) {
+        return '';
+    }
+
+    $text = \ShelterKit_Profile::accent_text( $color );
+    return '--sd-accent:' . $color . ';' . ( '' === $text ? '' : '--sd-accent-text:' . $text . ';' );
 }
 
 /**

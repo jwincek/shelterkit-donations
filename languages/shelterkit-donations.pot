@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T18:04:30+00:00\n"
+"POT-Creation-Date: 2026-12-23T04:46:20+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -1971,7 +1971,7 @@ msgid "REST API"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:2227
-#: includes/shelterkit/class-shelterkit-profile.php:203
+#: includes/shelterkit/class-shelterkit-profile.php:264
 msgid "Website"
 msgstr ""
 
@@ -2815,7 +2815,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1356
 #: includes/admin/class-reports.php:1382
 #: includes/admin/class-settings.php:647
-#: includes/shelterkit/class-shelterkit-profile.php:202
+#: includes/shelterkit/class-shelterkit-profile.php:263
 msgid "Email"
 msgstr ""
 
@@ -3528,7 +3528,7 @@ msgid "Last name"
 msgstr ""
 
 #: includes/admin/class-privacy.php:129
-#: includes/shelterkit/class-shelterkit-profile.php:201
+#: includes/shelterkit/class-shelterkit-profile.php:262
 #: templates/myaccount/donor-dashboard.php:130
 msgid "Phone"
 msgstr ""
@@ -5703,141 +5703,393 @@ msgstr ""
 msgid "Failed to generate statement."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:195
+#: includes/shelterkit/class-shelterkit-profile-schema.php:371
+msgid "Search engines"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:376
+msgid "Describe this site as an animal shelter in its structured data"
+msgstr ""
+
+#. translators: %s: the SEO plugin's name.
+#: includes/shelterkit/class-shelterkit-profile-schema.php:383
+#, php-format
+msgid "%s is active, so this refines the organisation it already describes. Nothing extra is added to your pages."
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:387
+msgid "An SEO plugin is active that this cannot work with, so nothing will be added — two descriptions of the same organisation are worse than one."
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:389
+msgid "No SEO plugin was detected, so your shelter details will be described on every page. Requires an address, phone number or email above."
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:427
+msgid "Handled by ShelterKit Pets, which has its own copy"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:432
+msgid "Off"
+msgstr ""
+
+#. translators: %s: the SEO plugin's name.
+#: includes/shelterkit/class-shelterkit-profile-schema.php:439
+#, php-format
+msgid "On: refines what %s already describes"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:444
+msgid "On, but nothing is printed: an SEO plugin it cannot work with is active"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:450
+msgid "On: printed on every page"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:453
+msgid "On, but nothing is printed until an address, phone number or email is filled in"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile-schema.php:459
+msgid "Structured data"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:256
 msgid "Shelter name"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:196
+#: includes/shelterkit/class-shelterkit-profile.php:257
 #: templates/myaccount/donor-dashboard.php:135
 msgid "Street address"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:197
+#: includes/shelterkit/class-shelterkit-profile.php:258
 msgid "Town or city"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:198
+#: includes/shelterkit/class-shelterkit-profile.php:259
 msgid "State or county"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:199
+#: includes/shelterkit/class-shelterkit-profile.php:260
 msgid "Postal code"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:200
+#: includes/shelterkit/class-shelterkit-profile.php:261
 #: templates/myaccount/donor-dashboard.php:154
 msgid "Country"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:204
+#: includes/shelterkit/class-shelterkit-profile.php:265
 msgid "Tax ID (EIN)"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:205
+#: includes/shelterkit/class-shelterkit-profile.php:266
+#: includes/shelterkit/class-shelterkit-profile.php:852
 msgid "Brand color"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:364
-#: includes/shelterkit/class-shelterkit-profile.php:365
-#: includes/shelterkit/class-shelterkit-profile.php:477
-#: includes/shelterkit/class-shelterkit-profile.php:785
-#: includes/shelterkit/class-shelterkit-profile.php:856
+#: includes/shelterkit/class-shelterkit-profile.php:268
+msgid "Facebook"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:269
+msgid "Instagram"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:270
+msgid "TikTok"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:271
+msgid "YouTube"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:272
+msgid "X"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:273
+msgid "Bluesky"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:274
+msgid "Threads"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:275
+msgid "LinkedIn"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:276
+msgid "Mastodon"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:501
+#: includes/shelterkit/class-shelterkit-profile.php:502
+#: includes/shelterkit/class-shelterkit-profile.php:619
+#: includes/shelterkit/class-shelterkit-profile.php:1276
+#: includes/shelterkit/class-shelterkit-profile.php:1347
 msgid "Shelter Details"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:446
+#: includes/shelterkit/class-shelterkit-profile.php:583
 msgid "You are not allowed to edit the shelter details."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:480
+#: includes/shelterkit/class-shelterkit-profile.php:622
 msgid "Entered once and used everywhere the shelter identifies itself — printed kennel cards, and anything else in the ShelterKit family that needs an address."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:484
+#: includes/shelterkit/class-shelterkit-profile.php:626
 msgid "Shelter details saved."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:507
+#: includes/shelterkit/class-shelterkit-profile.php:649
 msgid "Leave blank to use the site title."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:509
+#: includes/shelterkit/class-shelterkit-profile.php:651
 msgid "Buttons, links and highlights in ShelterKit blocks. A block's own Accent color, under Styles, wins over it. Leave blank to use the theme's button colors, or the blocks' own colors where the theme has none."
 msgstr ""
 
 #. translators: %s: contrast ratio, such as 3.2
-#: includes/shelterkit/class-shelterkit-profile.php:515
+#: includes/shelterkit/class-shelterkit-profile.php:657
 #, php-format
 msgid "White text on this color is %s:1, below the 4.5:1 guideline, so ShelterKit blocks put black text on it."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:541
+#: includes/shelterkit/class-shelterkit-profile.php:669
+msgid "Social media"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:670
+msgid "The full address of each profile, starting with https://. A Social Icon bound to Shelter Details links to the profile for its service, and shows nothing while that one is blank."
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:705
 msgid "Save shelter details"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:589
+#: includes/shelterkit/class-shelterkit-profile.php:733
+#: includes/shelterkit/class-shelterkit-profile.php:1414
+msgid "Shelter contact details"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:759
+msgid "Your shelter's contact details are filled in"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:760
+msgid "Your shelter's contact details are missing"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:762
+msgid "ShelterKit"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:767
+msgid "ShelterKit blocks, and anything your ShelterKit plugins print, can show visitors how to reach the shelter."
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:768
+msgid "ShelterKit blocks that show the shelter's address, phone number or email are left out of your pages, and anything your ShelterKit plugins print goes without them."
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:775
+msgid "Enter your shelter's details"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:799
+msgid "Version loaded"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:815
+msgid "Copies present"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:816
+msgid "None registered"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:826
+msgid "Filled in"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:829
+msgid "Missing, so the site title is used"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:832
+msgid "Missing"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:845
+msgid "Social profiles"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:846
+msgid "None filled in"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:853
+msgid "Set"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:853
+msgid "Not set"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:859
+msgid "None, so each plugin uses its own colors"
+msgstr ""
+
+#. translators: 1: the accent, a hex color; 2: the text color on it; 3: the hover shade.
+#: includes/shelterkit/class-shelterkit-profile.php:864
+#, php-format
+msgid "From the Brand color: %1$s, with %2$s text, %3$s on hover"
+msgstr ""
+
+#. translators: 1: the accent, a hex color; 2: the text color on it; 3: the hover shade.
+#: includes/shelterkit/class-shelterkit-profile.php:867
+#, php-format
+msgid "From the theme's button colors: %1$s, with %2$s text, %3$s on hover"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:873
+#: blocks/shared/accent-control.js:41
+#: blocks/shared/accent-control.js:46
+msgid "Accent"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:881
+msgid "Not worked out, because the page's colors aren't known, so each plugin uses its own"
+msgstr ""
+
+#. translators: %s: a hex color.
+#: includes/shelterkit/class-shelterkit-profile.php:885
+#, php-format
+msgid "%s, a fixed color"
+msgstr ""
+
+#. translators: %s: a hex color.
+#: includes/shelterkit/class-shelterkit-profile.php:889
+#, php-format
+msgid "%s on the page: the text color around it"
+msgstr ""
+
+#. translators: 1: a hex color; 2: a percentage.
+#: includes/shelterkit/class-shelterkit-profile.php:893
+#, php-format
+msgid "%1$s on the page: %2$d%% of the accent, mixed with the text color around it"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:897
+msgid "Accent as text"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:908
+msgid "ShelterKit Shelter Details"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:909
+msgid "Which copy of Shelter Details loaded, and which of its fields are filled in. What they hold is never listed."
+msgstr ""
+
+#. translators: %s: a version number.
+#: includes/shelterkit/class-shelterkit-profile.php:949
+#, php-format
+msgid "%s, outside the plugins folder"
+msgstr ""
+
+#. translators: 1: a version number; 2: a plugin's folder name.
+#: includes/shelterkit/class-shelterkit-profile.php:956
+#, php-format
+msgid "%1$s, from %2$s"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:1008
 msgid "Address, on one line"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:599
+#: includes/shelterkit/class-shelterkit-profile.php:1009
+msgid "Address and phone, on one line"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:1019
 msgid "Tax ID, with its label"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:600
+#: includes/shelterkit/class-shelterkit-profile.php:1020
 msgid "Copyright line: the year and the shelter name"
 msgstr ""
 
+#: includes/shelterkit/class-shelterkit-profile.php:1021
+msgid "Social profile, for the icon's service"
+msgstr ""
+
+#. translators: 1: the shelter's address, on one line; 2: its phone number.
+#: includes/shelterkit/class-shelterkit-profile.php:1062
+#, php-format
+msgid "%1$s · %2$s"
+msgstr ""
+
 #. translators: 1: the current year, 2: the shelter's name.
-#: includes/shelterkit/class-shelterkit-profile.php:626
+#: includes/shelterkit/class-shelterkit-profile.php:1071
 #, php-format
 msgid "© %1$s %2$s"
 msgstr ""
 
 #. translators: %s: the shelter's tax ID, such as an EIN.
-#: includes/shelterkit/class-shelterkit-profile.php:638
+#: includes/shelterkit/class-shelterkit-profile.php:1083
 #, php-format
 msgid "Tax ID: %s"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:894
+#: includes/shelterkit/class-shelterkit-profile.php:1389
 msgid "Shelter"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:919
-msgid "Shelter contact details"
-msgstr ""
-
-#: includes/shelterkit/class-shelterkit-profile.php:920
+#: includes/shelterkit/class-shelterkit-profile.php:1415
 msgid "The shelter name, address, phone and email from Shelter Details, with a button for directions."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:933
-#: includes/shelterkit/class-shelterkit-profile.php:948
+#: includes/shelterkit/class-shelterkit-profile.php:1428
+#: includes/shelterkit/class-shelterkit-profile.php:1443
 msgid "Get directions"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:940
+#: includes/shelterkit/class-shelterkit-profile.php:1435
 msgid "Shelter contact buttons"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:941
+#: includes/shelterkit/class-shelterkit-profile.php:1436
 msgid "Call, email and directions buttons that use Shelter Details."
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:946
+#: includes/shelterkit/class-shelterkit-profile.php:1441
 msgid "Call us"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:947
+#: includes/shelterkit/class-shelterkit-profile.php:1442
 msgid "Email us"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:954
+#: includes/shelterkit/class-shelterkit-profile.php:1449
 msgid "Shelter copyright and tax ID"
 msgstr ""
 
-#: includes/shelterkit/class-shelterkit-profile.php:955
+#: includes/shelterkit/class-shelterkit-profile.php:1450
 msgid "A copyright line with the shelter name and the tax ID from Shelter Details."
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:1472
+msgid "Shelter social links"
+msgstr ""
+
+#: includes/shelterkit/class-shelterkit-profile.php:1473
+msgid "Social icons for the profiles in Shelter Details. An icon shows once its profile is filled in."
 msgstr ""
 
 #: includes/templates/register-templates.php:40
@@ -8526,11 +8778,6 @@ msgstr ""
 
 #: blocks/memorial-wall/edit.js:408
 msgid "No memorial tributes have been created yet. Once donors submit tributes through the Memorial Form block or WooCommerce checkout, they will appear here."
-msgstr ""
-
-#: blocks/shared/accent-control.js:41
-#: blocks/shared/accent-control.js:46
-msgid "Accent"
 msgstr ""
 
 #: blocks/shared/accent-control.js:56

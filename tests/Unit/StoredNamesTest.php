@@ -44,8 +44,13 @@ final class StoredNamesTest extends TestCase {
 		'includes/rest/class-candles-controller.php $key'                        => 'skdon_anon_candle_{sender}',
 	];
 
-	/** Options other code owns: the settings blob uninstall names itself, and the profile every ShelterKit plugin shares. */
-	private const NOT_OURS_TO_LIST = [ 'starter_shelter_options', 'shelterkit_organization' ];
+	/**
+	 * Options other code owns: the settings blob uninstall names itself, and
+	 * the profile every ShelterKit plugin shares, with its "Search engines"
+	 * setting since 1.7.0. Removing one plugin must not delete those (the
+	 * profile's README, rule 7).
+	 */
+	private const NOT_OURS_TO_LIST = [ 'starter_shelter_options', 'shelterkit_organization', 'shelterkit_structured_data' ];
 
 	public function test_every_written_option_and_transient_is_one_uninstall_deletes(): void {
 		$missing  = [];

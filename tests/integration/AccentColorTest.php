@@ -71,6 +71,30 @@ final class AccentColorTest extends WP_UnitTestCase {
 		}
 	}
 
+	/**
+	 * A block's own accent comes with a text color for it, which Shelter
+	 * Details 1.7.0 works out for the page (shelterkit-profile#21). A yellow
+	 * can't be text on white, so the text is a darker yellow. The suite's
+	 * classic theme has no background color until one is set, and then no
+	 * text color is known or written.
+	 */
+	public function test_a_blocks_own_accent_gets_text_that_reads_on_the_page(): void {
+		foreach ( array_keys( self::BLOCKS ) as $block ) {
+			$this->assertSame( [ '--sd-accent:#ffd60a' ], array_values( array_filter( $this->declarations( $this->wrapper_style( $block, [ 'customAccentColor' => '#ffd60a' ] ) ), static fn( string $d ): bool => str_starts_with( $d, '--sd-' ) ) ), "{$block}, no page colors known" );
+		}
+
+		set_theme_mod( 'background_color', 'ffffff' );
+		$text = \ShelterKit_Profile::accent_text( '#ffd60a' );
+		$this->assertMatchesRegularExpression( '/^#[0-9a-f]{6}$/', $text );
+		$this->assertNotSame( '#ffd60a', $text );
+
+		foreach ( array_keys( self::BLOCKS ) as $block ) {
+			$declarations = $this->declarations( $this->wrapper_style( $block, [ 'customAccentColor' => '#ffd60a' ] ) );
+			$this->assertContains( '--sd-accent:#ffd60a', $declarations, $block );
+			$this->assertContains( '--sd-accent-text:' . $text, $declarations, $block );
+		}
+	}
+
 	public function test_a_chosen_accent_reaches_each_blocks_wrapper(): void {
 		foreach ( array_keys( self::BLOCKS ) as $block ) {
 			$this->assertContains( '--sd-accent:var(--wp--preset--color--accent-3)', $this->declarations( $this->wrapper_style( $block, [ 'accentColor' => 'accent-3' ] ) ), $block );
@@ -81,7 +105,7 @@ final class AccentColorTest extends WP_UnitTestCase {
 
 	/**
 	 * The Brand color no longer goes on each block. Shelter Details, which
-	 * this plugin carries at 1.6.0, prints it once as the shared accent.
+	 * this plugin carries at 1.7.0, prints it once as the shared accent.
 	 */
 	public function test_the_brand_color_is_printed_once_not_on_each_block(): void {
 		\ShelterKit_Profile::save( [ 'brand_color' => '#B4235A' ] );

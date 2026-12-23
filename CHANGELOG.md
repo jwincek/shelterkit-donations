@@ -41,9 +41,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that background rather than with white. Campaign Card and Donor Stats no
   longer switch to dark cards by the visitor's system setting, which put dark
   cards on light sites.
-- Shelter Details is now 1.6.0. Its Brand color help and the Accent panel's
-  help say what a block uses with no color chosen, and the translation
-  template has both.
+- Shelter Details is now 1.7.0. Its Brand color help and the Accent panel's
+  help say what a block uses with no color chosen. 1.7.0 adds, on every site
+  with a ShelterKit plugin, a Site Health check for the shelter's contact
+  details, optional `AnimalShelter` structured data for search engines
+  under Settings → Shelter Details, fields for the shelter's social media
+  profiles with a Social Icons pattern, and the accent as text (below). The
+  translation template has their strings.
 - `bin/check-versions.sh` is replaced by `bin/versions.php`, the version script
   the ShelterKit plugins share from jwincek/shelterkit-dev v1.2.0. CI and the
   release run `bin/versions.php check`, which checks everything the old script
@@ -148,8 +152,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and tier amounts, the memorial dedication and the Donor Dashboard's
   figures and links mix the accent 70% with the theme's text color instead
   of using it as it is. On Twenty Twenty-One the blue fallback read at
-  3.6-3.9:1; it now reads at 5.2:1. A Brand color far from the page's own
-  lightness, such as a dark one on a dark style, can still fall short.
+  3.6-3.9:1; it now reads at 5.2:1.
+  - **With Shelter Details 1.7.0 the share is worked out for the page**
+    (shelterkit-profile#21): as much of the accent, mixed with the text
+    color, as reaches 4.5:1 there, up to 70%. So a dark Brand color on a
+    dark style, or a light one on a light theme, reads too, which a fixed
+    share could not reach. A form's own Accent gets a text color worked out
+    the same way. Where the page's colors aren't known, the 70% mix stays.
 - The My Account donor screens follow the theme's colors (#166). Their
   panels, secondary text and borders come from the blocks' shared tokens
   instead of fixed light greys, so on a dark style the panels stay dark:
