@@ -16,6 +16,8 @@ use Starter_Shelter\Helpers;
 // Get campaign ID. Cast: the editor's preview sends a number attribute as
 // a float (#114).
 $campaign_id = (int) ( $attributes['campaignId'] ?? 0 );
+// The campaign title's heading level (#173).
+$heading_tag = Helpers\heading_tag( $attributes );
 
 // The campaign's figures, from the campaign-progress ability: a donation
 // drive in dollars, a membership drive in members (#117).
@@ -88,7 +90,7 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_attrs );
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup from get_block_wrapper_attributes(); JSON attrs are escaped by that function. ?>>
     
     <?php if ( $show_title ) : ?>
-    <h3 class="sd-campaign-title"><?php echo esc_html( $figures['name'] ); ?></h3>
+    <<?php echo tag_escape( $heading_tag ); ?> class="sd-campaign-title"><?php echo esc_html( $figures['name'] ); ?></<?php echo tag_escape( $heading_tag ); ?>>
     <?php endif; ?>
 
     <?php if ( $show_description && $figures['description'] ) : ?>

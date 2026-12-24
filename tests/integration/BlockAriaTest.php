@@ -70,7 +70,7 @@ final class BlockAriaTest extends WP_UnitTestCase {
 
         $this->assertStringContainsString( 'role="list"', $html );
         $this->assertStringContainsString( 'aria-labelledby="sd-mw-tier-', $html, 'Tier section is labelled by its heading.' );
-        $this->assertMatchesRegularExpression( '/<h3[^>]*\bid="sd-mw-tier-/', $html, 'Heading carries the referenced id.' );
+        $this->assertMatchesRegularExpression( '/<h2[^>]*\bid="sd-mw-tier-/', $html, 'Heading carries the referenced id.' );
     }
 
     public function test_business_slideshow_slide_picker_uses_group_and_aria_current(): void {

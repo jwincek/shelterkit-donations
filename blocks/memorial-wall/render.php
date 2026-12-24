@@ -61,6 +61,7 @@ $show_date        = $attributes['showDate'] ?? true;
 $show_image       = $attributes['showImage'] ?? true;
 $truncate_length  = (int) ( $attributes['truncateTribute'] ?? 100 );
 $empty_message    = $attributes['emptyMessage'] ?: __( 'No memorials found.', 'shelterkit-donations' );
+$heading_tag      = \Starter_Shelter\Helpers\heading_tag( $attributes ); // Each memorial name's (#173).
 
 // ─── URL parameters (for SSR + bookmarkable URLs) ────────────────────
 $current_page      = max( 1, absint( \Starter_Shelter\Helpers\query_param( 'memorial-page' ) ) );
@@ -402,7 +403,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                             <span class="sd-badge-text" data-wp-text="state.typeBadgeLabel"></span>
                         </span>
                         <p class="sd-memorial-dedication" data-wp-text="context.item.dedication_type_label"></p>
-                        <h3 class="sd-memorial-name" data-wp-text="context.item.honoree_name"></h3>
+                        <<?php echo tag_escape( $heading_tag ); ?> class="sd-memorial-name" data-wp-text="context.item.honoree_name"></<?php echo tag_escape( $heading_tag ); ?>>
                         <p class="sd-memorial-tribute" data-wp-text="state.truncatedTribute"></p>
 
                         <footer class="sd-memorial-meta">
@@ -487,7 +488,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                     </span>
                     <?php endif; ?>
                     <p class="sd-memorial-dedication"><?php echo esc_html( $item['dedication_type_label'] ?? '' ); ?></p>
-                    <h3 class="sd-memorial-name"><?php echo esc_html( $item['honoree_name'] ?? '' ); ?></h3>
+                    <<?php echo tag_escape( $heading_tag ); ?> class="sd-memorial-name"><?php echo esc_html( $item['honoree_name'] ?? '' ); ?></<?php echo tag_escape( $heading_tag ); ?>>
                     <?php if ( $tribute ) : ?>
                     <p class="sd-memorial-tribute"><?php echo esc_html( $tribute ); ?></p>
                     <?php endif; ?>

@@ -35,6 +35,11 @@
         }
     },
     "attributes": {
+        "headingLevel": {
+            "type": "integer",
+            "default": 2,
+            "enum": [2, 3, 4, 5, 6]
+        },
         "campaignId": {
             "type": "number"
         },
