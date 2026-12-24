@@ -45,5 +45,51 @@
 		{ "case": "another button's amount", "form": { "amount": 50 }, "buttonAmount": 25, "selected": false },
 		{ "case": "a button without an amount", "form": { "amount": 50 }, "buttonAmount": null, "selected": false },
 		{ "case": "nothing chosen", "form": {}, "buttonAmount": 50, "selected": false }
+	],
+	"membershipTiers": {
+		"individual": { "family": { "name": "Family Membership", "price": 25 }, "basic": { "label": "Basic", "amount": 15 }, "donor": { "name": "Donor Membership", "price": 250 } },
+		"business": { "donor": { "name": "Donor Business Membership", "price": 250 } }
+	},
+	"donorNameTexts": {
+		"business": { "label": "Business Name", "placeholder": "Enter your business name...", "help": "Your business name as it will appear on our website." },
+		"individual": { "label": "Your Name", "placeholder": "Enter your name...", "help": "How your name will appear on our membership records." }
+	},
+	"membershipCanProceed": [
+		{ "case": "a level", "form": { "membershipType": "individual", "selectedTier": "family", "donorName": "" }, "context": { "productConfigured": true }, "canProceed": true },
+		{ "case": "no level", "form": { "membershipType": "individual", "selectedTier": "", "donorName": "" }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "no level, as null", "form": { "membershipType": "individual", "selectedTier": null, "donorName": "" }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "no product set up", "form": { "membershipType": "individual", "selectedTier": "family", "donorName": "" }, "context": { "productConfigured": false }, "canProceed": false },
+		{ "case": "no word on the product", "form": { "membershipType": "individual", "selectedTier": "family", "donorName": "" }, "context": {}, "canProceed": false },
+		{ "case": "sending", "form": { "membershipType": "individual", "selectedTier": "family", "donorName": "", "isProcessing": true }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a business with its name", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "Acme Feed" }, "context": { "productConfigured": true }, "canProceed": true },
+		{ "case": "a business without a name", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "" }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a business named with spaces", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "   " }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a business named with a tab and a line break", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "\t\n" }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a business named with a no-break space", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "\u00a0" }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a business named with a line separator", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "\u2028" }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a business named with a byte order mark", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "\ufeff" }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a business named with an ideographic space", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "\u3000" }, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a zero-width space is not whitespace", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "\u200b" }, "context": { "productConfigured": true }, "canProceed": true },
+		{ "case": "a business named with spaces around it", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": " Acme " }, "context": { "productConfigured": true }, "canProceed": true },
+		{ "case": "an individual needs no name", "form": { "membershipType": "individual", "selectedTier": "donor", "donorName": "" }, "context": { "productConfigured": true }, "canProceed": true }
+	],
+	"membershipTier": [
+		{ "case": "an individual level", "form": { "membershipType": "individual", "selectedTier": "family", "donorName": "" }, "name": "Family Membership", "price": 25 },
+		{ "case": "a business level with an individual slug", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "" }, "name": "Donor Business Membership", "price": 250 },
+		{ "case": "a level with a label and an amount", "form": { "membershipType": "individual", "selectedTier": "basic", "donorName": "" }, "name": "Basic", "price": 15 },
+		{ "case": "a level the type lacks", "form": { "membershipType": "business", "selectedTier": "family", "donorName": "" }, "name": "", "price": 0 },
+		{ "case": "no level", "form": { "membershipType": "individual", "selectedTier": "", "donorName": "" }, "name": "", "price": 0 }
+	],
+	"familyTier": [
+		{ "case": "the family level", "form": { "membershipType": "individual", "selectedTier": "family", "donorName": "" }, "family": true },
+		{ "case": "another level", "form": { "membershipType": "individual", "selectedTier": "basic", "donorName": "" }, "family": false },
+		{ "case": "a business with the slug", "form": { "membershipType": "business", "selectedTier": "family", "donorName": "" }, "family": false },
+		{ "case": "no level", "form": { "membershipType": "individual", "selectedTier": "", "donorName": "" }, "family": false }
+	],
+	"tierSelected": [
+		{ "case": "its slug", "form": { "membershipType": "individual", "selectedTier": "donor", "donorName": "" }, "tierSlug": "donor", "selected": true },
+		{ "case": "its slug, in the other list", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "" }, "tierSlug": "donor", "selected": true },
+		{ "case": "another slug", "form": { "membershipType": "individual", "selectedTier": "donor", "donorName": "" }, "tierSlug": "patron", "selected": false },
+		{ "case": "no level", "form": { "membershipType": "individual", "selectedTier": "", "donorName": "" }, "tierSlug": "donor", "selected": false }
 	]
 }

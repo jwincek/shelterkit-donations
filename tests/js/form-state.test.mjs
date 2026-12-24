@@ -1,8 +1,8 @@
 /**
- * The donation form's script works out what its server state does (#172).
+ * The forms' scripts work out what their server state does (#172).
  *
- * WordPress works out the form's directives on the server from Form_State,
- * then the script's getters take over. Where they disagree, the page changes
+ * WordPress works out the forms' directives on the server from Form_State,
+ * then the scripts' getters take over. Where they disagree, the page changes
  * by itself when the script runs. The cases are in
  * tests/fixtures/form-state.json, which tests/Unit/FormStateTest.php checks
  * the PHP against.
@@ -26,6 +26,9 @@ const { parseAmount, formatCurrency } = await import(
 );
 const { state } = await import( '../../assets/js/stores/donation-form.js' );
 const { callbacks } = store( 'shelter-donations/donation-form' );
+const { state: membership } = await import(
+	'../../assets/js/stores/membership-form.js'
+);
 
 const cases = JSON.parse(
 	readFileSync( new URL( '../fixtures/form-state.json', import.meta.url ) )
@@ -40,6 +43,17 @@ const cases = JSON.parse(
 function given( form, context = {} ) {
 	state.forms.sd = form;
 	setScope( { ...context, formId: 'sd' } );
+}
+
+/**
+ * Put the Membership Form in this state, and the element in its context.
+ *
+ * @param {Object} form    The form's state.
+ * @param {Object} context The element's context, besides the form's id.
+ */
+function givenMembership( form, context = {} ) {
+	membership.forms.sm = form;
+	setScope( { ...context, formId: 'sm' } );
 }
 
 test( 'a typed amount reads as Form_State::parse_amount() reads it', () => {
@@ -86,4 +100,73 @@ test( 'a preset button shows chosen when Form_State::is_amount_selected() says',
 		given( form, { buttonAmount } );
 		assert.equal( Boolean( state.isAmountSelected ), selected, name );
 	}
+} );
+
+test( 'Add Membership turns on when Form_State::membership_can_proceed() says', () => {
+	for ( const {
+		case: name,
+		form,
+		context,
+		canProceed,
+	} of cases.membershipCanProceed ) {
+		givenMembership( form, context );
+		assert.equal( Boolean( membership.canProceed ), canProceed, name );
+	}
+} );
+
+test( 'the summary shows the level Form_State::selected_tier() finds', () => {
+	for ( const {
+		case: name,
+		form,
+		name: level,
+		price,
+	} of cases.membershipTier ) {
+		givenMembership( form, { tiers: cases.membershipTiers } );
+		assert.equal( membership.selectedTierName, level, name );
+		assert.equal( membership.displayPrice, formatCurrency( price ), name );
+	}
+} );
+
+test( 'the family note shows when Form_State::is_family_tier() says', () => {
+	for ( const { case: name, form, family } of cases.familyTier ) {
+		givenMembership( form );
+		assert.equal( Boolean( membership.isFamilyTier ), family, name );
+	}
+} );
+
+test( 'a level shows chosen when Form_State::is_tier_selected() says', () => {
+	for ( const {
+		case: name,
+		form,
+		tierSlug,
+		selected,
+	} of cases.tierSelected ) {
+		givenMembership( form, { tierSlug } );
+		assert.equal( Boolean( membership.isTierSelected ), selected, name );
+	}
+} );
+
+test( 'the name field has the texts Form_State::donor_name_texts() gives', () => {
+	for ( const type of [ 'business', 'individual' ] ) {
+		givenMembership( {
+			membershipType: type,
+			selectedTier: '',
+			donorName: '',
+		} );
+		const texts = cases.donorNameTexts[ type ];
+		assert.equal( membership.donorNameLabel, texts.label, type );
+		assert.equal(
+			membership.donorNamePlaceholder,
+			texts.placeholder,
+			type
+		);
+		assert.equal( membership.donorNameHelp, texts.help, type );
+	}
+} );
+
+test( 'the logo has no src until one is chosen', () => {
+	givenMembership( { membershipType: 'business', logoPreview: '' } );
+	assert.equal( membership.logoSrc, null );
+	givenMembership( { membershipType: 'business', logoPreview: 'blob:logo' } );
+	assert.equal( membership.logoSrc, 'blob:logo' );
 } );

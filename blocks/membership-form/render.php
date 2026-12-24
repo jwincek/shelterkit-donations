@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Blocks\Form_State;
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Helpers;
 
@@ -54,21 +55,41 @@ $product_ok = ( $membership_type === 'business' )
     ? ( $business_product_id && function_exists( 'wc_get_product' ) && wc_get_product( $business_product_id ) )
     : ( $individual_product_id && function_exists( 'wc_get_product' ) && wc_get_product( $individual_product_id ) );
 
-wp_interactivity_state( 'shelter-donations/membership-form', [
-    'forms' => [
-        $form_id => [
-            'membershipType' => $membership_type,
-            'selectedTier'   => $default_tier,
-            'isAnonymous'    => false,
-            'donorName'      => '',
-            'logoPreview'    => '',
-            'campaignId'     => $campaign_id,
-            'isProcessing'   => false,
-            'error'          => null,
-            'success'        => null,
-        ],
+$namespace = 'shelter-donations/membership-form';
+
+// Initialize state, with the keys initForm() gives a form that has none.
+// The derived values are worked out here as view.js works them out, so
+// WordPress's server pass keeps what this template prints (#172).
+$start = [
+    'membershipType' => $membership_type,
+    'selectedTier'   => $default_tier,
+    'isAnonymous'    => false,
+    'donorName'      => '',
+    'logoPreview'    => '',
+    'campaignId'     => $campaign_id,
+    'isProcessing'   => false,
+    'error'          => null,
+    'success'        => null,
+    'fieldErrors'    => [],
+    'showSuccess'    => false,
+];
+wp_interactivity_state(
+    $namespace,
+    [ 'forms' => [ $form_id => $start ] ] + Form_State::common( $namespace ) + Form_State::membership( $namespace )
+);
+
+// What the form starts with, printed below as the server pass would.
+$start_context = [
+    'productConfigured' => $product_ok,
+    'tiers'             => [
+        'individual' => $individual_tiers,
+        'business'   => $business_tiers,
     ],
-] );
+];
+$is_business = 'business' === $membership_type;
+$start_tier  = Form_State::selected_tier( $start, $start_context );
+$name_texts  = Form_State::donor_name_texts( $is_business );
+$can_proceed = Form_State::membership_can_proceed( $start, $start_context );
 
 $context = wp_json_encode( [
     'formId'            => $form_id,
@@ -128,13 +149,13 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                 <label class="sd-type-option">
                     <input type="radio" name="<?php echo esc_attr( $form_id ); ?>_type" value="individual"
                         data-wp-on--change="actions.setMembershipType"
-                        data-wp-bind--checked="state.isIndividualType">
+                        data-wp-bind--checked="state.isIndividualType"<?php echo 'individual' === $membership_type ? ' checked' : ''; ?>>
                     <span class="sd-type-label"><?php esc_html_e( 'Individual', 'shelterkit-donations' ); ?></span>
                 </label>
                 <label class="sd-type-option">
                     <input type="radio" name="<?php echo esc_attr( $form_id ); ?>_type" value="business"
                         data-wp-on--change="actions.setMembershipType"
-                        data-wp-bind--checked="state.isBusinessType">
+                        data-wp-bind--checked="state.isBusinessType"<?php echo $is_business ? ' checked' : ''; ?>>
                     <span class="sd-type-label"><?php esc_html_e( 'Business', 'shelterkit-donations' ); ?></span>
                 </label>
             </div>
@@ -169,14 +190,16 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                     foreach ( $tiers as $slug => $tier ) :
                         $price = $tier['price'] ?? $tier['amount'] ?? 0;
                         $name = $tier['name'] ?? $tier['label'] ?? ucfirst( $slug );
+                        // Every option with the chosen slug, as the store marks them.
+                        $is_chosen = Form_State::is_tier_selected( $start, (string) $slug );
 						?>
-                    <label class="sd-tier-option"
-                        data-wp-class--selected="callbacks.isTierSelected"
+                    <label class="sd-tier-option<?php echo $is_chosen ? ' selected' : ''; ?>"
+                        data-wp-class--selected="state.isTierSelected"
                         data-wp-context='{"tierSlug":"<?php echo esc_attr( $slug ); ?>"}'>
                         <input type="radio" name="<?php echo esc_attr( $form_id ); ?>_tier_<?php echo esc_attr( $type ); ?>"
                             value="<?php echo esc_attr( $slug ); ?>" class="sd-radio"
                             data-wp-on--change="actions.selectTier"
-                            data-wp-bind--checked="callbacks.isTierSelected">
+                            data-wp-bind--checked="state.isTierSelected"<?php echo $is_chosen ? ' checked' : ''; ?>>
                         <span class="sd-tier-option-content">
                             <span class="sd-tier-option-name"><?php echo esc_html( $name ); ?></span>
                             <span class="sd-tier-option-price"><?php echo esc_html( Helpers\format_amount_label( (float) $price ) ) . ( $per_year ? '<span class="sd-tier-option-period">/' . esc_html__( 'yr', 'shelterkit-donations' ) . '</span>' : '' ); ?></span>
@@ -199,9 +222,10 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                         $new_benefits = array_diff( $benefits, $prev_benefits );
                         $featured = $tier['featured'] ?? false;
                         $prev_benefits = $benefits;
+                        $is_chosen = Form_State::is_tier_selected( $start, (string) $slug );
 						?>
-                        <div class="sd-tier-card <?php echo $featured ? 'sd-tier-featured' : ''; ?>"
-                             data-wp-class--selected="callbacks.isTierSelected"
+                        <div class="sd-tier-card<?php echo $featured ? ' sd-tier-featured' : ''; ?><?php echo $is_chosen ? ' selected' : ''; ?>"
+                             data-wp-class--selected="state.isTierSelected"
                              data-wp-context='{"tierSlug":"<?php echo esc_attr( $slug ); ?>"}'>
                             <?php if ( $featured ) : ?>
                                 <div class="sd-tier-badge"><?php esc_html_e( 'Most Popular', 'shelterkit-donations' ); ?></div>
@@ -242,40 +266,41 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
         <!-- Donor / Business Name (unified field) -->
         <div class="sd-form-section sd-donor-name-section">
             <label for="<?php echo esc_attr( $form_id ); ?>-donor-name" class="sd-section-label">
-                <span data-wp-text="callbacks.getDonorNameLabel"><?php esc_html_e( 'Your Name', 'shelterkit-donations' ); ?></span>
-                <span class="sd-required" data-wp-class--sd-collapsed="!state.isBusinessMembership">*</span>
+                <span data-wp-text="state.donorNameLabel"><?php echo esc_html( $name_texts['label'] ); ?></span>
+                <span class="sd-required<?php echo $is_business ? '' : ' sd-collapsed'; ?>" data-wp-class--sd-collapsed="!state.isBusinessMembership">*</span>
             </label>
             <input type="text" id="<?php echo esc_attr( $form_id ); ?>-donor-name" class="sd-text-input" maxlength="200"
-                data-wp-bind--placeholder="callbacks.getDonorNamePlaceholder"
-                placeholder="<?php esc_attr_e( 'Enter your name...', 'shelterkit-donations' ); ?>"
+                data-wp-bind--placeholder="state.donorNamePlaceholder"
+                placeholder="<?php echo esc_attr( $name_texts['placeholder'] ); ?>"
                 data-wp-on--input="actions.setDonorName"
-                data-wp-bind--value="state.form.donorName">
-            <p class="description sd-field-help" data-wp-text="callbacks.getDonorNameHelp"><?php esc_html_e( 'How your name will appear on our membership records.', 'shelterkit-donations' ); ?></p>
-            <p class="sd-family-tier-note sd-collapsed" data-wp-class--sd-collapsed="!state.isFamilyTier" aria-live="polite">
+                value="" data-wp-bind--value="state.form.donorName">
+            <p class="description sd-field-help" data-wp-text="state.donorNameHelp"><?php echo esc_html( $name_texts['help'] ); ?></p>
+            <p class="sd-family-tier-note<?php echo Form_State::is_family_tier( $start ) ? '' : ' sd-collapsed'; ?>" data-wp-class--sd-collapsed="!state.isFamilyTier" aria-live="polite">
                 <?php esc_html_e( 'Please list all family members to be included in your membership (e.g. "John & Mary Smith").', 'shelterkit-donations' ); ?>
             </p>
         </div>
 
         <!-- Business Logo (business memberships only) -->
-        <div class="sd-form-section sd-business-section sd-collapsed"
+        <div class="sd-form-section sd-business-section<?php echo $is_business ? '' : ' sd-collapsed'; ?>"
+            aria-hidden="<?php echo $is_business ? 'false' : 'true'; ?>"
             data-wp-class--sd-collapsed="!state.isBusinessMembership"
             data-wp-bind--aria-hidden="!state.isBusinessMembership">
             <div class="sd-field-wrapper sd-logo-upload">
                 <label class="sd-section-label"><?php esc_html_e( 'Business Logo', 'shelterkit-donations' ); ?> <span class="sd-optional">(<?php esc_html_e( 'Optional', 'shelterkit-donations' ); ?>)</span></label>
                 <div class="sd-logo-dropzone" data-wp-on--click="actions.triggerLogoInput"
-                    data-wp-class--sd-has-logo="callbacks.hasLogo">
+                    data-wp-class--sd-has-logo="state.hasLogo">
                     <input type="file" id="<?php echo esc_attr( $form_id ); ?>-logo" class="sd-logo-input"
                         accept="image/png,image/jpeg"
                         data-wp-on--change="actions.setLogo">
                     <div class="sd-logo-preview sd-collapsed" data-wp-class--sd-collapsed="!state.hasLogo">
-                        <img data-wp-bind--src="callbacks.getLogoSrc" alt="" class="sd-logo-img">
+                        <img data-wp-bind--src="state.logoSrc" alt="" class="sd-logo-img">
                         <div class="sd-logo-info">
                             <span class="sd-logo-status"><?php esc_html_e( 'Logo selected', 'shelterkit-donations' ); ?></span>
                             <span class="sd-logo-note"><?php esc_html_e( 'Will be reviewed by our team before publishing.', 'shelterkit-donations' ); ?></span>
                         </div>
                         <button type="button" class="sd-logo-remove" data-wp-on--click="actions.removeLogo" aria-label="<?php esc_attr_e( 'Remove logo', 'shelterkit-donations' ); ?>">&times;</button>
                     </div>
-                    <div class="sd-logo-placeholder" data-wp-class--sd-collapsed="callbacks.hasLogo">
+                    <div class="sd-logo-placeholder" data-wp-class--sd-collapsed="state.hasLogo">
                         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="currentColor"/></svg>
                         <span><?php esc_html_e( 'Click to upload logo', 'shelterkit-donations' ); ?></span>
                         <span class="sd-logo-formats"><?php esc_html_e( 'PNG or JPG', 'shelterkit-donations' ); ?></span>
@@ -286,7 +311,6 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
 
         <?php
         // Anonymous toggle (shared partial).
-        $namespace = 'shelter-donations/membership-form';
         if ( $show_anonymous ) :
             $label = __( 'Keep my membership anonymous', 'shelterkit-donations' );
             require dirname( __DIR__ ) . '/shared/partials/anonymous-toggle.php';
@@ -295,10 +319,10 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
 
         <!-- Summary & Submit -->
         <div class="sd-form-section sd-summary-section">
-            <div class="sd-membership-summary sd-collapsed"
+            <div class="sd-membership-summary<?php echo '' !== $default_tier ? '' : ' sd-collapsed'; ?>"
                 data-wp-class--sd-collapsed="!state.hasTierSelected">
-                <span class="sd-summary-tier" data-wp-text="callbacks.getSelectedTierName"></span>
-                <span class="sd-summary-value" data-wp-text="callbacks.getDisplayPrice"><?php echo esc_html( Helpers\format_currency( 0 ) ); ?></span>
+                <span class="sd-summary-tier" data-wp-text="state.selectedTierName"><?php echo esc_html( Form_State::tier_name( $start_tier ) ); ?></span>
+                <span class="sd-summary-value" data-wp-text="state.displayPrice"><?php echo esc_html( Helpers\format_currency( Form_State::tier_price( $start_tier ) ) ); ?></span>
                 <?php if ( $per_year ) : ?>
                 <span class="sd-summary-period">/<?php esc_html_e( 'year', 'shelterkit-donations' ); ?></span>
                 <?php endif; ?>
@@ -306,7 +330,8 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
 
             <button type="button" class="sd-submit-button wp-element-button" data-wp-on--click="actions.submitToCart"
                 data-wp-bind--disabled="!state.canProceed"
-                data-wp-class--is-processing="state.form.isProcessing">
+                data-wp-class--is-processing="state.form.isProcessing"
+                <?php echo $can_proceed ? '' : 'disabled'; ?>>
                 <span data-wp-bind--hidden="state.form.isProcessing"><?php echo esc_html( $submit_text ); ?></span>
                 <span class="sd-button-loading" hidden data-wp-bind--hidden="!state.form.isProcessing">
                     <span class="sd-spinner-small"></span> <?php esc_html_e( 'Processing...', 'shelterkit-donations' ); ?>
@@ -314,7 +339,6 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
             </button>
 
             <?php
-            $namespace = 'shelter-donations/membership-form';
             require dirname( __DIR__ ) . '/shared/partials/form-messages.php';
             ?>
         </div>
