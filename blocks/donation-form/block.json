@@ -27,6 +27,7 @@
             "lineHeight": true
         },
         "interactivity": {
+            "interactive": true,
             "clientNavigation": true
         },
         "__experimentalBorder": {

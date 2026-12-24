@@ -1,0 +1,49 @@
+{
+	"description": "What the forms' scripts work out, and Form_State on the server must too (#172). tests/js/form-state.test.mjs checks the scripts against these, tests/Unit/FormStateTest.php the PHP.",
+	"parseAmount": [
+		{ "case": "empty", "typed": "", "amount": 0 },
+		{ "case": "not a number", "typed": "abc", "amount": 0 },
+		{ "case": "whole", "typed": "75", "amount": 75 },
+		{ "case": "cents", "typed": "12.50", "amount": 12.5 },
+		{ "case": "leading space", "typed": "  40", "amount": 40 },
+		{ "case": "text after the number", "typed": "12.5abc", "amount": 12.5 },
+		{ "case": "a thousands separator", "typed": "1,000", "amount": 1 },
+		{ "case": "trailing point", "typed": "12.", "amount": 12 },
+		{ "case": "leading point", "typed": ".5", "amount": 0.5 },
+		{ "case": "plus sign", "typed": "+7", "amount": 7 },
+		{ "case": "negative", "typed": "-5", "amount": 0 },
+		{ "case": "exponent", "typed": "1e3", "amount": 1000 },
+		{ "case": "unfinished exponent", "typed": "2e", "amount": 2 },
+		{ "case": "hexadecimal", "typed": "0x10", "amount": 0 },
+		{ "case": "a number already", "typed": 30, "amount": 30 },
+		{ "case": "a negative number", "typed": -3.5, "amount": 0 },
+		{ "case": "null", "typed": null, "amount": 0 },
+		{ "case": "true", "typed": true, "amount": 0 }
+	],
+	"amount": [
+		{ "case": "a chosen amount", "form": { "amount": 50, "customAmount": "" }, "amount": 50 },
+		{ "case": "a typed amount", "form": { "amount": 0, "customAmount": "75" }, "amount": 75 },
+		{ "case": "a typed amount, none chosen", "form": { "amount": null, "customAmount": "75" }, "amount": 75 },
+		{ "case": "nothing chosen or typed", "form": { "amount": 0, "customAmount": "" }, "amount": 0 },
+		{ "case": "a form with nothing set", "form": {}, "amount": 0 }
+	],
+	"canProceed": [
+		{ "case": "at the minimum", "amount": 100, "context": { "minAmount": 100, "productConfigured": true }, "canProceed": true },
+		{ "case": "below the minimum", "amount": 99.99, "context": { "minAmount": 100, "productConfigured": true }, "canProceed": false },
+		{ "case": "no product set up", "amount": 100, "context": { "minAmount": 100, "productConfigured": false }, "canProceed": false },
+		{ "case": "no word on the product", "amount": 100, "context": { "minAmount": 100 }, "canProceed": false },
+		{ "case": "no minimum, one", "amount": 1, "context": { "productConfigured": true }, "canProceed": true },
+		{ "case": "no minimum, under one", "amount": 0.5, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "no minimum, nothing", "amount": 0, "context": { "productConfigured": true }, "canProceed": false },
+		{ "case": "a minimum of 0 means one", "amount": 0.5, "context": { "minAmount": 0, "productConfigured": true }, "canProceed": false },
+		{ "case": "an empty minimum means one", "amount": 1, "context": { "minAmount": null, "productConfigured": true }, "canProceed": true }
+	],
+	"isAmountSelected": [
+		{ "case": "its amount", "form": { "amount": 50, "customAmount": "" }, "buttonAmount": 50, "selected": true },
+		{ "case": "its amount, written with a point", "form": { "amount": 50.0 }, "buttonAmount": 50, "selected": true },
+		{ "case": "an amount typed over it", "form": { "amount": 50, "customAmount": "20" }, "buttonAmount": 50, "selected": false },
+		{ "case": "another button's amount", "form": { "amount": 50 }, "buttonAmount": 25, "selected": false },
+		{ "case": "a button without an amount", "form": { "amount": 50 }, "buttonAmount": null, "selected": false },
+		{ "case": "nothing chosen", "form": {}, "buttonAmount": 50, "selected": false }
+	]
+}

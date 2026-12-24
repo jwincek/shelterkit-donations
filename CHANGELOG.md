@@ -23,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   presses Play, the label alone says what the button does (it no longer
   has `aria-pressed`), and with reduced motion the slides start paused.
   (#176)
+- **The Donation Form arrives with its default amount chosen.** Until its
+  script ran, no amount button showed as chosen, and Add to Cart looked
+  ready to press even when the form couldn't take a gift, such as with no
+  donation product set up. The template now prints the form's starting
+  state. WordPress's server pass can now work out every value the Donation
+  Form, Campaign Progress and Donor Dashboard bind to, so they join the
+  blocks it processes without it removing anything they print. (#172)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner

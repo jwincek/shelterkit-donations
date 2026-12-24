@@ -195,27 +195,27 @@ msgstr ""
 msgid "Contribution type"
 msgstr ""
 
-#: blocks/donation-form/render.php:36
+#: blocks/donation-form/render.php:37
 #: templates/myaccount/giving-history.php:50
 msgid "Make a Donation"
 msgstr ""
 
-#: blocks/donation-form/render.php:37
+#: blocks/donation-form/render.php:38
 msgid "Your gift helps animals in need."
 msgstr ""
 
-#: blocks/donation-form/render.php:38
+#: blocks/donation-form/render.php:39
 msgid "Add to Cart"
 msgstr ""
 
-#: blocks/donation-form/render.php:50
+#: blocks/donation-form/render.php:51
 #: includes/blocks/register-editor.php:101
 #: includes/core/helpers.php:1745
 #: includes/rest/class-rest-controller.php:554
 msgid "General Fund"
 msgstr ""
 
-#: blocks/donation-form/render.php:51
+#: blocks/donation-form/render.php:52
 #: includes/blocks/register-editor.php:102
 #: includes/core/helpers.php:1746
 #: includes/rest/class-rest-controller.php:555
@@ -223,26 +223,26 @@ msgid "Medical Care"
 msgstr ""
 
 #. translators: %s: campaign name.
-#: blocks/donation-form/render.php:115
+#: blocks/donation-form/render.php:135
 #: blocks/membership-form/render.php:114
 #, php-format
 msgid "Supporting: %s"
 msgstr ""
 
-#: blocks/donation-form/render.php:118
+#: blocks/donation-form/render.php:138
 msgid "Donation form not configured."
 msgstr ""
 
-#: blocks/donation-form/render.php:125
-#: blocks/shared/partials/amount-selector.php:21
+#: blocks/donation-form/render.php:145
+#: blocks/shared/partials/amount-selector.php:22
 msgid "Select Amount"
 msgstr ""
 
-#: blocks/donation-form/render.php:132
+#: blocks/donation-form/render.php:152
 msgid "Direct Your Gift"
 msgstr ""
 
-#: blocks/donation-form/render.php:147
+#: blocks/donation-form/render.php:167
 #: includes/admin/class-quick-actions.php:384
 #: includes/woocommerce/class-cart-handler.php:630
 #: includes/woocommerce/class-cart-handler.php:664
@@ -251,32 +251,32 @@ msgstr ""
 msgid "Dedication"
 msgstr ""
 
-#: blocks/donation-form/render.php:148
+#: blocks/donation-form/render.php:168
 #: blocks/membership-form/render.php:264
 #: blocks/memorial-form/render.php:146
 #: blocks/memorial-form/render.php:168
 msgid "Optional"
 msgstr ""
 
-#: blocks/donation-form/render.php:151
+#: blocks/donation-form/render.php:171
 msgid "In honor of…"
 msgstr ""
 
-#: blocks/donation-form/render.php:159
+#: blocks/donation-form/render.php:179
 #: blocks/shared/partials/anonymous-toggle.php:15
 msgid "Make my donation anonymous"
 msgstr ""
 
-#: blocks/donation-form/render.php:167
+#: blocks/donation-form/render.php:187
 msgid "Your Gift:"
 msgstr ""
 
-#: blocks/donation-form/render.php:179
+#: blocks/donation-form/render.php:200
 #: blocks/memorial-form/render.php:241
 msgid "Adding..."
 msgstr ""
 
-#: blocks/donation-form/render.php:189
+#: blocks/donation-form/render.php:210
 msgid "Secure donation powered by WooCommerce"
 msgstr ""
 
@@ -860,12 +860,12 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: blocks/shared/partials/amount-selector.php:39
+#: blocks/shared/partials/amount-selector.php:45
 msgid "Or enter custom amount:"
 msgstr ""
 
 #. translators: %s: the smallest gift the form accepts, with its currency symbol, e.g. "$5".
-#: blocks/shared/partials/amount-selector.php:55
+#: blocks/shared/partials/amount-selector.php:61
 #, php-format
 msgid "%s minimum"
 msgstr ""
