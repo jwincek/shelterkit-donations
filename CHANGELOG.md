@@ -87,6 +87,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Both hide once nothing is filtered, and focus went with them to the top
   of the page. It now goes to the search box, or the first filter, once
   the results are in. (#183)
+- **Searching the Memorial Wall for "&" no longer changes the names.**
+  The highlighting matched the search inside the HTML escaping it had just
+  added, so "Rosie & Max" showed as "Rosie &amp; Max"; a search for "amp",
+  "lt" or "gt" could do the same. A name already on the page could gain
+  another "amp;" with each highlight, and clearing the search didn't put
+  it back until the page was reloaded. The highlights are now built from the plain text, and the
+  tribute and donor name are fixed the same way. (#184)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner

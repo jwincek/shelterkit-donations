@@ -571,7 +571,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
 		 * in <mark> tags.
 		 *
 		 * Runs in a requestAnimationFrame to ensure the DOM has been
-		 * updated by data-wp-text before we manipulate innerHTML.
+		 * updated by data-wp-text before we change it.
 		 */
 		applyHighlights() {
 			const ctx = getContext();
@@ -624,16 +624,22 @@ const { state, actions } = store( 'shelter-donations/memorials', {
 					// Reset lastIndex (regex with 'g' flag is stateful).
 					regex.lastIndex = 0;
 
-					// Build highlighted HTML from escaped text.
-					const escaped = text
-						.replace( /&/g, '&amp;' )
-						.replace( /</g, '&lt;' )
-						.replace( />/g, '&gt;' );
-
-					el.innerHTML = escaped.replace(
-						regex,
-						'<mark class="sd-search-highlight">$1</mark>'
-					);
+					// Build the result from text nodes and marks, so the
+					// search can't match inside HTML escaping: escaping the
+					// text first and matching that turned "&" into "&amp;"
+					// on the page (#184). With its capturing group, split()
+					// puts each match at an odd index.
+					const doc = el.ownerDocument;
+					const parts = text.split( regex ).map( ( part, i ) => {
+						if ( i % 2 === 0 ) {
+							return doc.createTextNode( part );
+						}
+						const mark = doc.createElement( 'mark' );
+						mark.className = 'sd-search-highlight';
+						mark.textContent = part;
+						return mark;
+					} );
+					el.replaceChildren( ...parts );
 				}
 			} );
 		},
