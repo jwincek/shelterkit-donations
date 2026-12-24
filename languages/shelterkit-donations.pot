@@ -108,17 +108,17 @@ msgstr ""
 msgid "Ended"
 msgstr ""
 
-#: blocks/campaign-card/render.php:216
+#: blocks/campaign-card/render.php:220
 #: includes/admin/class-reports.php:1344
 msgid "Joined"
 msgstr ""
 
-#: blocks/campaign-card/render.php:221
+#: blocks/campaign-card/render.php:225
 #: includes/admin/class-reports.php:1342
 msgid "Raised"
 msgstr ""
 
-#: blocks/campaign-card/render.php:231
+#: blocks/campaign-card/render.php:235
 #: includes/admin/class-campaign-admin.php:178
 #: includes/admin/class-campaign-admin.php:220
 #: includes/admin/class-reports.php:771
@@ -126,23 +126,23 @@ msgstr ""
 msgid "Goal"
 msgstr ""
 
-#: blocks/campaign-card/render.php:240
+#: blocks/campaign-card/render.php:244
 #: includes/admin/class-dashboard-widget.php:457
 #: includes/admin/class-data-integrity.php:65
 #: assets/js/admin-import-export.js:1902
 msgid "Donors"
 msgstr ""
 
-#: blocks/campaign-card/render.php:249
+#: blocks/campaign-card/render.php:253
 msgid "Deadline"
 msgstr ""
 
-#: blocks/campaign-card/render.php:264
+#: blocks/campaign-card/render.php:268
 #: blocks/membership-form/render.php:32
 msgid "Join Now"
 msgstr ""
 
-#: blocks/campaign-card/render.php:265
+#: blocks/campaign-card/render.php:269
 #: includes/woocommerce/class-my-account.php:1114
 msgid "Donate Now"
 msgstr ""

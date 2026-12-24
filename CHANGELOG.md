@@ -94,6 +94,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   another "amp;" with each highlight, and clearing the search didn't put
   it back until the page was reloaded. The highlights are now built from the plain text, and the
   tribute and donor name are fixed the same way. (#184)
+- **Campaign Card's progress bar is named after its campaign.** A screen
+  reader announced an unnamed progress bar, and the progress bar role was
+  on the inner fill, which has no width at 0% and grows while the script
+  animates it. The role and its values are now on the full bar, as in
+  Campaign Progress, and the bar is named by the card's campaign heading,
+  so each card on a page announces its own. (#187)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner

@@ -172,7 +172,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup from get_block_wrapper_attributes(). ?> <?php echo wp_interactivity_data_wp_context( $context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_interactivity_data_wp_context() returns an escaped data-wp-context attribute. ?>>
     
     <div class="sd-campaign-header">
-        <<?php echo tag_escape( $heading_tag ); ?> class="sd-campaign-name"><?php echo esc_html( $campaign_data['name'] ); ?></<?php echo tag_escape( $heading_tag ); ?>>
+        <<?php echo tag_escape( $heading_tag ); ?> id="<?php echo esc_attr( $block_id . '-name' ); ?>" class="sd-campaign-name"><?php echo esc_html( $campaign_data['name'] ); ?></<?php echo tag_escape( $heading_tag ); ?>>
         <?php if ( ! $campaign_data['is_active'] ) : ?>
         <span class="sd-campaign-badge sd-campaign-ended">
             <?php esc_html_e( 'Ended', 'shelterkit-donations' ); ?>
@@ -186,17 +186,21 @@ $wrapper_attributes = get_block_wrapper_attributes( [
     </p>
     <?php endif; ?>
 
-    <!-- Progress Bar -->
+    <!-- Progress Bar: named after the campaign, and on the track, as the
+         fill's width animates (#187). -->
     <div class="sd-progress-wrapper">
-        <div class="sd-progress-bar">
+        <div
+            class="sd-progress-bar"
+            role="progressbar"
+            aria-labelledby="<?php echo esc_attr( $block_id . '-name' ); ?>"
+            aria-valuenow="<?php echo esc_attr( $campaign_data['progress'] ); ?>"
+            aria-valuemin="0"
+            aria-valuemax="100"
+        >
             <div 
                 class="sd-progress-fill" 
                 style="width: <?php echo esc_attr( $campaign_data['progress'] ); ?>%;"
                 data-wp-style--width="context.progressWidth"
-                role="progressbar"
-                aria-valuenow="<?php echo esc_attr( $campaign_data['progress'] ); ?>"
-                aria-valuemin="0"
-                aria-valuemax="100"
             >
             </div>
         </div>
