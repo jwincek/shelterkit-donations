@@ -119,7 +119,7 @@ wp_interactivity_state(
     aria-label="<?php esc_attr_e( 'Business members', 'shelterkit-donations' ); ?>"
 >
     <div class="sd-bs-viewport">
-        <div class="sd-bs-track" data-wp-style--transform="state.trackTransform">
+        <div class="sd-bs-track" data-wp-style--transform="state.trackTransform" style="transform: translateX(-0%);">
             <?php
             foreach ( $items as $i => $item ) :
                 $name    = (string) ( $item['business_name'] ?? '' );
@@ -200,7 +200,7 @@ wp_interactivity_state(
             data-wp-on--click="actions.goToDot"
             data-wp-class--is-active="state.isActiveDot"
             data-wp-bind--aria-current="state.isActiveDot"
-            <?php echo 0 === $i ? 'aria-current="true"' : ''; ?>
+            aria-current="<?php echo 0 === $i ? 'true' : 'false'; ?>"
             aria-label="<?php echo esc_attr( sprintf( /* translators: %d: slide number */ __( 'Go to slide %d', 'shelterkit-donations' ), $i + 1 ) ); ?>"
         ></button>
         <?php endforeach; ?>

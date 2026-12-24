@@ -1,7 +1,9 @@
 /**
- * Module hooks for the JavaScript tests: the blocks' scripts import
- * WordPress's modules by name, which only the page's import map resolves.
- * Here they resolve to stand-ins, and the scripts load as modules.
+ * Module hooks for the JavaScript tests: the blocks' scripts import modules
+ * by name, which only the page's import map resolves. Here WordPress's
+ * resolve to stand-ins, the plugin's shared modules to their files, as
+ * script_modules() in includes/blocks/script-modules.php registers them, and
+ * the scripts load as modules.
  */
 
 const stubs = {
@@ -10,7 +12,11 @@ const stubs = {
 		import.meta.url
 	).href,
 	'@shelterkit-donations/utils': new URL(
-		'./stubs/utils.mjs',
+		'../../assets/js/stores/utils.js',
+		import.meta.url
+	).href,
+	'@shelterkit-donations/form-base': new URL(
+		'../../assets/js/stores/form-base.js',
 		import.meta.url
 	).href,
 };

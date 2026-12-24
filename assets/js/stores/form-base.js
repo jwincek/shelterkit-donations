@@ -382,6 +382,18 @@ export function registerAmountActions( namespace, stateRef ) {
 // ── Shared amount callbacks ──────────────────────────────────────────
 
 /**
+ * The gift as this form stands: a chosen amount, else the typed one.
+ * Form_State::amount() is the server version.
+ *
+ * @param {Object} stateRef The store's state object.
+ * @return {number} The gift.
+ */
+function effectiveAmount( stateRef ) {
+	const form = stateRef.forms[ getContext().formId ];
+	return form ? form.amount || parseAmount( form.customAmount ) : 0;
+}
+
+/**
  * Register shared amount callbacks into a store namespace.
  *
  * @param {string} namespace The store namespace.
@@ -389,30 +401,34 @@ export function registerAmountActions( namespace, stateRef ) {
  */
 export function registerAmountCallbacks( namespace, stateRef ) {
 	store( namespace, {
-		callbacks: {
-			getEffectiveAmount() {
-				const ctx = getContext();
-				const form = stateRef.forms[ ctx.formId ];
-				return form
-					? form.amount || parseAmount( form.customAmount )
-					: 0;
+		state: {
+			// State, not callbacks, so WordPress can work them out on the
+			// server: it reads state and context only, and removed what the
+			// templates printed for these (#172). Form_State::amounts() is the
+			// server version.
+			get displayAmount() {
+				return formatCurrency( effectiveAmount( stateRef ) );
 			},
 
-			getDisplayAmount() {
-				const ctx = getContext();
-				const form = stateRef.forms[ ctx.formId ];
-				const amount = form
-					? form.amount || parseAmount( form.customAmount )
-					: 0;
-				return formatCurrency( amount );
-			},
-
-			isAmountSelected() {
+			get isAmountSelected() {
 				const ctx = getContext();
 				const form = stateRef.forms[ ctx.formId ];
 				return (
 					form?.amount === ctx.buttonAmount && ! form?.customAmount
 				);
+			},
+		},
+		callbacks: {
+			getEffectiveAmount() {
+				return effectiveAmount( stateRef );
+			},
+
+			getDisplayAmount() {
+				return stateRef.displayAmount;
+			},
+
+			isAmountSelected() {
+				return stateRef.isAmountSelected;
 			},
 		},
 	} );

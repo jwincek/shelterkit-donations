@@ -66,8 +66,10 @@ final class CampaignProgressContrastTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( "--sd-on-progress: $on", $card );
 		$this->assertStringContainsString( "--sd-progress-away: $away", $card );
 
+		// WordPress rewrites the bar's style without spaces when it works out
+		// the width on the server (#172).
 		$fill = $this->style_of( 'campaign-progress', $attributes, 'sd-progress-fill' );
-		$this->assertStringContainsString( "--sd-on-progress: $on", $fill );
+		$this->assertMatchesRegularExpression( '/--sd-on-progress:\s*' . preg_quote( $on, '/' ) . ';/', $fill );
 	}
 
 	public function test_the_chosen_text_reads_on_every_color_and_its_hover_shade(): void {

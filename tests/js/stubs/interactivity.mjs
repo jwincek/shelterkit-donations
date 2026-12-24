@@ -26,4 +26,7 @@ export function setScope( context, ref = null ) {
 
 export const getContext = () => scope.context;
 
+// No configuration: the shared utils' __() returns the English text.
+export const getConfig = () => ( {} );
+
 export const getElement = () => ( { ref: scope.ref } );

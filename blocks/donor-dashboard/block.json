@@ -21,6 +21,7 @@
             "padding": true
         },
         "interactivity": {
+            "interactive": true,
             "clientNavigation": true
         }
     },

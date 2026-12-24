@@ -13,6 +13,7 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Blocks\Form_State;
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Helpers;
 
@@ -59,22 +60,41 @@ $product_ok = $product_id && function_exists( 'wc_get_product' ) && wc_get_produ
 
 $namespace = 'shelter-donations/donation-form';
 
-// Initialize state.
-wp_interactivity_state( $namespace, [
-    'forms' => [
-        $form_id => [
-            'amount'       => $default_amount,
-            'customAmount' => '',
-            'allocation'   => array_key_first( $allocations ) ?: 'general-fund',
-            'isAnonymous'  => false,
-            'dedication'   => '',
-            'campaignId'   => $campaign_id,
-            'isProcessing' => false,
-            'error'        => null,
-            'success'      => null,
+// Initialize state, with the keys initForm() gives a form that has none.
+// The derived values are worked out here as view.js works them out, so
+// WordPress's server pass keeps what this template prints (#172).
+wp_interactivity_state(
+    $namespace,
+    [
+        'forms'      => [
+            $form_id => [
+                'amount'       => $default_amount,
+                'customAmount' => '',
+                'allocation'   => array_key_first( $allocations ) ?: 'general-fund',
+                'isAnonymous'  => false,
+                'dedication'   => '',
+                'campaignId'   => $campaign_id,
+                'isProcessing' => false,
+                'error'        => null,
+                'success'      => null,
+                'fieldErrors'  => [],
+                'showSuccess'  => false,
+            ],
         ],
-    ],
-] );
+        'canProceed' => static function () use ( $namespace ): bool {
+            $form = Form_State::form( $namespace );
+            return $form && empty( $form['isProcessing'] )
+                && Form_State::amount_can_proceed( Form_State::amount( $form ), wp_interactivity_get_context( $namespace ) );
+        },
+    ] + Form_State::common( $namespace ) + Form_State::amounts( $namespace )
+);
+$can_proceed = Form_State::amount_can_proceed(
+    (float) $default_amount,
+    [
+        'minAmount'         => $min_amount,
+        'productConfigured' => $product_ok,
+    ]
+);
 
 $context = wp_json_encode( [
     'formId'            => $form_id,
@@ -149,7 +169,7 @@ $partials = dirname( __DIR__ ) . '/shared/partials';
             </label>
             <input type="text" id="<?php echo esc_attr( $form_id ); ?>-dedication" class="sd-text-input" maxlength="200"
                 placeholder="<?php esc_attr_e( 'In honor of…', 'shelterkit-donations' ); ?>"
-                data-wp-on--input="actions.setDedication" data-wp-bind--value="state.form.dedication">
+                data-wp-on--input="actions.setDedication" value="" data-wp-bind--value="state.form.dedication">
         </div>
         <?php endif; ?>
 
@@ -165,13 +185,14 @@ $partials = dirname( __DIR__ ) . '/shared/partials';
         <div class="sd-form-section sd-summary-section">
             <div class="sd-donation-summary">
                 <span class="sd-summary-label"><?php esc_html_e( 'Your Gift:', 'shelterkit-donations' ); ?></span>
-                <span class="sd-summary-amount" data-wp-text="callbacks.getDisplayAmount"><?php echo esc_html( Helpers\format_currency( (float) $default_amount ) ); ?></span>
+                <span class="sd-summary-amount" data-wp-text="state.displayAmount"><?php echo esc_html( Helpers\format_currency( (float) $default_amount ) ); ?></span>
             </div>
 
             <button type="button" class="sd-submit-button wp-element-button"
                 data-wp-on--click="actions.submitToCart"
                 data-wp-bind--disabled="!state.canProceed"
-                data-wp-class--is-processing="state.form.isProcessing">
+                data-wp-class--is-processing="state.form.isProcessing"
+                <?php echo $can_proceed ? '' : 'disabled'; ?>>
                 <span data-wp-bind--hidden="state.form.isProcessing">
                     <?php echo esc_html( $submit_text ); ?>
                 </span>

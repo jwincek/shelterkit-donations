@@ -105,7 +105,13 @@ Node 20 or later.
 npm run test:js
 ```
 
-The scripts import WordPress's modules by name, which only a page's import
-map resolves. `tests/js/hooks.mjs` points those names at the stand-ins in
-`tests/js/stubs/`, which are just enough for a store to load. A test sets the
-context its getters and actions read with `setScope()`.
+The scripts import modules by name, which only a page's import map
+resolves. `tests/js/hooks.mjs` points WordPress's at the stand-ins in
+`tests/js/stubs/`, which are just enough for a store to load, and the
+plugin's shared modules at their files. A test sets the context its getters
+and actions read with `setScope()`.
+
+`tests/fixtures/form-state.json` lists cases the forms' scripts and their
+server state (`Form_State`) must agree on. `tests/js/form-state.test.mjs`
+checks the scripts against it, and `tests/Unit/FormStateTest.php` the PHP.
+Add a case there, and both languages are checked against it.

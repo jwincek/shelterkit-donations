@@ -11,8 +11,8 @@
  *
  * Only blocks whose supports.interactivity is true, or has "interactive",
  * get this server pass. The last test fails when one of them has a binding
- * the server can't work out, and when a block starts getting the pass
- * without a case here.
+ * the server can't work out, when the pass changes anything render.php
+ * printed, and when a block starts getting the pass without a case here.
  *
  * @package Starter_Shelter
  */
@@ -281,6 +281,15 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		if ( null === $current ) {
 			return false;
 		}
+		// A form's `state.form` is its entry under `state.forms`, by the
+		// element's formId (Form_State::form()), so look in there.
+		if ( 'state' === $root && 'form' === ( $path[0] ?? '' ) && isset( $current['forms'] ) ) {
+			array_shift( $path );
+			$current = $current['forms'][ (string) ( $context[ $ns ]['formId'] ?? '' ) ] ?? null;
+			if ( ! is_array( $current ) ) {
+				return false;
+			}
+		}
 		foreach ( $path as $segment ) {
 			if ( $current instanceof \Closure ) {
 				return true;
@@ -294,14 +303,72 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		return true;
 	}
 
+	/**
+	 * Each element with its attributes, and the text of each element whose
+	 * text a directive sets: what a visitor gets, with the incidental
+	 * differences of how WordPress writes an attribute evened out.
+	 *
+	 * @return list<string>
+	 */
+	private static function rendered( string $html ): array {
+		$booleans = [ 'checked', 'disabled', 'hidden', 'inert', 'readonly', 'required', 'selected' ];
+		$document = new \DOMDocument();
+		$previous = libxml_use_internal_errors( true );
+		$document->loadHTML( '<?xml encoding="utf-8"?><div>' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $previous );
+
+		$out = [];
+		foreach ( ( new \DOMXPath( $document ) )->query( '//*' ) as $element ) {
+			$attributes = [];
+			foreach ( $element->attributes as $attribute ) {
+				$value = $attribute->value;
+				if ( 'class' === $attribute->name ) {
+					$value = preg_split( '/\s+/', trim( $value ), -1, PREG_SPLIT_NO_EMPTY );
+					sort( $value );
+					$value = implode( ' ', $value );
+				} elseif ( 'style' === $attribute->name ) {
+					$value = array_filter( array_map( static fn ( $rule ) => preg_replace( '/\s*:\s*/', ':', trim( $rule ) ), explode( ';', $value ) ) );
+					sort( $value );
+					$value = implode( ';', $value );
+				} elseif ( in_array( $attribute->name, $booleans, true ) ) {
+					$value = '';
+				}
+				$attributes[ $attribute->name ] = $value;
+			}
+			ksort( $attributes );
+			$entry = $element->nodeName . ' ' . wp_json_encode( $attributes );
+			if ( $element->hasAttribute( 'data-wp-text' ) ) {
+				$entry .= ' text: ' . trim( (string) preg_replace( '/\s+/', ' ', $element->textContent ) );
+			}
+			$out[] = $entry;
+		}
+		return $out;
+	}
+
 	public function test_every_binding_in_a_block_wordpress_processes_resolves_on_the_server(): void {
 		$this->business( 'Acme Feed' );
 		$this->business( 'Bark Bakery' );
-		$cases = [
-			'shelter-donations/business-slideshow' => [],
-			'shelter-donations/campaign-card'      => [ 'campaignId' => $this->campaign() ],
-			'shelter-donations/donor-stats'        => [],
+		$campaign = $this->campaign();
+		// A form's id, when it has none, comes from wp_unique_id(), which
+		// differs between the two renders compared below.
+		$cases            = [
+			'shelter-donations/business-slideshow' => [ [] ],
+			'shelter-donations/campaign-card'      => [ [ 'campaignId' => $campaign ] ],
+			'shelter-donations/campaign-progress'  => [ [ 'campaignId' => $campaign ] ],
+			'shelter-donations/donation-form'      => [
+				[ 'formId' => 'sd-donation-a' ],
+				[
+					'formId'        => 'sd-donation-b',
+					'defaultAmount' => 75,
+					'minAmount'     => 100,
+					'campaignId'    => $campaign,
+				],
+			],
+			'shelter-donations/donor-dashboard'    => [ [] ],
+			'shelter-donations/donor-stats'        => [ [] ],
 		];
+		$without_bindings = [ 'shelter-donations/donor-dashboard' ];
 
 		$processed = [];
 		foreach ( WP_Block_Type_Registry::get_instance()->get_all_registered() as $type ) {
@@ -313,19 +380,41 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		sort( $processed );
 		$this->assertSame( $processed, array_keys( $cases ), 'Each block WordPress processes on the server needs a case here; once its bindings all resolve, it can join.' );
 
-		foreach ( $cases as $block => $attributes ) {
-			$GLOBALS['wp_interactivity'] = new WP_Interactivity_API();
-			$html                        = do_blocks( '<!-- wp:' . $block . ' ' . wp_json_encode( (object) $attributes ) . ' /-->' );
-			$found                       = self::bindings( $html );
-			$this->assertNotEmpty( $found, "$block rendered with its bindings" );
+		foreach ( $cases as $block => $variants ) {
+			foreach ( $variants as $attributes ) {
+				$markup = '<!-- wp:' . $block . ' ' . wp_json_encode( (object) $attributes ) . ' /-->';
+				$label  = $block . ' ' . wp_json_encode( $attributes );
 
-			$unresolved = [];
-			foreach ( $found as [ $ns, $attr, $expression, $context ] ) {
-				if ( ! self::resolves( $ns, $expression, $context ) ) {
-					$unresolved[] = "$attr=\"$expression\"";
+				$GLOBALS['wp_interactivity'] = new WP_Interactivity_API();
+				add_filter( 'interactivity_process_directives', '__return_false' );
+				$printed = do_blocks( $markup );
+				remove_filter( 'interactivity_process_directives', '__return_false' );
+
+				$GLOBALS['wp_interactivity'] = new WP_Interactivity_API();
+				$html                        = do_blocks( $markup );
+				$found                       = self::bindings( $html );
+				if ( in_array( $block, $without_bindings, true ) ) {
+					$this->assertNotSame( '', trim( $html ), "$label rendered" );
+				} else {
+					$this->assertNotEmpty( $found, "$label rendered with its bindings" );
 				}
+
+				$unresolved = [];
+				foreach ( $found as [ $ns, $attr, $expression, $context ] ) {
+					if ( ! self::resolves( $ns, $expression, $context ) ) {
+						$unresolved[] = "$attr=\"$expression\"";
+					}
+				}
+				$this->assertSame( [], array_values( array_unique( $unresolved ) ), "$label: WordPress removes what render.php printed for these, until the script runs" );
+				// wp_unique_id() numbers ids afresh on each render.
+				$prefixes = [];
+				preg_match_all( '/\sid=["\']([a-z][a-z0-9_-]*-)\d+["\']/', $printed . $html, $ids );
+				foreach ( array_unique( $ids[1] ) as $prefix ) {
+					$prefixes[] = '/\b' . preg_quote( $prefix, '/' ) . '\d+\b/';
+				}
+				$even = static fn ( string $markup ): string => $prefixes ? (string) preg_replace( $prefixes, 'ID', $markup ) : $markup;
+				$this->assertSame( self::rendered( $even( $printed ) ), self::rendered( $even( $html ) ), "$label: WordPress's server pass changed what render.php printed, so the page shows one thing without JavaScript and another before the script runs" );
 			}
-			$this->assertSame( [], array_values( array_unique( $unresolved ) ), "$block: WordPress removes what render.php printed for these, until the script runs" );
 		}
 	}
 }

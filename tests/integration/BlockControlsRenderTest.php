@@ -41,8 +41,10 @@ final class BlockControlsRenderTest extends WP_UnitTestCase {
 		update_term_meta( $campaign, '_skdon_campaign_type', 'donation_drive' );
 		update_term_meta( $campaign, '_skdon_goal', 1000 );
 
-		$this->assertStringContainsString( 'background-color: #0284c7;', $this->render( 'campaign-progress', [ 'campaignId' => $campaign, 'progressBarColor' => '#0284c7' ] ) );
-		$this->assertStringContainsString( 'background-color: #059669;', $this->render( 'campaign-progress', [ 'campaignId' => $campaign, 'progressBarColor' => 'red;} body{display:none' ] ), 'Anything but a hex color falls back to the default.' );
+		// WordPress rewrites the bar's style without spaces when it works out
+		// the width on the server (#172).
+		$this->assertMatchesRegularExpression( '/background-color:\s*#0284c7;/', $this->render( 'campaign-progress', [ 'campaignId' => $campaign, 'progressBarColor' => '#0284c7' ] ) );
+		$this->assertMatchesRegularExpression( '/background-color:\s*#059669;/', $this->render( 'campaign-progress', [ 'campaignId' => $campaign, 'progressBarColor' => 'red;} body{display:none' ] ), 'Anything but a hex color falls back to the default.' );
 	}
 
 	public function test_the_membership_form_preselects_the_default_level_its_type_has(): void {
