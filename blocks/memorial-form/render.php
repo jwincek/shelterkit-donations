@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Blocks\Form_State;
+
 $form_id = $attributes['formId'] ?: wp_unique_id( 'sd-memorial-' );
 
 $preset_amounts        = $attributes['presetAmounts'] ?? [ 25, 50, 100, 250 ];
@@ -33,17 +35,22 @@ $checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url()
 $product_id = (int) get_option( 'skdon_memorial_product_id', 0 );
 $product_ok = $product_id && function_exists( 'wc_get_product' ) && wc_get_product( $product_id );
 
-wp_interactivity_state( 'shelter-donations/memorial-form', [
-    'forms' => [
-        $form_id => [
-            'amount' => $default_amount, 'customAmount' => '', 'isAnonymous' => false,
-            'dedicationType' => $default_ded_type, 'honoreeType' => $default_honoree_type,
-            'honoreeName' => '', 'petSpecies' => '', 'tributeMessage' => '',
-            'notifyFamily' => false, 'familyName' => '', 'familyEmail' => '', 'familyAddress' => '', 'sendCard' => false, 'donorName' => '',
-            'isProcessing' => false, 'error' => null, 'success' => null,
-        ],
-    ],
-] );
+$namespace = 'shelter-donations/memorial-form';
+
+// Initialize state, with the keys initForm() gives a form that has none.
+// The derived values are worked out here as the store works them out, so
+// WordPress's server pass keeps what this template prints (#172).
+$start = [
+    'amount' => $default_amount, 'customAmount' => '', 'isAnonymous' => false,
+    'dedicationType' => $default_ded_type, 'honoreeType' => $default_honoree_type,
+    'honoreeName' => '', 'petSpecies' => '', 'tributeMessage' => '',
+    'notifyFamily' => false, 'familyName' => '', 'familyEmail' => '', 'familyAddress' => '', 'sendCard' => false, 'donorName' => '',
+    'isProcessing' => false, 'error' => null, 'success' => null, 'fieldErrors' => [], 'showSuccess' => false,
+];
+wp_interactivity_state(
+    $namespace,
+    [ 'forms' => [ $form_id => $start ] ] + Form_State::common( $namespace ) + Form_State::amounts( $namespace ) + Form_State::memorial( $namespace )
+);
 
 $context = wp_json_encode( [
     'formId'            => $form_id,
@@ -57,10 +64,13 @@ $context = wp_json_encode( [
     'cartNonce'         => wp_create_nonce( 'sd_add_to_cart' ),
 ] );
 
+// What the template prints before the script runs, as the store starts.
+$can_proceed = Form_State::memorial_can_proceed( $start, [ 'minAmount' => $min_amount, 'productConfigured' => $product_ok ] );
+
 $wrapper = get_block_wrapper_attributes( [
     'class' => 'sd-memorial-form', 'id' => $form_id,
     'style' => \Starter_Shelter\Helpers\accent_style( $attributes ),
-    'data-wp-interactive' => '{"namespace":"shelter-donations/memorial-form"}',
+    'data-wp-interactive' => '{"namespace":"' . $namespace . '"}',
     'data-wp-context' => $context, 'data-wp-init' => 'actions.initForm',
 ] );
 ?>
@@ -86,7 +96,7 @@ $wrapper = get_block_wrapper_attributes( [
             <div class="sd-toggle-buttons">
                 <label class="sd-toggle-button">
                     <input type="radio" name="<?php echo esc_attr( $form_id ); ?>_ded" value="memory" class="sd-radio"
-                        data-wp-on--change="actions.setDedicationType" data-wp-bind--checked="state.isMemoryDedication">
+                        data-wp-on--change="actions.setDedicationType" data-wp-bind--checked="state.isMemoryDedication"<?php echo 'memory' === $start['dedicationType'] ? ' checked' : ''; ?>>
                     <span class="sd-toggle-content">
                         <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
                         <?php esc_html_e( 'In Memory Of', 'shelterkit-donations' ); ?>
@@ -94,7 +104,7 @@ $wrapper = get_block_wrapper_attributes( [
                 </label>
                 <label class="sd-toggle-button">
                     <input type="radio" name="<?php echo esc_attr( $form_id ); ?>_ded" value="honor" class="sd-radio"
-                        data-wp-on--change="actions.setDedicationType" data-wp-bind--checked="state.isHonorDedication">
+                        data-wp-on--change="actions.setDedicationType" data-wp-bind--checked="state.isHonorDedication"<?php echo 'honor' === $start['dedicationType'] ? ' checked' : ''; ?>>
                     <span class="sd-toggle-content">
                         <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor"/></svg>
                         <?php esc_html_e( 'In Honor Of', 'shelterkit-donations' ); ?>
@@ -109,7 +119,7 @@ $wrapper = get_block_wrapper_attributes( [
             <div class="sd-honoree-cards">
                 <label class="sd-honoree-card">
                     <input type="radio" name="<?php echo esc_attr( $form_id ); ?>_hon" value="person" class="sd-radio"
-                        data-wp-on--change="actions.setHonoreeType" data-wp-bind--checked="state.isPersonHonoree">
+                        data-wp-on--change="actions.setHonoreeType" data-wp-bind--checked="state.isPersonHonoree"<?php echo 'person' === $start['honoreeType'] ? ' checked' : ''; ?>>
                     <span class="sd-card-inner">
                         <svg viewBox="0 0 24 24" width="32" height="32"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
                         <span><?php esc_html_e( 'Person', 'shelterkit-donations' ); ?></span>
@@ -117,7 +127,7 @@ $wrapper = get_block_wrapper_attributes( [
                 </label>
                 <label class="sd-honoree-card">
                     <input type="radio" name="<?php echo esc_attr( $form_id ); ?>_hon" value="pet" class="sd-radio"
-                        data-wp-on--change="actions.setHonoreeType" data-wp-bind--checked="state.isPetHonoree">
+                        data-wp-on--change="actions.setHonoreeType" data-wp-bind--checked="state.isPetHonoree"<?php echo 'pet' === $start['honoreeType'] ? ' checked' : ''; ?>>
                     <span class="sd-card-inner">
                         <svg viewBox="0 0 24 24" width="32" height="32"><path d="M4.5 9.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm5-3a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm5 0a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm5 3a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM12 10c-2.5 0-4.5 2.24-4.5 5v5h9v-5c0-2.76-2-5-4.5-5z" fill="currentColor"/></svg>
                         <span><?php esc_html_e( 'Pet', 'shelterkit-donations' ); ?></span>
@@ -129,12 +139,12 @@ $wrapper = get_block_wrapper_attributes( [
         <!-- Honoree Name -->
         <div class="sd-form-section">
             <label for="<?php echo esc_attr( $form_id ); ?>-honoree" class="sd-section-label">
-                <span data-wp-text="callbacks.getHonoreeLabel"><?php esc_html_e( "Person's Name", 'shelterkit-donations' ); ?></span>
+                <span data-wp-text="state.honoreeLabel"><?php echo esc_html( Form_State::honoree_label( $start ) ); ?></span>
                 <span class="sd-required">*</span>
             </label>
             <input type="text" id="<?php echo esc_attr( $form_id ); ?>-honoree" class="sd-text-input sd-honoree-input" maxlength="100"
                 placeholder="<?php esc_attr_e( 'Enter their name...', 'shelterkit-donations' ); ?>"
-                data-wp-on--input="actions.setHonoreeName" data-wp-bind--value="state.form.honoreeName">
+                data-wp-on--input="actions.setHonoreeName" data-wp-bind--value="state.form.honoreeName" value="">
         </div>
 
         <?php if ( $pet_species ) : ?>
@@ -146,7 +156,7 @@ $wrapper = get_block_wrapper_attributes( [
                 <span class="sd-optional">(<?php esc_html_e( 'Optional', 'shelterkit-donations' ); ?>)</span>
             </label>
             <div class="sd-select-wrapper">
-                <select id="<?php echo esc_attr( $form_id ); ?>-species" class="sd-select" data-wp-on--change="actions.setPetSpecies" data-wp-bind--value="state.form.petSpecies">
+                <select id="<?php echo esc_attr( $form_id ); ?>-species" class="sd-select" data-wp-on--change="actions.setPetSpecies" data-wp-bind--value="state.form.petSpecies" value="">
                     <option value=""><?php esc_html_e( '—', 'shelterkit-donations' ); ?></option>
                     <?php foreach ( $pet_species as $value => $label ) : ?>
                         <option value="<?php echo esc_attr( (string) $value ); ?>"><?php echo esc_html( (string) $label ); ?></option>
@@ -158,7 +168,6 @@ $wrapper = get_block_wrapper_attributes( [
 
         <?php
         // Amount selector (shared partial).
-        $namespace = 'shelter-donations/memorial-form';
         $legend = __( 'Gift Amount', 'shelterkit-donations' );
         require dirname( __DIR__ ) . '/shared/partials/amount-selector.php';
         ?>
@@ -168,8 +177,8 @@ $wrapper = get_block_wrapper_attributes( [
             <label for="<?php echo esc_attr( $form_id ); ?>-tribute" class="sd-section-label"><?php esc_html_e( 'Tribute Message', 'shelterkit-donations' ); ?> <span class="sd-optional">(<?php esc_html_e( 'Optional', 'shelterkit-donations' ); ?>)</span></label>
             <textarea id="<?php echo esc_attr( $form_id ); ?>-tribute" class="sd-textarea" rows="4" maxlength="500"
                 placeholder="<?php esc_attr_e( 'Share a memory or message about your loved one...', 'shelterkit-donations' ); ?>"
-                data-wp-on--input="actions.setTributeMessage" data-wp-bind--value="state.form.tributeMessage"></textarea>
-            <p class="sd-char-count"><span data-wp-text="callbacks.getTributeCharCount">0</span>/500</p>
+                data-wp-on--input="actions.setTributeMessage" data-wp-bind--value="state.form.tributeMessage" value=""></textarea>
+            <p class="sd-char-count"><span data-wp-text="state.tributeCharCount"><?php echo (int) Form_State::tribute_char_count( $start ); ?></span>/500</p>
         </div>
 
         <?php if ( $show_family ) : ?>
@@ -178,27 +187,28 @@ $wrapper = get_block_wrapper_attributes( [
             <label class="sd-checkbox-label sd-family-toggle">
                 <input type="checkbox" class="sd-checkbox" data-wp-on--change="actions.toggleNotifyFamily"
                     data-wp-bind--checked="state.form.notifyFamily"
-                    data-wp-bind--aria-expanded="state.form.notifyFamily">
+                    aria-expanded="<?php echo empty( $start['notifyFamily'] ) ? 'false' : 'true'; ?>" data-wp-bind--aria-expanded="state.form.notifyFamily">
                 <span class="sd-checkbox-custom"><svg class="sd-checkbox-icon" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill="currentColor"/></svg></span>
                 <span class="sd-checkbox-text"><?php esc_html_e( 'Notify the family of this tribute gift', 'shelterkit-donations' ); ?></span>
             </label>
 
-            <div class="sd-family-fields sd-collapsed"
-                data-wp-class--sd-collapsed="callbacks.isFamilyHidden"
-                data-wp-bind--aria-hidden="callbacks.isFamilyHidden">
+            <?php $family_hidden = Form_State::is_family_hidden( $start ); ?>
+            <div class="sd-family-fields<?php echo $family_hidden ? ' sd-collapsed' : ''; ?>" aria-hidden="<?php echo $family_hidden ? 'true' : 'false'; ?>"
+                data-wp-class--sd-collapsed="state.isFamilyHidden"
+                data-wp-bind--aria-hidden="state.isFamilyHidden">
                 <div class="sd-field-row">
                     <div class="sd-field-wrapper">
                         <label class="sd-field-label"><?php esc_html_e( 'Family Contact Name', 'shelterkit-donations' ); ?> <span class="sd-required">*</span></label>
-                        <input type="text" class="sd-text-input" data-wp-on--input="actions.setFamilyName" data-wp-bind--value="state.form.familyName">
+                        <input type="text" class="sd-text-input" data-wp-on--input="actions.setFamilyName" data-wp-bind--value="state.form.familyName" value="">
                     </div>
                     <div class="sd-field-wrapper">
                         <label class="sd-field-label"><?php esc_html_e( 'Family Email', 'shelterkit-donations' ); ?></label>
-                        <input type="email" class="sd-text-input" data-wp-on--input="actions.setFamilyEmail" data-wp-bind--value="state.form.familyEmail">
+                        <input type="email" class="sd-text-input" data-wp-on--input="actions.setFamilyEmail" data-wp-bind--value="state.form.familyEmail" value="">
                     </div>
                 </div>
                 <div class="sd-field-wrapper">
                     <label class="sd-field-label"><?php esc_html_e( 'Family Mailing Address', 'shelterkit-donations' ); ?></label>
-                    <textarea class="sd-textarea" rows="2" data-wp-on--input="actions.setFamilyAddress" data-wp-bind--value="state.form.familyAddress"></textarea>
+                    <textarea class="sd-textarea" rows="2" data-wp-on--input="actions.setFamilyAddress" data-wp-bind--value="state.form.familyAddress" value=""></textarea>
                 </div>
                 <?php if ( $show_send_card ) : ?>
                 <label class="sd-checkbox-label">
@@ -213,7 +223,6 @@ $wrapper = get_block_wrapper_attributes( [
 
         <?php
         // Donor display name (shared partial).
-        $namespace = 'shelter-donations/memorial-form';
         $label = __( 'Your Name', 'shelterkit-donations' );
         $help  = __( 'How your name will appear on the memorial wall.', 'shelterkit-donations' );
         require dirname( __DIR__ ) . '/shared/partials/donor-name.php';
@@ -228,21 +237,20 @@ $wrapper = get_block_wrapper_attributes( [
         <!-- Summary & Submit -->
         <div class="sd-form-section sd-summary-section">
             <div class="sd-memorial-summary">
-                <div class="sd-summary-dedication" data-wp-text="callbacks.getDedicationSummary"></div>
+                <div class="sd-summary-dedication" data-wp-text="state.dedicationSummary"><?php echo esc_html( Form_State::dedication_summary( $start ) ); ?></div>
                 <div class="sd-summary-amount">
                     <span class="sd-summary-label"><?php esc_html_e( 'Gift Amount:', 'shelterkit-donations' ); ?></span>
-                    <span class="sd-summary-value" data-wp-text="callbacks.getDisplayAmount"><?php echo esc_html( \Starter_Shelter\Helpers\format_currency( (float) $default_amount ) ); ?></span>
+                    <span class="sd-summary-value" data-wp-text="state.displayAmount"><?php echo esc_html( \Starter_Shelter\Helpers\format_currency( Form_State::amount( $start ) ) ); ?></span>
                 </div>
             </div>
 
             <button type="button" class="sd-submit-button wp-element-button" data-wp-on--click="actions.submitToCart"
-                data-wp-bind--disabled="!state.canProceed" data-wp-class--is-processing="state.form.isProcessing">
+                data-wp-bind--disabled="!state.canProceed" data-wp-class--is-processing="state.form.isProcessing"<?php echo $can_proceed ? '' : ' disabled'; ?>>
                 <span data-wp-bind--hidden="state.form.isProcessing"><?php echo esc_html( $submit_text ); ?></span>
                 <span class="sd-button-loading" hidden data-wp-bind--hidden="!state.form.isProcessing"><span class="sd-spinner-small"></span> <?php esc_html_e( 'Adding...', 'shelterkit-donations' ); ?></span>
             </button>
 
             <?php
-            $namespace = 'shelter-donations/memorial-form';
             require dirname( __DIR__ ) . '/shared/partials/form-messages.php';
             ?>
         </div>

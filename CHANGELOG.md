@@ -37,6 +37,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   never showed for the family level. Add to Cart could also look ready
   with no level chosen. The template now prints the form's starting state,
   and the form joins the blocks WordPress's server pass processes. (#172)
+- **The Memorial Form arrives as it will look once its script runs.**
+  Until then, neither the dedication ("In Memory Of" or "In Honor Of") nor
+  the honoree type showed as chosen, a form set to honor a pet asked for a
+  "Person's Name", and Add to Cart looked ready before the honoree was
+  named. The template now prints the form's starting state, and the form
+  joins the blocks WordPress's server pass processes. (#172)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner

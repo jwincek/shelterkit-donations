@@ -253,8 +253,8 @@ msgstr ""
 
 #: blocks/donation-form/render.php:168
 #: blocks/membership-form/render.php:289
-#: blocks/memorial-form/render.php:146
-#: blocks/memorial-form/render.php:168
+#: blocks/memorial-form/render.php:156
+#: blocks/memorial-form/render.php:177
 msgid "Optional"
 msgstr ""
 
@@ -272,7 +272,7 @@ msgid "Your Gift:"
 msgstr ""
 
 #: blocks/donation-form/render.php:200
-#: blocks/memorial-form/render.php:241
+#: blocks/memorial-form/render.php:250
 msgid "Adding..."
 msgstr ""
 
@@ -545,28 +545,29 @@ msgstr ""
 msgid "Secure payment powered by WooCommerce"
 msgstr ""
 
-#: blocks/memorial-form/render.php:23
+#: blocks/memorial-form/render.php:25
 msgid "Give in Memory or Honor"
 msgstr ""
 
-#: blocks/memorial-form/render.php:24
+#: blocks/memorial-form/render.php:26
 msgid "Honor a loved one with a meaningful tribute gift."
 msgstr ""
 
-#: blocks/memorial-form/render.php:25
+#: blocks/memorial-form/render.php:27
 msgid "Add Memorial Gift to Cart"
 msgstr ""
 
-#: blocks/memorial-form/render.php:78
+#: blocks/memorial-form/render.php:88
 msgid "Memorial form not configured."
 msgstr ""
 
-#: blocks/memorial-form/render.php:85
+#: blocks/memorial-form/render.php:95
 msgid "This gift is:"
 msgstr ""
 
-#: blocks/memorial-form/render.php:92
+#: blocks/memorial-form/render.php:102
 #: blocks/memorial-wall/render.php:307
+#: includes/blocks/class-form-state.php:272
 #: includes/blocks/register-stores.php:119
 #: includes/core/helpers.php:873
 #: includes/woocommerce/class-cart-handler.php:625
@@ -577,9 +578,10 @@ msgstr ""
 msgid "In Memory Of"
 msgstr ""
 
-#: blocks/memorial-form/render.php:100
+#: blocks/memorial-form/render.php:110
 #: blocks/memorial-wall/render.php:308
 #: includes/admin/class-quick-actions.php:746
+#: includes/blocks/class-form-state.php:273
 #: includes/blocks/register-stores.php:118
 #: includes/core/helpers.php:872
 #: includes/woocommerce/class-cart-handler.php:624
@@ -591,11 +593,11 @@ msgstr ""
 msgid "In Honor Of"
 msgstr ""
 
-#: blocks/memorial-form/render.php:108
+#: blocks/memorial-form/render.php:118
 msgid "Honoring a:"
 msgstr ""
 
-#: blocks/memorial-form/render.php:115
+#: blocks/memorial-form/render.php:125
 #: blocks/memorial-wall/render.php:490
 #: blocks/memorial-wall/render.php:504
 #: includes/admin/class-list-columns.php:436
@@ -609,12 +611,13 @@ msgstr ""
 msgid "Person"
 msgstr ""
 
-#: blocks/memorial-form/render.php:123
+#: blocks/memorial-form/render.php:133
 #: blocks/memorial-wall/render.php:490
 #: blocks/memorial-wall/render.php:504
 #: includes/admin/class-list-columns.php:437
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:745
+#: includes/blocks/class-form-state.php:276
 #: includes/blocks/register-stores.php:122
 #: includes/blocks/register-stores.php:140
 #: includes/core/helpers.php:816
@@ -624,82 +627,77 @@ msgstr ""
 msgid "Pet"
 msgstr ""
 
-#: blocks/memorial-form/render.php:132
-#: includes/blocks/register-stores.php:120
-msgid "Person's Name"
-msgstr ""
-
-#: blocks/memorial-form/render.php:136
+#: blocks/memorial-form/render.php:146
 msgid "Enter their name..."
 msgstr ""
 
-#: blocks/memorial-form/render.php:145
+#: blocks/memorial-form/render.php:155
 #: includes/admin/class-memorial-quick-add.php:299
 #: includes/woocommerce/class-cart-handler.php:648
 #: templates/emails/memorial-confirmation.php:71
 msgid "Species"
 msgstr ""
 
-#: blocks/memorial-form/render.php:150
+#: blocks/memorial-form/render.php:160
 #: includes/admin/class-memorial-quick-add.php:301
 msgid "—"
 msgstr ""
 
-#: blocks/memorial-form/render.php:162
+#: blocks/memorial-form/render.php:171
 msgid "Gift Amount"
 msgstr ""
 
-#: blocks/memorial-form/render.php:168
+#: blocks/memorial-form/render.php:177
 #: includes/woocommerce/class-cart-handler.php:655
 #: assets/js/memorial-panel.js:221
 msgid "Tribute Message"
 msgstr ""
 
-#: blocks/memorial-form/render.php:170
+#: blocks/memorial-form/render.php:179
 msgid "Share a memory or message about your loved one..."
 msgstr ""
 
-#: blocks/memorial-form/render.php:183
+#: blocks/memorial-form/render.php:192
 msgid "Notify the family of this tribute gift"
 msgstr ""
 
-#: blocks/memorial-form/render.php:191
+#: blocks/memorial-form/render.php:201
 msgid "Family Contact Name"
 msgstr ""
 
-#: blocks/memorial-form/render.php:195
+#: blocks/memorial-form/render.php:205
 #: assets/js/memorial-panel.js:563
 msgid "Family Email"
 msgstr ""
 
-#: blocks/memorial-form/render.php:200
+#: blocks/memorial-form/render.php:210
 msgid "Family Mailing Address"
 msgstr ""
 
-#: blocks/memorial-form/render.php:207
+#: blocks/memorial-form/render.php:217
 msgid "Send a physical sympathy/tribute card"
 msgstr ""
 
-#: blocks/memorial-form/render.php:217
+#: blocks/memorial-form/render.php:226
 #: blocks/shared/partials/donor-name.php:19
 #: includes/blocks/class-form-state.php:199
 #: includes/blocks/register-stores.php:127
 msgid "Your Name"
 msgstr ""
 
-#: blocks/memorial-form/render.php:218
+#: blocks/memorial-form/render.php:227
 msgid "How your name will appear on the memorial wall."
 msgstr ""
 
-#: blocks/memorial-form/render.php:223
+#: blocks/memorial-form/render.php:232
 msgid "Make my tribute gift anonymous"
 msgstr ""
 
-#: blocks/memorial-form/render.php:233
+#: blocks/memorial-form/render.php:242
 msgid "Gift Amount:"
 msgstr ""
 
-#: blocks/memorial-form/render.php:252
+#: blocks/memorial-form/render.php:260
 msgid "Secure tribute gift powered by WooCommerce"
 msgstr ""
 
@@ -5322,6 +5320,16 @@ msgstr ""
 msgid "How your name will appear on our membership records."
 msgstr ""
 
+#: includes/blocks/class-form-state.php:274
+#: includes/blocks/register-stores.php:120
+msgid "Person's Name"
+msgstr ""
+
+#: includes/blocks/class-form-state.php:275
+#: includes/blocks/register-stores.php:121
+msgid "Pet's Name"
+msgstr ""
+
 #: includes/blocks/register-bindings.php:29
 msgid "Shelter Entity Data"
 msgstr ""
@@ -5431,10 +5439,6 @@ msgstr ""
 #: includes/blocks/register-stores.php:115
 #, php-format
 msgid "The maximum gift amount is %s."
-msgstr ""
-
-#: includes/blocks/register-stores.php:121
-msgid "Pet's Name"
 msgstr ""
 
 #: includes/blocks/register-stores.php:125

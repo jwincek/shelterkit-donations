@@ -88,6 +88,35 @@ final class FormStateTest extends TestCase {
 		return self::cases( 'tierSelected' );
 	}
 
+	/** @return array<string, array<int, mixed>> */
+	public static function tribute_gifts_for_the_cart(): array {
+		return self::cases( 'memorialCanProceed' );
+	}
+
+	/** @return array<string, array<int, mixed>> */
+	public static function dedication_summaries(): array {
+		return self::cases( 'dedicationSummary' );
+	}
+
+	/** @return array<string, array<int, mixed>> */
+	public static function tribute_messages(): array {
+		return self::cases( 'tributeCharCount' );
+	}
+
+	/** @return array<string, array<int, mixed>> */
+	public static function family_fields(): array {
+		return self::cases( 'familyHidden' );
+	}
+
+	/** @return array<string, array{0: array<string, mixed>, 1: string}> */
+	public static function honoree_labels(): array {
+		$cases = [];
+		foreach ( self::fixture()['memorialChoices'] as $case ) {
+			$cases[ $case['case'] ] = [ $case['form'], $case['honoreeLabel'] ];
+		}
+		return $cases;
+	}
+
 	/**
 	 * @dataProvider typed_amounts
 	 *
@@ -179,5 +208,68 @@ final class FormStateTest extends TestCase {
 		$texts = self::fixture()['donorNameTexts'];
 		$this->assertSame( $texts['business'], Form_State::donor_name_texts( true ) );
 		$this->assertSame( $texts['individual'], Form_State::donor_name_texts( false ) );
+	}
+
+	/**
+	 * @dataProvider tribute_gifts_for_the_cart
+	 *
+	 * @param array<string, mixed> $form        The form's state.
+	 * @param array<string, mixed> $context     The form's context.
+	 * @param bool                 $can_proceed Whether the script turns Add to Cart on.
+	 */
+	public function test_a_tribute_gift_can_go_to_the_cart_with_an_amount_and_the_names_it_needs( array $form, array $context, bool $can_proceed ): void {
+		$this->assertSame( $can_proceed, Form_State::memorial_can_proceed( $form, $context ) );
+	}
+
+	/**
+	 * @dataProvider honoree_labels
+	 *
+	 * @param array<string, mixed> $form  The form's state.
+	 * @param string               $label The label the script shows.
+	 */
+	public function test_the_honoree_field_asks_for_a_pets_name_or_a_persons( array $form, string $label ): void {
+		$this->assertSame( $label, Form_State::honoree_label( $form ) );
+	}
+
+	/**
+	 * @dataProvider dedication_summaries
+	 *
+	 * @param array<string, mixed> $form    The form's state.
+	 * @param string               $summary The line the script shows.
+	 */
+	public function test_the_summary_names_the_dedication_and_the_honoree( array $form, string $summary ): void {
+		$this->assertSame( $summary, Form_State::dedication_summary( $form ) );
+	}
+
+	/**
+	 * @dataProvider tribute_messages
+	 *
+	 * @param string $message The tribute message.
+	 * @param int    $count   Its length as JavaScript counts it.
+	 */
+	public function test_the_tribute_counts_its_characters_as_javascript_does( string $message, int $count ): void {
+		$this->assertSame( $count, Form_State::tribute_char_count( [ 'tributeMessage' => $message ] ) );
+	}
+
+	/**
+	 * @dataProvider family_fields
+	 *
+	 * @param array<string, mixed> $form   The form's state.
+	 * @param bool                 $hidden Whether the script hides the family's fields.
+	 */
+	public function test_the_familys_fields_hide_until_the_family_is_to_be_told( array $form, bool $hidden ): void {
+		$this->assertSame( $hidden, Form_State::is_family_hidden( $form ) );
+	}
+
+	public function test_the_memorial_form_has_its_texts(): void {
+		$this->assertSame( self::fixture()['memorialTexts'], Form_State::memorial_texts() );
+	}
+
+	public function test_a_form_with_no_state_yet_has_the_empty_summary_and_a_person_to_name(): void {
+		$this->assertSame( '', Form_State::dedication_summary( [] ) );
+		$this->assertSame( 0, Form_State::tribute_char_count( [] ) );
+		$this->assertSame( self::fixture()['memorialTexts']['personName'], Form_State::honoree_label( [] ) );
+		$this->assertTrue( Form_State::is_family_hidden( [] ) );
+		$this->assertFalse( Form_State::memorial_can_proceed( [], [ 'minAmount' => 10, 'productConfigured' => true ] ) );
 	}
 }

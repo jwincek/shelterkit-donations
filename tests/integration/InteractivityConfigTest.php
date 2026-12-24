@@ -35,6 +35,15 @@ final class InteractivityConfigTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_the_server_and_the_script_word_the_memorial_form_alike(): void {
+		\Starter_Shelter\Blocks\register_interactivity_config();
+		$i18n = wp_interactivity_config( 'shelterkit-donations' )['i18n'] ?? [];
+
+		foreach ( Form_State::memorial_texts() as $key => $text ) {
+			$this->assertSame( $text, $i18n[ $key ] ?? null, $key );
+		}
+	}
+
 	public function test_config_is_registered_on_a_front_end_page_load(): void {
 		$this->assertNotFalse( has_action( 'wp_enqueue_scripts', 'Starter_Shelter\\Blocks\\register_interactivity_config' ) );
 

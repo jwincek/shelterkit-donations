@@ -234,6 +234,115 @@ final class Form_State {
     }
 
     /**
+     * Whether a tribute gift can go to the cart: an amount the form takes,
+     * the honoree's name, and the family's name when the family is to be
+     * told (canProceed in memorial-form.js).
+     *
+     * @param array<string, mixed> $form    The form's state.
+     * @param array<string, mixed> $context The form's context.
+     */
+    public static function memorial_can_proceed( array $form, array $context ): bool {
+        if ( ! $form || ! empty( $form['isProcessing'] ) ) {
+            return false;
+        }
+        return self::amount_can_proceed( self::amount( $form ), $context )
+            && ! self::is_blank( $form['honoreeName'] ?? '' )
+            && ( empty( $form['notifyFamily'] ) || ! self::is_blank( $form['familyName'] ?? '' ) );
+    }
+
+    /**
+     * Whether the family's fields are hidden: until the family is to be
+     * told.
+     *
+     * @param array<string, mixed> $form The form's state.
+     */
+    public static function is_family_hidden( array $form ): bool {
+        return empty( $form['notifyFamily'] );
+    }
+
+    /**
+     * The Memorial Form's texts, under the keys the script reads them by
+     * from the interactivity config. A block theme renders blocks before
+     * that config is registered, so the server can't read it.
+     *
+     * @return array{inMemoryOf: string, inHonorOf: string, personName: string, petName: string, pet: string}
+     */
+    public static function memorial_texts(): array {
+        return [
+            'inMemoryOf' => __( 'In Memory Of', 'shelterkit-donations' ),
+            'inHonorOf'  => __( 'In Honor Of', 'shelterkit-donations' ),
+            'personName' => __( "Person's Name", 'shelterkit-donations' ),
+            'petName'    => __( "Pet's Name", 'shelterkit-donations' ),
+            'pet'        => __( 'Pet', 'shelterkit-donations' ),
+        ];
+    }
+
+    /**
+     * The honoree name field's label: a pet's name or a person's.
+     *
+     * @param array<string, mixed> $form The form's state.
+     */
+    public static function honoree_label( array $form ): string {
+        $texts = self::memorial_texts();
+        return 'pet' === ( $form['honoreeType'] ?? '' ) ? $texts['petName'] : $texts['personName'];
+    }
+
+    /**
+     * The summary's dedication line, such as "In Memory Of: Rex (Pet)",
+     * empty until the honoree has a name.
+     *
+     * @param array<string, mixed> $form The form's state.
+     */
+    public static function dedication_summary( array $form ): string {
+        $name = (string) ( $form['honoreeName'] ?? '' );
+        if ( '' === $name ) {
+            return '';
+        }
+        $texts = self::memorial_texts();
+        $type  = 'memory' === ( $form['dedicationType'] ?? '' ) ? $texts['inMemoryOf'] : $texts['inHonorOf'];
+        $pet   = 'pet' === ( $form['honoreeType'] ?? '' ) ? ' (' . $texts['pet'] . ')' : '';
+        return $type . ': ' . $name . $pet;
+    }
+
+    /**
+     * The tribute message's length as JavaScript counts it: in UTF-16 code
+     * units, so a character outside the Basic Multilingual Plane, such as
+     * an emoji, counts as two.
+     *
+     * @param array<string, mixed> $form The form's state.
+     */
+    public static function tribute_char_count( array $form ): int {
+        $message = $form['tributeMessage'] ?? '';
+        if ( ! is_string( $message ) || '' === $message ) {
+            return 0;
+        }
+        return (int) preg_match_all( '/./su', $message ) + (int) preg_match_all( '/[\x{10000}-\x{10FFFF}]/u', $message );
+    }
+
+    /**
+     * What the Memorial Form's template reads, as the getters in
+     * memorial-form.js work it out.
+     *
+     * @param string $store_namespace The form's store namespace.
+     * @return array<string, Closure>
+     */
+    public static function memorial( string $store_namespace ): array {
+        $form = static fn (): array => self::form( $store_namespace );
+
+        return [
+            'canProceed'         => static fn (): bool => self::memorial_can_proceed( $form(), (array) wp_interactivity_get_context( $store_namespace ) ),
+            'isMemoryDedication' => static fn (): bool => 'memory' === ( $form()['dedicationType'] ?? '' ),
+            'isHonorDedication'  => static fn (): bool => 'honor' === ( $form()['dedicationType'] ?? '' ),
+            'isPersonHonoree'    => static fn (): bool => 'person' === ( $form()['honoreeType'] ?? '' ),
+            'isPetHonoree'       => static fn (): bool => 'pet' === ( $form()['honoreeType'] ?? '' ),
+            'isFamilyHidden'     => static fn (): bool => self::is_family_hidden( $form() ),
+            'honoreeLabel'       => static fn (): string => self::honoree_label( $form() ),
+            'tributeCharCount'   => static fn (): int => self::tribute_char_count( $form() ),
+            'dedicationSummary'  => static fn (): string => self::dedication_summary( $form() ),
+        ];
+    }
+
+    /**
      * What every form's partials read: the form itself, for `state.form.*`,
      * and the anonymous toggle's explainer.
      *
