@@ -1,0 +1,326 @@
+<?php
+/**
+ * Interactive blocks arrive showing what their scripts would show (#172).
+ *
+ * WordPress processes an interactive block's directives on the server before
+ * it sends the page. A directive bound to a value only the block's script
+ * defines can't be worked out there, so WordPress removes what render.php
+ * printed. Business Slideshow arrived with no dot marked, a play button with
+ * no label or icon, and every slide reachable by Tab, until its script ran.
+ * The server now works out the same values from the same context.
+ *
+ * Only blocks whose supports.interactivity is true, or has "interactive",
+ * get this server pass. The last test fails when one of them has a binding
+ * the server can't work out, and when a block starts getting the pass
+ * without a case here.
+ *
+ * @package Starter_Shelter
+ */
+
+declare( strict_types = 1 );
+
+namespace Starter_Shelter\Tests\Integration;
+
+use WP_Block_Type_Registry;
+use WP_Interactivity_API;
+use WP_UnitTestCase;
+
+use function Starter_Shelter\Abilities\Memberships\create;
+
+final class ServerRenderedStateTest extends WP_UnitTestCase {
+
+	public function set_up(): void {
+		parent::set_up();
+		if ( ! function_exists( 'Starter_Shelter\Abilities\Memberships\create' ) ) {
+			require_once dirname( __DIR__, 2 ) . '/includes/abilities/memberships.php';
+		}
+		// State is page-wide and merges: start each test from a fresh page.
+		$GLOBALS['wp_interactivity'] = new WP_Interactivity_API();
+	}
+
+	public function tear_down(): void {
+		remove_filter( 'interactivity_process_directives', '__return_false' );
+		parent::tear_down();
+	}
+
+	/**
+	 * An active business member with an approved logo, as the slideshow lists.
+	 */
+	private function business( string $name ): void {
+		$logo = self::factory()->attachment->create( [ 'post_mime_type' => 'image/jpeg' ] );
+		update_attached_file( $logo, '2026/01/logo.jpg' );
+		wp_update_attachment_metadata(
+			$logo,
+			[
+				'file'  => '2026/01/logo.jpg',
+				'sizes' => [
+					'medium' => [
+						'file'      => 'logo-300x300.jpg',
+						'width'     => 300,
+						'height'    => 300,
+						'mime-type' => 'image/jpeg',
+					],
+				],
+			]
+		);
+
+		$res = create(
+			[
+				'donor_email'        => strtolower( str_replace( ' ', '', $name ) ) . '@example.test',
+				'donor_name'         => 'Owner',
+				'membership_type'    => 'business',
+				'tier'               => 'donor',
+				'amount'             => 250,
+				'date'               => gmdate( 'Y-m-d' ),
+				'business_name'      => $name,
+				'logo_attachment_id' => $logo,
+			]
+		);
+		update_post_meta( $res['membership_id'], '_skdon_logo_status', 'approved' );
+		update_post_meta( $res['membership_id'], '_skdon_logo_attachment_id', $logo );
+	}
+
+	private function campaign(): int {
+		$term = wp_insert_term( 'Winter Warmth', 'skdon_campaign' );
+		$id   = (int) $term['term_id'];
+		update_term_meta( $id, '_skdon_campaign_type', 'donation_drive' );
+		update_term_meta( $id, '_skdon_goal', 1000 );
+		$gift = self::factory()->post->create( [ 'post_type' => 'skdon_donation', 'post_status' => 'publish' ] );
+		update_post_meta( $gift, '_skdon_amount', 300 );
+		wp_set_object_terms( $gift, [ $id ], 'skdon_campaign' );
+		return $id;
+	}
+
+	/**
+	 * Opening tags of the elements carrying this class, in order.
+	 *
+	 * @return list<string>
+	 */
+	private static function tags( string $html, string $class ): array {
+		preg_match_all( '/<[a-z]+\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*\bclass="(?:[^"]*\s)?' . preg_quote( $class, '/' ) . '(?:\s[^"]*)?"(?:[^>"\']|"[^"]*"|\'[^\']*\')*>/', $html, $m );
+		return $m[0];
+	}
+
+	private static function has_class( string $tag, string $class ): bool {
+		return 1 === preg_match( '/\sclass="(?:[^"]*\s)?' . preg_quote( $class, '/' ) . '(?:\s[^"]*)?"/', $tag );
+	}
+
+	private static function is_inert( string $tag ): bool {
+		return 1 === preg_match( '/\sinert(?=[\s>=\/])/', $tag );
+	}
+
+	/**
+	 * The play button's opening tag and its icon's text.
+	 *
+	 * @return array{string, string}
+	 */
+	private static function play_button( string $html ): array {
+		preg_match( '/(<button\b[^>]*\bclass="sd-bs-play"[^>]*>)\s*<span\b[^>]*>([^<]*)<\/span>/', $html, $m );
+		return [ $m[1] ?? '', $m[2] ?? '' ];
+	}
+
+	/**
+	 * Asserts the slideshow shows its first slide, as the script starts it.
+	 */
+	private function assert_on_first_slide( string $html ): void {
+		$dots = self::tags( $html, 'sd-bs-dot' );
+		$this->assertCount( 2, $dots );
+		$this->assertTrue( self::has_class( $dots[0], 'is-active' ), 'the first dot is marked' );
+		$this->assertStringContainsString( 'aria-current="true"', $dots[0] );
+		$this->assertFalse( self::has_class( $dots[1], 'is-active' ) );
+		$this->assertStringNotContainsString( 'aria-current="true"', $dots[1] );
+
+		$slides = self::tags( $html, 'sd-bs-slide' );
+		$this->assertCount( 2, $slides );
+		$this->assertFalse( self::is_inert( $slides[0] ), 'the slide on show can be reached' );
+		$this->assertTrue( self::is_inert( $slides[1] ), 'the slide off screen is out of the tab order' );
+	}
+
+	public function test_the_slideshow_arrives_on_its_first_slide_playing(): void {
+		$this->business( 'Acme Feed' );
+		$this->business( 'Bark Bakery' );
+
+		$html = do_blocks( '<!-- wp:shelter-donations/business-slideshow /-->' );
+
+		$this->assert_on_first_slide( $html );
+		$this->assertMatchesRegularExpression( '/\sstyle="[^"]*transform:\s*translateX\(-0%\)/', self::tags( $html, 'sd-bs-track' )[0] ?? '', 'the track on its first slide' );
+
+		[ $button, $icon ] = self::play_button( $html );
+		$this->assertStringContainsString( 'aria-label="Pause"', $button );
+		$this->assertStringContainsString( 'aria-pressed="true"', $button );
+		$this->assertSame( '❚❚', $icon, 'the icon view.js shows while playing' );
+	}
+
+	public function test_a_slideshow_without_autoplay_arrives_paused(): void {
+		$this->business( 'Acme Feed' );
+		$this->business( 'Bark Bakery' );
+
+		$html = do_blocks( '<!-- wp:shelter-donations/business-slideshow {"autoplay":false} /-->' );
+
+		$this->assert_on_first_slide( $html );
+		[ $button, $icon ] = self::play_button( $html );
+		$this->assertStringContainsString( 'aria-label="Play"', $button, 'it was labelled "Pause" whatever the setting' );
+		$this->assertStringContainsString( 'aria-pressed="false"', $button );
+		$this->assertSame( '▶', $icon );
+	}
+
+	public function test_the_template_shows_the_same_without_the_server_pass(): void {
+		$this->business( 'Acme Feed' );
+		$this->business( 'Bark Bakery' );
+		add_filter( 'interactivity_process_directives', '__return_false' );
+
+		foreach ( [ true, false ] as $autoplay ) {
+			$html = do_blocks( '<!-- wp:shelter-donations/business-slideshow {"autoplay":' . wp_json_encode( $autoplay ) . '} /-->' );
+
+			$this->assert_on_first_slide( $html );
+			[ $button, $icon ] = self::play_button( $html );
+			$this->assertStringContainsString( $autoplay ? 'aria-label="Pause"' : 'aria-label="Play"', $button );
+			$this->assertStringContainsString( $autoplay ? 'aria-pressed="true"' : 'aria-pressed="false"', $button );
+			$this->assertSame( $autoplay ? '❚❚' : '▶', $icon );
+		}
+	}
+
+	public function test_two_slideshows_each_start_on_their_own_first_slide(): void {
+		$this->business( 'Acme Feed' );
+		$this->business( 'Bark Bakery' );
+
+		$html = do_blocks( str_repeat( '<!-- wp:shelter-donations/business-slideshow /-->', 2 ) );
+
+		[ $first, $second ] = array_values( array_filter( preg_split( '/(?=<div\b[^>]*\bclass="sd-business-slideshow\b)/', $html ), static fn ( $part ) => str_contains( $part, 'sd-bs-dot' ) ) );
+		$this->assert_on_first_slide( $first );
+		$this->assert_on_first_slide( $second );
+	}
+
+	/**
+	 * Every binding outside a <template>, with its namespace and the context
+	 * WordPress evaluates it in.
+	 *
+	 * @return list<array{string, string, string, array<string, mixed>}>
+	 */
+	private static function bindings( string $html ): array {
+		$void  = [ 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr' ];
+		$stack = [];
+		$out   = [];
+		preg_match_all( '#<(/?)([a-zA-Z][a-zA-Z0-9-]*)((?:[^>"\']|"[^"]*"|\'[^\']*\')*)>#', $html, $tags, PREG_SET_ORDER );
+		foreach ( $tags as $tag ) {
+			$name = strtolower( $tag[2] );
+			if ( '/' === $tag[1] ) {
+				while ( $stack && array_pop( $stack )[0] !== $name ) {
+					continue;
+				}
+				continue;
+			}
+
+			$parent   = $stack ? end( $stack ) : [ '', '', [], false ];
+			$ns       = $parent[1];
+			$context  = $parent[2];
+			$template = $parent[3] || 'template' === $name;
+
+			preg_match_all( '/\s([a-z][a-z0-9_:.-]*)(?:\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+)))?/i', $tag[3], $attrs, PREG_SET_ORDER );
+			$values = [];
+			foreach ( $attrs as $attr ) {
+				$values[ strtolower( $attr[1] ) ] = html_entity_decode( ( $attr[2] ?? '' ) . ( $attr[3] ?? '' ) . ( $attr[4] ?? '' ), ENT_QUOTES );
+			}
+
+			if ( isset( $values['data-wp-interactive'] ) ) {
+				$json = json_decode( $values['data-wp-interactive'], true );
+				$ns   = is_array( $json ) ? (string) ( $json['namespace'] ?? '' ) : $values['data-wp-interactive'];
+			}
+			foreach ( $values as $attr => $value ) {
+				if ( ! preg_match( '/^data-wp-context(?:---[a-z0-9_-]+)?$/', $attr ) ) {
+					continue;
+				}
+				$for = $ns;
+				if ( preg_match( '#^([a-z0-9/_-]+)::(.*)$#s', $value, $m ) ) {
+					[ , $for, $value ] = $m;
+				}
+				$json = json_decode( $value, true );
+				if ( is_array( $json ) ) {
+					$context[ $for ] = array_replace_recursive( $context[ $for ] ?? [], $json );
+				}
+			}
+
+			if ( ! $template ) {
+				foreach ( $values as $attr => $value ) {
+					if ( preg_match( '/^data-wp-(?:bind|text|class|style)(?:--[a-z0-9_-]+)?$/', $attr ) ) {
+						$out[] = [ $ns, $attr, $value, $context ];
+					}
+				}
+			}
+
+			if ( ! in_array( $name, $void, true ) && ! str_ends_with( rtrim( $tag[3] ), '/' ) ) {
+				$stack[] = [ $name, $ns, $context, $template ];
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether WordPress can work the value out on the server, as
+	 * WP_Interactivity_API::evaluate() does: from state or context only.
+	 *
+	 * @param array<string, mixed> $context Context by namespace.
+	 */
+	private static function resolves( string $ns, string $expression, array $context ): bool {
+		$expression = ltrim( $expression, '!' );
+		if ( str_contains( $expression, '::' ) ) {
+			[ $ns, $expression ] = explode( '::', $expression, 2 );
+		}
+		$path    = explode( '.', $expression );
+		$root    = array_shift( $path );
+		$current = match ( $root ) {
+			'state'   => wp_interactivity_state( $ns ),
+			'context' => $context[ $ns ] ?? [],
+			default   => null,
+		};
+		if ( null === $current ) {
+			return false;
+		}
+		foreach ( $path as $segment ) {
+			if ( $current instanceof \Closure ) {
+				return true;
+			}
+			if ( is_array( $current ) && array_key_exists( $segment, $current ) ) {
+				$current = $current[ $segment ];
+				continue;
+			}
+			return 'length' === $segment && ( is_array( $current ) || is_string( $current ) );
+		}
+		return true;
+	}
+
+	public function test_every_binding_in_a_block_wordpress_processes_resolves_on_the_server(): void {
+		$this->business( 'Acme Feed' );
+		$this->business( 'Bark Bakery' );
+		$cases = [
+			'shelter-donations/business-slideshow' => [],
+			'shelter-donations/campaign-card'      => [ 'campaignId' => $this->campaign() ],
+			'shelter-donations/donor-stats'        => [],
+		];
+
+		$processed = [];
+		foreach ( WP_Block_Type_Registry::get_instance()->get_all_registered() as $type ) {
+			$support = $type->supports['interactivity'] ?? false;
+			if ( str_starts_with( $type->name, 'shelter-donations/' ) && ( true === $support || ! empty( $support['interactive'] ) ) ) {
+				$processed[] = $type->name;
+			}
+		}
+		sort( $processed );
+		$this->assertSame( $processed, array_keys( $cases ), 'Each block WordPress processes on the server needs a case here; once its bindings all resolve, it can join.' );
+
+		foreach ( $cases as $block => $attributes ) {
+			$GLOBALS['wp_interactivity'] = new WP_Interactivity_API();
+			$html                        = do_blocks( '<!-- wp:' . $block . ' ' . wp_json_encode( (object) $attributes ) . ' /-->' );
+			$found                       = self::bindings( $html );
+			$this->assertNotEmpty( $found, "$block rendered with its bindings" );
+
+			$unresolved = [];
+			foreach ( $found as [ $ns, $attr, $expression, $context ] ) {
+				if ( ! self::resolves( $ns, $expression, $context ) ) {
+					$unresolved[] = "$attr=\"$expression\"";
+				}
+			}
+			$this->assertSame( [], array_values( array_unique( $unresolved ) ), "$block: WordPress removes what render.php printed for these, until the script runs" );
+		}
+	}
+}

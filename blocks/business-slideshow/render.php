@@ -72,6 +72,35 @@ $context = [
         'autoplay'   => (bool) $autoplay,
     ],
 ];
+
+// The server works out the same values as view.js's getters, from the same
+// context. Bound to values only the script had, WordPress's server pass
+// removed what this template printed: the first dot's highlight and
+// aria-current, the play button's label and icon, the slides' inert (#172).
+// WordPress tells the script these were worked out here, so its getters take
+// over once it runs.
+wp_interactivity_state(
+    'shelter-donations/business-slideshow',
+    [
+        'trackTransform'  => static function (): string {
+            $ctx = wp_interactivity_get_context();
+            return 'translateX(-' . ( (int) ( $ctx['index'] ?? 0 ) * 100 ) . '%)';
+        },
+        'isPlaying'       => static fn (): bool => ! empty( wp_interactivity_get_context()['isPlaying'] ),
+        'playPauseLabel'  => static fn (): string => ! empty( wp_interactivity_get_context()['isPlaying'] )
+            ? __( 'Pause', 'shelterkit-donations' )
+            : __( 'Play', 'shelterkit-donations' ),
+        'playPauseGlyph'  => static fn (): string => ! empty( wp_interactivity_get_context()['isPlaying'] ) ? '❚❚' : '▶',
+        'isInactiveSlide' => static function (): bool {
+            $ctx = wp_interactivity_get_context();
+            return ( $ctx['slide'] ?? null ) !== ( $ctx['index'] ?? null );
+        },
+        'isActiveDot'     => static function (): bool {
+            $ctx = wp_interactivity_get_context();
+            return ( $ctx['dot'] ?? null ) === ( $ctx['index'] ?? null );
+        },
+    ]
+);
 ?>
 
 <div
@@ -143,9 +172,10 @@ $context = [
             data-wp-on--click="actions.togglePlay"
             data-wp-bind--aria-pressed="state.isPlaying"
             data-wp-bind--aria-label="state.playPauseLabel"
-            aria-label="<?php esc_attr_e( 'Pause', 'shelterkit-donations' ); ?>"
+            aria-pressed="<?php echo $context['isPlaying'] ? 'true' : 'false'; ?>"
+            aria-label="<?php echo esc_attr( $context['isPlaying'] ? __( 'Pause', 'shelterkit-donations' ) : __( 'Play', 'shelterkit-donations' ) ); ?>"
         >
-            <span data-wp-text="state.playPauseGlyph" aria-hidden="true">&#10073;&#10073;</span>
+            <span data-wp-text="state.playPauseGlyph" aria-hidden="true"><?php echo $context['isPlaying'] ? '❚❚' : '▶'; ?></span>
         </button>
 
         <button
