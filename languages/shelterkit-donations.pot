@@ -51,43 +51,50 @@ msgstr ""
 msgid "No business members with an approved logo yet."
 msgstr ""
 
-#: blocks/business-slideshow/render.php:89
-msgid "carousel"
-msgstr ""
-
-#: blocks/business-slideshow/render.php:90
-msgid "Business members"
-msgstr ""
-
-#: blocks/business-slideshow/render.php:104
-msgid "slide"
-msgstr ""
-
-#. translators: 1: slide number, 2: total slides
-#: blocks/business-slideshow/render.php:105
-#, php-format
-msgid "%1$d of %2$d"
-msgstr ""
-
-#: blocks/business-slideshow/render.php:135
-msgid "Previous business member"
-msgstr ""
-
-#: blocks/business-slideshow/render.php:146
+#: blocks/business-slideshow/render.php:91
+#: blocks/business-slideshow/render.php:176
 #: includes/blocks/register-stores.php:148
 msgid "Pause"
 msgstr ""
 
-#: blocks/business-slideshow/render.php:155
+#: blocks/business-slideshow/render.php:92
+#: blocks/business-slideshow/render.php:176
+#: includes/blocks/register-stores.php:149
+msgid "Play"
+msgstr ""
+
+#: blocks/business-slideshow/render.php:118
+msgid "carousel"
+msgstr ""
+
+#: blocks/business-slideshow/render.php:119
+msgid "Business members"
+msgstr ""
+
+#: blocks/business-slideshow/render.php:133
+msgid "slide"
+msgstr ""
+
+#. translators: 1: slide number, 2: total slides
+#: blocks/business-slideshow/render.php:134
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: blocks/business-slideshow/render.php:164
+msgid "Previous business member"
+msgstr ""
+
+#: blocks/business-slideshow/render.php:185
 msgid "Next business member"
 msgstr ""
 
-#: blocks/business-slideshow/render.php:166
+#: blocks/business-slideshow/render.php:196
 msgid "Choose business member"
 msgstr ""
 
 #. translators: %d: slide number
-#: blocks/business-slideshow/render.php:176
+#: blocks/business-slideshow/render.php:206
 #, php-format
 msgid "Go to slide %d"
 msgstr ""
@@ -5437,10 +5444,6 @@ msgstr ""
 
 #: includes/blocks/register-stores.php:136
 msgid "Updating…"
-msgstr ""
-
-#: includes/blocks/register-stores.php:149
-msgid "Play"
 msgstr ""
 
 #. translators: 1: number of memorials shown; 2: number of memorials found.
