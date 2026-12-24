@@ -1,0 +1,17 @@
+{
+	"description": "Which tab Contribution Tabs' script shows as chosen, and Contribution_Tabs_State on the server must too (#172). tests/js/contribution-tabs-state.test.mjs checks the script against these, tests/Unit/ContributionTabsStateTest.php the PHP.",
+	"isActiveTab": [
+		{ "case": "the chosen tab", "state": { "tabs": { "sd-tabs-1": { "activeTab": 0 } } }, "context": { "blockId": "sd-tabs-1", "tabIndex": 0 }, "active": true },
+		{ "case": "another tab", "state": { "tabs": { "sd-tabs-1": { "activeTab": 0 } } }, "context": { "blockId": "sd-tabs-1", "tabIndex": 1 }, "active": false },
+		{ "case": "the third tab chosen", "state": { "tabs": { "sd-tabs-1": { "activeTab": 2 } } }, "context": { "blockId": "sd-tabs-1", "tabIndex": 2 }, "active": true },
+		{ "case": "another block's choice", "state": { "tabs": { "sd-tabs-2": { "activeTab": 0 } } }, "context": { "blockId": "sd-tabs-1", "tabIndex": 0 }, "active": false },
+		{ "case": "no block id", "state": { "tabs": { "sd-tabs-1": { "activeTab": 0 } } }, "context": { "tabIndex": 0 }, "active": false },
+		{ "case": "a block id as a number", "state": { "tabs": { "1": { "activeTab": 0 } } }, "context": { "blockId": 1, "tabIndex": 0 }, "active": false },
+		{ "case": "no tab index", "state": { "tabs": { "sd-tabs-1": { "activeTab": 0 } } }, "context": { "blockId": "sd-tabs-1" }, "active": false },
+		{ "case": "an index as text", "state": { "tabs": { "sd-tabs-1": { "activeTab": 0 } } }, "context": { "blockId": "sd-tabs-1", "tabIndex": "0" }, "active": false },
+		{ "case": "no choice yet", "state": { "tabs": { "sd-tabs-1": {} } }, "context": { "blockId": "sd-tabs-1", "tabIndex": 0 }, "active": false },
+		{ "case": "a choice as text", "state": { "tabs": { "sd-tabs-1": { "activeTab": "1" } } }, "context": { "blockId": "sd-tabs-1", "tabIndex": 1 }, "active": false },
+		{ "case": "neither a choice nor an index", "state": { "tabs": { "sd-tabs-1": {} } }, "context": { "blockId": "sd-tabs-1" }, "active": false },
+		{ "case": "no tabs at all", "state": {}, "context": { "blockId": "sd-tabs-1", "tabIndex": 0 }, "active": false }
+	]
+}

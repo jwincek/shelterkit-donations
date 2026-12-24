@@ -55,6 +55,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner
   (`npm run test:js`), with a CI job on Node 20 and the newest LTS. (#176)
 
+### Changed
+- **Every interactive block now gets WordPress's server pass.** Contribution
+  Tabs was the last left out, because its tabs showed which one is chosen
+  through a value only its script had. The server now works that out too,
+  so the tabs and the forms in them are processed together, and nothing
+  they print changes. A test fails if a block joins the pass with a value
+  the server can't work out. (#172)
+
 ## [4.4.0] - 2026-12-23
 
 ### Added

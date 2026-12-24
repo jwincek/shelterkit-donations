@@ -191,7 +191,7 @@ msgstr ""
 msgid "Goal reached! Thank you!"
 msgstr ""
 
-#: blocks/contribution-tabs/render.php:47
+#: blocks/contribution-tabs/render.php:53
 msgid "Contribution type"
 msgstr ""
 
