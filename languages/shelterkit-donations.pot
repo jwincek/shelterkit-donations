@@ -598,8 +598,8 @@ msgid "Honoring a:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:128
-#: blocks/memorial-wall/render.php:473
-#: blocks/memorial-wall/render.php:487
+#: blocks/memorial-wall/render.php:475
+#: blocks/memorial-wall/render.php:489
 #: includes/admin/class-list-columns.php:436
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:744
@@ -612,8 +612,8 @@ msgid "Person"
 msgstr ""
 
 #: blocks/memorial-form/render.php:136
-#: blocks/memorial-wall/render.php:473
-#: blocks/memorial-wall/render.php:487
+#: blocks/memorial-wall/render.php:475
+#: blocks/memorial-wall/render.php:489
 #: includes/admin/class-list-columns.php:437
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:745
@@ -767,38 +767,38 @@ msgid "Memorials"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:357
-#: blocks/memorial-wall/render.php:608
+#: blocks/memorial-wall/render.php:610
 #: includes/blocks/class-memorial-wall-state.php:125
 #: includes/blocks/register-stores.php:135
 msgid "Loading…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:502
+#: blocks/memorial-wall/render.php:504
 #: includes/core/helpers.php:438
 msgid "A Friend"
 msgstr ""
 
 #. translators: %s: name of the person or pet the memorial honors.
-#: blocks/memorial-wall/render.php:523
+#: blocks/memorial-wall/render.php:525
 #: includes/blocks/register-stores.php:145
 #, php-format
 msgid "Remove candle for %s"
 msgstr ""
 
 #. translators: %s: name of the person or pet the memorial honors.
-#: blocks/memorial-wall/render.php:526
+#: blocks/memorial-wall/render.php:528
 #: includes/blocks/register-stores.php:143
 #, php-format
 msgid "Light a candle for %s"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:544
+#: blocks/memorial-wall/render.php:546
 #: includes/blocks/register-stores.php:141
 msgid "Light a candle"
 msgstr ""
 
 #. translators: %d: number of candles lit.
-#: blocks/memorial-wall/render.php:547
+#: blocks/memorial-wall/render.php:549
 #: includes/blocks/register-stores.php:160
 #, php-format
 msgid "%d candle"
@@ -806,25 +806,25 @@ msgid_plural "%d candles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/memorial-wall/render.php:580
+#: blocks/memorial-wall/render.php:582
 msgid "Clear Filters"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:604
+#: blocks/memorial-wall/render.php:606
 msgid "Load More"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:618
+#: blocks/memorial-wall/render.php:620
 msgid "Memorial pagination"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:631
+#: blocks/memorial-wall/render.php:633
 #: templates/myaccount/giving-history.php:77
 #: templates/myaccount/my-memorials.php:61
 msgid "Previous"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:644
+#: blocks/memorial-wall/render.php:646
 #: templates/myaccount/giving-history.php:95
 #: templates/myaccount/my-memorials.php:65
 msgid "Next"
