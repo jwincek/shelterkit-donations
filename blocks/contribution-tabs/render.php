@@ -10,9 +10,12 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Blocks\Contribution_Tabs_State;
+
 $tab_labels  = $attributes['tabLabels'] ?? [ 'Give a Gift', 'Become a Member', 'Honor a Loved One' ];
 $tab_icons   = $attributes['tabIcons'] ?? [ 'heart', 'groups', 'format-quote' ];
-$default_tab = $attributes['defaultTab'] ?? 0;
+// A whole number, as the tabs' indexes are, here and in view.js.
+$default_tab = (int) ( $attributes['defaultTab'] ?? 0 );
 $block_id    = wp_unique_id( 'sd-tabs-' );
 
 // Map dashicon names to SVG paths for lightweight rendering.
@@ -22,13 +25,16 @@ $icon_svgs = [
 	'format-quote' => 'M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z',
 ];
 
-wp_interactivity_state( 'shelter-donations/contribution-tabs', [
+// The chosen tab, and the check the tabs and panels bind to. WordPress works
+// that out before it sends the page, from state and context only, so the
+// closure gives it the script's answer (#172).
+wp_interactivity_state( Contribution_Tabs_State::STORE, [
 	'tabs' => [
 		$block_id => [
 			'activeTab' => $default_tab,
 		],
 	],
-] );
+] + Contribution_Tabs_State::state() );
 
 $context = wp_json_encode( [
 	'blockId'  => $block_id,
@@ -55,8 +61,8 @@ $wrapper = get_block_wrapper_attributes( [
 			aria-selected="<?php echo $is_active ? 'true' : 'false'; ?>"
 			aria-controls="<?php echo esc_attr( $block_id ); ?>-panel-<?php echo (int) $i; ?>"
 			data-wp-on--click="actions.selectTab"
-			data-wp-class--sd-tab-active="callbacks.isActiveTab"
-			data-wp-bind--aria-selected="callbacks.isActiveTab"
+			data-wp-class--sd-tab-active="state.isActiveTab"
+			data-wp-bind--aria-selected="state.isActiveTab"
 			data-wp-context='{"tabIndex":<?php echo (int) $i; ?>}'>
 			<?php if ( $icon_path ) : ?>
 			<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="sd-tab-icon"><path d="<?php echo esc_attr( $icon_path ); ?>" fill="currentColor"/></svg>
@@ -74,7 +80,7 @@ $wrapper = get_block_wrapper_attributes( [
 	<div role="tabpanel" class="sd-tab-panel <?php echo $is_active ? 'sd-tab-panel-active' : ''; ?>"
 		id="<?php echo esc_attr( $block_id ); ?>-panel-<?php echo (int) $i; ?>"
 		aria-labelledby="<?php echo esc_attr( $block_id ); ?>-tab-<?php echo (int) $i; ?>"
-		data-wp-class--sd-tab-panel-active="callbacks.isActiveTab"
+		data-wp-class--sd-tab-panel-active="state.isActiveTab"
 		data-wp-context='{"tabIndex":<?php echo (int) $i; ?>}'>
 		<?php
 		// The panel's inner block, rendered by WordPress: each block escapes

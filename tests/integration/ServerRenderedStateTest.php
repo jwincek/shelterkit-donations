@@ -389,6 +389,21 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		return $out;
 	}
 
+	/**
+	 * Contribution Tabs' default tab is a whole number, as the tabs' indexes
+	 * are. WordPress rewrites a post's blocks before showing them, which
+	 * turns a saved 1.0 into 1, but markup rendered without that step, as
+	 * do_blocks() on its own does, kept 1.0: PHP chose no tab, and the
+	 * script, which gets 1, chose the second once it ran.
+	 */
+	public function test_a_default_tab_saved_as_a_decimal_still_chooses_its_tab(): void {
+		$html  = do_blocks( '<!-- wp:shelter-donations/contribution-tabs {"defaultTab":1.0} /-->' );
+		$state = wp_interactivity_state( 'shelter-donations/contribution-tabs' );
+
+		$this->assertSame( [ 1 ], array_values( array_column( $state['tabs'] ?? [], 'activeTab' ) ) );
+		$this->assertMatchesRegularExpression( '/class="sd-tab-button sd-tab-active"\s+id="sd-tabs-\d+-tab-1"\s+aria-selected="true"/', $html );
+	}
+
 	public function test_every_binding_in_a_block_wordpress_processes_resolves_on_the_server(): void {
 		$this->business( 'Acme Feed' );
 		$this->business( 'Bark Bakery' );
@@ -396,11 +411,28 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		$this->memorials();
 		// A form's id, when it has none, comes from wp_unique_id(), which
 		// differs between the two renders compared below. A case's '?' is
-		// the page's query string.
+		// the page's query string, and its 'inner blocks' the markup inside.
+		$forms            = '<!-- wp:shelter-donations/donation-form {"formId":"sd-tabs-donation"} /-->'
+			. '<!-- wp:shelter-donations/membership-form {"formId":"sd-tabs-membership","membershipType":"business","defaultTier":"donor"} /-->'
+			. '<!-- wp:shelter-donations/memorial-form {"formId":"sd-tabs-memorial","defaultDedicationType":"honor"} /-->';
 		$cases            = [
 			'shelter-donations/business-slideshow' => [ [] ],
 			'shelter-donations/campaign-card'      => [ [ 'campaignId' => $campaign ] ],
 			'shelter-donations/campaign-progress'  => [ [ 'campaignId' => $campaign ] ],
+			'shelter-donations/contribution-tabs'  => [
+				[ 'inner blocks' => $forms ],
+				[
+					'defaultTab'   => 1,
+					'tabLabels'    => [ 'Give', 'Join', 'Remember' ],
+					'tabIcons'     => [ 'heart', '', 'format-quote' ],
+					'inner blocks' => $forms,
+				],
+				[
+					'defaultTab'   => 2,
+					'inner blocks' => $forms,
+				],
+				[ 'defaultTab' => 1 ],
+			],
 			'shelter-donations/donation-form'      => [
 				[ 'formId' => 'sd-donation-a' ],
 				[
@@ -497,13 +529,15 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		foreach ( $cases as $block => $variants ) {
 			foreach ( $variants as $attributes ) {
 				$query = $attributes['?'] ?? [];
-				unset( $attributes['?'] );
+				$inner = $attributes['inner blocks'] ?? '';
+				unset( $attributes['?'], $attributes['inner blocks'] );
 				// As a request sets them: WordPress slashes $_GET as it loads.
 				$_GET                   = wp_slash( $query );
 				$_SERVER['REQUEST_URI'] = '/memorials/' . ( $query ? '?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) : '' );
 
-				$markup = '<!-- wp:' . $block . ' ' . wp_json_encode( (object) $attributes ) . ' /-->';
-				$label  = $block . ' ' . wp_json_encode( $attributes ) . ( $query ? ' ?' . http_build_query( $query ) : '' );
+				$opener = '<!-- wp:' . $block . ' ' . wp_json_encode( (object) $attributes );
+				$markup = '' === $inner ? $opener . ' /-->' : $opener . ' -->' . $inner . '<!-- /wp:' . $block . ' -->';
+				$label  = $block . ' ' . wp_json_encode( $attributes ) . ( '' === $inner ? '' : ' with inner blocks' ) . ( $query ? ' ?' . http_build_query( $query ) : '' );
 
 				$GLOBALS['wp_interactivity'] = new WP_Interactivity_API();
 				add_filter( 'interactivity_process_directives', '__return_false' );
