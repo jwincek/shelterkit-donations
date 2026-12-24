@@ -90,9 +90,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Searching the Memorial Wall for "&" no longer changes the names.**
   The highlighting matched the search inside the HTML escaping it had just
   added, so "Rosie & Max" showed as "Rosie &amp; Max"; a search for "amp",
-  "lt" or "gt" could do the same. Each further search added another
-  "amp;", and clearing the search didn't put the name back until the page
-  was reloaded. The highlights are now built from the plain text, and the
+  "lt" or "gt" could do the same. A name already on the page could gain
+  another "amp;" with each highlight, and clearing the search didn't put
+  it back until the page was reloaded. The highlights are now built from the plain text, and the
   tribute and donor name are fixed the same way. (#184)
 
 ### Added
