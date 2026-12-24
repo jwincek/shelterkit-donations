@@ -84,6 +84,40 @@ const { state, actions } = store( NAMESPACE, {
 		get isPetHonoree() {
 			return 'pet' === state.form?.honoreeType;
 		},
+
+		// State, not callbacks, so WordPress can work them out on the server:
+		// it reads state and context only, and removed what the template
+		// printed for these (#172). Form_State::memorial() is the server
+		// version. The callbacks of the old names return these.
+		get isFamilyHidden() {
+			return ! state.form?.notifyFamily;
+		},
+
+		get honoreeLabel() {
+			return 'pet' === state.form?.honoreeType
+				? __( 'petName', "Pet's Name" )
+				: __( 'personName', "Person's Name" );
+		},
+
+		get tributeCharCount() {
+			return state.form?.tributeMessage?.length || 0;
+		},
+
+		get dedicationSummary() {
+			const form = state.form;
+			if ( ! form || ! form.honoreeName ) {
+				return '';
+			}
+
+			const typeLabel =
+				form.dedicationType === 'memory'
+					? __( 'inMemoryOf', 'In Memory Of' )
+					: __( 'inHonorOf', 'In Honor Of' );
+			const honoreeLabel =
+				form.honoreeType === 'pet' ? ` (${ __( 'pet', 'Pet' ) })` : '';
+
+			return `${ typeLabel }: ${ form.honoreeName }${ honoreeLabel }`;
+		},
 	},
 
 	actions: {
@@ -373,43 +407,19 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		isFamilyHidden() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return ! form?.notifyFamily;
+			return state.isFamilyHidden;
 		},
 
 		getHonoreeLabel() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			if ( ! form ) {
-				return __( 'personName', "Person's Name" );
-			}
-			return form.honoreeType === 'pet'
-				? __( 'petName', "Pet's Name" )
-				: __( 'personName', "Person's Name" );
+			return state.honoreeLabel;
 		},
 
 		getTributeCharCount() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return form?.tributeMessage?.length || 0;
+			return state.tributeCharCount;
 		},
 
 		getDedicationSummary() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			if ( ! form || ! form.honoreeName ) {
-				return '';
-			}
-
-			const typeLabel =
-				form.dedicationType === 'memory'
-					? __( 'inMemoryOf', 'In Memory Of' )
-					: __( 'inHonorOf', 'In Honor Of' );
-			const honoreeLabel =
-				form.honoreeType === 'pet' ? ` (${ __( 'pet', 'Pet' ) })` : '';
-
-			return `${ typeLabel }: ${ form.honoreeName }${ honoreeLabel }`;
+			return state.dedicationSummary;
 		},
 
 		getDedicationTypeLabel() {

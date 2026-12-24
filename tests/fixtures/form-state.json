@@ -91,5 +91,56 @@
 		{ "case": "its slug, in the other list", "form": { "membershipType": "business", "selectedTier": "donor", "donorName": "" }, "tierSlug": "donor", "selected": true },
 		{ "case": "another slug", "form": { "membershipType": "individual", "selectedTier": "donor", "donorName": "" }, "tierSlug": "patron", "selected": false },
 		{ "case": "no level", "form": { "membershipType": "individual", "selectedTier": "", "donorName": "" }, "tierSlug": "donor", "selected": false }
+	],
+	"memorialTexts": { "inMemoryOf": "In Memory Of", "inHonorOf": "In Honor Of", "personName": "Person's Name", "petName": "Pet's Name", "pet": "Pet" },
+	"memorialCanProceed": [
+		{ "case": "a gift with the honoree named", "form": { "amount": 50, "customAmount": "", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": true },
+		{ "case": "no honoree name", "form": { "amount": 50, "customAmount": "", "honoreeName": "", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "the honoree named with spaces", "form": { "amount": 50, "customAmount": "", "honoreeName": "   ", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "the honoree named with a tab and a line break", "form": { "amount": 50, "customAmount": "", "honoreeName": "\t\n", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "the honoree named with a no-break space", "form": { "amount": 50, "customAmount": "", "honoreeName": "\u00a0", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "the honoree named with a byte order mark", "form": { "amount": 50, "customAmount": "", "honoreeName": "\ufeff", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "the honoree named with an ideographic space", "form": { "amount": 50, "customAmount": "", "honoreeName": "\u3000", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "a zero-width space is not whitespace", "form": { "amount": 50, "customAmount": "", "honoreeName": "\u200b", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": true },
+		{ "case": "under the minimum", "form": { "amount": 5, "customAmount": "", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "at the minimum", "form": { "amount": 10, "customAmount": "", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": true },
+		{ "case": "a typed amount", "form": { "amount": 0, "customAmount": "25", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": true },
+		{ "case": "a typed amount under the minimum", "form": { "amount": 0, "customAmount": "9.99", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "no minimum, under one", "form": { "amount": 0.5, "customAmount": "", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 0, "productConfigured": true }, "canProceed": false },
+		{ "case": "no minimum, one", "form": { "amount": 1, "customAmount": "", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 0, "productConfigured": true }, "canProceed": true },
+		{ "case": "no product set up", "form": { "amount": 50, "customAmount": "", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": false }, "canProceed": false },
+		{ "case": "sending", "form": { "amount": 50, "customAmount": "", "honoreeName": "Ann", "notifyFamily": false, "familyName": "", "isProcessing": true }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "telling the family, without their name", "form": { "amount": 50, "customAmount": "", "honoreeName": "Ann", "notifyFamily": true, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "telling the family, their name only spaces", "form": { "amount": 50, "customAmount": "", "honoreeName": "Ann", "notifyFamily": true, "familyName": "  " }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": false },
+		{ "case": "telling the family, with their name", "form": { "amount": 50, "customAmount": "", "honoreeName": "Ann", "notifyFamily": true, "familyName": "The Smiths" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": true },
+		{ "case": "not telling the family needs no name", "form": { "amount": 50, "customAmount": "", "honoreeName": "Ann", "notifyFamily": false, "familyName": "" }, "context": { "minAmount": 10, "productConfigured": true }, "canProceed": true }
+	],
+	"memorialChoices": [
+		{ "case": "in memory of a person", "form": { "dedicationType": "memory", "honoreeType": "person" }, "isMemoryDedication": true, "isHonorDedication": false, "isPersonHonoree": true, "isPetHonoree": false, "honoreeLabel": "Person's Name" },
+		{ "case": "in honor of a pet", "form": { "dedicationType": "honor", "honoreeType": "pet" }, "isMemoryDedication": false, "isHonorDedication": true, "isPersonHonoree": false, "isPetHonoree": true, "honoreeLabel": "Pet's Name" },
+		{ "case": "neither chosen", "form": { "dedicationType": "", "honoreeType": "" }, "isMemoryDedication": false, "isHonorDedication": false, "isPersonHonoree": false, "isPetHonoree": false, "honoreeLabel": "Person's Name" }
+	],
+	"dedicationSummary": [
+		{ "case": "no honoree name", "form": { "dedicationType": "memory", "honoreeType": "person", "honoreeName": "" }, "summary": "" },
+		{ "case": "in memory of a person", "form": { "dedicationType": "memory", "honoreeType": "person", "honoreeName": "Ann Lee" }, "summary": "In Memory Of: Ann Lee" },
+		{ "case": "in honor of a pet", "form": { "dedicationType": "honor", "honoreeType": "pet", "honoreeName": "Rex" }, "summary": "In Honor Of: Rex (Pet)" },
+		{ "case": "in memory of a pet", "form": { "dedicationType": "memory", "honoreeType": "pet", "honoreeName": "Rex" }, "summary": "In Memory Of: Rex (Pet)" },
+		{ "case": "no dedication chosen reads as honor", "form": { "dedicationType": "", "honoreeType": "person", "honoreeName": "Ann" }, "summary": "In Honor Of: Ann" },
+		{ "case": "a name of only spaces still shows", "form": { "dedicationType": "memory", "honoreeType": "person", "honoreeName": "  " }, "summary": "In Memory Of:   " },
+		{ "case": "a name of 0 still shows", "form": { "dedicationType": "memory", "honoreeType": "person", "honoreeName": "0" }, "summary": "In Memory Of: 0" }
+	],
+	"tributeCharCount": [
+		{ "case": "empty", "message": "", "count": 0 },
+		{ "case": "letters", "message": "Hello", "count": 5 },
+		{ "case": "an accented letter", "message": "caf\u00e9", "count": 4 },
+		{ "case": "a letter and a combining accent", "message": "cafe\u0301", "count": 5 },
+		{ "case": "line breaks", "message": "a\nb\n", "count": 4 },
+		{ "case": "an emoji counts as two", "message": "\ud83d\udc3e Rex", "count": 6 },
+		{ "case": "a flag counts as four", "message": "\ud83c\uddfa\ud83c\uddf8", "count": 4 }
+	],
+	"familyHidden": [
+		{ "case": "telling the family", "form": { "notifyFamily": true }, "hidden": false },
+		{ "case": "not telling the family", "form": { "notifyFamily": false }, "hidden": true },
+		{ "case": "no word on the family", "form": {}, "hidden": true }
 	]
 }

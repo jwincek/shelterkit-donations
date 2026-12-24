@@ -383,6 +383,23 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 					'campaignId'  => $campaign,
 				],
 			],
+			'shelter-donations/memorial-form'      => [
+				[ 'formId' => 'sd-memorial-a' ],
+				[
+					'formId'                => 'sd-memorial-b',
+					'defaultDedicationType' => 'honor',
+					'defaultHonoreeType'    => 'pet',
+					'presetAmounts'         => [ 50, 100, 200 ],
+					'defaultAmount'         => 100,
+				],
+				[
+					'formId'                 => 'sd-memorial-c',
+					'defaultAmount'          => 5,
+					'minAmount'              => 10,
+					'showAnonymous'          => false,
+					'showFamilyNotification' => false,
+				],
+			],
 		];
 		$without_bindings = [ 'shelter-donations/donor-dashboard' ];
 

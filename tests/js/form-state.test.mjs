@@ -29,6 +29,12 @@ const { callbacks } = store( 'shelter-donations/donation-form' );
 const { state: membership } = await import(
 	'../../assets/js/stores/membership-form.js'
 );
+const { state: memorial } = await import(
+	'../../assets/js/stores/memorial-form.js'
+);
+const { callbacks: memorialCallbacks } = store(
+	'shelter-donations/memorial-form'
+);
 
 const cases = JSON.parse(
 	readFileSync( new URL( '../fixtures/form-state.json', import.meta.url ) )
@@ -54,6 +60,17 @@ function given( form, context = {} ) {
 function givenMembership( form, context = {} ) {
 	membership.forms.sm = form;
 	setScope( { ...context, formId: 'sm' } );
+}
+
+/**
+ * Put the Memorial Form in this state, and the element in its context.
+ *
+ * @param {Object} form    The form's state.
+ * @param {Object} context The element's context, besides the form's id.
+ */
+function givenMemorial( form, context = {} ) {
+	memorial.forms.st = form;
+	setScope( { ...context, formId: 'st' } );
 }
 
 test( 'a typed amount reads as Form_State::parse_amount() reads it', () => {
@@ -169,4 +186,68 @@ test( 'the logo has no src until one is chosen', () => {
 	assert.equal( membership.logoSrc, null );
 	givenMembership( { membershipType: 'business', logoPreview: 'blob:logo' } );
 	assert.equal( membership.logoSrc, 'blob:logo' );
+} );
+
+test( 'Add Memorial Gift turns on when Form_State::memorial_can_proceed() says', () => {
+	for ( const {
+		case: name,
+		form,
+		context,
+		canProceed,
+	} of cases.memorialCanProceed ) {
+		givenMemorial( form, context );
+		assert.equal( Boolean( memorial.canProceed ), canProceed, name );
+		assert.equal(
+			Boolean( memorialCallbacks.canProceed() ),
+			canProceed,
+			name
+		);
+	}
+} );
+
+test( 'the radios and the name label follow the form as Form_State::memorial() works them out', () => {
+	for ( const { case: name, form, ...expected } of cases.memorialChoices ) {
+		givenMemorial( form );
+		for ( const [ key, value ] of Object.entries( expected ) ) {
+			assert.equal( memorial[ key ], value, `${ name }: ${ key }` );
+		}
+		assert.equal(
+			memorialCallbacks.getHonoreeLabel(),
+			expected.honoreeLabel,
+			name
+		);
+	}
+} );
+
+test( 'the summary reads as Form_State::dedication_summary() writes it', () => {
+	for ( const { case: name, form, summary } of cases.dedicationSummary ) {
+		givenMemorial( form );
+		assert.equal( memorial.dedicationSummary, summary, name );
+		assert.equal( memorialCallbacks.getDedicationSummary(), summary, name );
+	}
+} );
+
+test( 'the tribute counts its characters as Form_State::tribute_char_count() does', () => {
+	for ( const { case: name, message, count } of cases.tributeCharCount ) {
+		givenMemorial( { tributeMessage: message } );
+		assert.equal( memorial.tributeCharCount, count, name );
+		assert.equal( memorialCallbacks.getTributeCharCount(), count, name );
+	}
+} );
+
+test( "the family's fields hide when the family isn't to be told", () => {
+	for ( const { case: name, form, hidden } of cases.familyHidden ) {
+		givenMemorial( form );
+		assert.equal( memorial.isFamilyHidden, hidden, name );
+		assert.equal( memorialCallbacks.isFamilyHidden(), hidden, name );
+	}
+} );
+
+test( 'a form with no state yet has the empty summary and a person to name', () => {
+	setScope( { formId: 'none' } );
+	assert.equal( memorial.dedicationSummary, '' );
+	assert.equal( memorial.tributeCharCount, 0 );
+	assert.equal( memorial.honoreeLabel, cases.memorialTexts.personName );
+	assert.equal( memorial.isFamilyHidden, true );
+	assert.equal( Boolean( memorial.canProceed ), false );
 } );
