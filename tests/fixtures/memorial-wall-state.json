@@ -1,0 +1,56 @@
+{
+	"description": "What the Memorial Wall's script works out, and Memorial_Wall_State on the server must too (#172). tests/js/memorial-wall-state.test.mjs checks the script against these, tests/integration/MemorialWallStateTest.php the PHP.",
+	"hasActiveFilters": [
+		{ "case": "no filters", "context": { "filters": { "type": "all", "dedication": "all", "year": "", "search": "" } }, "active": false },
+		{ "case": "a search", "context": { "filters": { "type": "all", "dedication": "all", "year": "", "search": "Max" } }, "active": true },
+		{ "case": "a search for 0", "context": { "filters": { "type": "all", "dedication": "all", "year": "", "search": "0" } }, "active": true },
+		{ "case": "pets only", "context": { "filters": { "type": "pet", "dedication": "all", "year": "", "search": "" } }, "active": true },
+		{ "case": "an empty type", "context": { "filters": { "type": "", "dedication": "all", "year": "", "search": "" } }, "active": false },
+		{ "case": "in honor only", "context": { "filters": { "type": "all", "dedication": "honor", "year": "", "search": "" } }, "active": true },
+		{ "case": "a year", "context": { "filters": { "type": "all", "dedication": "all", "year": "2026", "search": "" } }, "active": true },
+		{ "case": "a year as a number", "context": { "filters": { "type": "all", "dedication": "all", "year": 2026, "search": "" } }, "active": true },
+		{ "case": "no word on the filters", "context": {}, "active": false }
+	],
+	"isEmpty": [
+		{ "case": "no memorials", "context": { "items": [], "isLoading": false }, "empty": true },
+		{ "case": "no memorials yet, loading", "context": { "items": [], "isLoading": true }, "empty": false },
+		{ "case": "a memorial", "context": { "items": [ { "id": 1 } ], "isLoading": false }, "empty": false },
+		{ "case": "no word on the memorials", "context": {}, "empty": true }
+	],
+	"pages": [
+		{ "case": "one page", "context": { "page": 1, "totalPages": 1 }, "hasPrev": false, "hasNext": false, "showPagedPagination": false },
+		{ "case": "the first of three", "context": { "page": 1, "totalPages": 3 }, "hasPrev": false, "hasNext": true, "showPagedPagination": true },
+		{ "case": "the second of three", "context": { "page": 2, "totalPages": 3 }, "hasPrev": true, "hasNext": true, "showPagedPagination": true },
+		{ "case": "the last of three", "context": { "page": 3, "totalPages": 3 }, "hasPrev": true, "hasNext": false, "showPagedPagination": true },
+		{ "case": "nothing found", "context": { "page": 1, "totalPages": 0 }, "hasPrev": false, "hasNext": false, "showPagedPagination": false },
+		{ "case": "no word on the pages", "context": {}, "hasPrev": false, "hasNext": false, "showPagedPagination": false }
+	],
+	"resultsText": [
+		{ "case": "none", "context": { "total": 0, "items": [], "isLoading": false }, "text": "0 memorials" },
+		{ "case": "one", "context": { "total": 1, "items": [ { "id": 1 } ], "isLoading": false }, "text": "1 memorial" },
+		{ "case": "several", "context": { "total": 5, "items": [ { "id": 1 } ], "isLoading": false }, "text": "5 memorials" },
+		{ "case": "a fraction", "context": { "total": 2.7, "items": [ { "id": 1 } ], "isLoading": false }, "text": "2 memorials" },
+		{ "case": "below zero", "context": { "total": -3, "items": [], "isLoading": false }, "text": "0 memorials" },
+		{ "case": "no word on the total", "context": {}, "text": "0 memorials" },
+		{ "case": "loading the first results", "context": { "total": 0, "items": [], "isLoading": true }, "text": "Loading\u2026" },
+		{ "case": "loading new results", "context": { "total": 5, "items": [ { "id": 1 } ], "isLoading": true }, "text": "Updating\u2026" }
+	],
+	"paginationInfo": [
+		{ "case": "some of several", "context": { "items": [ { "id": 1 }, { "id": 2 } ], "total": 5 }, "text": "Showing 2 of 5 items" },
+		{ "case": "the only one", "context": { "items": [ { "id": 1 } ], "total": 1 }, "text": "Showing 1 of 1 item" },
+		{ "case": "none", "context": { "items": [], "total": 0 }, "text": "Showing 0 of 0 items" },
+		{ "case": "no word on either", "context": {}, "text": "Showing 0 of 0 items" }
+	],
+	"pagedInfo": [
+		{ "case": "the second of three", "context": { "page": 2, "totalPages": 3 }, "text": "Page 2 of 3" },
+		{ "case": "nothing found", "context": { "page": 1, "totalPages": 0 }, "text": "Page 1 of 0" },
+		{ "case": "no word on the pages", "context": {}, "text": "Page 1 of 1" }
+	],
+	"pageUrls": [
+		{ "case": "the first of three", "context": { "page": 1, "totalPages": 3, "filters": { "type": "all", "dedication": "all", "year": "", "search": "" }, "config": { "baseUrl": "/memorials/?ref=newsletter" } }, "prev": null, "next": [ [ "ref", "newsletter" ], [ "memorial-page", "2" ] ] },
+		{ "case": "the second of three", "context": { "page": 2, "totalPages": 3, "filters": { "type": "all", "dedication": "all", "year": "", "search": "" }, "config": { "baseUrl": "/memorials/?ref=newsletter" } }, "prev": [ [ "ref", "newsletter" ] ], "next": [ [ "ref", "newsletter" ], [ "memorial-page", "3" ] ] },
+		{ "case": "the last of three, every filter", "context": { "page": 3, "totalPages": 3, "filters": { "type": "pet", "dedication": "honor", "year": "2026", "search": "Max & Bella" }, "config": { "baseUrl": "/memorials/?ref=newsletter" } }, "prev": [ [ "ref", "newsletter" ], [ "memorial-page", "2" ], [ "memorial-type", "pet" ], [ "memorial-dedication", "honor" ], [ "memorial-year", "2026" ], [ "memorial-search", "Max & Bella" ] ], "next": null },
+		{ "case": "a search for 0", "context": { "page": 1, "totalPages": 2, "filters": { "type": "all", "dedication": "all", "year": "", "search": "0" }, "config": { "baseUrl": "/memorials/" } }, "prev": null, "next": [ [ "memorial-page", "2" ], [ "memorial-search", "0" ] ] },
+		{ "case": "an address still carrying the wall's parameters", "context": { "page": 1, "totalPages": 2, "filters": { "type": "person", "dedication": "all", "year": "", "search": "" }, "config": { "baseUrl": "/memorials/?memorial-page=9&ref=newsletter&memorial-type=pet" } }, "prev": null, "next": [ [ "ref", "newsletter" ], [ "memorial-page", "2" ], [ "memorial-type", "person" ] ] }
+	]
+}

@@ -43,6 +43,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "Person's Name", and Add to Cart looked ready before the honoree was
   named. The template now prints the form's starting state, and the form
   joins the blocks WordPress's server pass processes. (#172)
+- **The Memorial Wall's Load More button no longer says "Loading…" too.**
+  Until the script ran, the button showed both "Load More" and "Loading…",
+  and the line under it ("Showing 12 of 30 items") was empty. The Previous
+  and Next links now work without JavaScript for a search with "&" in it,
+  and say they're unavailable when there's no such page. The wall joins
+  the blocks WordPress's server pass processes, which works out its count,
+  controls and pagination as the script does. (#172)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner
