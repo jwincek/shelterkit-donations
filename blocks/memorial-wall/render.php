@@ -553,20 +553,32 @@ $wrapper_attributes = get_block_wrapper_attributes( [
         </article>
         <?php endforeach; ?>
 
-        <?php // ─── Empty state ──────────────────────────────────── ?>
-        <?php if ( empty( $items ) ) : ?>
-        <div class="sd-empty-state" data-wp-bind--hidden="!state.isEmpty">
-            <svg viewBox="0 0 24 24" fill="currentColor" class="sd-empty-icon" aria-hidden="true">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <p><?php echo esc_html( $empty_message ); ?></p>
-            <?php if ( $search_term || 'all' !== $type_filter || 'all' !== $dedication_filter || $year_filter ) : ?>
-            <a href="<?php echo esc_url( $base_url ); ?>" class="sd-clear-filters wp-element-button">
-                <?php esc_html_e( 'Clear Filters', 'shelterkit-donations' ); ?>
-            </a>
-            <?php endif; ?>
-        </div>
-        <?php endif; ?>
+    </div>
+
+    <?php
+    // ─── Empty state ────────────────────────────────────────
+    // Always printed, so a search or filter that finds nothing can show
+    // it without reloading the page, and outside the grid, whose list
+    // role allows only memorials in it (#183).
+	?>
+    <div
+        class="sd-empty-state"
+        <?php echo Memorial_Wall_State::is_empty( $context ) ? '' : 'hidden'; ?>
+        data-wp-bind--hidden="!state.isEmpty"
+    >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="sd-empty-icon" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <p><?php echo esc_html( $empty_message ); ?></p>
+        <a
+            href="<?php echo esc_url( $base_url ); ?>"
+            class="sd-clear-filters wp-element-button"
+            <?php echo $has_active_filters ? '' : 'hidden'; ?>
+            data-wp-bind--hidden="!state.hasActiveFilters"
+            data-wp-on--click="actions.clearFilters"
+        >
+            <?php esc_html_e( 'Clear Filters', 'shelterkit-donations' ); ?>
+        </a>
     </div>
 
     <?php // ─── Pagination ─────────────────────────────────────────── ?>

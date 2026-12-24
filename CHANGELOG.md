@@ -75,6 +75,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   set to start on In Honor Of or Pet went back to In Memory Of and Person
   once a gift went into the cart, and on Reset, so a second gift needed
   both choosing again. (#181)
+- **The Memorial Wall says "No memorials found." after a search on the
+  page.** A search or filter that found nothing showed only "0 memorials":
+  the message, and its Clear Filters link, were printed only when the page
+  loaded with no memorials. Both are now always printed, and show and hide
+  with the results. Clear Filters clears the wall in place when the script
+  runs, and still loads the unfiltered wall without it. The message also
+  moved out of the list of memorials, which may hold only memorials (the
+  accessibility checker flagged its link there); it looks the same. (#183)
+- **The Memorial Wall's Clear controls keep keyboard focus in the wall.**
+  Both hide once nothing is filtered, and focus went with them to the top
+  of the page. It now goes to the search box, or the first filter, once
+  the results are in. (#183)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner
