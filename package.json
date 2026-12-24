@@ -4,8 +4,9 @@
 	"description": "Donations, memberships and memorials for animal shelters, built on WooCommerce checkout.",
 	"private": true,
 	"scripts": {
-		"lint:js": "wp-scripts lint-js assets/js/ blocks/",
-		"lint:css": "wp-scripts lint-style 'assets/css/**/*.css' 'blocks/**/*.css'"
+		"lint:js": "wp-scripts lint-js assets/js/ blocks/ tests/js/ --ext .js,.mjs",
+		"lint:css": "wp-scripts lint-style 'assets/css/**/*.css' 'blocks/**/*.css'",
+		"test:js": "node --test tests/js/*.test.mjs"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^30.0.0"

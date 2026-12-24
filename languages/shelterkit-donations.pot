@@ -52,13 +52,13 @@ msgid "No business members with an approved logo yet."
 msgstr ""
 
 #: blocks/business-slideshow/render.php:91
-#: blocks/business-slideshow/render.php:176
+#: blocks/business-slideshow/render.php:174
 #: includes/blocks/register-stores.php:148
 msgid "Pause"
 msgstr ""
 
 #: blocks/business-slideshow/render.php:92
-#: blocks/business-slideshow/render.php:176
+#: blocks/business-slideshow/render.php:174
 #: includes/blocks/register-stores.php:149
 msgid "Play"
 msgstr ""
@@ -85,16 +85,16 @@ msgstr ""
 msgid "Previous business member"
 msgstr ""
 
-#: blocks/business-slideshow/render.php:185
+#: blocks/business-slideshow/render.php:183
 msgid "Next business member"
 msgstr ""
 
-#: blocks/business-slideshow/render.php:196
+#: blocks/business-slideshow/render.php:194
 msgid "Choose business member"
 msgstr ""
 
 #. translators: %d: slide number
-#: blocks/business-slideshow/render.php:206
+#: blocks/business-slideshow/render.php:204
 #, php-format
 msgid "Go to slide %d"
 msgstr ""

@@ -28,6 +28,7 @@ Run the whole chain before opening a PR:
 bin/versions.php check    # version metadata agrees with itself
 composer lint             # WordPress coding standards
 composer test             # unit suite
+npm run test:js           # the blocks' scripts
 bin/build-dist.sh         # packaging, with its leak guard
 ```
 
@@ -68,6 +69,7 @@ that reason. Please match the file you are editing.
 composer test              # pure functions, no WordPress bootstrap
 composer test:integration  # needs the WP test library
 composer test:wc           # needs WooCommerce too
+npm run test:js            # the blocks' scripts, on Node's own test runner
 ```
 
 `bin/install-wp-tests.sh` needs an explicit WordPress version — `latest` is not
