@@ -100,6 +100,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   animates it. The role and its values are now on the full bar, as in
   Campaign Progress, and the bar is named by the card's campaign heading,
   so each card on a page announces its own. (#187)
+- **The Memorial Wall's cards are list items HTML allows.** Each card was
+  an `<article>` with the list item role, which HTML doesn't allow, so the
+  accessibility checker reported every card. They're now `<div>`s, both
+  as the page loads and as the script adds them. Browsers already treated
+  them as list items, so screen readers get the same list, and the wall
+  looks the same. (#188)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner

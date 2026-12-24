@@ -359,7 +359,8 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 
         <?php // ─── Client-side template (data-wp-each) ─────────── ?>
         <template data-wp-each="context.items" data-wp-each-key="context.item.id">
-            <article class="sd-memorial-card" role="listitem">
+            <?php // A div: HTML doesn't allow the listitem role on an article (#188). ?>
+            <div class="sd-memorial-card" role="listitem">
                 <a class="sd-memorial-link" data-wp-bind--href="context.item.permalink">
 
                     <?php if ( $show_image ) : ?>
@@ -441,7 +442,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                         <span class="sd-candle-count" data-wp-text="state.candleLabel"></span>
                     </button>
                 </div>
-            </article>
+            </div>
         </template>
 
         <?php // ─── Server-rendered fallback children ────────────── ?>
@@ -452,8 +453,9 @@ $wrapper_attributes = get_block_wrapper_attributes( [
             $tribute   = ! empty( $item['tribute_message'] )
                 ? wp_trim_words( $item['tribute_message'], 15, '…' )
                 : '';
+            // The same element as the template's card (#188).
 			?>
-        <article class="sd-memorial-card" role="listitem" data-wp-each-child>
+        <div class="sd-memorial-card" role="listitem" data-wp-each-child>
             <a href="<?php echo esc_url( get_permalink( $item['id'] ) ); ?>" class="sd-memorial-link">
 
                 <?php if ( $show_image && $has_photo ) : ?>
@@ -550,7 +552,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                     </span>
                 </button>
             </div>
-        </article>
+        </div>
         <?php endforeach; ?>
 
     </div>
