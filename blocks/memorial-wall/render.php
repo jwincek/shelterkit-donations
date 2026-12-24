@@ -21,6 +21,8 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Blocks\Memorial_Wall_State;
+
 // ─── Interactivity state ─────────────────────────────────────────────
 // The memorials store (assets/js/stores/memorials.js) loads through this
 // block's view.js. It fetches filtered and paged results from the Abilities
@@ -33,6 +35,12 @@ defined( 'ABSPATH' ) || exit;
 // candle showed unlit, and clicking it put it out (#119).
 $user_candles = \Starter_Shelter\REST\get_user_candles();
 wp_interactivity_state( 'shelter-donations/candles', [ 'candles' => $user_candles ] );
+
+// The wall's count, controls and pagination bind to getters in memorials.js.
+// WordPress works each binding out before it sends the page, from state and
+// context only, so these give it the same values from the same context
+// (#172). Nothing below prints a value they would change.
+wp_interactivity_state( Memorial_Wall_State::STORE, Memorial_Wall_State::state() );
 
 $candle_api_url = rest_url( 'shelter-donations/v1/candles/toggle' );
 
@@ -60,11 +68,6 @@ $search_term       = \Starter_Shelter\Helpers\query_param( 'memorial-search' );
 $type_filter       = sanitize_key( \Starter_Shelter\Helpers\query_param( 'memorial-type', $default_type ) );
 $dedication_filter = sanitize_key( \Starter_Shelter\Helpers\query_param( 'memorial-dedication', 'all' ) );
 $year_filter       = \Starter_Shelter\Helpers\query_param( 'memorial-year' );
-
-$has_active_filters = $search_term
-    || ( $type_filter && 'all' !== $type_filter )
-    || ( $dedication_filter && 'all' !== $dedication_filter )
-    || $year_filter;
 
 // ─── Fetch data via Ability ──────────────────────────────────────────
 $ability = function_exists( 'wp_get_ability' )
@@ -152,32 +155,6 @@ $base_url = remove_query_arg(
     [ 'memorial-page', 'memorial-type', 'memorial-dedication', 'memorial-year', 'memorial-search' ]
 );
 
-// ─── Pagination URLs (server-rendered for no-JS) ─────────────────────
-$prev_url = '';
-$next_url = '';
-
-if ( $current_page > 1 ) {
-    $prev_params = array_filter( [
-        'memorial-page'       => $current_page - 1 > 1 ? $current_page - 1 : null,
-        'memorial-type'       => 'all' !== $type_filter ? $type_filter : null,
-        'memorial-dedication' => 'all' !== $dedication_filter ? $dedication_filter : null,
-        'memorial-year'       => $year_filter ?: null,
-        'memorial-search'     => $search_term ?: null,
-    ] );
-    $prev_url = add_query_arg( $prev_params, $base_url );
-}
-
-if ( $current_page < $total_pages ) {
-    $next_params = array_filter( [
-        'memorial-page'       => $current_page + 1,
-        'memorial-type'       => 'all' !== $type_filter ? $type_filter : null,
-        'memorial-dedication' => 'all' !== $dedication_filter ? $dedication_filter : null,
-        'memorial-year'       => $year_filter ?: null,
-        'memorial-search'     => $search_term ?: null,
-    ] );
-    $next_url = add_query_arg( $next_params, $base_url );
-}
-
 // ─── Context (instance-scoped, replaces state.archives[id]) ──────────
 // Split into config (immutable render-time values) and mutable state.
 // Config values don't change after render so they're in a sub-object
@@ -227,6 +204,14 @@ $context = [
         'years'           => array_map( 'strval', $years ),
     ],
 ];
+
+// ─── What the controls and pagination start as ───────────────────────
+// From the context, as the script and WordPress's server pass work them out,
+// so the page shows the same before, during and after the script loads. The
+// Previous and Next links work without JavaScript too.
+$has_active_filters = Memorial_Wall_State::has_active_filters( $context );
+$prev_url           = Memorial_Wall_State::prev_page_url( $context );
+$next_url           = Memorial_Wall_State::next_page_url( $context );
 
 // ─── Wrapper attributes ──────────────────────────────────────────────
 $classes = [
@@ -286,6 +271,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
             <select
                 name="memorial-type"
                 class="sd-filter-select"
+                value="<?php echo esc_attr( $type_filter ); ?>"
                 data-wp-bind--value="context.filters.type"
                 data-wp-on--change="actions.handleFilterChange"
                 data-wp-bind--disabled="context.isLoading"
@@ -298,6 +284,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
             <select
                 name="memorial-dedication"
                 class="sd-filter-select"
+                value="<?php echo esc_attr( $dedication_filter ); ?>"
                 data-wp-bind--value="context.filters.dedication"
                 data-wp-on--change="actions.handleFilterChange"
                 data-wp-bind--disabled="context.isLoading"
@@ -312,6 +299,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
             <select
                 name="memorial-year"
                 class="sd-filter-select"
+                value="<?php echo esc_attr( $year_filter ); ?>"
                 data-wp-bind--value="context.filters.year"
                 data-wp-on--change="actions.handleFilterChange"
                 data-wp-bind--disabled="context.isLoading"
@@ -330,6 +318,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                 class="sd-clear-filters <?php echo $has_active_filters ? '' : 'sd-clear-filters--hidden'; ?>"
                 data-wp-on--click="actions.clearFilters"
                 data-wp-class--sd-clear-filters--hidden="!state.hasActiveFilters"
+                aria-hidden="<?php echo $has_active_filters ? 'false' : 'true'; ?>"
                 data-wp-bind--aria-hidden="!state.hasActiveFilters"
                 data-wp-bind--disabled="context.isLoading"
             >
@@ -343,15 +332,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 
     <?php // ─── Results summary ────────────────────────────────────── ?>
     <div class="sd-memorial-count" aria-live="polite">
-        <span data-wp-text="state.resultsText">
-            <?php
-            printf(
-                /* translators: %d: number of memorials. */
-                esc_html( _n( '%d memorial', '%d memorials', $total, 'shelterkit-donations' ) ),
-                (int) $total
-            );
-            ?>
-        </span>
+        <span data-wp-text="state.resultsText"><?php echo esc_html( Memorial_Wall_State::results_text( $context ) ); ?></span>
     </div>
 
     <?php // ─── Grid ───────────────────────────────────────────────── ?>
@@ -360,6 +341,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
         role="list"
         aria-label="<?php esc_attr_e( 'Memorials', 'shelterkit-donations' ); ?>"
         data-wp-class--is-loading="context.isLoading"
+        aria-busy="false"
         data-wp-bind--aria-busy="context.isLoading"
         data-wp-watch---highlight="callbacks.applyHighlights"
     >
@@ -608,12 +590,12 @@ $wrapper_attributes = get_block_wrapper_attributes( [
             <span data-wp-bind--hidden="context.isLoading">
                 <?php esc_html_e( 'Load More', 'shelterkit-donations' ); ?>
             </span>
-            <span data-wp-bind--hidden="!context.isLoading">
+            <span hidden data-wp-bind--hidden="!context.isLoading">
                 <span class="sd-spinner"></span>
                 <?php esc_html_e( 'Loading…', 'shelterkit-donations' ); ?>
             </span>
         </button>
-        <p class="sd-pagination-info" data-wp-text="state.paginationInfo"></p>
+        <p class="sd-pagination-info" data-wp-text="state.paginationInfo"><?php echo esc_html( Memorial_Wall_State::pagination_info( $context ) ); ?></p>
     </nav>
 
     <?php else : ?>
@@ -625,9 +607,9 @@ $wrapper_attributes = get_block_wrapper_attributes( [
         <?php echo $total_pages > 1 ? '' : 'hidden'; ?>
     >
         <a
-            href="<?php echo esc_url( $prev_url ?: '#' ); ?>"
+            href="<?php echo esc_url( $prev_url ); ?>"
             class="sd-pagination-link sd-pagination-prev wp-element-button"
-            <?php echo $current_page <= 1 ? 'aria-disabled="true"' : ''; ?>
+            aria-disabled="<?php echo Memorial_Wall_State::has_prev( $context ) ? 'false' : 'true'; ?>"
             data-wp-bind--href="state.prevPageUrl"
             data-wp-bind--aria-disabled="!state.hasPrev"
             data-wp-on--click="actions.handlePagination"
@@ -636,21 +618,12 @@ $wrapper_attributes = get_block_wrapper_attributes( [
             <?php esc_html_e( 'Previous', 'shelterkit-donations' ); ?>
         </a>
 
-        <span class="sd-pagination-info" data-wp-text="state.pagedInfo">
-            <?php
-            printf(
-                /* translators: 1: current page number, 2: total pages */
-                esc_html__( 'Page %1$d of %2$d', 'shelterkit-donations' ),
-                (int) $current_page,
-                (int) $total_pages
-            );
-            ?>
-        </span>
+        <span class="sd-pagination-info" data-wp-text="state.pagedInfo"><?php echo esc_html( Memorial_Wall_State::paged_info( $context ) ); ?></span>
 
         <a
-            href="<?php echo esc_url( $next_url ?: '#' ); ?>"
+            href="<?php echo esc_url( $next_url ); ?>"
             class="sd-pagination-link sd-pagination-next wp-element-button"
-            <?php echo $current_page >= $total_pages ? 'aria-disabled="true"' : ''; ?>
+            aria-disabled="<?php echo Memorial_Wall_State::has_next( $context ) ? 'false' : 'true'; ?>"
             data-wp-bind--href="state.nextPageUrl"
             data-wp-bind--aria-disabled="!state.hasNext"
             data-wp-on--click="actions.handlePagination"

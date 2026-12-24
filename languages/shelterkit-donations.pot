@@ -566,7 +566,7 @@ msgid "This gift is:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:102
-#: blocks/memorial-wall/render.php:307
+#: blocks/memorial-wall/render.php:294
 #: includes/blocks/class-form-state.php:272
 #: includes/blocks/register-stores.php:119
 #: includes/core/helpers.php:873
@@ -579,7 +579,7 @@ msgid "In Memory Of"
 msgstr ""
 
 #: blocks/memorial-form/render.php:110
-#: blocks/memorial-wall/render.php:308
+#: blocks/memorial-wall/render.php:295
 #: includes/admin/class-quick-actions.php:746
 #: includes/blocks/class-form-state.php:273
 #: includes/blocks/register-stores.php:118
@@ -598,8 +598,8 @@ msgid "Honoring a:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:125
-#: blocks/memorial-wall/render.php:490
-#: blocks/memorial-wall/render.php:504
+#: blocks/memorial-wall/render.php:472
+#: blocks/memorial-wall/render.php:486
 #: includes/admin/class-list-columns.php:436
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:744
@@ -612,8 +612,8 @@ msgid "Person"
 msgstr ""
 
 #: blocks/memorial-form/render.php:133
-#: blocks/memorial-wall/render.php:490
-#: blocks/memorial-wall/render.php:504
+#: blocks/memorial-wall/render.php:472
+#: blocks/memorial-wall/render.php:486
 #: includes/admin/class-list-columns.php:437
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:745
@@ -701,69 +701,59 @@ msgstr ""
 msgid "Secure tribute gift powered by WooCommerce"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:55
+#: blocks/memorial-wall/render.php:63
 msgid "No memorials found."
 msgstr ""
 
-#: blocks/memorial-wall/render.php:256
+#: blocks/memorial-wall/render.php:241
 msgid "Filter memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:264
+#: blocks/memorial-wall/render.php:249
 msgid "Search tributes…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:274
+#: blocks/memorial-wall/render.php:259
 msgid "Search"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:293
+#: blocks/memorial-wall/render.php:279
 #: includes/admin/class-quick-actions.php:726
 #: includes/admin/class-quick-actions.php:743
 #: assets/js/admin-legacy-sync.js:131
 msgid "All Types"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:294
+#: blocks/memorial-wall/render.php:280
 #: blocks/contribution-tabs/edit.js:11
 #: blocks/memorial-wall/edit.js:232
 msgid "People"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:295
+#: blocks/memorial-wall/render.php:281
 #: blocks/memorial-wall/edit.js:236
 msgid "Pets"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:304
+#: blocks/memorial-wall/render.php:291
 msgid "Filter by dedication"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:306
+#: blocks/memorial-wall/render.php:293
 msgid "All Dedications"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:319
+#: blocks/memorial-wall/render.php:307
 #: includes/blocks/register-editor.php:133
 #: templates/myaccount/giving-history.php:36
 msgid "All Years"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:336
+#: blocks/memorial-wall/render.php:325
 msgid "Clear"
 msgstr ""
 
-#. translators: %d: number of memorials.
-#: blocks/memorial-wall/render.php:350
-#: includes/admin/class-activity-log.php:1353
-#: includes/blocks/register-stores.php:158
-#, php-format
-msgid "%d memorial"
-msgid_plural "%d memorials"
-msgstr[0] ""
-msgstr[1] ""
-
-#: blocks/memorial-wall/render.php:361
+#: blocks/memorial-wall/render.php:342
 #: includes/admin/class-dashboard-widget.php:459
 #: includes/admin/class-data-integrity.php:64
 #: includes/admin/class-reports.php:162
@@ -776,38 +766,39 @@ msgstr[1] ""
 msgid "Memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:374
-#: blocks/memorial-wall/render.php:613
+#: blocks/memorial-wall/render.php:356
+#: blocks/memorial-wall/render.php:595
+#: includes/blocks/class-memorial-wall-state.php:125
 #: includes/blocks/register-stores.php:135
 msgid "Loading…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:519
+#: blocks/memorial-wall/render.php:501
 #: includes/core/helpers.php:438
 msgid "A Friend"
 msgstr ""
 
 #. translators: %s: name of the person or pet the memorial honors.
-#: blocks/memorial-wall/render.php:540
+#: blocks/memorial-wall/render.php:522
 #: includes/blocks/register-stores.php:145
 #, php-format
 msgid "Remove candle for %s"
 msgstr ""
 
 #. translators: %s: name of the person or pet the memorial honors.
-#: blocks/memorial-wall/render.php:543
+#: blocks/memorial-wall/render.php:525
 #: includes/blocks/register-stores.php:143
 #, php-format
 msgid "Light a candle for %s"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:561
+#: blocks/memorial-wall/render.php:543
 #: includes/blocks/register-stores.php:141
 msgid "Light a candle"
 msgstr ""
 
 #. translators: %d: number of candles lit.
-#: blocks/memorial-wall/render.php:564
+#: blocks/memorial-wall/render.php:546
 #: includes/blocks/register-stores.php:160
 #, php-format
 msgid "%d candle"
@@ -815,33 +806,25 @@ msgid_plural "%d candles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/memorial-wall/render.php:582
+#: blocks/memorial-wall/render.php:564
 msgid "Clear Filters"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:609
+#: blocks/memorial-wall/render.php:591
 msgid "Load More"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:623
+#: blocks/memorial-wall/render.php:605
 msgid "Memorial pagination"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:636
+#: blocks/memorial-wall/render.php:618
 #: templates/myaccount/giving-history.php:77
 #: templates/myaccount/my-memorials.php:61
 msgid "Previous"
 msgstr ""
 
-#. translators: 1: current page number, 2: total pages
-#: blocks/memorial-wall/render.php:643
-#: includes/blocks/register-stores.php:138
-#: templates/myaccount/my-memorials.php:63
-#, php-format
-msgid "Page %1$d of %2$d"
-msgstr ""
-
-#: blocks/memorial-wall/render.php:658
+#: blocks/memorial-wall/render.php:631
 #: templates/myaccount/giving-history.php:95
 #: templates/myaccount/my-memorials.php:65
 msgid "Next"
@@ -1392,6 +1375,16 @@ msgstr[1] ""
 #, php-format
 msgid "%d membership"
 msgid_plural "%d memberships"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of memorials.
+#: includes/admin/class-activity-log.php:1353
+#: includes/blocks/class-memorial-wall-state.php:130
+#: includes/blocks/register-stores.php:158
+#, php-format
+msgid "%d memorial"
+msgid_plural "%d memorials"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -5330,6 +5323,28 @@ msgstr ""
 msgid "Pet's Name"
 msgstr ""
 
+#: includes/blocks/class-memorial-wall-state.php:126
+#: includes/blocks/register-stores.php:136
+msgid "Updating…"
+msgstr ""
+
+#. translators: 1: number of memorials shown; 2: number of memorials found.
+#: includes/blocks/class-memorial-wall-state.php:144
+#: includes/blocks/register-stores.php:162
+#, php-format
+msgid "Showing %1$d of %2$d item"
+msgid_plural "Showing %1$d of %2$d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: current page number, 2: total pages
+#: includes/blocks/class-memorial-wall-state.php:158
+#: includes/blocks/register-stores.php:138
+#: templates/myaccount/my-memorials.php:63
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
 #: includes/blocks/register-bindings.php:29
 msgid "Shelter Entity Data"
 msgstr ""
@@ -5448,18 +5463,6 @@ msgstr ""
 #: includes/blocks/register-stores.php:126
 msgid "Business Membership"
 msgstr ""
-
-#: includes/blocks/register-stores.php:136
-msgid "Updating…"
-msgstr ""
-
-#. translators: 1: number of memorials shown; 2: number of memorials found.
-#: includes/blocks/register-stores.php:162
-#, php-format
-msgid "Showing %1$d of %2$d item"
-msgid_plural "Showing %1$d of %2$d items"
-msgstr[0] ""
-msgstr[1] ""
 
 #. translators: 1: variation name; 2: fund slug.
 #: includes/core/class-allocations.php:271

@@ -30,3 +30,6 @@ export const getContext = () => scope.context;
 export const getConfig = () => ( {} );
 
 export const getElement = () => ( { ref: scope.ref } );
+
+// The event handlers the tests call need no synchronous event here.
+export const withSyncEvent = ( handler ) => handler;

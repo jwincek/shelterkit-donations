@@ -29,17 +29,30 @@ use function Starter_Shelter\Abilities\Memberships\create;
 
 final class ServerRenderedStateTest extends WP_UnitTestCase {
 
+	/** The request's address, as the test began. */
+	private ?string $request_uri = null;
+
 	public function set_up(): void {
 		parent::set_up();
 		if ( ! function_exists( 'Starter_Shelter\Abilities\Memberships\create' ) ) {
 			require_once dirname( __DIR__, 2 ) . '/includes/abilities/memberships.php';
 		}
+		if ( ! function_exists( 'Starter_Shelter\Abilities\Memorials\create' ) ) {
+			require_once dirname( __DIR__, 2 ) . '/includes/abilities/memorials.php';
+		}
+		$this->request_uri = $_SERVER['REQUEST_URI'] ?? null;
 		// State is page-wide and merges: start each test from a fresh page.
 		$GLOBALS['wp_interactivity'] = new WP_Interactivity_API();
 	}
 
 	public function tear_down(): void {
 		remove_filter( 'interactivity_process_directives', '__return_false' );
+		$_GET = [];
+		if ( null === $this->request_uri ) {
+			unset( $_SERVER['REQUEST_URI'] );
+		} else {
+			$_SERVER['REQUEST_URI'] = $this->request_uri;
+		}
 		parent::tear_down();
 	}
 
@@ -89,6 +102,35 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		update_post_meta( $gift, '_skdon_amount', 300 );
 		wp_set_object_terms( $gift, [ $id ], 'skdon_campaign' );
 		return $id;
+	}
+
+	/**
+	 * Five memorials for the wall, newest first: three pets, two people,
+	 * two of them in honor.
+	 */
+	private function memorials(): void {
+		$memorials = [
+			[ 'Biscuit', 'pet', 'memory', '2025-03-01' ],
+			[ 'Grandma Rose', 'person', 'memory', '2025-06-10' ],
+			[ 'Max & Bella', 'pet', 'honor', '2026-01-15' ],
+			[ 'Uncle Ray', 'person', 'honor', '2026-02-20' ],
+			[ 'Rosie & Max', 'pet', 'memory', '2026-03-05' ],
+		];
+		foreach ( $memorials as [ $name, $type, $dedication, $date ] ) {
+			$created = \Starter_Shelter\Abilities\Memorials\create(
+				[
+					'honoree_name'    => $name,
+					'memorial_type'   => $type,
+					'dedication_type' => $dedication,
+					'donation_date'   => $date . ' 10:00:00',
+					'tribute_message' => 'Always remembered.',
+					'amount'          => 25,
+					'donor_name'      => 'Sam Lee',
+					'donor_email'     => 'sam@example.org',
+				]
+			);
+			$this->assertIsArray( $created, "Memorial for $name" );
+		}
 	}
 
 	/**
@@ -197,8 +239,9 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Every binding outside a <template>, with its namespace and the context
-	 * WordPress evaluates it in.
+	 * Every binding outside a <template>, and outside the list items a block
+	 * prints itself and marks data-wp-each-child, which WordPress leaves
+	 * alone too, with its namespace and the context WordPress evaluates it in.
 	 *
 	 * @return list<array{string, string, string, array<string, mixed>}>
 	 */
@@ -216,16 +259,16 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 				continue;
 			}
 
-			$parent   = $stack ? end( $stack ) : [ '', '', [], false ];
-			$ns       = $parent[1];
-			$context  = $parent[2];
-			$template = $parent[3] || 'template' === $name;
+			$parent  = $stack ? end( $stack ) : [ '', '', [], false ];
+			$ns      = $parent[1];
+			$context = $parent[2];
 
 			preg_match_all( '/\s([a-z][a-z0-9_:.-]*)(?:\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+)))?/i', $tag[3], $attrs, PREG_SET_ORDER );
 			$values = [];
 			foreach ( $attrs as $attr ) {
 				$values[ strtolower( $attr[1] ) ] = html_entity_decode( ( $attr[2] ?? '' ) . ( $attr[3] ?? '' ) . ( $attr[4] ?? '' ), ENT_QUOTES );
 			}
+			$template = $parent[3] || 'template' === $name || isset( $values['data-wp-each-child'] );
 
 			if ( isset( $values['data-wp-interactive'] ) ) {
 				$json = json_decode( $values['data-wp-interactive'], true );
@@ -350,8 +393,10 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		$this->business( 'Acme Feed' );
 		$this->business( 'Bark Bakery' );
 		$campaign = $this->campaign();
+		$this->memorials();
 		// A form's id, when it has none, comes from wp_unique_id(), which
-		// differs between the two renders compared below.
+		// differs between the two renders compared below. A case's '?' is
+		// the page's query string.
 		$cases            = [
 			'shelter-donations/business-slideshow' => [ [] ],
 			'shelter-donations/campaign-card'      => [ [ 'campaignId' => $campaign ] ],
@@ -400,6 +445,42 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 					'showFamilyNotification' => false,
 				],
 			],
+			'shelter-donations/memorial-wall'      => [
+				[ 'archiveId' => 'sd-wall-a' ],
+				[
+					'archiveId' => 'sd-wall-b',
+					'perPage'   => 2,
+					'?'         => [ 'memorial-page' => '2' ],
+				],
+				[
+					'archiveId'       => 'sd-wall-c',
+					'perPage'         => 2,
+					'paginationStyle' => 'load-more',
+				],
+				[
+					'archiveId' => 'sd-wall-d',
+					'perPage'   => 1,
+					'?'         => [
+						'ref'                 => 'newsletter',
+						'memorial-type'       => 'pet',
+						'memorial-dedication' => 'all',
+						'memorial-search'     => 'Max',
+					],
+				],
+				[
+					'archiveId'       => 'sd-wall-e',
+					'perPage'         => 1,
+					'paginationStyle' => 'load-more',
+					'?'               => [
+						'memorial-dedication' => 'honor',
+						'memorial-page'       => '2',
+					],
+				],
+				[
+					'archiveId' => 'sd-wall-f',
+					'?'         => [ 'memorial-search' => 'Nobody' ],
+				],
+			],
 		];
 		$without_bindings = [ 'shelter-donations/donor-dashboard' ];
 
@@ -415,8 +496,14 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 
 		foreach ( $cases as $block => $variants ) {
 			foreach ( $variants as $attributes ) {
+				$query = $attributes['?'] ?? [];
+				unset( $attributes['?'] );
+				// As a request sets them: WordPress slashes $_GET as it loads.
+				$_GET                   = wp_slash( $query );
+				$_SERVER['REQUEST_URI'] = '/memorials/' . ( $query ? '?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) : '' );
+
 				$markup = '<!-- wp:' . $block . ' ' . wp_json_encode( (object) $attributes ) . ' /-->';
-				$label  = $block . ' ' . wp_json_encode( $attributes );
+				$label  = $block . ' ' . wp_json_encode( $attributes ) . ( $query ? ' ?' . http_build_query( $query ) : '' );
 
 				$GLOBALS['wp_interactivity'] = new WP_Interactivity_API();
 				add_filter( 'interactivity_process_directives', '__return_false' );
