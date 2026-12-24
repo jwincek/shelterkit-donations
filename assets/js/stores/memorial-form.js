@@ -25,6 +25,21 @@ import {
 
 const NAMESPACE = 'shelter-donations/memorial-form';
 
+/**
+ * The dedication and honoree a form starts on, and goes back to after a
+ * gift: the block's Default Values, which the template puts in the form's
+ * context (#181).
+ *
+ * @param {Object} ctx The form's context.
+ * @return {{dedicationType: string, honoreeType: string}} The two choices.
+ */
+function startingChoices( ctx ) {
+	return {
+		dedicationType: ctx.defaultDedicationType || 'memory',
+		honoreeType: ctx.defaultHonoreeType || 'person',
+	};
+}
+
 const { state, actions } = store( NAMESPACE, {
 	state: {
 		forms: {},
@@ -130,8 +145,7 @@ const { state, actions } = store( NAMESPACE, {
 					amount: defaultAmount,
 					customAmount: '',
 					isAnonymous: false,
-					dedicationType: 'memory',
-					honoreeType: 'person',
+					...startingChoices( ctx ),
 					petSpecies: '',
 					honoreeName: '',
 					tributeMessage: '',
@@ -357,8 +371,7 @@ const { state, actions } = store( NAMESPACE, {
 						amount: ctx.defaultAmount || 50,
 						customAmount: '',
 						isAnonymous: false,
-						dedicationType: 'memory',
-						honoreeType: 'person',
+						...startingChoices( ctx ),
 						petSpecies: '',
 						honoreeName: '',
 						tributeMessage: '',
@@ -380,8 +393,7 @@ const { state, actions } = store( NAMESPACE, {
 					amount: ctx.defaultAmount || 50,
 					customAmount: '',
 					isAnonymous: false,
-					dedicationType: 'memory',
-					honoreeType: 'person',
+					...startingChoices( ctx ),
 					petSpecies: '',
 					honoreeName: '',
 					tributeMessage: '',

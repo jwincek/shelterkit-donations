@@ -8,6 +8,8 @@
  * the PHP against.
  */
 
+/* global globalThis */
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -32,7 +34,7 @@ const { state: membership } = await import(
 const { state: memorial } = await import(
 	'../../assets/js/stores/memorial-form.js'
 );
-const { callbacks: memorialCallbacks } = store(
+const { callbacks: memorialCallbacks, actions: memorialActions } = store(
 	'shelter-donations/memorial-form'
 );
 
@@ -250,4 +252,126 @@ test( 'a form with no state yet has the empty summary and a person to name', () 
 	assert.equal( memorial.honoreeLabel, cases.memorialTexts.personName );
 	assert.equal( memorial.isFamilyHidden, true );
 	assert.equal( Boolean( memorial.canProceed ), false );
+} );
+
+/**
+ * Run a store's generator action as the Interactivity API does, sending each
+ * awaited value back in.
+ *
+ * @param {Object} generator The action's generator.
+ */
+async function run( generator ) {
+	let step = generator.next();
+	while ( ! step.done ) {
+		step = generator.next( await step.value );
+	}
+}
+
+// A Memorial Form set to start on In Honor Of and Pet, under Default Values.
+const honorPet = {
+	defaultAmount: 75,
+	defaultDedicationType: 'honor',
+	defaultHonoreeType: 'pet',
+	minAmount: 10,
+	maxAmount: 100000,
+	productConfigured: true,
+	ajaxUrl: '/wp-admin/admin-ajax.php',
+	cartNonce: 'nonce',
+};
+
+// A gift ready to go into the cart.
+const filledIn = () => ( {
+	amount: 100,
+	customAmount: '',
+	isAnonymous: true,
+	dedicationType: 'honor',
+	honoreeType: 'pet',
+	petSpecies: 'dog',
+	honoreeName: 'Biscuit',
+	tributeMessage: 'Good dog.',
+	notifyFamily: false,
+	familyName: '',
+	familyEmail: '',
+	familyAddress: '',
+	sendCard: false,
+	donorName: '',
+	isProcessing: false,
+	error: null,
+	success: null,
+	fieldErrors: {},
+	showSuccess: false,
+} );
+
+test( "after a gift goes into the cart, the form goes back to the block's own defaults", async () => {
+	const { fetch: realFetch, window: realWindow } = globalThis;
+	// The page the store runs on: the cart refresh reads window.wp.
+	globalThis.window = {};
+	globalThis.fetch = async () => ( {
+		json: async () => ( { success: true, data: { message: 'Added' } } ),
+	} );
+	try {
+		for ( const [ name, context, expected ] of [
+			[ 'In Honor Of a pet', honorPet, [ 'honor', 'pet', 75 ] ],
+			[
+				'no defaults in the context',
+				{
+					...honorPet,
+					defaultDedicationType: undefined,
+					defaultHonoreeType: undefined,
+				},
+				[ 'memory', 'person', 75 ],
+			],
+		] ) {
+			givenMemorial( filledIn(), context );
+			await run( memorialActions.submitToCart() );
+			const form = memorial.forms.st;
+			assert.equal(
+				form.success,
+				'Added',
+				`${ name }: the gift went in`
+			);
+			assert.deepEqual(
+				[ form.dedicationType, form.honoreeType, form.amount ],
+				expected,
+				name
+			);
+			assert.equal(
+				form.honoreeName,
+				'',
+				`${ name }: cleared for the next gift`
+			);
+			assert.equal( form.isAnonymous, false, name );
+		}
+	} finally {
+		globalThis.fetch = realFetch;
+		globalThis.window = realWindow;
+	}
+} );
+
+test( "Reset goes back to the block's own defaults", () => {
+	givenMemorial( filledIn(), honorPet );
+	memorialActions.reset();
+	const form = memorial.forms.st;
+	assert.deepEqual(
+		[
+			form.dedicationType,
+			form.honoreeType,
+			form.amount,
+			form.honoreeName,
+		],
+		[ 'honor', 'pet', 75, '' ]
+	);
+} );
+
+test( "a form with no state yet starts on the block's own defaults", () => {
+	delete memorial.forms.fresh;
+	setScope( { ...honorPet, formId: 'fresh' } );
+	memorialActions.initForm();
+	const form = memorial.forms.fresh;
+	assert.deepEqual(
+		[ form.dedicationType, form.honoreeType, form.amount ],
+		[ 'honor', 'pet', 75 ]
+	);
+	assert.equal( memorial.isPetHonoree, true );
+	assert.equal( memorial.isHonorDedication, true );
 } );

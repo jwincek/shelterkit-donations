@@ -56,6 +56,9 @@ $context = wp_json_encode( [
     'formId'            => $form_id,
     'presetAmounts'     => $preset_amounts,
     'defaultAmount'     => $default_amount,
+    // The choices the form starts on, and goes back to after a gift (#181).
+    'defaultDedicationType' => $default_ded_type,
+    'defaultHonoreeType'    => $default_honoree_type,
     'minAmount'         => $min_amount,
     'maxAmount'         => $max_amount,
     'checkoutUrl'       => $checkout_url,
