@@ -501,7 +501,6 @@
 /* ─── Empty state ──────────────────────────────────────────────────── */
 
 .sd-empty-state {
-    grid-column: 1 / -1;
     text-align: center;
     padding: 3rem 1.5rem;
     color: var(--sd-text-muted);
@@ -514,6 +513,14 @@
     height: 48px;
     margin-bottom: 1rem;
     opacity: 0.4;
+}
+
+/* The empty message and its Clear Filters link are always printed and
+   shown or hidden with the results (#183). Themes style the link as a
+   button, which may give it a display that overrides [hidden]. */
+.sd-empty-state[hidden],
+.sd-empty-state .sd-clear-filters[hidden] {
+    display: none;
 }
 
 /* ─── Pagination ───────────────────────────────────────────────────── */

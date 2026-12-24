@@ -33,3 +33,8 @@ export const getElement = () => ( { ref: scope.ref } );
 
 // The event handlers the tests call need no synchronous event here.
 export const withSyncEvent = ( handler ) => handler;
+
+// Lets the page update between steps. A test can say what that update does.
+let pageUpdate = () => {};
+export const setPageUpdate = ( update ) => ( pageUpdate = update );
+export const splitTask = () => Promise.resolve( pageUpdate() );

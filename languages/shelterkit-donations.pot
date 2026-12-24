@@ -767,7 +767,7 @@ msgid "Memorials"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:357
-#: blocks/memorial-wall/render.php:596
+#: blocks/memorial-wall/render.php:608
 #: includes/blocks/class-memorial-wall-state.php:125
 #: includes/blocks/register-stores.php:135
 msgid "Loading…"
@@ -806,25 +806,25 @@ msgid_plural "%d candles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/memorial-wall/render.php:565
+#: blocks/memorial-wall/render.php:580
 msgid "Clear Filters"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:592
+#: blocks/memorial-wall/render.php:604
 msgid "Load More"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:606
+#: blocks/memorial-wall/render.php:618
 msgid "Memorial pagination"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:619
+#: blocks/memorial-wall/render.php:631
 #: templates/myaccount/giving-history.php:77
 #: templates/myaccount/my-memorials.php:61
 msgid "Previous"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:632
+#: blocks/memorial-wall/render.php:644
 #: templates/myaccount/giving-history.php:95
 #: templates/myaccount/my-memorials.php:65
 msgid "Next"

@@ -25,6 +25,7 @@ import {
 	getContext,
 	getElement,
 	withSyncEvent,
+	splitTask,
 } from '@wordpress/interactivity';
 import { __, sprintf, plural } from '@shelterkit-donations/utils';
 
@@ -443,8 +444,15 @@ const { state, actions } = store( 'shelter-donations/memorials', {
 		 *
 		 * Also clears the search input directly since it no longer has
 		 * a data-wp-bind--value binding (removed to fix iOS composition).
+		 *
+		 * The empty message's Clear Filters is a link, so visitors without
+		 * JavaScript still get the unfiltered wall; with it, the wall
+		 * clears in place (#183). Wrapped in withSyncEvent() because it
+		 * needs event.preventDefault().
 		 */
-		*clearFilters() {
+		clearFilters: withSyncEvent( function* ( event ) {
+			event.preventDefault();
+
 			const ctx = getContext();
 			ctx.filters = {
 				type: 'all',
@@ -462,8 +470,22 @@ const { state, actions } = store( 'shelter-donations/memorials', {
 				input.value = '';
 			}
 
+			// Both Clear controls hide once nothing is filtered, taking
+			// keyboard focus with them, so it goes to the search box (or
+			// the first filter) once that is usable again: the wall disables
+			// both while it loads, and WordPress enables them again just
+			// after the results arrive.
+			const hadFocus = ref?.ownerDocument.activeElement === ref;
+
 			yield* fetchAndRender( ctx );
-		},
+
+			if ( hadFocus ) {
+				yield splitTask();
+				region
+					?.querySelector( '.sd-search-input, .sd-filter-select' )
+					?.focus();
+			}
+		} ),
 
 		/**
 		 * Handle pagination link clicks (paged mode).
