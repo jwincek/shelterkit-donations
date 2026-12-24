@@ -134,8 +134,8 @@ a.sd-bs-tile:focus-visible .sd-bs-name {
     font-style: italic;
 }
 
-/* Honor reduced-motion: no sliding animation (autoplay is also skipped in
-   view.js when this is set). */
+/* Honor reduced-motion: no sliding animation (the slides also start paused;
+   view.js sets that). */
 @media (prefers-reduced-motion: reduce) {
 
     .sd-bs-track {

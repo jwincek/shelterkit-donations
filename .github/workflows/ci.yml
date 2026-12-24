@@ -113,13 +113,36 @@ jobs:
       - name: Run WooCommerce integration tests
         run: composer test:wc
 
+  # The blocks' scripts, with Node's own test runner and stand-ins for
+  # WordPress's modules (tests/js). Nothing to install. On the oldest Node
+  # package.json allows and the newest LTS: the module hooks take a different
+  # path on each.
+  js-tests:
+    name: JavaScript tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "lts/*"]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run JavaScript tests
+        run: npm run test:js
+
   # Branch protection requires only this job. The shared checks' names follow
   # Requires PHP and wp-versions, so requiring them by name would block every
   # pull request the day either changes. A new job goes in needs.
   ci-passed:
     name: CI passed
     if: always()
-    needs: [shared, wc-tests]
+    needs: [shared, wc-tests, js-tests]
     runs-on: ubuntu-latest
     steps:
       - name: Every job passed or was skipped

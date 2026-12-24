@@ -14,6 +14,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   template printed for them, because they were bound to values only the
   script had. The server now works out the same values. A slideshow with
   autoplay off also arrives labelled "Play" instead of "Pause". (#172)
+- **Business Slideshow's Pause button pauses on the first press.**
+  Pointing at the slideshow, or tabbing into it, already paused it and
+  switched the button to "Play", so the press meant to pause it started it
+  again; a tap on a touchscreen seemed to do nothing. The pointer now
+  holds the slides without changing the button. As the ARIA carousel
+  pattern asks, keyboard focus arriving stops them until the visitor
+  presses Play, the label alone says what the button does (it no longer
+  has `aria-pressed`), and with reduced motion the slides start paused.
+  (#176)
+
+### Added
+- **JavaScript tests** for the blocks' scripts, on Node's own test runner
+  (`npm run test:js`), with a CI job on Node 20 and the newest LTS. (#176)
 
 ## [4.4.0] - 2026-12-23
 

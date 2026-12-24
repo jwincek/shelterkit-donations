@@ -1,0 +1,29 @@
+/**
+ * A stand-in for @wordpress/interactivity: enough for a block's store to
+ * load, with the scope its getters and actions read set by the test.
+ */
+
+const stores = new Map();
+let scope = { context: {}, ref: null };
+
+export function store( namespace, definition = {} ) {
+	const current = stores.get( namespace ) ?? {};
+	// Copied by descriptor, so state's getters stay getters.
+	for ( const [ key, value ] of Object.entries( definition ) ) {
+		current[ key ] ??= {};
+		Object.defineProperties(
+			current[ key ],
+			Object.getOwnPropertyDescriptors( value )
+		);
+	}
+	stores.set( namespace, current );
+	return current;
+}
+
+export function setScope( context, ref = null ) {
+	scope = { context, ref };
+}
+
+export const getContext = () => scope.context;
+
+export const getElement = () => ( { ref: scope.ref } );

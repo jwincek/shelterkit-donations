@@ -63,10 +63,11 @@ $has_controls = $count > 1;
 $context = [
     'index'      => 0,
     'count'      => $count,
+    // The visitor's choice, which the play/pause button shows. The pointer
+    // over the block holds the slides through `hovered` instead, so the
+    // button's label doesn't change under it (#176).
     'isPlaying'  => $autoplay && $has_controls,
-    // Distinguishes an explicit pause (play/pause button) from a transient
-    // hover/focus pause, so leaving the block doesn't override the user.
-    'userPaused' => false,
+    'hovered'    => false,
     'config'     => [
         'intervalMs' => $interval,
         'autoplay'   => (bool) $autoplay,
@@ -86,7 +87,6 @@ wp_interactivity_state(
             $ctx = wp_interactivity_get_context();
             return 'translateX(-' . ( (int) ( $ctx['index'] ?? 0 ) * 100 ) . '%)';
         },
-        'isPlaying'       => static fn (): bool => ! empty( wp_interactivity_get_context()['isPlaying'] ),
         'playPauseLabel'  => static fn (): string => ! empty( wp_interactivity_get_context()['isPlaying'] )
             ? __( 'Pause', 'shelterkit-donations' )
             : __( 'Play', 'shelterkit-donations' ),
@@ -108,11 +108,11 @@ wp_interactivity_state(
     data-wp-interactive="shelter-donations/business-slideshow"
     <?php echo wp_interactivity_data_wp_context( $context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_interactivity_data_wp_context() returns an escaped data-wp-context attribute. ?>
     <?php if ( $has_controls ) : ?>
+    data-wp-init="callbacks.startPausedForReducedMotion"
     data-wp-watch---autoplay="callbacks.autoplay"
-    data-wp-on--mouseenter="actions.pause"
-    data-wp-on--mouseleave="actions.resume"
-    data-wp-on--focusin="actions.pause"
-    data-wp-on--focusout="actions.resume"
+    data-wp-on--mouseenter="actions.pointerEnter"
+    data-wp-on--mouseleave="actions.pointerLeave"
+    data-wp-on--focusin="actions.focusEnter"
     <?php endif; ?>
     role="group"
     aria-roledescription="<?php esc_attr_e( 'carousel', 'shelterkit-donations' ); ?>"
@@ -170,9 +170,7 @@ wp_interactivity_state(
             type="button"
             class="sd-bs-play"
             data-wp-on--click="actions.togglePlay"
-            data-wp-bind--aria-pressed="state.isPlaying"
             data-wp-bind--aria-label="state.playPauseLabel"
-            aria-pressed="<?php echo $context['isPlaying'] ? 'true' : 'false'; ?>"
             aria-label="<?php echo esc_attr( $context['isPlaying'] ? __( 'Pause', 'shelterkit-donations' ) : __( 'Play', 'shelterkit-donations' ) ); ?>"
         >
             <span data-wp-text="state.playPauseGlyph" aria-hidden="true"><?php echo $context['isPlaying'] ? '❚❚' : '▶'; ?></span>

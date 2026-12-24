@@ -1,7 +1,8 @@
 # Tests
 
 Three PHPUnit suites, all run under PHPUnit 9.6 (the version the WordPress
-core test framework supports — it still uses PHPUnit ≤9 APIs).
+core test framework supports — it still uses PHPUnit ≤9 APIs), and tests of
+the blocks' scripts on Node's own test runner.
 
 ## Unit suite (`tests/Unit/`)
 
@@ -94,3 +95,17 @@ bin/install-woocommerce.sh [version]   # default: latest; CI pins WC_VERSION
 
 CI runs this in the `wc-tests` job (single PHP 8.3 — the WC seam doesn't
 vary by PHP minor; entity logic is matrix-tested in the integration job).
+
+## JavaScript (`tests/js/`)
+
+Tests of the blocks' scripts, on Node's own test runner: nothing to install,
+Node 20 or later.
+
+```bash
+npm run test:js
+```
+
+The scripts import WordPress's modules by name, which only a page's import
+map resolves. `tests/js/hooks.mjs` points those names at the stand-ins in
+`tests/js/stubs/`, which are just enough for a store to load. A test sets the
+context its getters and actions read with `setScope()`.

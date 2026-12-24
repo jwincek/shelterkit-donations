@@ -145,9 +145,14 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		$this->assert_on_first_slide( $html );
 		$this->assertMatchesRegularExpression( '/\sstyle="[^"]*transform:\s*translateX\(-0%\)/', self::tags( $html, 'sd-bs-track' )[0] ?? '', 'the track on its first slide' );
 
+		preg_match( "/class=\"sd-business-slideshow[^>]*\sdata-wp-context='([^']*)'/", $html, $m );
+		$context = json_decode( html_entity_decode( $m[1] ?? '', ENT_QUOTES ), true );
+		$this->assertTrue( $context['isPlaying'] ?? null, 'the visitor\'s choice: playing' );
+		$this->assertFalse( $context['hovered'] ?? null, 'the pointer holds the slides through its own key (#176)' );
+
 		[ $button, $icon ] = self::play_button( $html );
 		$this->assertStringContainsString( 'aria-label="Pause"', $button );
-		$this->assertStringContainsString( 'aria-pressed="true"', $button );
+		$this->assertStringNotContainsString( 'aria-pressed', $button, 'the label alone says what the button does, as the ARIA carousel pattern has it (#176)' );
 		$this->assertSame( '❚❚', $icon, 'the icon view.js shows while playing' );
 	}
 
@@ -160,7 +165,7 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 		$this->assert_on_first_slide( $html );
 		[ $button, $icon ] = self::play_button( $html );
 		$this->assertStringContainsString( 'aria-label="Play"', $button, 'it was labelled "Pause" whatever the setting' );
-		$this->assertStringContainsString( 'aria-pressed="false"', $button );
+		$this->assertStringNotContainsString( 'aria-pressed', $button );
 		$this->assertSame( '▶', $icon );
 	}
 
@@ -175,7 +180,7 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 			$this->assert_on_first_slide( $html );
 			[ $button, $icon ] = self::play_button( $html );
 			$this->assertStringContainsString( $autoplay ? 'aria-label="Pause"' : 'aria-label="Play"', $button );
-			$this->assertStringContainsString( $autoplay ? 'aria-pressed="true"' : 'aria-pressed="false"', $button );
+			$this->assertStringNotContainsString( 'aria-pressed', $button );
 			$this->assertSame( $autoplay ? '❚❚' : '▶', $icon );
 		}
 	}

@@ -29,10 +29,11 @@ const { state } = store( 'shelter-donations/business-slideshow', {
 			return `translateX(-${ ( ctx.index ?? 0 ) * 100 }%)`;
 		},
 
-		get isPlaying() {
-			return !! getContext().isPlaying;
-		},
-
+		/**
+		 * What pressing the button will do. `isPlaying` is the visitor's
+		 * choice, so the label doesn't change when the pointer holds the
+		 * slides (#176).
+		 */
 		get playPauseLabel() {
 			return getContext().isPlaying
 				? __( 'pause', 'Pause' )
@@ -79,31 +80,69 @@ const { state } = store( 'shelter-donations/business-slideshow', {
 			ctx.index = ctx.dot ?? 0;
 		},
 
-		/** Explicit play/pause — remembered so hover/focus won't override it. */
+		/**
+		 * The play/pause button: the only thing that changes the visitor's
+		 * choice, apart from keyboard focus arriving and reduced motion.
+		 * Pressing Play starts the slides at once, even under the pointer.
+		 *
+		 * Hover and focus used to set `isPlaying` too, so the button already
+		 * said "Play" when the visitor reached it, and the press meant to pause
+		 * the slides started them (#176).
+		 */
 		togglePlay() {
 			const ctx = getContext();
-			ctx.userPaused = ctx.isPlaying;
 			ctx.isPlaying = ! ctx.isPlaying;
+			if ( ctx.isPlaying ) {
+				ctx.hovered = false;
+			}
 		},
 
-		/** Transient pause on hover/focus (does not change userPaused). */
-		pause() {
-			getContext().isPlaying = false;
+		/** The pointer over the block holds the slides; the choice stays. */
+		pointerEnter() {
+			getContext().hovered = true;
 		},
 
-		/** Resume after hover/focus, unless the user explicitly paused. */
-		resume() {
-			const ctx = getContext();
-			if ( ctx.config?.autoplay && ! ctx.userPaused ) {
-				ctx.isPlaying = true;
+		pointerLeave() {
+			getContext().hovered = false;
+		},
+
+		/**
+		 * Keyboard focus arriving from outside the block stops the slides
+		 * until the visitor presses Play, as the ARIA carousel pattern asks.
+		 * Focus from a click or a tap doesn't count: the pointer already
+		 * holds the slides, and the click itself is the visitor's choice.
+		 *
+		 * @param {FocusEvent} event The focusin event.
+		 */
+		focusEnter( event ) {
+			const { ref } = getElement();
+			if (
+				event?.relatedTarget &&
+				ref?.contains( event.relatedTarget )
+			) {
+				return;
+			}
+			if ( event?.target?.matches?.( ':focus-visible' ) ) {
+				getContext().isPlaying = false;
 			}
 		},
 	},
 
 	callbacks: {
 		/**
-		 * Start/stop the autoplay interval. Re-runs when isPlaying (or the
-		 * config) changes — not on every index tick, since the index is read
+		 * With reduced motion the slides don't start by themselves: the
+		 * button says Play, and pressing it starts them. The server can't see
+		 * the preference, so this runs once the script loads.
+		 */
+		startPausedForReducedMotion() {
+			if ( prefersReducedMotion() ) {
+				getContext().isPlaying = false;
+			}
+		},
+
+		/**
+		 * Start/stop the autoplay interval. Re-runs when isPlaying, hovered (or
+		 * the config) changes — not on every index tick, since the index is read
 		 * only inside the interval callback, not synchronously here.
 		 */
 		autoplay() {
@@ -116,11 +155,7 @@ const { state } = store( 'shelter-donations/business-slideshow', {
 				timers.delete( ref );
 			}
 
-			if (
-				ctx.isPlaying &&
-				( ctx.count ?? 0 ) > 1 &&
-				! prefersReducedMotion()
-			) {
+			if ( ctx.isPlaying && ! ctx.hovered && ( ctx.count ?? 0 ) > 1 ) {
 				const id = setInterval( () => {
 					ctx.index = ( ( ctx.index ?? 0 ) + 1 ) % ctx.count;
 				}, ctx.config?.intervalMs || 5000 );
