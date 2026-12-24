@@ -59,6 +59,10 @@
 .sd-memorial-wall {
     --sd-columns: 3;
     position: relative;
+
+    /* Keeps the loading overlay's z-index inside the wall, so it never paints
+       over a menu dropdown or sticky header (#174). */
+    isolation: isolate;
     width: 100%;
 }
 

@@ -165,6 +165,9 @@ class Logo_Moderation {
             'error'         => __( 'Error occurred. Please try again.', 'shelterkit-donations' ),
             'rejectLogo'    => __( 'Reject Logo', 'shelterkit-donations' ),
             'selectReason'  => __( 'Please select a rejection reason.', 'shelterkit-donations' ),
+            // The page's own empty-state messages, for when the last card is removed.
+            'nonePending'   => __( 'No logos pending review. Great job!', 'shelterkit-donations' ),
+            'noneForStatus' => __( 'No logos found with this status.', 'shelterkit-donations' ),
         ] );
 
         wp_add_inline_style( 'wp-admin', self::get_inline_styles() );
@@ -333,12 +336,11 @@ class Logo_Moderation {
                 <?php endif; ?>
             </form>
 
-            <!-- Rejection reason modal -->
-            <div id="sd-reject-modal" class="sd-modal" style="display:none;">
+            <!-- Rejection reason dialog. showModal() keeps focus inside it and closes it on Escape (#174). -->
+            <dialog id="sd-reject-modal" class="sd-modal" aria-labelledby="sd-reject-modal-title">
                 <div class="sd-modal-content">
-                    <h2><?php esc_html_e( 'Reject Logo', 'shelterkit-donations' ); ?></h2>
-                    <p><?php esc_html_e( 'Please select a reason for rejection:', 'shelterkit-donations' ); ?></p>
-                    
+                    <h2 id="sd-reject-modal-title"><?php esc_html_e( 'Reject Logo', 'shelterkit-donations' ); ?></h2>
+                    <label for="sd-reject-reason"><?php esc_html_e( 'Please select a reason for rejection:', 'shelterkit-donations' ); ?></label>
                     <select id="sd-reject-reason" class="widefat">
                         <option value=""><?php esc_html_e( 'Select a reason...', 'shelterkit-donations' ); ?></option>
                         <option value="inappropriate"><?php esc_html_e( 'Inappropriate content', 'shelterkit-donations' ); ?></option>
@@ -348,8 +350,8 @@ class Logo_Moderation {
                         <option value="other"><?php esc_html_e( 'Other (specify below)', 'shelterkit-donations' ); ?></option>
                     </select>
                     
-                    <textarea id="sd-reject-notes" class="widefat" rows="3" 
-                              placeholder="<?php esc_attr_e( 'Additional notes (optional)...', 'shelterkit-donations' ); ?>"></textarea>
+                    <label for="sd-reject-notes"><?php esc_html_e( 'Additional notes (optional)', 'shelterkit-donations' ); ?></label>
+                    <textarea id="sd-reject-notes" class="widefat" rows="3"></textarea>
                     
                     <div class="sd-modal-actions">
                         <button type="button" class="button sd-modal-cancel">
@@ -362,7 +364,7 @@ class Logo_Moderation {
                     
                     <input type="hidden" id="sd-reject-membership-id" value="" />
                 </div>
-            </div>
+            </dialog>
         </div>
         <?php
     }
@@ -765,26 +767,30 @@ class Logo_Moderation {
                 color: #991b1b;
             }
             
-            /* Modal */
+            /* Reject Logo dialog. The browser centres it, puts it above the
+               page and draws its backdrop. Its content fills it, so a click
+               on the dialog itself is a click on the backdrop. */
             .sd-modal {
-                position: fixed;
-                inset: 0;
+                border: 0;
+                padding: 0;
+                border-radius: 4px;
+                width: calc(100% - 40px);
+                max-width: 400px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            }
+            .sd-modal::backdrop {
                 background: rgba(0,0,0,0.5);
-                z-index: 100000;
-                display: flex;
-                align-items: center;
-                justify-content: center;
             }
             .sd-modal-content {
                 background: #fff;
                 padding: 20px;
-                border-radius: 4px;
-                width: 100%;
-                max-width: 400px;
-                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
             }
             .sd-modal-content h2 {
                 margin-top: 0;
+            }
+            .sd-modal-content label {
+                display: block;
+                margin: 0 0 6px;
             }
             .sd-modal-content select,
             .sd-modal-content textarea {
