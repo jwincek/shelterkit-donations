@@ -56,6 +56,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Each now has a heading level setting, H2 to H6, and defaults to H2, as
   ShelterKit Pets' listing does. A block placed under an H2 section
   heading should be set to H3. (#173)
+- **The Reject Logo dialog handles keyboard focus.** It's now a modal
+  dialog, so screen readers announce it by its heading, Tab stays inside
+  it, and Escape closes it. Its reason and notes fields have labels.
+  Closing it returns focus to the Reject button. After Approve or Reject,
+  focus moves to the next logo's first button, or to the "no logos"
+  message after the last one, instead of the top of the page. That
+  message now matches the list: an emptied Rejected list no longer says
+  "No logos pending review". (#174)
+- **A failed Approve puts back the button's own label.** It showed an
+  English "Approve", with an icon the Rejected list's button never had.
+- **Reject Logo can't be sent twice.** A second click while the first
+  was sending rejected the logo again.
+- **The Memorial Wall's loading overlay stays inside the wall.** While a
+  filter loaded, it painted over a theme's open menu dropdown and a
+  sticky header. (#174)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner
