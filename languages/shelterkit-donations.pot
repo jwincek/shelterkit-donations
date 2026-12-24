@@ -138,7 +138,7 @@ msgid "Deadline"
 msgstr ""
 
 #: blocks/campaign-card/render.php:263
-#: blocks/membership-form/render.php:31
+#: blocks/membership-form/render.php:32
 msgid "Join Now"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 
 #. translators: %s: campaign name.
 #: blocks/donation-form/render.php:135
-#: blocks/membership-form/render.php:114
+#: blocks/membership-form/render.php:135
 #, php-format
 msgid "Supporting: %s"
 msgstr ""
@@ -252,7 +252,7 @@ msgid "Dedication"
 msgstr ""
 
 #: blocks/donation-form/render.php:168
-#: blocks/membership-form/render.php:264
+#: blocks/membership-form/render.php:289
 #: blocks/memorial-form/render.php:146
 #: blocks/memorial-form/render.php:168
 msgid "Optional"
@@ -416,7 +416,7 @@ msgid "You are not currently a member."
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:245
-#: blocks/membership-form/render.php:29
+#: blocks/membership-form/render.php:30
 #: templates/myaccount/my-memberships.php:176
 msgid "Become a Member"
 msgstr ""
@@ -459,15 +459,15 @@ msgstr ""
 msgid "No members to recognize yet (active members who haven't opted out will appear here)."
 msgstr ""
 
-#: blocks/membership-form/render.php:30
+#: blocks/membership-form/render.php:31
 msgid "Join our community of animal advocates."
 msgstr ""
 
-#: blocks/membership-form/render.php:119
+#: blocks/membership-form/render.php:140
 msgid "Membership form not configured."
 msgstr ""
 
-#: blocks/membership-form/render.php:132
+#: blocks/membership-form/render.php:153
 #: includes/admin/class-list-columns.php:334
 #: includes/admin/class-membership-quick-add.php:314
 #: includes/admin/class-quick-actions.php:727
@@ -476,7 +476,7 @@ msgstr ""
 msgid "Individual"
 msgstr ""
 
-#: blocks/membership-form/render.php:138
+#: blocks/membership-form/render.php:159
 #: includes/admin/class-list-columns.php:336
 #: includes/admin/class-membership-quick-add.php:315
 #: includes/admin/class-quick-actions.php:729
@@ -484,81 +484,63 @@ msgstr ""
 msgid "Business"
 msgstr ""
 
-#: blocks/membership-form/render.php:146
+#: blocks/membership-form/render.php:167
 msgid "Select Your Level"
 msgstr ""
 
-#: blocks/membership-form/render.php:182
+#: blocks/membership-form/render.php:205
 msgid "yr"
 msgstr ""
 
-#: blocks/membership-form/render.php:207
+#: blocks/membership-form/render.php:231
 msgid "Most Popular"
 msgstr ""
 
-#: blocks/membership-form/render.php:216
-#: blocks/membership-form/render.php:303
+#: blocks/membership-form/render.php:240
+#: blocks/membership-form/render.php:327
 #: templates/myaccount/my-memberships.php:107
 msgid "year"
 msgstr ""
 
-#: blocks/membership-form/render.php:245
-#: blocks/memorial-form/render.php:217
-#: blocks/shared/partials/donor-name.php:19
-#: includes/blocks/register-stores.php:127
-msgid "Your Name"
-msgstr ""
-
-#: blocks/membership-form/render.php:250
-#: blocks/shared/partials/donor-name.php:27
-#: includes/blocks/register-stores.php:128
-msgid "Enter your name..."
-msgstr ""
-
-#: blocks/membership-form/render.php:253
-#: includes/blocks/register-stores.php:129
-msgid "How your name will appear on our membership records."
-msgstr ""
-
-#: blocks/membership-form/render.php:255
+#: blocks/membership-form/render.php:279
 msgid "Please list all family members to be included in your membership (e.g. \"John & Mary Smith\")."
 msgstr ""
 
-#: blocks/membership-form/render.php:264
+#: blocks/membership-form/render.php:289
 #: includes/woocommerce/class-cart-handler.php:706
 msgid "Business Logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:273
+#: blocks/membership-form/render.php:298
 msgid "Logo selected"
 msgstr ""
 
-#: blocks/membership-form/render.php:274
+#: blocks/membership-form/render.php:299
 msgid "Will be reviewed by our team before publishing."
 msgstr ""
 
-#: blocks/membership-form/render.php:276
+#: blocks/membership-form/render.php:301
 msgid "Remove logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:280
+#: blocks/membership-form/render.php:305
 msgid "Click to upload logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:281
+#: blocks/membership-form/render.php:306
 msgid "PNG or JPG"
 msgstr ""
 
-#: blocks/membership-form/render.php:291
+#: blocks/membership-form/render.php:315
 msgid "Keep my membership anonymous"
 msgstr ""
 
-#: blocks/membership-form/render.php:312
+#: blocks/membership-form/render.php:337
 #: includes/woocommerce/class-order-handler.php:613
 msgid "Processing..."
 msgstr ""
 
-#: blocks/membership-form/render.php:324
+#: blocks/membership-form/render.php:348
 #: blocks/shared/partials/trust-badge.php:13
 msgid "Secure payment powered by WooCommerce"
 msgstr ""
@@ -696,6 +678,13 @@ msgstr ""
 
 #: blocks/memorial-form/render.php:207
 msgid "Send a physical sympathy/tribute card"
+msgstr ""
+
+#: blocks/memorial-form/render.php:217
+#: blocks/shared/partials/donor-name.php:19
+#: includes/blocks/class-form-state.php:199
+#: includes/blocks/register-stores.php:127
+msgid "Your Name"
 msgstr ""
 
 #: blocks/memorial-form/render.php:218
@@ -876,6 +865,12 @@ msgstr ""
 
 #: blocks/shared/partials/donor-name.php:20
 msgid "How your name will appear on the record."
+msgstr ""
+
+#: blocks/shared/partials/donor-name.php:27
+#: includes/blocks/class-form-state.php:200
+#: includes/blocks/register-stores.php:128
+msgid "Enter your name..."
 msgstr ""
 
 #: blocks/shared/partials/form-messages.php:21
@@ -5304,6 +5299,29 @@ msgstr ""
 msgid "Anonymous Donor"
 msgstr ""
 
+#: includes/blocks/class-form-state.php:194
+#: includes/blocks/register-stores.php:130
+#: includes/woocommerce/class-cart-handler.php:696
+#: templates/emails/membership-renewed.php:84
+#: templates/emails/membership-welcome.php:63
+msgid "Business Name"
+msgstr ""
+
+#: includes/blocks/class-form-state.php:195
+#: includes/blocks/register-stores.php:131
+msgid "Enter your business name..."
+msgstr ""
+
+#: includes/blocks/class-form-state.php:196
+#: includes/blocks/register-stores.php:132
+msgid "Your business name as it will appear on our website."
+msgstr ""
+
+#: includes/blocks/class-form-state.php:201
+#: includes/blocks/register-stores.php:129
+msgid "How your name will appear on our membership records."
+msgstr ""
+
 #: includes/blocks/register-bindings.php:29
 msgid "Shelter Entity Data"
 msgstr ""
@@ -5425,21 +5443,6 @@ msgstr ""
 
 #: includes/blocks/register-stores.php:126
 msgid "Business Membership"
-msgstr ""
-
-#: includes/blocks/register-stores.php:130
-#: includes/woocommerce/class-cart-handler.php:696
-#: templates/emails/membership-renewed.php:84
-#: templates/emails/membership-welcome.php:63
-msgid "Business Name"
-msgstr ""
-
-#: includes/blocks/register-stores.php:131
-msgid "Enter your business name..."
-msgstr ""
-
-#: includes/blocks/register-stores.php:132
-msgid "Your business name as it will appear on our website."
 msgstr ""
 
 #: includes/blocks/register-stores.php:136

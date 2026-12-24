@@ -22,6 +22,22 @@ const NAMESPACE = 'shelter-donations/membership-form';
 // Keep them in a plain Map keyed by form ID.
 const logoFiles = new Map();
 
+/**
+ * The level chosen on this form, from the levels in its context.
+ * Form_State::selected_tier() is the server version.
+ *
+ * @param {Object} form The form's state.
+ * @param {Object} ctx  The element's context.
+ * @return {Object|null} The level, if one is chosen.
+ */
+function selectedTier( form, ctx ) {
+	if ( ! form?.selectedTier ) {
+		return null;
+	}
+	const tiers = ctx.tiers?.[ form.membershipType ] || {};
+	return tiers[ form.selectedTier ] || null;
+}
+
 const { state, actions } = store( NAMESPACE, {
 	state: {
 		forms: {},
@@ -87,6 +103,53 @@ const { state, actions } = store( NAMESPACE, {
 
 		get isBusinessType() {
 			return 'business' === state.form?.membershipType;
+		},
+
+		// State, not callbacks, so WordPress can work them out on the
+		// server: it reads state and context only, and removed what the
+		// template printed for these (#172). Form_State::membership() is the
+		// server version.
+		get isTierSelected() {
+			return state.form?.selectedTier === getContext().tierSlug;
+		},
+
+		get donorNameLabel() {
+			return state.isBusinessMembership
+				? __( 'businessName', 'Business Name' )
+				: __( 'yourName', 'Your Name' );
+		},
+
+		get donorNamePlaceholder() {
+			return state.isBusinessMembership
+				? __( 'businessNamePlaceholder', 'Enter your business name...' )
+				: __( 'yourNamePlaceholder', 'Enter your name...' );
+		},
+
+		get donorNameHelp() {
+			return state.isBusinessMembership
+				? __(
+						'businessNameHelp',
+						'Your business name as it will appear on our website.'
+				  )
+				: __(
+						'yourNameHelp',
+						'How your name will appear on our membership records.'
+				  );
+		},
+
+		// No src until a logo is chosen, rather than an empty one.
+		get logoSrc() {
+			return state.form?.logoPreview || null;
+		},
+
+		get selectedTierName() {
+			const tier = selectedTier( state.form, getContext() );
+			return tier?.name || tier?.label || '';
+		},
+
+		get displayPrice() {
+			const tier = selectedTier( state.form, getContext() );
+			return formatCurrency( tier?.price || tier?.amount || 0 );
 		},
 	},
 
@@ -303,35 +366,15 @@ const { state, actions } = store( NAMESPACE, {
 
 	callbacks: {
 		getSelectedTier() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			if ( ! form?.selectedTier ) {
-				return null;
-			}
-			const tiers = ctx.tiers?.[ form.membershipType ] || {};
-			return tiers[ form.selectedTier ] || null;
+			return selectedTier( state.form, getContext() );
 		},
 
 		getDisplayPrice() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			if ( ! form?.selectedTier ) {
-				return formatCurrency( 0 );
-			}
-			const tiers = ctx.tiers?.[ form.membershipType ] || {};
-			const tier = tiers[ form.selectedTier ];
-			return formatCurrency( tier?.price || tier?.amount || 0 );
+			return state.displayPrice;
 		},
 
 		getSelectedTierName() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			if ( ! form?.selectedTier ) {
-				return '';
-			}
-			const tiers = ctx.tiers?.[ form.membershipType ] || {};
-			const tier = tiers[ form.selectedTier ];
-			return tier?.name || tier?.label || '';
+			return state.selectedTierName;
 		},
 
 		hasTierSelected() {
@@ -343,9 +386,7 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		isTierSelected() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return form?.selectedTier === ctx.tierSlug;
+			return state.isTierSelected;
 		},
 
 		getTierPrice() {
@@ -367,19 +408,11 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		getDonorNameLabel() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return form?.membershipType === 'business'
-				? __( 'businessName', 'Business Name' )
-				: __( 'yourName', 'Your Name' );
+			return state.donorNameLabel;
 		},
 
 		getDonorNamePlaceholder() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return form?.membershipType === 'business'
-				? __( 'businessNamePlaceholder', 'Enter your business name...' )
-				: __( 'yourNamePlaceholder', 'Enter your name...' );
+			return state.donorNamePlaceholder;
 		},
 
 		isFamilyTier() {
@@ -387,17 +420,7 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		getDonorNameHelp() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return form?.membershipType === 'business'
-				? __(
-						'businessNameHelp',
-						'Your business name as it will appear on our website.'
-				  )
-				: __(
-						'yourNameHelp',
-						'How your name will appear on our membership records.'
-				  );
+			return state.donorNameHelp;
 		},
 
 		hasLogo() {
@@ -405,9 +428,7 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		getLogoSrc() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return form?.logoPreview || '';
+			return state.logoSrc;
 		},
 
 		isBusinessMembership() {

@@ -367,6 +367,22 @@ final class ServerRenderedStateTest extends WP_UnitTestCase {
 			],
 			'shelter-donations/donor-dashboard'    => [ [] ],
 			'shelter-donations/donor-stats'        => [ [] ],
+			'shelter-donations/membership-form'    => [
+				[ 'formId' => 'sd-membership-a' ],
+				[
+					'formId'         => 'sd-membership-b',
+					'membershipType' => 'business',
+					'layout'         => 'cards',
+					'showBenefits'   => true,
+					'defaultTier'    => 'donor',
+					'showAnonymous'  => true,
+				],
+				[
+					'formId'      => 'sd-membership-c',
+					'defaultTier' => 'family',
+					'campaignId'  => $campaign,
+				],
+			],
 		];
 		$without_bindings = [ 'shelter-donations/donor-dashboard' ];
 

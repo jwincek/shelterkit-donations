@@ -13,9 +13,27 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Tests\Integration;
 
+use Starter_Shelter\Blocks\Form_State;
 use WP_UnitTestCase;
 
 final class InteractivityConfigTest extends WP_UnitTestCase {
+
+	/**
+	 * The Membership Form's name field has the server's texts until its
+	 * script runs, then the script's (#172). A block theme renders the form
+	 * before this config exists, so the two lists are kept apart.
+	 */
+	public function test_the_server_and_the_script_label_the_name_field_alike(): void {
+		\Starter_Shelter\Blocks\register_interactivity_config();
+		$i18n = wp_interactivity_config( 'shelterkit-donations' )['i18n'] ?? [];
+
+		foreach ( [ 'businessName' => true, 'yourName' => false ] as $key => $business ) {
+			$texts = Form_State::donor_name_texts( $business );
+			$this->assertSame( $texts['label'], $i18n[ $key ] ?? null, $key );
+			$this->assertSame( $texts['placeholder'], $i18n[ $key . 'Placeholder' ] ?? null, $key . 'Placeholder' );
+			$this->assertSame( $texts['help'], $i18n[ $key . 'Help' ] ?? null, $key . 'Help' );
+		}
+	}
 
 	public function test_config_is_registered_on_a_front_end_page_load(): void {
 		$this->assertNotFalse( has_action( 'wp_enqueue_scripts', 'Starter_Shelter\\Blocks\\register_interactivity_config' ) );

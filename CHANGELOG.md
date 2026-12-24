@@ -30,6 +30,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   state. WordPress's server pass can now work out every value the Donation
   Form, Campaign Progress and Donor Dashboard bind to, so they join the
   blocks it processes without it removing anything they print. (#172)
+- **The Membership Form arrives as it will look once its script runs.**
+  Until then, a business form showed the individual name field's label,
+  placeholder and help, the business section stayed hidden, a form with a
+  default level showed it unchosen and no summary, and the family note
+  never showed for the family level. Add to Cart could also look ready
+  with no level chosen. The template now prints the form's starting state,
+  and the form joins the blocks WordPress's server pass processes. (#172)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner

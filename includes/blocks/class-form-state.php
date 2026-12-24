@@ -96,6 +96,144 @@ final class Form_State {
     }
 
     /**
+     * Whether a name is blank as JavaScript's String.prototype.trim() sees
+     * it: nothing but whitespace, including Unicode spaces and line breaks.
+     *
+     * @param mixed $name The field's value.
+     */
+    public static function is_blank( $name ): bool {
+        // With /u, \s is Unicode's whitespace; trim() also strips U+FEFF.
+        return 1 === preg_match( '/^[\s\x{FEFF}]*$/u', (string) $name );
+    }
+
+    /**
+     * The membership level chosen on this form, from the levels in its
+     * context (getSelectedTier() in membership-form.js).
+     *
+     * @param array<string, mixed> $form    The form's state.
+     * @param array<string, mixed> $context The form's context.
+     * @return array<string, mixed>|null
+     */
+    public static function selected_tier( array $form, array $context ): ?array {
+        $slug = $form['selectedTier'] ?? '';
+        if ( ! is_string( $slug ) || '' === $slug ) {
+            return null;
+        }
+        $tier = $context['tiers'][ (string) ( $form['membershipType'] ?? '' ) ][ $slug ] ?? null;
+        return is_array( $tier ) ? $tier : null;
+    }
+
+    /**
+     * A level's yearly price: its price, else its amount.
+     *
+     * @param array<string, mixed>|null $tier The level.
+     */
+    public static function tier_price( ?array $tier ): float {
+        $price = $tier['price'] ?? 0;
+        return (float) ( $price ? $price : ( $tier['amount'] ?? 0 ) );
+    }
+
+    /**
+     * A level's name: its name, else its label.
+     *
+     * @param array<string, mixed>|null $tier The level.
+     */
+    public static function tier_name( ?array $tier ): string {
+        $name = (string) ( $tier['name'] ?? '' );
+        return '' !== $name ? $name : (string) ( $tier['label'] ?? '' );
+    }
+
+    /**
+     * Whether a membership can go to the cart: a level chosen, a business
+     * name for a business membership, and the product set up (canProceed in
+     * membership-form.js).
+     *
+     * @param array<string, mixed> $form    The form's state.
+     * @param array<string, mixed> $context The form's context.
+     */
+    public static function membership_can_proceed( array $form, array $context ): bool {
+        if ( ! $form || ! empty( $form['isProcessing'] ) ) {
+            return false;
+        }
+        $named = 'business' !== ( $form['membershipType'] ?? '' ) || ! self::is_blank( $form['donorName'] ?? '' );
+        return ! empty( $form['selectedTier'] ) && $named && ! empty( $context['productConfigured'] );
+    }
+
+    /**
+     * Whether a level's option shows as chosen: its slug is the form's
+     * level, whichever type's list it is in, as the store compares them.
+     *
+     * @param array<string, mixed> $form      The form's state.
+     * @param mixed                $tier_slug The option's slug.
+     */
+    public static function is_tier_selected( array $form, $tier_slug ): bool {
+        return ( $form['selectedTier'] ?? null ) === $tier_slug;
+    }
+
+    /**
+     * Whether the family level is chosen, which asks for every family
+     * member's name.
+     *
+     * @param array<string, mixed> $form The form's state.
+     */
+    public static function is_family_tier( array $form ): bool {
+        return 'individual' === ( $form['membershipType'] ?? '' ) && 'family' === ( $form['selectedTier'] ?? '' );
+    }
+
+    /**
+     * The name field's label, placeholder and help, for a business or an
+     * individual. register-stores.php gives the script the same strings,
+     * as businessName, businessNamePlaceholder and so on.
+     *
+     * @param bool $business Whether the membership is a business's.
+     * @return array{label: string, placeholder: string, help: string}
+     */
+    public static function donor_name_texts( bool $business ): array {
+        return $business
+            ? [
+                'label'       => __( 'Business Name', 'shelterkit-donations' ),
+                'placeholder' => __( 'Enter your business name...', 'shelterkit-donations' ),
+                'help'        => __( 'Your business name as it will appear on our website.', 'shelterkit-donations' ),
+            ]
+            : [
+                'label'       => __( 'Your Name', 'shelterkit-donations' ),
+                'placeholder' => __( 'Enter your name...', 'shelterkit-donations' ),
+                'help'        => __( 'How your name will appear on our membership records.', 'shelterkit-donations' ),
+            ];
+    }
+
+    /**
+     * What the Membership Form's template reads, as the getters in
+     * membership-form.js work it out.
+     *
+     * @param string $store_namespace The form's store namespace.
+     * @return array<string, Closure>
+     */
+    public static function membership( string $store_namespace ): array {
+        $form     = static fn (): array => self::form( $store_namespace );
+        $context  = static fn (): array => (array) wp_interactivity_get_context( $store_namespace );
+        $business = static fn (): bool => 'business' === ( $form()['membershipType'] ?? '' );
+        $tier     = static fn (): ?array => self::selected_tier( $form(), $context() );
+
+        return [
+            'canProceed'           => static fn (): bool => self::membership_can_proceed( $form(), $context() ),
+            'hasTierSelected'      => static fn (): bool => ! empty( $form()['selectedTier'] ),
+            'isFamilyTier'         => static fn (): bool => self::is_family_tier( $form() ),
+            'hasLogo'              => static fn (): bool => ! empty( $form()['logoPreview'] ),
+            'logoSrc'              => static fn (): ?string => empty( $form()['logoPreview'] ) ? null : (string) $form()['logoPreview'],
+            'isBusinessMembership' => $business,
+            'isIndividualType'     => static fn (): bool => 'individual' === ( $form()['membershipType'] ?? '' ),
+            'isBusinessType'       => $business,
+            'isTierSelected'       => static fn (): bool => self::is_tier_selected( $form(), $context()['tierSlug'] ?? null ),
+            'donorNameLabel'       => static fn (): string => self::donor_name_texts( $business() )['label'],
+            'donorNamePlaceholder' => static fn (): string => self::donor_name_texts( $business() )['placeholder'],
+            'donorNameHelp'        => static fn (): string => self::donor_name_texts( $business() )['help'],
+            'selectedTierName'     => static fn (): string => self::tier_name( $tier() ),
+            'displayPrice'         => static fn (): string => format_currency( self::tier_price( $tier() ) ),
+        ];
+    }
+
+    /**
      * What every form's partials read: the form itself, for `state.form.*`,
      * and the anonymous toggle's explainer.
      *
