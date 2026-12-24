@@ -2045,3 +2045,17 @@ function starter_shelter_org_name(): string {
 
     return '' !== $legacy ? $legacy : (string) get_bloginfo( 'name' );
 }
+
+/**
+ * The tag for a block's heading, from its headingLevel setting: h2 to h6,
+ * and h2 for anything else. Level 1 is the page's title (#173).
+ *
+ * @since 4.5.0
+ *
+ * @param array $attributes The block's attributes.
+ * @return string h2, h3, h4, h5 or h6.
+ */
+function heading_tag( array $attributes ): string {
+    $level = (int) ( $attributes['headingLevel'] ?? 2 );
+    return 'h' . ( in_array( $level, [ 2, 3, 4, 5, 6 ], true ) ? $level : 2 );
+}

@@ -50,6 +50,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and say they're unavailable when there's no such page. The wall joins
   the blocks WordPress's server pass processes, which works out its count,
   controls and pagination as the script does. (#172)
+- **Four blocks' headings no longer skip a level.** Campaign Card,
+  Campaign Progress, Memorial Wall and Members Wall always printed their
+  titles as H3, so under a page title the outline jumped from H1 to H3.
+  Each now has a heading level setting, H2 to H6, and defaults to H2, as
+  ShelterKit Pets' listing does. A block placed under an H2 section
+  heading should be set to H3. (#173)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner

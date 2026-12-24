@@ -23,6 +23,7 @@ namespace Starter_Shelter\Blocks\MembersWall;
 defined( 'ABSPATH' ) || exit;
 
 $group_by_tier = $attributes['groupByTier'] ?? true;
+$heading_tag   = \Starter_Shelter\Helpers\heading_tag( $attributes ); // Each tier title's (#173).
 $show_logos    = $attributes['showLogos'] ?? true;
 $columns       = max( 1, min( 8, (int) ( $attributes['columns'] ?? 4 ) ) );
 $max_items     = max( 1, (int) ( $attributes['maxItems'] ?? 200 ) );
@@ -106,7 +107,7 @@ $render_tile = static function ( array $item ) use ( $show_logos ): void {
 		?>
     <section class="sd-mw-tier"<?php echo $title_id ? ' aria-labelledby="' . esc_attr( $title_id ) . '"' : ''; ?>>
         <?php if ( $has_title ) : ?>
-        <h3 class="sd-mw-tier-title" id="<?php echo esc_attr( $title_id ); ?>"><?php echo esc_html( $label ); ?></h3>
+        <<?php echo tag_escape( $heading_tag ); ?> class="sd-mw-tier-title" id="<?php echo esc_attr( $title_id ); ?>"><?php echo esc_html( $label ); ?></<?php echo tag_escape( $heading_tag ); ?>>
         <?php endif; ?>
         <ul class="sd-mw-grid" role="list">
             <?php foreach ( $members as $item ) : ?>

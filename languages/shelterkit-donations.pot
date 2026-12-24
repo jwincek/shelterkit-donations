@@ -103,22 +103,22 @@ msgstr ""
 msgid "No active campaign found."
 msgstr ""
 
-#: blocks/campaign-card/render.php:177
+#: blocks/campaign-card/render.php:178
 #: includes/admin/class-reports.php:836
 msgid "Ended"
 msgstr ""
 
-#: blocks/campaign-card/render.php:215
+#: blocks/campaign-card/render.php:216
 #: includes/admin/class-reports.php:1344
 msgid "Joined"
 msgstr ""
 
-#: blocks/campaign-card/render.php:220
+#: blocks/campaign-card/render.php:221
 #: includes/admin/class-reports.php:1342
 msgid "Raised"
 msgstr ""
 
-#: blocks/campaign-card/render.php:230
+#: blocks/campaign-card/render.php:231
 #: includes/admin/class-campaign-admin.php:178
 #: includes/admin/class-campaign-admin.php:220
 #: includes/admin/class-reports.php:771
@@ -126,68 +126,68 @@ msgstr ""
 msgid "Goal"
 msgstr ""
 
-#: blocks/campaign-card/render.php:239
+#: blocks/campaign-card/render.php:240
 #: includes/admin/class-dashboard-widget.php:457
 #: includes/admin/class-data-integrity.php:65
 #: assets/js/admin-import-export.js:1902
 msgid "Donors"
 msgstr ""
 
-#: blocks/campaign-card/render.php:248
+#: blocks/campaign-card/render.php:249
 msgid "Deadline"
 msgstr ""
 
-#: blocks/campaign-card/render.php:263
+#: blocks/campaign-card/render.php:264
 #: blocks/membership-form/render.php:32
 msgid "Join Now"
 msgstr ""
 
-#: blocks/campaign-card/render.php:264
+#: blocks/campaign-card/render.php:265
 #: includes/woocommerce/class-my-account.php:1114
 msgid "Donate Now"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:106
+#: blocks/campaign-progress/render.php:108
 msgid "Campaign progress"
 msgstr ""
 
 #. translators: follows the number of members who joined a membership drive, as in "12 joined of 50 goal".
-#: blocks/campaign-progress/render.php:134
+#: blocks/campaign-progress/render.php:136
 msgctxt "membership drive"
 msgid "joined"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:136
+#: blocks/campaign-progress/render.php:138
 msgid "raised"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:141
+#: blocks/campaign-progress/render.php:143
 msgid "of"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:145
+#: blocks/campaign-progress/render.php:147
 msgid "goal"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:154
+#: blocks/campaign-progress/render.php:156
 msgid "donors"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:160
+#: blocks/campaign-progress/render.php:162
 msgid "Last day"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:167
+#: blocks/campaign-progress/render.php:169
 msgid "day left"
 msgid_plural "days left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/campaign-progress/render.php:171
+#: blocks/campaign-progress/render.php:173
 msgid "Campaign ended"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:181
+#: blocks/campaign-progress/render.php:183
 msgid "Goal reached! Thank you!"
 msgstr ""
 
@@ -455,7 +455,7 @@ msgstr ""
 msgid "Active Members"
 msgstr ""
 
-#: blocks/members-wall/render.php:53
+#: blocks/members-wall/render.php:54
 msgid "No members to recognize yet (active members who haven't opted out will appear here)."
 msgstr ""
 
@@ -566,7 +566,7 @@ msgid "This gift is:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:102
-#: blocks/memorial-wall/render.php:294
+#: blocks/memorial-wall/render.php:295
 #: includes/blocks/class-form-state.php:272
 #: includes/blocks/register-stores.php:119
 #: includes/core/helpers.php:873
@@ -579,7 +579,7 @@ msgid "In Memory Of"
 msgstr ""
 
 #: blocks/memorial-form/render.php:110
-#: blocks/memorial-wall/render.php:295
+#: blocks/memorial-wall/render.php:296
 #: includes/admin/class-quick-actions.php:746
 #: includes/blocks/class-form-state.php:273
 #: includes/blocks/register-stores.php:118
@@ -598,8 +598,8 @@ msgid "Honoring a:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:125
-#: blocks/memorial-wall/render.php:472
-#: blocks/memorial-wall/render.php:486
+#: blocks/memorial-wall/render.php:473
+#: blocks/memorial-wall/render.php:487
 #: includes/admin/class-list-columns.php:436
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:744
@@ -612,8 +612,8 @@ msgid "Person"
 msgstr ""
 
 #: blocks/memorial-form/render.php:133
-#: blocks/memorial-wall/render.php:472
-#: blocks/memorial-wall/render.php:486
+#: blocks/memorial-wall/render.php:473
+#: blocks/memorial-wall/render.php:487
 #: includes/admin/class-list-columns.php:437
 #: includes/admin/class-memorial-quick-add.php:349
 #: includes/admin/class-quick-actions.php:745
@@ -705,55 +705,55 @@ msgstr ""
 msgid "No memorials found."
 msgstr ""
 
-#: blocks/memorial-wall/render.php:241
+#: blocks/memorial-wall/render.php:242
 msgid "Filter memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:249
+#: blocks/memorial-wall/render.php:250
 msgid "Search tributes…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:259
+#: blocks/memorial-wall/render.php:260
 msgid "Search"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:279
+#: blocks/memorial-wall/render.php:280
 #: includes/admin/class-quick-actions.php:726
 #: includes/admin/class-quick-actions.php:743
 #: assets/js/admin-legacy-sync.js:131
 msgid "All Types"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:280
+#: blocks/memorial-wall/render.php:281
 #: blocks/contribution-tabs/edit.js:11
 #: blocks/memorial-wall/edit.js:232
 msgid "People"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:281
+#: blocks/memorial-wall/render.php:282
 #: blocks/memorial-wall/edit.js:236
 msgid "Pets"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:291
+#: blocks/memorial-wall/render.php:292
 msgid "Filter by dedication"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:293
+#: blocks/memorial-wall/render.php:294
 msgid "All Dedications"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:307
+#: blocks/memorial-wall/render.php:308
 #: includes/blocks/register-editor.php:133
 #: templates/myaccount/giving-history.php:36
 msgid "All Years"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:325
+#: blocks/memorial-wall/render.php:326
 msgid "Clear"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:342
+#: blocks/memorial-wall/render.php:343
 #: includes/admin/class-dashboard-widget.php:459
 #: includes/admin/class-data-integrity.php:64
 #: includes/admin/class-reports.php:162
@@ -766,39 +766,39 @@ msgstr ""
 msgid "Memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:356
-#: blocks/memorial-wall/render.php:595
+#: blocks/memorial-wall/render.php:357
+#: blocks/memorial-wall/render.php:596
 #: includes/blocks/class-memorial-wall-state.php:125
 #: includes/blocks/register-stores.php:135
 msgid "Loading…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:501
+#: blocks/memorial-wall/render.php:502
 #: includes/core/helpers.php:438
 msgid "A Friend"
 msgstr ""
 
 #. translators: %s: name of the person or pet the memorial honors.
-#: blocks/memorial-wall/render.php:522
+#: blocks/memorial-wall/render.php:523
 #: includes/blocks/register-stores.php:145
 #, php-format
 msgid "Remove candle for %s"
 msgstr ""
 
 #. translators: %s: name of the person or pet the memorial honors.
-#: blocks/memorial-wall/render.php:525
+#: blocks/memorial-wall/render.php:526
 #: includes/blocks/register-stores.php:143
 #, php-format
 msgid "Light a candle for %s"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:543
+#: blocks/memorial-wall/render.php:544
 #: includes/blocks/register-stores.php:141
 msgid "Light a candle"
 msgstr ""
 
 #. translators: %d: number of candles lit.
-#: blocks/memorial-wall/render.php:546
+#: blocks/memorial-wall/render.php:547
 #: includes/blocks/register-stores.php:160
 #, php-format
 msgid "%d candle"
@@ -806,25 +806,25 @@ msgid_plural "%d candles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/memorial-wall/render.php:564
+#: blocks/memorial-wall/render.php:565
 msgid "Clear Filters"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:591
+#: blocks/memorial-wall/render.php:592
 msgid "Load More"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:605
+#: blocks/memorial-wall/render.php:606
 msgid "Memorial pagination"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:618
+#: blocks/memorial-wall/render.php:619
 #: templates/myaccount/giving-history.php:77
 #: templates/myaccount/my-memorials.php:61
 msgid "Previous"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:631
+#: blocks/memorial-wall/render.php:632
 #: templates/myaccount/giving-history.php:95
 #: templates/myaccount/my-memorials.php:65
 msgid "Next"
@@ -8222,7 +8222,7 @@ msgid "Autoplay interval (seconds)"
 msgstr ""
 
 #: blocks/business-slideshow/edit.js:68
-#: blocks/members-wall/edit.js:59
+#: blocks/members-wall/edit.js:84
 msgid "Maximum members shown"
 msgstr ""
 
@@ -8270,50 +8270,61 @@ msgid "Display Options"
 msgstr ""
 
 #: blocks/campaign-card/edit.js:74
+msgid "Campaign name heading level"
+msgstr ""
+
+#: blocks/campaign-card/edit.js:78
+#: blocks/campaign-progress/edit.js:108
+#: blocks/members-wall/edit.js:42
+#: blocks/memorial-wall/edit.js:277
+msgid "H2 under the page title. Under a section heading, pick one level below it."
+msgstr ""
+
+#: blocks/campaign-card/edit.js:97
 msgid "Show Goal"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:81
+#: blocks/campaign-card/edit.js:104
 msgid "Show Raised / Joined"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:89
+#: blocks/campaign-card/edit.js:112
 msgid "Donation drives show $ raised; membership drives show count joined."
 msgstr ""
 
-#: blocks/campaign-card/edit.js:95
-#: blocks/campaign-progress/edit.js:110
+#: blocks/campaign-card/edit.js:118
+#: blocks/campaign-progress/edit.js:134
 msgid "Show Donor Count"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:100
+#: blocks/campaign-card/edit.js:123
 msgid "Hidden automatically on membership drives."
 msgstr ""
 
-#: blocks/campaign-card/edit.js:106
-#: blocks/campaign-progress/edit.js:117
+#: blocks/campaign-card/edit.js:129
+#: blocks/campaign-progress/edit.js:141
 msgid "Show End Date"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:113
+#: blocks/campaign-card/edit.js:136
 msgid "Show Donate Button"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:126
-#: blocks/campaign-progress/edit.js:134
+#: blocks/campaign-card/edit.js:149
+#: blocks/campaign-progress/edit.js:158
 msgid "Progress Bar"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:135
-#: blocks/campaign-progress/edit.js:152
+#: blocks/campaign-card/edit.js:158
+#: blocks/campaign-progress/edit.js:176
 msgid "Bar Color"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:162
+#: blocks/campaign-card/edit.js:185
 msgid "Campaign Card"
 msgstr ""
 
-#: blocks/campaign-card/edit.js:167
+#: blocks/campaign-card/edit.js:190
 msgid "Select a campaign in the sidebar. If left blank, the block renders the first active campaign at view time."
 msgstr ""
 
@@ -8341,38 +8352,42 @@ msgstr ""
 msgid "Show Title"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:103
+#: blocks/campaign-progress/edit.js:104
+msgid "Campaign title heading level"
+msgstr ""
+
+#: blocks/campaign-progress/edit.js:127
 msgid "Show Description"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:124
+#: blocks/campaign-progress/edit.js:148
 msgid "Show Percentage"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:138
+#: blocks/campaign-progress/edit.js:162
 msgid "Bar Height (px)"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:169
-#: blocks/memorial-wall/edit.js:372
+#: blocks/campaign-progress/edit.js:193
+#: blocks/memorial-wall/edit.js:395
 msgid "Advanced"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:174
+#: blocks/campaign-progress/edit.js:198
 #: blocks/donor-stats/edit.js:106
 msgid "Auto-Refresh Interval (seconds)"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:186
+#: blocks/campaign-progress/edit.js:210
 #: blocks/donor-stats/edit.js:118
 msgid "Set to 0 to disable. Recommended: 30–60 seconds."
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:206
+#: blocks/campaign-progress/edit.js:230
 msgid "Campaign Progress"
 msgstr ""
 
-#: blocks/campaign-progress/edit.js:211
+#: blocks/campaign-progress/edit.js:235
 msgid "Select a campaign in the sidebar."
 msgstr ""
 
@@ -8556,27 +8571,31 @@ msgstr ""
 msgid "Animate Numbers"
 msgstr ""
 
-#: blocks/members-wall/edit.js:21
+#: blocks/members-wall/edit.js:22
 msgid "Members Wall"
 msgstr ""
 
-#: blocks/members-wall/edit.js:25
+#: blocks/members-wall/edit.js:26
 msgid "Group by tier"
 msgstr ""
 
-#: blocks/members-wall/edit.js:30
+#: blocks/members-wall/edit.js:31
 msgid "Show members under their membership-level heading, highest first."
 msgstr ""
 
-#: blocks/members-wall/edit.js:36
+#: blocks/members-wall/edit.js:38
+msgid "Tier title heading level"
+msgstr ""
+
+#: blocks/members-wall/edit.js:61
 msgid "Show business logos"
 msgstr ""
 
-#: blocks/members-wall/edit.js:44
+#: blocks/members-wall/edit.js:69
 msgid "Business members show their approved logo; individuals always show their name."
 msgstr ""
 
-#: blocks/members-wall/edit.js:50
+#: blocks/members-wall/edit.js:75
 #: blocks/memorial-wall/edit.js:165
 msgid "Columns"
 msgstr ""
@@ -8726,70 +8745,74 @@ msgid "Maximum characters shown in card. Full text visible on single memorial pa
 msgstr ""
 
 #: blocks/memorial-wall/edit.js:273
+msgid "Memorial name heading level"
+msgstr ""
+
+#: blocks/memorial-wall/edit.js:296
 msgid "Show Search"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:278
+#: blocks/memorial-wall/edit.js:301
 msgid "Allow visitors to search tributes by honoree or donor name."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:284
+#: blocks/memorial-wall/edit.js:307
 msgid "Show Filters"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:293
+#: blocks/memorial-wall/edit.js:316
 msgid "Show Year Filter"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:303
+#: blocks/memorial-wall/edit.js:326
 msgid "Show Pagination"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:310
+#: blocks/memorial-wall/edit.js:333
 msgid "Show Images"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:317
+#: blocks/memorial-wall/edit.js:340
 msgid "Show Donor Name"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:324
+#: blocks/memorial-wall/edit.js:347
 msgid "Show Date"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:336
+#: blocks/memorial-wall/edit.js:359
 msgid "Pagination"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:340
+#: blocks/memorial-wall/edit.js:363
 msgid "Pagination Style"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:345
+#: blocks/memorial-wall/edit.js:368
 msgid "Previous / Next"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:352
+#: blocks/memorial-wall/edit.js:375
 msgid "Load More Button"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:361
+#: blocks/memorial-wall/edit.js:384
 msgid "Previous/Next updates the page via smooth navigation. Load More appends items without page reload."
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:376
+#: blocks/memorial-wall/edit.js:399
 msgid "Empty Message"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:381
+#: blocks/memorial-wall/edit.js:404
 msgid "Custom message when no memorials match. Default: \"No tributes found.\""
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:404
+#: blocks/memorial-wall/edit.js:427
 msgid "Memorial Wall"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:408
+#: blocks/memorial-wall/edit.js:431
 msgid "No memorial tributes have been created yet. Once donors submit tributes through the Memorial Form block or WooCommerce checkout, they will appear here."
 msgstr ""
 

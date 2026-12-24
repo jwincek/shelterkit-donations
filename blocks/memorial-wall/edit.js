@@ -269,6 +269,29 @@
 						title: __( 'Display Options', 'shelterkit-donations' ),
 						initialOpen: false,
 					},
+					el( SelectControl, {
+						label: __(
+							'Memorial name heading level',
+							'shelterkit-donations'
+						),
+						help: __(
+							'H2 under the page title. Under a section heading, pick one level below it.',
+							'shelterkit-donations'
+						),
+						value: attributes.headingLevel,
+						options: [
+							{ label: 'H2', value: '2' },
+							{ label: 'H3', value: '3' },
+							{ label: 'H4', value: '4' },
+							{ label: 'H5', value: '5' },
+							{ label: 'H6', value: '6' },
+						],
+						onChange( value ) {
+							setAttributes( {
+								headingLevel: parseInt( value, 10 ),
+							} );
+						},
+					} ),
 					el( ToggleControl, {
 						label: __( 'Show Search', 'shelterkit-donations' ),
 						checked: attributes.showSearch !== false,

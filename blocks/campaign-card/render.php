@@ -126,6 +126,7 @@ $show_raised      = $attributes['showRaised'] ?? true;
 $show_donors      = $attributes['showDonors'] ?? true;
 $show_end_date    = $attributes['showEndDate'] ?? true;
 $show_donate_btn  = $attributes['showDonateButton'] ?? true;
+$heading_tag      = Helpers\heading_tag( $attributes ); // The campaign name's (#173).
 $progress_color   = \ShelterKit_Profile::block_color( null, $attributes['progressBarColor'] ?? null ) ?: '#059669';
 $progress_text_on = \Starter_Shelter\Helpers\text_on_color( $progress_color );
 
@@ -171,7 +172,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup from get_block_wrapper_attributes(). ?> <?php echo wp_interactivity_data_wp_context( $context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_interactivity_data_wp_context() returns an escaped data-wp-context attribute. ?>>
     
     <div class="sd-campaign-header">
-        <h3 class="sd-campaign-name"><?php echo esc_html( $campaign_data['name'] ); ?></h3>
+        <<?php echo tag_escape( $heading_tag ); ?> class="sd-campaign-name"><?php echo esc_html( $campaign_data['name'] ); ?></<?php echo tag_escape( $heading_tag ); ?>>
         <?php if ( ! $campaign_data['is_active'] ) : ?>
         <span class="sd-campaign-badge sd-campaign-ended">
             <?php esc_html_e( 'Ended', 'shelterkit-donations' ); ?>
