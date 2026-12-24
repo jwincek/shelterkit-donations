@@ -71,6 +71,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The Memorial Wall's loading overlay stays inside the wall.** While a
   filter loaded, it painted over a theme's open menu dropdown and a
   sticky header. (#174)
+- **The Memorial Form remembers its Default Values after a gift.** A form
+  set to start on In Honor Of or Pet went back to In Memory Of and Person
+  once a gift went into the cart, and on Reset, so a second gift needed
+  both choosing again. (#181)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner
