@@ -5,7 +5,7 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.5.0] - 2026-12-25
 
 ### Fixed
 - **Business Slideshow arrives on its first slide.** Until its script ran,
@@ -92,8 +92,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   added, so "Rosie & Max" showed as "Rosie &amp; Max"; a search for "amp",
   "lt" or "gt" could do the same. A name already on the page could gain
   another "amp;" with each highlight, and clearing the search didn't put
-  it back until the page was reloaded. The highlights are now built from the plain text, and the
-  tribute and donor name are fixed the same way. (#184)
+  it back until the page was reloaded. The highlights are now built from
+  the plain text, and the tribute and donor name are fixed the same way.
+  (#184)
 - **Campaign Card's progress bar is named after its campaign.** A screen
   reader announced an unnamed progress bar, and the progress bar role was
   on the inner fill, which has no width at 0% and grows while the script

@@ -136,7 +136,7 @@ menu of the plugin whose copy won; its old addresses redirect to Settings.
 
 | Plugin | Profile copy |
 | --- | --- |
-| ShelterKit Donations | 1.8.0 (4.4.0) |
+| ShelterKit Donations | 1.8.0 (4.5.0) |
 | ShelterKit Pets | 1.8.0 (3.5.0) |
 | ShelterKit Shelter Details, the profile as a plugin of its own | 1.8.0 (not yet in the plugin directory) |
 
