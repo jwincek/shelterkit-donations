@@ -248,6 +248,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                 class="sd-search-input"
                 name="memorial-search"
                 placeholder="<?php esc_attr_e( 'Search tributes…', 'shelterkit-donations' ); ?>"
+                aria-label="<?php esc_attr_e( 'Search tributes', 'shelterkit-donations' ); ?>"
                 value="<?php echo esc_attr( $search_term ); ?>"
                 data-wp-on--keydown="actions.handleSearchKeydown"
                 data-wp-bind--disabled="context.isLoading"
@@ -276,6 +277,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                 data-wp-bind--value="context.filters.type"
                 data-wp-on--change="actions.handleFilterChange"
                 data-wp-bind--disabled="context.isLoading"
+                aria-label="<?php esc_attr_e( 'Filter by type', 'shelterkit-donations' ); ?>"
             >
                 <option value="all" <?php selected( $type_filter, 'all' ); ?>><?php esc_html_e( 'All Types', 'shelterkit-donations' ); ?></option>
                 <option value="person" <?php selected( $type_filter, 'person' ); ?>><?php esc_html_e( 'People', 'shelterkit-donations' ); ?></option>
@@ -304,6 +306,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                 data-wp-bind--value="context.filters.year"
                 data-wp-on--change="actions.handleFilterChange"
                 data-wp-bind--disabled="context.isLoading"
+                aria-label="<?php esc_attr_e( 'Filter by year', 'shelterkit-donations' ); ?>"
             >
                 <option value=""><?php esc_html_e( 'All Years', 'shelterkit-donations' ); ?></option>
                 <?php foreach ( $years as $year ) : ?>
