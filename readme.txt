@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 4.4.0
+Stable tag: 4.5.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -135,6 +135,13 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.5.0 =
+* Campaign Card, Campaign Progress, Memorial Wall and Members Wall have a heading level setting, and their titles are now H2 by default instead of H3, so the page outline no longer skips a level. Set a block placed under an H2 section heading to H3.
+* The Donation, Membership and Memorial Forms, the Memorial Wall and the Business Slideshow arrive looking as they will once their scripts run: the default amount, level and dedication chosen, the first slide shown, and Add to Cart unavailable until a gift is ready.
+* The Business Slideshow's Pause button pauses on the first press. Keyboard focus stops the slides until the visitor presses Play, and with reduced motion they start paused.
+* The Memorial Form keeps its Default Values after a gift. The Memorial Wall says "No memorials found." after a search, keeps keyboard focus when filters are cleared, and searching for "&" no longer changes the names.
+* Accessibility: names for the Memorial Wall's search box and filters, Campaign Card's progress bar, and the Logo Moderation screen's checkboxes and Bulk Actions. The Reject Logo dialog is a modal that keeps keyboard focus, and the logo checkboxes are bigger.
+
 = 4.4.0 =
 * The blocks share one accent with ShelterKit Pets: your Brand color, or without one, your theme's button colors instead of green. Text on the accent is black or white, whichever reads.
 * Greys, borders, status colors and text in the accent follow your theme, and stay readable on dark styles and classic themes. So do Campaign Card, Campaign Progress and the My Account donor screens.
@@ -255,6 +262,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.5.0 =
+Campaign Card, Campaign Progress, Memorial Wall and Members Wall titles are now H2 by default instead of H3; set any under an H2 section heading to H3. Forms and the Memorial Wall arrive ready before their scripts run. Purge your page cache after updating.
 
 = 4.4.0 =
 Without a Brand color, buttons and highlights take your theme's button colors instead of green; set one under Settings → Shelter Details to choose your own. Text and fields are easier to read, also on dark styles. Purge your page cache after updating.
