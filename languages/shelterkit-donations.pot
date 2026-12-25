@@ -1883,9 +1883,9 @@ msgstr[1] ""
 #: includes/admin/class-legacy-sync-page.php:410
 #: includes/admin/class-legacy-sync-page.php:421
 #: includes/admin/class-legacy-sync-page.php:453
-#: includes/admin/class-logo-moderation.php:493
-#: includes/admin/class-logo-moderation.php:527
-#: includes/admin/class-logo-moderation.php:588
+#: includes/admin/class-logo-moderation.php:503
+#: includes/admin/class-logo-moderation.php:537
+#: includes/admin/class-logo-moderation.php:598
 #: includes/admin/class-reports.php:1013
 #: includes/admin/import-export/class-import-ajax-handler.php:80
 #: includes/admin/import-export/class-import-ajax-handler.php:135
@@ -2405,7 +2405,7 @@ msgid "Not a gift (shipping, another product)"
 msgstr ""
 
 #: includes/admin/class-data-integrity.php:606
-#: includes/admin/class-logo-moderation.php:236
+#: includes/admin/class-logo-moderation.php:237
 msgid "Apply"
 msgstr ""
 
@@ -2886,14 +2886,14 @@ msgstr ""
 
 #: includes/admin/class-list-columns.php:391
 #: includes/admin/class-logo-moderation.php:210
-#: includes/admin/class-logo-moderation.php:319
+#: includes/admin/class-logo-moderation.php:329
 msgid "Approved"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:392
 #: includes/admin/class-logo-moderation.php:164
 #: includes/admin/class-logo-moderation.php:217
-#: includes/admin/class-logo-moderation.php:323
+#: includes/admin/class-logo-moderation.php:333
 msgid "Rejected"
 msgstr ""
 
@@ -2990,23 +2990,23 @@ msgid "Error occurred. Please try again."
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:166
-#: includes/admin/class-logo-moderation.php:342
-#: includes/admin/class-logo-moderation.php:361
+#: includes/admin/class-logo-moderation.php:352
+#: includes/admin/class-logo-moderation.php:371
 msgid "Reject Logo"
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:167
-#: includes/admin/class-logo-moderation.php:541
+#: includes/admin/class-logo-moderation.php:551
 msgid "Please select a rejection reason."
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:169
-#: includes/admin/class-logo-moderation.php:245
+#: includes/admin/class-logo-moderation.php:246
 msgid "No logos pending review. Great job!"
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:170
-#: includes/admin/class-logo-moderation.php:248
+#: includes/admin/class-logo-moderation.php:249
 msgid "No logos found with this status."
 msgstr ""
 
@@ -3014,104 +3014,114 @@ msgstr ""
 msgid "Review and approve business membership logos before they appear on the donor wall."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:232
-msgid "Bulk Actions"
+#: includes/admin/class-logo-moderation.php:231
+msgid "Select bulk action"
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:233
-msgid "Approve Selected"
+msgid "Bulk Actions"
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:234
+msgid "Approve Selected"
+msgstr ""
+
+#: includes/admin/class-logo-moderation.php:235
 msgid "Reject Selected"
 msgstr ""
 
+#. translators: %s: business name
+#: includes/admin/class-logo-moderation.php:264
+#, php-format
+msgid "Select %s"
+msgstr ""
+
 #. translators: %s: date
-#: includes/admin/class-logo-moderation.php:285
+#: includes/admin/class-logo-moderation.php:295
 #, php-format
 msgid "Uploaded %s"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:296
+#: includes/admin/class-logo-moderation.php:306
 #: templates/emails/logo-rejected.php:47
 msgid "Reason:"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:308
-#: includes/admin/class-logo-moderation.php:328
+#: includes/admin/class-logo-moderation.php:318
+#: includes/admin/class-logo-moderation.php:338
 msgid "Approve"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:315
+#: includes/admin/class-logo-moderation.php:325
 msgid "Reject"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:343
+#: includes/admin/class-logo-moderation.php:353
 msgid "Please select a reason for rejection:"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:345
+#: includes/admin/class-logo-moderation.php:355
 msgid "Select a reason..."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:346
-#: includes/admin/class-logo-moderation.php:546
+#: includes/admin/class-logo-moderation.php:356
+#: includes/admin/class-logo-moderation.php:556
 msgid "Inappropriate content"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:347
-#: includes/admin/class-logo-moderation.php:547
+#: includes/admin/class-logo-moderation.php:357
+#: includes/admin/class-logo-moderation.php:557
 msgid "Low image quality"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:348
-#: includes/admin/class-logo-moderation.php:548
+#: includes/admin/class-logo-moderation.php:358
+#: includes/admin/class-logo-moderation.php:558
 msgid "Wrong format or dimensions"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:349
-#: includes/admin/class-logo-moderation.php:549
+#: includes/admin/class-logo-moderation.php:359
+#: includes/admin/class-logo-moderation.php:559
 msgid "Copyright concerns"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:350
+#: includes/admin/class-logo-moderation.php:360
 msgid "Other (specify below)"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:353
+#: includes/admin/class-logo-moderation.php:363
 msgid "Additional notes (optional)"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:358
+#: includes/admin/class-logo-moderation.php:368
 #: assets/js/admin-import-export.js:1704
 #: assets/js/memorial-panel.js:422
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:438
+#: includes/admin/class-logo-moderation.php:448
 msgid "Unnamed Business"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:498
-#: includes/admin/class-logo-moderation.php:537
+#: includes/admin/class-logo-moderation.php:508
+#: includes/admin/class-logo-moderation.php:547
 msgid "Invalid membership ID."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:514
+#: includes/admin/class-logo-moderation.php:524
 msgid "Logo approved successfully."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:550
+#: includes/admin/class-logo-moderation.php:560
 #: assets/js/memorial-panel.js:212
 msgid "Other"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:575
+#: includes/admin/class-logo-moderation.php:585
 msgid "Logo rejected."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:614
-#: includes/admin/class-logo-moderation.php:621
+#: includes/admin/class-logo-moderation.php:624
+#: includes/admin/class-logo-moderation.php:631
 msgid "Bulk rejection"
 msgstr ""
 

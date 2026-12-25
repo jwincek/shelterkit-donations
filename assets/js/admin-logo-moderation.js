@@ -68,17 +68,6 @@
 				'close',
 				this.restoreFocus.bind( this )
 			);
-
-			// Select all checkbox.
-			$( '#cb-select-all-1, #cb-select-all-2' ).on(
-				'change',
-				function () {
-					$( 'input[name="membership_ids[]"]' ).prop(
-						'checked',
-						$( this ).prop( 'checked' )
-					);
-				}
-			);
 		},
 
 		/**
