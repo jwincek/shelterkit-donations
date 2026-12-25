@@ -106,6 +106,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as the page loads and as the script adds them. Browsers already treated
   them as list items, so screen readers get the same list, and the wall
   looks the same. (#188)
+- **The Memorial Wall's search box and filter dropdowns have names.** The
+  type and year dropdowns had no label, so a screen reader announced only
+  the chosen option, such as "All Types". They're now "Filter by type" and
+  "Filter by year", next to the existing "Filter by dedication". The
+  search box, named only by its placeholder, which disappears once someone
+  types, is now "Search tributes". (#189)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner
