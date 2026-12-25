@@ -112,6 +112,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "Filter by year", next to the existing "Filter by dedication". The
   search box, named only by its placeholder, which disappears once someone
   types, is now "Search tributes". (#189)
+- **The Logo Moderation screen's checkboxes and Bulk Actions have names.**
+  Each card's checkbox had no label, so a screen reader announced only
+  "checkbox", with no way to tell which logo it selects; it's now named
+  after the business, such as "Select Corner Bakery". The Bulk Actions
+  dropdown is labelled "Select bulk action", as in WordPress's own lists.
+  The checkbox is also bigger: WordPress's 16px checkbox sat over the
+  thumbnail's link, below the 24px minimum target size, so a near miss
+  opened the logo. It's now 25px, in a white square that also toggles it.
+  The script's handler for "select all" checkboxes the screen never
+  printed is gone. (#191)
 
 ### Added
 - **JavaScript tests** for the blocks' scripts, on Node's own test runner

@@ -228,7 +228,8 @@ class Logo_Moderation {
                 <?php if ( 'pending' === $status_filter && ! empty( $logos ) ) : ?>
                 <div class="tablenav top">
                     <div class="alignleft actions bulkactions">
-                        <select name="bulk_action">
+                        <label for="bulk-action-selector-top" class="screen-reader-text"><?php esc_html_e( 'Select bulk action', 'shelterkit-donations' ); ?></label>
+                        <select name="bulk_action" id="bulk-action-selector-top">
                             <option value=""><?php esc_html_e( 'Bulk Actions', 'shelterkit-donations' ); ?></option>
                             <option value="approve"><?php esc_html_e( 'Approve Selected', 'shelterkit-donations' ); ?></option>
                             <option value="reject"><?php esc_html_e( 'Reject Selected', 'shelterkit-donations' ); ?></option>
@@ -256,6 +257,15 @@ class Logo_Moderation {
                         <?php if ( 'pending' === $status_filter ) : ?>
                         <label class="sd-logo-checkbox">
                             <input type="checkbox" name="membership_ids[]" value="<?php echo esc_attr( $logo['membership_id'] ); ?>" />
+                            <span class="screen-reader-text">
+                                <?php
+                                printf(
+                                    /* translators: %s: business name */
+                                    esc_html__( 'Select %s', 'shelterkit-donations' ),
+                                    esc_html( $logo['business_name'] )
+                                );
+                                ?>
+                            </span>
                         </label>
                         <?php endif; ?>
 
@@ -679,16 +689,35 @@ class Logo_Moderation {
                 box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             }
             
+            /* A 25px checkbox, at least the 24px minimum target size, in a
+               white square that also toggles it (#191). The sizes are the
+               ones WordPress admin uses for checkboxes on small screens. */
             .sd-logo-checkbox {
                 position: absolute;
-                top: 10px;
-                left: 10px;
+                top: 8px;
+                left: 8px;
                 z-index: 10;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                width: 2.25rem;
+                height: 2.25rem;
                 background: #fff;
                 border-radius: 3px;
-                padding: 2px;
+                cursor: pointer;
             }
-            .sd-logo-checkbox input { margin: 0; }
+            .sd-logo-checkbox input[type="checkbox"] {
+                width: 1.5625rem;
+                height: 1.5625rem;
+                min-width: 1.5625rem;
+                margin: 0;
+            }
+            .sd-logo-checkbox input[type="checkbox"]:checked::before {
+                width: 1.875rem;
+                height: 1.875rem;
+                margin: -0.1875rem -0.3125rem;
+            }
             
             .sd-logo-preview {
                 aspect-ratio: 16/9;
