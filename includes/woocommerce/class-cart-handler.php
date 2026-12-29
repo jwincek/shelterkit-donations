@@ -601,7 +601,7 @@ class Cart_Handler {
      */
     public static function display_cart_item_data( array $item_data, array $cart_item ): array {
         // Allocation.
-        if ( ! empty( $cart_item['skdon_allocation'] ) ) {
+        if ( ! empty( $cart_item['skdon_allocation'] ) && ! self::option_shows( $cart_item, 'donation', (string) $cart_item['skdon_allocation'] ) ) {
             $allocation_label = Allocations::label( (string) $cart_item['skdon_allocation'] );
 
             $item_data[] = [
@@ -636,7 +636,7 @@ class Cart_Handler {
                 ];
             }
 
-            if ( ! empty( $cart_item['skdon_honoree_type'] ) ) {
+            if ( ! empty( $cart_item['skdon_honoree_type'] ) && ! self::option_shows( $cart_item, 'memorial', (string) $cart_item['skdon_honoree_type'] ) ) {
                 $honoree_types = [
                     'person' => __( 'Person', 'shelterkit-donations' ),
                     'pet'    => __( 'Pet', 'shelterkit-donations' ),
@@ -687,7 +687,7 @@ class Cart_Handler {
         }
 
         // Membership tier.
-        if ( ! empty( $cart_item['skdon_membership_tier'] ) ) {
+        if ( ! empty( $cart_item['skdon_membership_tier'] ) && ! self::option_shows( $cart_item, 'membership', (string) $cart_item['skdon_membership_tier'] ) ) {
             $item_data[] = [
                 'key'   => __( 'Membership Level', 'shelterkit-donations' ),
                 'value' => Membership_Levels::label( (string) $cart_item['skdon_membership_tier'], Membership_Levels::type( (string) ( $cart_item['skdon_product_type'] ?? '' ) ) ),
@@ -716,6 +716,38 @@ class Cart_Handler {
         }
 
         return $item_data;
+    }
+
+    /**
+     * Whether the item's product option already tells the donor a choice.
+     *
+     * A fund, a membership level and who a memorial is for are each sold as a
+     * variation, and WooCommerce lists a variation's options itself, so the
+     * plugin's own line said the same thing again (#205). The two can differ:
+     * a fund whose variation was deleted by hand goes on another one. The gift
+     * is recorded from the plugin's choice, so its line stays then.
+     *
+     * @param array  $cart_item Cart item.
+     * @param string $type      Product type: donation, membership or memorial.
+     * @param string $slug      The choice.
+     * @return bool
+     */
+    private static function option_shows( array $cart_item, string $type, string $slug ): bool {
+        $product = $cart_item['data'] ?? null;
+        $option  = $cart_item['variation'][ 'attribute_' . self::get_attribute_key_for_type( $type ) ] ?? '';
+        if ( ! is_string( $option ) || '' === $option || ! $product instanceof \WC_Product ) {
+            return false;
+        }
+
+        // Funds and levels are linked to their variation by slug, whatever
+        // its wording. A memorial's options are only words: "Person", "Pet".
+        $shown = [
+            'donation'   => (string) $product->get_meta( Allocations::VARIATION_META ),
+            'membership' => (string) $product->get_meta( Membership_Levels::VARIATION_META ),
+            'memorial'   => sanitize_title( $option ),
+        ];
+
+        return ( $shown[ $type ] ?? '' ) === $slug;
     }
 
     /**

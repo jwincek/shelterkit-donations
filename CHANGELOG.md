@@ -5,6 +5,15 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **The cart and checkout no longer list a gift's fund, membership level or
+  honoree type twice.** WooCommerce lists the product option the donor chose,
+  and the plugin added a line saying the same. The plugin's line now appears
+  only when the option doesn't match the choice, such as a fund whose
+  variation was deleted. (#205)
+
 ## [4.6.1] - 2026-12-29
 
 ### Fixed
