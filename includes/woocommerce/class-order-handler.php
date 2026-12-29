@@ -62,6 +62,7 @@ class Order_Handler {
 
         // A paid order of only gifts and memberships has nothing to send.
         add_filter( 'woocommerce_order_item_needs_processing', [ self::class, 'item_needs_processing' ], 10, 3 );
+        add_action( 'woocommerce_payment_complete', [ self::class, 'hold_unrecorded_order' ] );
 
         // Admin notice for processing errors.
         add_action( 'add_meta_boxes', [ self::class, 'add_processing_meta_box' ] );
@@ -105,6 +106,40 @@ class Order_Handler {
         }
 
         return false;
+    }
+
+    /**
+     * Put a paid order back to Processing when a gift in it wasn't recorded.
+     *
+     * The status is chosen before the gifts are recorded, which happens on the
+     * way to it. An order that completed by itself with a gift missing looked
+     * finished, so nobody would have gone back to it. WooCommerce sends no
+     * order email for this change, so the donor still gets just one.
+     *
+     * Only payment brings an order here: one staff complete by hand stays
+     * completed.
+     *
+     * @param int $order_id The order just paid for.
+     */
+    public static function hold_unrecorded_order( $order_id ): void {
+        if ( ! Settings::get( 'complete_gift_orders', false ) ) {
+            return;
+        }
+
+        $order = wc_get_order( $order_id );
+        if ( ! $order || ! $order->has_status( 'completed' ) || ! Product_Mapper::order_has_shelter_products( $order ) ) {
+            return;
+        }
+
+        // No processed flag means that recording stopped partway.
+        if ( $order->get_meta( self::PROCESSED_META_KEY ) && ! $order->get_meta( self::ERRORS_META_KEY ) ) {
+            return;
+        }
+
+        $order->update_status(
+            'processing',
+            __( 'A gift in this order could not be recorded, so it was not left at Completed. Once the gift is recorded, complete the order by hand.', 'shelterkit-donations' )
+        );
     }
 
     /**
