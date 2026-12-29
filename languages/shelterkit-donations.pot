@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T02:18:58+00:00\n"
+"POT-Creation-Date: 2026-12-29T03:23:43+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -22,8 +22,8 @@ msgstr ""
 #: includes/admin/class-menu.php:59
 #: includes/admin/class-menu.php:97
 #: includes/emails/class-email-factory.php:79
-#: includes/woocommerce/class-order-handler.php:541
-#: includes/woocommerce/class-order-handler.php:552
+#: includes/woocommerce/class-order-handler.php:576
+#: includes/woocommerce/class-order-handler.php:587
 msgid "ShelterKit Donations"
 msgstr ""
 
@@ -536,7 +536,7 @@ msgid "Keep my membership anonymous"
 msgstr ""
 
 #: blocks/membership-form/render.php:337
-#: includes/woocommerce/class-order-handler.php:654
+#: includes/woocommerce/class-order-handler.php:689
 msgid "Processing..."
 msgstr ""
 
@@ -1895,7 +1895,7 @@ msgstr[1] ""
 #: includes/admin/import-export/class-import-ajax-handler.php:367
 #: includes/admin/import-export/class-import-ajax-handler.php:393
 #: includes/admin/import-export/class-import-ajax-handler.php:436
-#: includes/woocommerce/class-order-handler.php:690
+#: includes/woocommerce/class-order-handler.php:725
 msgid "Permission denied."
 msgstr ""
 
@@ -2678,7 +2678,7 @@ msgid "Sync complete!"
 msgstr ""
 
 #: includes/admin/class-legacy-sync-page.php:134
-#: includes/woocommerce/class-order-handler.php:664
+#: includes/woocommerce/class-order-handler.php:699
 msgid "An error occurred."
 msgstr ""
 
@@ -2697,7 +2697,7 @@ msgstr ""
 #: includes/admin/class-legacy-sync-page.php:200
 #: includes/admin/class-legacy-sync-page.php:460
 #: includes/admin/legacy-sync/class-order-processor.php:57
-#: includes/woocommerce/class-order-handler.php:697
+#: includes/woocommerce/class-order-handler.php:732
 msgid "Order not found."
 msgstr ""
 
@@ -4451,7 +4451,7 @@ msgid "Complete Paid Gift Orders"
 msgstr ""
 
 #: includes/admin/class-settings.php:228
-msgid "Mark an order Completed as soon as it is paid when it has only gifts and memberships, instead of leaving it at Processing. An order with anything to ship, or a card to send a family, still waits at Processing. Donors get WooCommerce's \"Completed order\" email in place of \"Processing order\", so check its wording under WooCommerce → Settings → Emails."
+msgid "Mark an order Completed as soon as it is paid when it has only gifts and memberships, instead of leaving it at Processing. An order with anything to ship, a card to send a family, or a gift that could not be recorded still waits at Processing. Donors get WooCommerce's \"Completed order\" email in place of \"Processing order\", so check its wording under WooCommerce → Settings → Emails."
 msgstr ""
 
 #: includes/admin/class-settings.php:232
@@ -6403,97 +6403,101 @@ msgstr ""
 msgid "You don't have a donor profile yet. Make your first donation to get started!"
 msgstr ""
 
+#: includes/woocommerce/class-order-handler.php:141
+msgid "A gift in this order could not be recorded, so it was not left at Completed. Once the gift is recorded, complete the order by hand."
+msgstr ""
+
 #. translators: %s: the product's current SKU.
-#: includes/woocommerce/class-order-handler.php:306
+#: includes/woocommerce/class-order-handler.php:341
 #, php-format
 msgid "Not recorded: this is one of the plugin's products, but its SKU \"%s\" matches no product mapping. Restore the SKU (Product Sync → Repair Issues), then reprocess the order."
 msgstr ""
 
 #. translators: %s: ability name
-#: includes/woocommerce/class-order-handler.php:320
+#: includes/woocommerce/class-order-handler.php:355
 #, php-format
 msgid "Ability \"%s\" not found."
 msgstr ""
 
 #. translators: %d: post ID of the existing record.
-#: includes/woocommerce/class-order-handler.php:335
+#: includes/woocommerce/class-order-handler.php:370
 #, php-format
 msgid "Already recorded as #%d"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:402
+#: includes/woocommerce/class-order-handler.php:437
 msgid "Memorial missing required fields (honoree name). Item may have been added directly without using the memorial form. Please use the memorial tribute form to add this item."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:422
+#: includes/woocommerce/class-order-handler.php:457
 msgid "Memorial tribute is missing the honoree name."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:436
+#: includes/woocommerce/class-order-handler.php:471
 msgid "Membership is missing the tier selection."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:480
+#: includes/woocommerce/class-order-handler.php:515
 msgid "ShelterKit Donations Processing:"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:483
+#: includes/woocommerce/class-order-handler.php:518
 msgid "⚠️ Some items had errors. Please review and reprocess if needed."
 msgstr ""
 
 #. translators: %d: donation ID
-#: includes/woocommerce/class-order-handler.php:501
+#: includes/woocommerce/class-order-handler.php:536
 #, php-format
 msgid "Donation #%d created"
 msgstr ""
 
 #. translators: 1: membership ID, 2: tier label
-#: includes/woocommerce/class-order-handler.php:510
+#: includes/woocommerce/class-order-handler.php:545
 #, php-format
 msgid "Membership #%1$d created (%2$s)"
 msgstr ""
 
 #. translators: 1: memorial ID, 2: honoree name
-#: includes/woocommerce/class-order-handler.php:520
+#: includes/woocommerce/class-order-handler.php:555
 #, php-format
 msgid "Memorial #%1$d created for %2$s"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:526
+#: includes/woocommerce/class-order-handler.php:561
 #: assets/js/admin-legacy-sync.js:235
 #: assets/js/admin-legacy-sync.js:547
 msgid "Processed"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:604
+#: includes/woocommerce/class-order-handler.php:639
 msgid "No shelter products in this order."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:612
-#: includes/woocommerce/class-order-handler.php:673
+#: includes/woocommerce/class-order-handler.php:647
+#: includes/woocommerce/class-order-handler.php:708
 msgid "Status:"
 msgstr ""
 
 #. translators: %s: processing date
-#: includes/woocommerce/class-order-handler.php:616
+#: includes/woocommerce/class-order-handler.php:651
 #, php-format
 msgid "Processed on %s"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:639
-#: includes/woocommerce/class-order-handler.php:665
+#: includes/woocommerce/class-order-handler.php:674
+#: includes/woocommerce/class-order-handler.php:700
 msgid "Reprocess Order"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:649
+#: includes/woocommerce/class-order-handler.php:684
 msgid "Are you sure you want to reprocess this order? This may create duplicate records."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:675
+#: includes/woocommerce/class-order-handler.php:710
 msgid "Pending processing"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:677
+#: includes/woocommerce/class-order-handler.php:712
 msgid "Order will be processed when status changes to Processing or Completed."
 msgstr ""
 

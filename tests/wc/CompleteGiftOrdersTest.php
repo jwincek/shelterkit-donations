@@ -18,6 +18,7 @@ namespace Starter_Shelter\Tests\WC;
 
 use Starter_Shelter\Admin\Settings;
 use Starter_Shelter\Core\Activator;
+use Starter_Shelter\WooCommerce\Order_Handler;
 use WC_Order;
 use WC_Product_Simple;
 use WP_UnitTestCase;
@@ -75,24 +76,24 @@ final class CompleteGiftOrdersTest extends WP_UnitTestCase {
 	public static function types(): array {
 		return [
 			'donation'            => [ 'donation' ],
-			'memorial'            => [ 'memorial' ],
+			'memorial'            => [ 'memorial', [ '_skdon_honoree_name' => 'Rex' ] ],
 			'membership'          => [ 'membership' ],
-			'business membership' => [ 'business_membership' ],
+			'business membership' => [ 'business_membership', [ '_skdon_business_name' => 'Acme Feed' ] ],
 		];
 	}
 
 	// ─── Tests ─────────────────────────────────────────────────────
 
 	/** @dataProvider types */
-	public function test_a_paid_gift_order_is_completed( string $type ): void {
-		$this->assertSame( 'completed', $this->status_once_paid( $this->order( [ $this->gift( $type ) ] ) ) );
+	public function test_a_paid_gift_order_is_completed( string $type, array $item_meta = [] ): void {
+		$this->assertSame( 'completed', $this->status_once_paid( $this->order( [ $this->gift( $type ) ], $item_meta ) ) );
 	}
 
 	/** @dataProvider types */
-	public function test_with_the_setting_off_it_stops_at_processing( string $type ): void {
+	public function test_with_the_setting_off_it_stops_at_processing( string $type, array $item_meta = [] ): void {
 		delete_option( self::OPTION );
 
-		$this->assertSame( 'processing', $this->status_once_paid( $this->order( [ $this->gift( $type ) ] ) ) );
+		$this->assertSame( 'processing', $this->status_once_paid( $this->order( [ $this->gift( $type ) ], $item_meta ) ) );
 	}
 
 	public function test_the_gift_is_recorded_once_and_one_order_email_is_sent(): void {
@@ -133,6 +134,50 @@ final class CompleteGiftOrdersTest extends WP_UnitTestCase {
 
 		$this->assertSame( 'processing', $this->status_once_paid( $this->order( [ $this->gift( 'memorial' ) ], $memorial + [ '_skdon_notify_family_send_card' => true ] ) ) );
 		$this->assertSame( 'completed', $this->status_once_paid( $this->order( [ $this->gift( 'memorial' ) ], $memorial ) ) );
+	}
+
+	public function test_an_order_with_a_gift_that_was_not_recorded_waits(): void {
+		// A memorial needs a name, and this one has none.
+		$order = $this->order( [ $this->gift( 'donation' ), $this->gift( 'memorial' ) ] );
+
+		$this->assertSame( 'processing', $this->status_once_paid( $order ) );
+
+		$order = wc_get_order( $order->get_id() );
+		$this->assertSame( 1, (int) $order->get_meta( Order_Handler::ERRORS_META_KEY ) );
+		$this->assertNotNull( $order->get_date_paid(), 'Still paid.' );
+		$this->assertCount( 1, get_posts( [
+			'post_type'   => 'skdon_donation',
+			'post_status' => 'any',
+			'meta_key'    => '_skdon_wc_order_id',
+			'meta_value'  => $order->get_id(),
+		] ), 'The gift that could be recorded was, once.' );
+	}
+
+	public function test_going_back_to_processing_sends_no_second_order_email(): void {
+		WC()->mailer();
+		new \WC_Email_Customer_Processing_Order(); // Hooks itself up, which only the first test's would be.
+
+		$this->assertNotFalse( has_action( 'woocommerce_order_status_pending_to_processing_notification' ), 'What WooCommerce emails a donor for.' );
+		$this->assertFalse( has_action( 'woocommerce_order_status_completed_to_processing_notification' ) );
+	}
+
+	public function test_an_order_whose_recording_stopped_partway_waits(): void {
+		// WooCommerce catches what a status hook throws, and carries on.
+		$break = static function (): void {
+			throw new \RuntimeException( 'Another plugin failed.' );
+		};
+		add_action( 'woocommerce_order_status_completed', $break, 15 );
+
+		$this->assertSame( 'processing', $this->status_once_paid( $this->order( [ $this->gift( 'donation' ) ] ) ) );
+	}
+
+	public function test_an_order_staff_complete_by_hand_stays_completed(): void {
+		$order = $this->order( [ $this->gift( 'memorial' ) ] );
+		$this->assertSame( 'processing', $this->status_once_paid( $order ) );
+
+		wc_get_order( $order->get_id() )->update_status( 'completed' );
+
+		$this->assertSame( 'completed', wc_get_order( $order->get_id() )->get_status() );
 	}
 
 	public function test_an_unpaid_order_is_not_completed(): void {

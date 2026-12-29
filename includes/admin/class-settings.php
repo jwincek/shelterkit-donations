@@ -225,7 +225,7 @@ class Settings {
 
         self::add_field( 'complete_gift_orders', __( 'Complete Paid Gift Orders', 'shelterkit-donations' ), 'skdon_orders', 'checkbox', [
             'default'     => false,
-            'description' => __( 'Mark an order Completed as soon as it is paid when it has only gifts and memberships, instead of leaving it at Processing. An order with anything to ship, or a card to send a family, still waits at Processing. Donors get WooCommerce\'s "Completed order" email in place of "Processing order", so check its wording under WooCommerce → Settings → Emails.', 'shelterkit-donations' ),
+            'description' => __( 'Mark an order Completed as soon as it is paid when it has only gifts and memberships, instead of leaving it at Processing. An order with anything to ship, a card to send a family, or a gift that could not be recorded still waits at Processing. Donors get WooCommerce\'s "Completed order" email in place of "Processing order", so check its wording under WooCommerce → Settings → Emails.', 'shelterkit-donations' ),
         ], 'general' );
 
         // How long a membership lasts, and the reminders before it ends (#99).
