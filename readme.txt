@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 4.6.0
+Stable tag: 4.6.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -145,6 +145,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.6.1 =
+* Fixed: with Complete Paid Gift Orders on, a paid order whose gift couldn't be recorded, such as a memorial with no name, was still marked Completed. It now waits at Processing, with a note saying why.
+
 = 4.6.0 =
 * New: a Minimum Gift ($10 to start) and a Maximum Gift ($100,000) for donations and memorial gifts, under Settings → General. Gifts under $10 are refused until you lower the minimum, also on forms and links set up for less.
 * Security: the server now checks both limits when a gift is added to the cart, and again at checkout. The forms checked their minimum only in the browser, so a request made without the form could give any amount from $1.
@@ -279,6 +282,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.6.1 =
+Update before turning on Complete Paid Gift Orders: a paid order whose gift couldn't be recorded now waits at Processing instead of being marked Completed.
 
 = 4.6.0 =
 Online donations and memorial gifts under $10 are now refused, also on forms set up for less. To take smaller gifts, lower Minimum Gift under Settings → General after updating. The server now checks the limits, not only the browser. Purge your page cache after updating.
