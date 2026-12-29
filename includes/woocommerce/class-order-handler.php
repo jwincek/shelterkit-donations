@@ -13,6 +13,7 @@ namespace Starter_Shelter\WooCommerce;
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Admin\Settings;
 use WP_Error;
 
 /**
@@ -59,11 +60,51 @@ class Order_Handler {
         // Also process on processing status for immediate fulfillment.
         add_action( 'woocommerce_order_status_processing', [ self::class, 'process_order' ], 20 );
 
+        // A paid order of only gifts and memberships has nothing to send.
+        add_filter( 'woocommerce_order_item_needs_processing', [ self::class, 'item_needs_processing' ], 10, 3 );
+
         // Admin notice for processing errors.
         add_action( 'add_meta_boxes', [ self::class, 'add_processing_meta_box' ] );
 
         // AJAX handler for manual reprocessing.
         add_action( 'wp_ajax_skdon_reprocess_order', [ self::class, 'ajax_reprocess_order' ] );
+    }
+
+    /**
+     * Whether an order line leaves staff something to do once it's paid.
+     *
+     * WooCommerce completes a paid order by itself only when every line is
+     * virtual and downloadable, so gifts and memberships stopped at
+     * Processing. With the setting on, the plugin's own products don't hold
+     * an order there. Three things still do: another product in the order, one
+     * of the plugin's products that a site ships (it isn't virtual), and a
+     * card to send a memorial's family.
+     *
+     * The status a payment leads to is decided here, rather than changed
+     * after Processing, so the donor is sent one order email and not two.
+     *
+     * @param bool        $needs_processing WooCommerce's answer.
+     * @param \WC_Product $product          The line's product.
+     * @param int         $order_id         The order.
+     * @return bool
+     */
+    public static function item_needs_processing( $needs_processing, $product, $order_id ): bool {
+        if ( ! $needs_processing || ! Settings::get( 'complete_gift_orders', false ) ) {
+            return (bool) $needs_processing;
+        }
+
+        if ( ! Product_Mapper::is_plugin_product( $product ) || ! $product->is_virtual() ) {
+            return true;
+        }
+
+        $order = wc_get_order( $order_id );
+        foreach ( $order ? $order->get_items() : [] as $item ) {
+            if ( $item->get_meta( '_skdon_notify_family_send_card' ) ) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

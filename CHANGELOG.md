@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and Maximum Amount can be stricter but not looser, and a form no longer
   shows preset amounts it would refuse. Memberships, Quick Add and imports are
   not affected.
+- **Paid gift orders can complete by themselves.** Settings → General has a
+  new Complete Paid Gift Orders setting. With it on, a paid order of only gifts
+  and memberships goes straight to Completed instead of stopping at
+  Processing. An order with something to ship, or a card to send a memorial's
+  family, still waits at Processing. Donors then get WooCommerce's "Completed
+  order" email in place of "Processing order". It is on for new sites and off
+  for sites that already have the plugin.
 
 ### Changed
 - **Gifts under $10 are refused until the Minimum Gift is lowered.** A form

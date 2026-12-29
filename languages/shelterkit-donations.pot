@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T01:01:52+00:00\n"
+"POT-Creation-Date: 2026-12-29T02:18:58+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -22,8 +22,8 @@ msgstr ""
 #: includes/admin/class-menu.php:59
 #: includes/admin/class-menu.php:97
 #: includes/emails/class-email-factory.php:79
-#: includes/woocommerce/class-order-handler.php:500
-#: includes/woocommerce/class-order-handler.php:511
+#: includes/woocommerce/class-order-handler.php:541
+#: includes/woocommerce/class-order-handler.php:552
 msgid "ShelterKit Donations"
 msgstr ""
 
@@ -354,7 +354,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1109
 #: includes/admin/class-reports.php:1255
 #: includes/admin/class-reports.php:1355
-#: includes/admin/class-settings.php:661
+#: includes/admin/class-settings.php:671
 #: assets/js/admin-legacy-sync.js:471
 msgid "Donor"
 msgstr ""
@@ -536,7 +536,7 @@ msgid "Keep my membership anonymous"
 msgstr ""
 
 #: blocks/membership-form/render.php:337
-#: includes/woocommerce/class-order-handler.php:613
+#: includes/woocommerce/class-order-handler.php:654
 msgid "Processing..."
 msgstr ""
 
@@ -1895,7 +1895,7 @@ msgstr[1] ""
 #: includes/admin/import-export/class-import-ajax-handler.php:367
 #: includes/admin/import-export/class-import-ajax-handler.php:393
 #: includes/admin/import-export/class-import-ajax-handler.php:436
-#: includes/woocommerce/class-order-handler.php:649
+#: includes/woocommerce/class-order-handler.php:690
 msgid "Permission denied."
 msgstr ""
 
@@ -1955,7 +1955,7 @@ msgid "Payment webhook"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:2221
-#: includes/admin/class-settings.php:662
+#: includes/admin/class-settings.php:672
 msgid "Admin"
 msgstr ""
 
@@ -2165,7 +2165,7 @@ msgstr ""
 
 #: includes/admin/class-data-integrity.php:63
 #: includes/admin/class-reports.php:158
-#: includes/admin/class-settings.php:184
+#: includes/admin/class-settings.php:186
 #: includes/woocommerce/class-my-account.php:1057
 #: templates/emails/donor-annual-summary.php:72
 #: templates/myaccount/annual-statement.php:47
@@ -2678,7 +2678,7 @@ msgid "Sync complete!"
 msgstr ""
 
 #: includes/admin/class-legacy-sync-page.php:134
-#: includes/woocommerce/class-order-handler.php:623
+#: includes/woocommerce/class-order-handler.php:664
 msgid "An error occurred."
 msgstr ""
 
@@ -2697,7 +2697,7 @@ msgstr ""
 #: includes/admin/class-legacy-sync-page.php:200
 #: includes/admin/class-legacy-sync-page.php:460
 #: includes/admin/legacy-sync/class-order-processor.php:57
-#: includes/woocommerce/class-order-handler.php:656
+#: includes/woocommerce/class-order-handler.php:697
 msgid "Order not found."
 msgstr ""
 
@@ -2782,7 +2782,7 @@ msgstr ""
 #: includes/admin/class-reports.php:774
 #: includes/admin/class-reports.php:1202
 #: includes/admin/class-reports.php:1387
-#: includes/admin/class-settings.php:1089
+#: includes/admin/class-settings.php:1099
 #: assets/js/admin-import-export.js:322
 #: assets/js/admin-legacy-sync.js:299
 msgid "Status"
@@ -2819,7 +2819,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1256
 #: includes/admin/class-reports.php:1356
 #: includes/admin/class-reports.php:1382
-#: includes/admin/class-settings.php:675
+#: includes/admin/class-settings.php:685
 #: includes/shelterkit/class-shelterkit-profile.php:263
 msgid "Email"
 msgstr ""
@@ -3489,7 +3489,7 @@ msgid "View Memorials"
 msgstr ""
 
 #: includes/admin/class-meta-boxes.php:209
-#: includes/admin/class-settings.php:340
+#: includes/admin/class-settings.php:347
 #: assets/js/memorial-panel.js:188
 msgid "— Select —"
 msgstr ""
@@ -4119,7 +4119,7 @@ msgid "Campaign (optional)"
 msgstr ""
 
 #: includes/admin/class-quick-add.php:953
-#: includes/admin/class-settings.php:1121
+#: includes/admin/class-settings.php:1131
 msgid "Edit"
 msgstr ""
 
@@ -4296,8 +4296,8 @@ msgid "Ends"
 msgstr ""
 
 #: includes/admin/class-reports.php:775
-#: includes/admin/class-settings.php:679
-#: includes/admin/class-settings.php:1091
+#: includes/admin/class-settings.php:689
+#: includes/admin/class-settings.php:1101
 #: assets/js/admin-legacy-sync.js:300
 msgid "Actions"
 msgstr ""
@@ -4394,184 +4394,196 @@ msgstr ""
 msgid "The smallest and largest donation or memorial gift taken online. A form can set a narrower range of its own, but not a wider one. Memberships, and gifts staff record themselves, are not affected."
 msgstr ""
 
-#: includes/admin/class-settings.php:186
+#: includes/admin/class-settings.php:184
+msgid "Orders"
+msgstr ""
+
+#: includes/admin/class-settings.php:188
 msgid "Pages"
 msgstr ""
 
-#: includes/admin/class-settings.php:187
+#: includes/admin/class-settings.php:189
 msgid "Map donate and join CTAs to specific pages on your site. When unset, those buttons are hidden rather than emit broken /donate/ links."
 msgstr ""
 
-#: includes/admin/class-settings.php:190
+#: includes/admin/class-settings.php:192
 msgid "Features"
 msgstr ""
 
-#: includes/admin/class-settings.php:191
+#: includes/admin/class-settings.php:193
 msgid "What the donation, membership and memorial forms offer. A feature turned off here is off on every form, whatever that form's own settings say."
 msgstr ""
 
-#: includes/admin/class-settings.php:194
+#: includes/admin/class-settings.php:196
 msgid "Data Management"
 msgstr ""
 
-#: includes/admin/class-settings.php:195
+#: includes/admin/class-settings.php:197
 msgid "How long the activity log keeps its entries, and what happens to your data when the plugin is uninstalled."
 msgstr ""
 
-#: includes/admin/class-settings.php:206
+#: includes/admin/class-settings.php:208
 msgid "Fiscal Year Start Month"
 msgstr ""
 
-#: includes/admin/class-settings.php:209
+#: includes/admin/class-settings.php:211
 msgid "The fiscal year starts on the 1st of this month. It is what Reports and Donor Stats mean by \"Fiscal Year\", and it is named after the calendar year it starts in."
 msgstr ""
 
-#: includes/admin/class-settings.php:213
+#: includes/admin/class-settings.php:215
 msgid "Minimum Gift"
 msgstr ""
 
-#: includes/admin/class-settings.php:216
+#: includes/admin/class-settings.php:218
 msgid "In your store's currency. A very low minimum makes the forms more useful to bots testing stolen cards with small payments."
 msgstr ""
 
-#: includes/admin/class-settings.php:218
+#: includes/admin/class-settings.php:220
 msgid "Maximum Gift"
 msgstr ""
 
-#: includes/admin/class-settings.php:221
+#: includes/admin/class-settings.php:223
 msgid "If this is less than the minimum, it is raised to the minimum."
 msgstr ""
 
-#: includes/admin/class-settings.php:225
-msgid "Membership Length"
+#: includes/admin/class-settings.php:226
+msgid "Complete Paid Gift Orders"
 msgstr ""
 
 #: includes/admin/class-settings.php:228
+msgid "Mark an order Completed as soon as it is paid when it has only gifts and memberships, instead of leaving it at Processing. An order with anything to ship, or a card to send a family, still waits at Processing. Donors get WooCommerce's \"Completed order\" email in place of \"Processing order\", so check its wording under WooCommerce → Settings → Emails."
+msgstr ""
+
+#: includes/admin/class-settings.php:232
+msgid "Membership Length"
+msgstr ""
+
+#: includes/admin/class-settings.php:235
 msgid "How long a new membership lasts, whether it is bought at checkout, added with Quick Add or imported without an end date. One that doesn't expire lasts until it is cancelled, and gets no renewal reminder. A member who buys another has it replace the one they had. Changing this doesn't change the memberships already recorded."
 msgstr ""
 
-#: includes/admin/class-settings.php:230
+#: includes/admin/class-settings.php:237
 msgid "Send Membership Renewal Reminders"
 msgstr ""
 
-#: includes/admin/class-settings.php:233
+#: includes/admin/class-settings.php:240
 msgid "Membership Renewal Reminder (days)"
 msgstr ""
 
-#: includes/admin/class-settings.php:238
+#: includes/admin/class-settings.php:245
 msgid "Donation Page"
 msgstr ""
 
-#: includes/admin/class-settings.php:239
+#: includes/admin/class-settings.php:246
 msgid "Where \"Donate Now\" buttons (including campaign-card on donation drives) should link. Campaign-card appends ?campaign={id}."
 msgstr ""
 
-#: includes/admin/class-settings.php:242
+#: includes/admin/class-settings.php:249
 msgid "Membership Page"
 msgstr ""
 
-#: includes/admin/class-settings.php:243
+#: includes/admin/class-settings.php:250
 msgid "Where \"Join Now\" buttons (campaign-card on membership drives) should link. Campaign-card appends ?campaign={id}."
 msgstr ""
 
-#: includes/admin/class-settings.php:249
-#: includes/admin/class-settings.php:1299
+#: includes/admin/class-settings.php:256
+#: includes/admin/class-settings.php:1327
 msgid "Allow Anonymous Donations"
 msgstr ""
 
-#: includes/admin/class-settings.php:251
+#: includes/admin/class-settings.php:258
 msgid "Offer donors the choice to keep their name off public lists, on the donation, membership and memorial forms. Gifts already marked anonymous stay anonymous, and staff can still mark one by hand."
 msgstr ""
 
-#: includes/admin/class-settings.php:253
-#: includes/admin/class-settings.php:1300
+#: includes/admin/class-settings.php:260
+#: includes/admin/class-settings.php:1328
 msgid "Enable Donation Dedications"
 msgstr ""
 
-#: includes/admin/class-settings.php:255
+#: includes/admin/class-settings.php:262
 msgid "The optional \"Dedication\" line on the donation form. Tribute gifts made with the memorial form are not affected."
 msgstr ""
 
-#: includes/admin/class-settings.php:257
-#: includes/admin/class-settings.php:1301
+#: includes/admin/class-settings.php:264
+#: includes/admin/class-settings.php:1329
 msgid "Enable Memorial Family Notifications"
 msgstr ""
 
-#: includes/admin/class-settings.php:259
+#: includes/admin/class-settings.php:266
 msgid "Let donors ask for the honoree's family to be told about a tribute gift, on the memorial form. Staff can still notify a family from the memorial's screen."
 msgstr ""
 
-#: includes/admin/class-settings.php:264
+#: includes/admin/class-settings.php:271
 msgid "Keep routine log entries"
 msgstr ""
 
-#: includes/admin/class-settings.php:267
+#: includes/admin/class-settings.php:274
 msgid "Gifts recorded, emails sent, orders processed. Entries older than this are deleted automatically, once a day."
 msgstr ""
 
-#: includes/admin/class-settings.php:269
+#: includes/admin/class-settings.php:276
 msgid "Keep admin actions"
 msgstr ""
 
-#: includes/admin/class-settings.php:272
+#: includes/admin/class-settings.php:279
 msgid "Settings changes, Data Tools runs such as Purge, edits to records, logo decisions and other actions by staff, with what each tool changed."
 msgstr ""
 
-#: includes/admin/class-settings.php:276
+#: includes/admin/class-settings.php:283
 msgid "Delete all data on uninstall"
 msgstr ""
 
-#: includes/admin/class-settings.php:278
+#: includes/admin/class-settings.php:285
 msgid "When enabled, uninstalling the plugin permanently deletes all donations, memberships, memorials, donors, campaigns, and the activity log. Leave OFF to preserve your records — this cannot be undone. Before enabling, download a full backup from Import / Export. WooCommerce products and the media library are always kept."
 msgstr ""
 
-#: includes/admin/class-settings.php:466
+#: includes/admin/class-settings.php:474
 msgid "30 days"
 msgstr ""
 
-#: includes/admin/class-settings.php:467
+#: includes/admin/class-settings.php:475
 msgid "90 days"
 msgstr ""
 
-#: includes/admin/class-settings.php:468
+#: includes/admin/class-settings.php:476
 msgid "6 months"
 msgstr ""
 
-#: includes/admin/class-settings.php:469
+#: includes/admin/class-settings.php:477
 #: includes/core/class-membership-length.php:78
 msgid "1 year"
 msgstr ""
 
-#: includes/admin/class-settings.php:470
+#: includes/admin/class-settings.php:478
 msgid "2 years"
 msgstr ""
 
-#: includes/admin/class-settings.php:471
+#: includes/admin/class-settings.php:479
 msgid "5 years"
 msgstr ""
 
-#: includes/admin/class-settings.php:472
+#: includes/admin/class-settings.php:480
 msgid "Forever"
 msgstr ""
 
-#: includes/admin/class-settings.php:511
+#: includes/admin/class-settings.php:521
 msgid "Configuration saved. Sync check cache cleared."
 msgstr ""
 
-#: includes/admin/class-settings.php:513
+#: includes/admin/class-settings.php:523
 msgid "Products have been created successfully."
 msgstr ""
 
-#: includes/admin/class-settings.php:515
+#: includes/admin/class-settings.php:525
 msgid "Product settings have been saved."
 msgstr ""
 
-#: includes/admin/class-settings.php:546
+#: includes/admin/class-settings.php:556
 msgid "Save Settings"
 msgstr ""
 
 #. translators: %d: number of memberships.
-#: includes/admin/class-settings.php:569
+#: includes/admin/class-settings.php:579
 #, php-format
 msgid "%d membership no longer expires."
 msgid_plural "%d memberships no longer expire."
@@ -4579,297 +4591,297 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of memberships; 2: the first end date.
-#: includes/admin/class-settings.php:589
+#: includes/admin/class-settings.php:599
 #, php-format
 msgid "New memberships don't expire, but %1$d current membership still ends on a date, %2$s. Its member will be sent a renewal reminder before then."
 msgid_plural "New memberships don't expire, but %1$d current memberships still end on a date, the first on %2$s. Their members will be sent renewal reminders before then."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings.php:605
+#: includes/admin/class-settings.php:615
 msgid "Make it not expire"
 msgid_plural "Make them not expire"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings.php:609
+#: includes/admin/class-settings.php:619
 msgid "Memberships that have already ended, or were cancelled, are left as they are. Each change is listed in the Activity Log."
 msgstr ""
 
-#: includes/admin/class-settings.php:623
+#: includes/admin/class-settings.php:633
 msgid "Sender"
 msgstr ""
 
 #. translators: %s: link to WooCommerce's email settings.
-#: includes/admin/class-settings.php:628
+#: includes/admin/class-settings.php:638
 #, php-format
 msgid "These emails are sent by WooCommerce, from the name and address set under %s."
 msgstr ""
 
-#: includes/admin/class-settings.php:629
+#: includes/admin/class-settings.php:639
 msgid "WooCommerce → Settings → Emails → Email sender options"
 msgstr ""
 
-#: includes/admin/class-settings.php:663
-#: includes/admin/class-settings.php:786
+#: includes/admin/class-settings.php:673
+#: includes/admin/class-settings.php:796
 msgid "Custom"
 msgstr ""
 
-#: includes/admin/class-settings.php:668
+#: includes/admin/class-settings.php:678
 msgid "Email Templates"
 msgstr ""
 
-#: includes/admin/class-settings.php:669
+#: includes/admin/class-settings.php:679
 msgid "These emails are triggered automatically by plugin events. Click \"Configure\" to customize subjects, headings, and enable/disable individual emails in WooCommerce."
 msgstr ""
 
-#: includes/admin/class-settings.php:676
+#: includes/admin/class-settings.php:686
 #: includes/emails/class-config-email.php:518
 msgid "Subject"
 msgstr ""
 
-#: includes/admin/class-settings.php:677
+#: includes/admin/class-settings.php:687
 msgid "Recipient"
 msgstr ""
 
-#: includes/admin/class-settings.php:678
+#: includes/admin/class-settings.php:688
 msgid "Trigger"
 msgstr ""
 
-#: includes/admin/class-settings.php:695
+#: includes/admin/class-settings.php:705
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:697
+#: includes/admin/class-settings.php:707
 msgid "Disabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:711
+#: includes/admin/class-settings.php:721
 msgid "Conditional"
 msgstr ""
 
-#: includes/admin/class-settings.php:721
+#: includes/admin/class-settings.php:731
 msgid "Configure"
 msgstr ""
 
-#: includes/admin/class-settings.php:724
+#: includes/admin/class-settings.php:734
 msgid "Not registered"
 msgstr ""
 
-#: includes/admin/class-settings.php:735
+#: includes/admin/class-settings.php:745
 msgid "WooCommerce Email Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:763
+#: includes/admin/class-settings.php:773
 msgid "Donation Allocations"
 msgstr ""
 
-#: includes/admin/class-settings.php:764
+#: includes/admin/class-settings.php:774
 msgid "Fund designations that donors can direct their gifts to."
 msgstr ""
 
-#: includes/admin/class-settings.php:765
+#: includes/admin/class-settings.php:775
 msgid "A saved fund's slug cannot be changed, because past gifts are filed under it. Removing a fund retires it: it leaves the donation form, and gifts already made to it keep their fund."
 msgstr ""
 
-#: includes/admin/class-settings.php:769
-#: includes/admin/class-settings.php:816
-#: includes/admin/class-settings.php:843
-#: includes/admin/class-settings.php:870
+#: includes/admin/class-settings.php:779
+#: includes/admin/class-settings.php:826
+#: includes/admin/class-settings.php:853
+#: includes/admin/class-settings.php:880
 msgid "Slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:770
-#: includes/admin/class-settings.php:871
+#: includes/admin/class-settings.php:780
+#: includes/admin/class-settings.php:881
 #: assets/js/memorial-panel.js:480
 msgid "Display Name"
 msgstr ""
 
-#: includes/admin/class-settings.php:779
+#: includes/admin/class-settings.php:789
 msgid "Retire"
 msgstr ""
 
-#: includes/admin/class-settings.php:784
+#: includes/admin/class-settings.php:794
 msgid "+ Add Allocation"
 msgstr ""
 
-#: includes/admin/class-settings.php:790
+#: includes/admin/class-settings.php:800
 msgid "Retired Funds"
 msgstr ""
 
-#: includes/admin/class-settings.php:791
+#: includes/admin/class-settings.php:801
 msgid "Not offered on the donation form. Past gifts, reports and filters still use them."
 msgstr ""
 
-#: includes/admin/class-settings.php:799
+#: includes/admin/class-settings.php:809
 msgid "Restore"
 msgstr ""
 
-#: includes/admin/class-settings.php:810
+#: includes/admin/class-settings.php:820
 msgid "Individual Membership Tiers"
 msgstr ""
 
-#: includes/admin/class-settings.php:811
+#: includes/admin/class-settings.php:821
 msgid "Membership levels for individual supporters."
 msgstr ""
 
-#: includes/admin/class-settings.php:812
+#: includes/admin/class-settings.php:822
 msgid "A saved level's slug cannot be changed, because memberships are filed under it. Each level is sold as its own variation of the membership product, at its price; saving adds a variation for a new level."
 msgstr ""
 
-#: includes/admin/class-settings.php:817
-#: includes/admin/class-settings.php:844
+#: includes/admin/class-settings.php:827
+#: includes/admin/class-settings.php:854
 msgid "Label"
 msgstr ""
 
-#: includes/admin/class-settings.php:818
-#: includes/admin/class-settings.php:845
+#: includes/admin/class-settings.php:828
+#: includes/admin/class-settings.php:855
 msgid "Price"
 msgstr ""
 
-#: includes/admin/class-settings.php:833
-#: includes/admin/class-settings.php:860
+#: includes/admin/class-settings.php:843
+#: includes/admin/class-settings.php:870
 msgid "+ Add Tier"
 msgstr ""
 
-#: includes/admin/class-settings.php:838
+#: includes/admin/class-settings.php:848
 msgid "Business Membership Tiers"
 msgstr ""
 
-#: includes/admin/class-settings.php:839
+#: includes/admin/class-settings.php:849
 msgid "Membership levels for business/corporate supporters."
 msgstr ""
 
-#: includes/admin/class-settings.php:865
+#: includes/admin/class-settings.php:875
 #: assets/js/memorial-panel.js:183
 msgid "Pet Species"
 msgstr ""
 
-#: includes/admin/class-settings.php:866
+#: includes/admin/class-settings.php:876
 msgid "Species options for pet memorials."
 msgstr ""
 
-#: includes/admin/class-settings.php:885
+#: includes/admin/class-settings.php:895
 msgid "+ Add Species"
 msgstr ""
 
-#: includes/admin/class-settings.php:890
+#: includes/admin/class-settings.php:900
 msgid "Donor Recognition Levels"
 msgstr ""
 
-#: includes/admin/class-settings.php:891
+#: includes/admin/class-settings.php:901
 msgid "Lifetime giving thresholds for donor recognition tiers."
 msgstr ""
 
-#: includes/admin/class-settings.php:895
+#: includes/admin/class-settings.php:905
 msgid "Level Name"
 msgstr ""
 
-#: includes/admin/class-settings.php:896
+#: includes/admin/class-settings.php:906
 msgid "Minimum ($)"
 msgstr ""
 
-#: includes/admin/class-settings.php:910
+#: includes/admin/class-settings.php:920
 msgid "+ Add Level"
 msgstr ""
 
-#: includes/admin/class-settings.php:913
+#: includes/admin/class-settings.php:923
 msgid "Save Data Configuration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1065
+#: includes/admin/class-settings.php:1075
 msgid "WooCommerce is required to manage donation products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1072
+#: includes/admin/class-settings.php:1082
 msgid "WooCommerce Product Configuration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1073
+#: includes/admin/class-settings.php:1083
 msgid "Configure which WooCommerce products are used for donations, memberships, and memorials."
 msgstr ""
 
-#: includes/admin/class-settings.php:1077
+#: includes/admin/class-settings.php:1087
 msgid "Auto-Create Missing Products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1079
+#: includes/admin/class-settings.php:1089
 msgid "Creates variable WooCommerce products with standard variations for any missing products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1088
+#: includes/admin/class-settings.php:1098
 #: assets/js/admin-legacy-sync.js:125
 msgid "Product Type"
 msgstr ""
 
-#: includes/admin/class-settings.php:1090
+#: includes/admin/class-settings.php:1100
 msgid "WooCommerce Product"
 msgstr ""
 
-#: includes/admin/class-settings.php:1103
+#: includes/admin/class-settings.php:1113
 msgid "Configured"
 msgstr ""
 
-#: includes/admin/class-settings.php:1105
+#: includes/admin/class-settings.php:1115
 msgid "Not Set"
 msgstr ""
 
-#: includes/admin/class-settings.php:1110
+#: includes/admin/class-settings.php:1120
 msgid "— Select Product —"
 msgstr ""
 
-#: includes/admin/class-settings.php:1131
+#: includes/admin/class-settings.php:1141
 msgid "Save Product Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:1136
+#: includes/admin/class-settings.php:1146
 msgid "Product Requirements"
 msgstr ""
 
-#: includes/admin/class-settings.php:1137
+#: includes/admin/class-settings.php:1147
 msgid "Each product type requires a Variable Product with specific attributes:"
 msgstr ""
 
-#: includes/admin/class-settings.php:1142
+#: includes/admin/class-settings.php:1152
 msgid "Product"
 msgstr ""
 
-#: includes/admin/class-settings.php:1143
+#: includes/admin/class-settings.php:1153
 msgid "SKU"
 msgstr ""
 
-#: includes/admin/class-settings.php:1144
+#: includes/admin/class-settings.php:1154
 msgid "Attribute"
 msgstr ""
 
-#: includes/admin/class-settings.php:1145
+#: includes/admin/class-settings.php:1155
 msgid "Variations"
 msgstr ""
 
-#: includes/admin/class-settings.php:1162
+#: includes/admin/class-settings.php:1172
 msgid "General donations with allocation options."
 msgstr ""
 
-#: includes/admin/class-settings.php:1163
+#: includes/admin/class-settings.php:1173
 msgid "Individual membership tiers."
 msgstr ""
 
-#: includes/admin/class-settings.php:1164
+#: includes/admin/class-settings.php:1174
 msgid "Business/corporate membership tiers."
 msgstr ""
 
-#: includes/admin/class-settings.php:1165
+#: includes/admin/class-settings.php:1175
 msgid "Memorial donations for people or pets."
 msgstr ""
 
-#: includes/admin/class-settings.php:1311
+#: includes/admin/class-settings.php:1339
 #: includes/core/class-family-notification.php:144
 #: shelterkit-donations.php:546
 msgid "ShelterKit Donations:"
 msgstr ""
 
 #. translators: %s: one or more setting names, such as “Allow Anonymous Donations”.
-#: includes/admin/class-settings.php:1315
+#: includes/admin/class-settings.php:1343
 #, php-format
 msgid "%s was turned off in Settings, but until this update that setting did nothing, so your forms kept offering it. It has been turned on, so nothing changes for your donors."
 msgid_plural "%s were turned off in Settings, but until this update those settings did nothing, so your forms kept offering them. They have been turned on, so nothing changes for your donors."
@@ -4877,21 +4889,21 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: link to the General settings tab.
-#: includes/admin/class-settings.php:1329
+#: includes/admin/class-settings.php:1357
 #, php-format
 msgid "Settings now take effect. To stop offering a feature, turn it off under %s and save."
 msgstr ""
 
-#: includes/admin/class-settings.php:1330
+#: includes/admin/class-settings.php:1358
 msgid "Settings → General"
 msgstr ""
 
-#: includes/admin/class-settings.php:1333
+#: includes/admin/class-settings.php:1361
 #: includes/core/class-family-notification.php:160
 msgid "Dismiss"
 msgstr ""
 
-#: includes/admin/class-settings.php:1345
+#: includes/admin/class-settings.php:1373
 #: includes/core/class-family-notification.php:172
 #: includes/core/class-membership-length.php:312
 #: includes/emails/class-live-site.php:208
@@ -6392,96 +6404,96 @@ msgid "You don't have a donor profile yet. Make your first donation to get start
 msgstr ""
 
 #. translators: %s: the product's current SKU.
-#: includes/woocommerce/class-order-handler.php:265
+#: includes/woocommerce/class-order-handler.php:306
 #, php-format
 msgid "Not recorded: this is one of the plugin's products, but its SKU \"%s\" matches no product mapping. Restore the SKU (Product Sync → Repair Issues), then reprocess the order."
 msgstr ""
 
 #. translators: %s: ability name
-#: includes/woocommerce/class-order-handler.php:279
+#: includes/woocommerce/class-order-handler.php:320
 #, php-format
 msgid "Ability \"%s\" not found."
 msgstr ""
 
 #. translators: %d: post ID of the existing record.
-#: includes/woocommerce/class-order-handler.php:294
+#: includes/woocommerce/class-order-handler.php:335
 #, php-format
 msgid "Already recorded as #%d"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:361
+#: includes/woocommerce/class-order-handler.php:402
 msgid "Memorial missing required fields (honoree name). Item may have been added directly without using the memorial form. Please use the memorial tribute form to add this item."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:381
+#: includes/woocommerce/class-order-handler.php:422
 msgid "Memorial tribute is missing the honoree name."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:395
+#: includes/woocommerce/class-order-handler.php:436
 msgid "Membership is missing the tier selection."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:439
+#: includes/woocommerce/class-order-handler.php:480
 msgid "ShelterKit Donations Processing:"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:442
+#: includes/woocommerce/class-order-handler.php:483
 msgid "⚠️ Some items had errors. Please review and reprocess if needed."
 msgstr ""
 
 #. translators: %d: donation ID
-#: includes/woocommerce/class-order-handler.php:460
+#: includes/woocommerce/class-order-handler.php:501
 #, php-format
 msgid "Donation #%d created"
 msgstr ""
 
 #. translators: 1: membership ID, 2: tier label
-#: includes/woocommerce/class-order-handler.php:469
+#: includes/woocommerce/class-order-handler.php:510
 #, php-format
 msgid "Membership #%1$d created (%2$s)"
 msgstr ""
 
 #. translators: 1: memorial ID, 2: honoree name
-#: includes/woocommerce/class-order-handler.php:479
+#: includes/woocommerce/class-order-handler.php:520
 #, php-format
 msgid "Memorial #%1$d created for %2$s"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:485
+#: includes/woocommerce/class-order-handler.php:526
 #: assets/js/admin-legacy-sync.js:235
 #: assets/js/admin-legacy-sync.js:547
 msgid "Processed"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:563
+#: includes/woocommerce/class-order-handler.php:604
 msgid "No shelter products in this order."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:571
-#: includes/woocommerce/class-order-handler.php:632
+#: includes/woocommerce/class-order-handler.php:612
+#: includes/woocommerce/class-order-handler.php:673
 msgid "Status:"
 msgstr ""
 
 #. translators: %s: processing date
-#: includes/woocommerce/class-order-handler.php:575
+#: includes/woocommerce/class-order-handler.php:616
 #, php-format
 msgid "Processed on %s"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:598
-#: includes/woocommerce/class-order-handler.php:624
+#: includes/woocommerce/class-order-handler.php:639
+#: includes/woocommerce/class-order-handler.php:665
 msgid "Reprocess Order"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:608
+#: includes/woocommerce/class-order-handler.php:649
 msgid "Are you sure you want to reprocess this order? This may create duplicate records."
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:634
+#: includes/woocommerce/class-order-handler.php:675
 msgid "Pending processing"
 msgstr ""
 
-#: includes/woocommerce/class-order-handler.php:636
+#: includes/woocommerce/class-order-handler.php:677
 msgid "Order will be processed when status changes to Processing or Completed."
 msgstr ""
 

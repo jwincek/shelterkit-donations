@@ -181,6 +181,8 @@ class Settings {
             echo '<p>' . esc_html__( 'The smallest and largest donation or memorial gift taken online. A form can set a narrower range of its own, but not a wider one. Memberships, and gifts staff record themselves, are not affected.', 'shelterkit-donations' ) . '</p>';
         }, self::PAGE_SLUG . '_general' );
 
+        add_settings_section( 'skdon_orders', __( 'Orders', 'shelterkit-donations' ), '__return_null', self::PAGE_SLUG . '_general' );
+
         add_settings_section( 'skdon_memberships', __( 'Memberships', 'shelterkit-donations' ), '__return_null', self::PAGE_SLUG . '_general' );
 
         add_settings_section( 'sd_pages', __( 'Pages', 'shelterkit-donations' ), function () {
@@ -219,6 +221,11 @@ class Settings {
             'default'     => Gift_Limits::DEFAULT_MAX,
             'min'         => 1,
             'description' => __( 'If this is less than the minimum, it is raised to the minimum.', 'shelterkit-donations' ),
+        ], 'general' );
+
+        self::add_field( 'complete_gift_orders', __( 'Complete Paid Gift Orders', 'shelterkit-donations' ), 'skdon_orders', 'checkbox', [
+            'default'     => false,
+            'description' => __( 'Mark an order Completed as soon as it is paid when it has only gifts and memberships, instead of leaving it at Processing. An order with anything to ship, or a card to send a family, still waits at Processing. Donors get WooCommerce\'s "Completed order" email in place of "Processing order", so check its wording under WooCommerce → Settings → Emails.', 'shelterkit-donations' ),
         ], 'general' );
 
         // How long a membership lasts, and the reminders before it ends (#99).
@@ -429,6 +436,7 @@ class Settings {
             case 'feature_dedications':
             case 'feature_family_notifications':
             case 'feature_renewal_reminders':
+            case 'complete_gift_orders':
             case 'delete_data_on_uninstall':
                 return ! empty( $raw );
             case 'log_retention_days':
@@ -480,6 +488,8 @@ class Settings {
             'membership_length'             => Membership_Length::ONE_YEAR,
             'min_gift_amount'               => Gift_Limits::DEFAULT_MIN,
             'max_gift_amount'               => Gift_Limits::DEFAULT_MAX,
+            // Off for a site that already had the plugin: see set_up_new_site().
+            'complete_gift_orders'          => false,
             'org_name'                      => get_bloginfo( 'name' ),
             'org_ein'                       => '',
             'org_address'                   => '',
@@ -1244,6 +1254,24 @@ class Settings {
         }
 
         update_option( 'skdon_org_profile_migrated', 1 );
+    }
+
+    /**
+     * On a site that has never had the plugin, turn on what an update leaves
+     * off, because there it would change what donors are sent.
+     *
+     * Runs on activation, before anything is stored. A site that has had the
+     * plugin has its settings, their version or its products' IDs, even if it
+     * was deactivated or its products are being made again.
+     */
+    public static function set_up_new_site(): void {
+        foreach ( [ self::OPTION_NAME, self::VERSION_OPTION, 'skdon_products_created', 'skdon_donation_product_id' ] as $option ) {
+            if ( false !== get_option( $option, false ) ) {
+                return;
+            }
+        }
+
+        update_option( self::OPTION_NAME, [ 'complete_gift_orders' => true ] );
     }
 
     /**
