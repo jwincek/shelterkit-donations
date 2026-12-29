@@ -12,6 +12,8 @@
 	const { __ } = wp.i18n;
 	const ServerSideRender = wp.serverSideRender;
 
+	const giftLimits = ( window.shelterDonationsBlocks || {} ).giftLimits || {};
+
 	const Edit = function ( props ) {
 		const { attributes, setAttributes } = props;
 		const blockProps = useBlockProps();
@@ -88,6 +90,7 @@
 					} ),
 					el( RangeControl, {
 						label: __( 'Minimum Amount', 'shelterkit-donations' ),
+						help: giftLimits.minimumHelp,
 						value: attributes.minAmount || 10,
 						onChange( value ) {
 							setAttributes( { minAmount: value } );
@@ -100,6 +103,7 @@
 					el( NumberControl || TextControl, {
 						label: __( 'Maximum Amount', 'shelterkit-donations' ),
 						type: 'number',
+						help: giftLimits.maximumHelp,
 						value: attributes.maxAmount,
 						onChange( value ) {
 							setAttributes( {

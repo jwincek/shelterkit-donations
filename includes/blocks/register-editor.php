@@ -40,6 +40,19 @@ function register_editor_assets(): void {
             'individual' => \Starter_Shelter\Core\Membership_Levels::all( 'individual' ),
             'business'   => \Starter_Shelter\Core\Membership_Levels::all( 'business' ),
         ],
+        // Beside a form's own Minimum and Maximum Amount.
+        'giftLimits'  => [
+            'minimumHelp' => sprintf(
+                /* translators: %s: an amount, e.g. "$10". */
+                __( 'The site takes no gift under %s, whatever is set here. Change that under Settings → General.', 'shelterkit-donations' ),
+                \Starter_Shelter\Helpers\format_amount_label( \Starter_Shelter\Core\Gift_Limits::minimum() )
+            ),
+            'maximumHelp' => sprintf(
+                /* translators: %s: an amount, e.g. "$100,000". */
+                __( 'The site takes no gift over %s, whatever is set here. Change that under Settings → General.', 'shelterkit-donations' ),
+                \Starter_Shelter\Helpers\format_amount_label( \Starter_Shelter\Core\Gift_Limits::maximum() )
+            ),
+        ],
     ];
 
     // NOTE: skdon_memorial intentionally uses the classic editor + meta

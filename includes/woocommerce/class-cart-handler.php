@@ -18,6 +18,7 @@ defined( 'ABSPATH' ) || exit;
 use Starter_Shelter\Admin\Settings;
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;
+use Starter_Shelter\Core\Gift_Limits;
 use Starter_Shelter\Core\Membership_Levels;
 use Starter_Shelter\Helpers;
 use WP_Error;
@@ -61,6 +62,7 @@ class Cart_Handler {
 
         // Validate cart items.
         add_filter( 'woocommerce_add_to_cart_validation', [ self::class, 'validate_add_to_cart' ], 10, 5 );
+        add_action( 'woocommerce_check_cart_items', [ self::class, 'check_cart_items' ] );
     }
 
     /**
@@ -111,10 +113,12 @@ class Cart_Handler {
         $product_type = sanitize_key( $_POST['product_type'] ?? 'donation' );
         $amount = floatval( $_POST['amount'] ?? 0 );
 
-        if ( $amount < 1 ) {
-            wp_send_json_error( [
-                'message' => __( 'Please enter a valid amount.', 'shelterkit-donations' ),
-            ] );
+        // The form checks its own minimum and maximum in the browser, which a
+        // request made without the form skips. A membership's amount isn't
+        // the donor's to choose: its level's price replaces it below.
+        $error = in_array( $product_type, [ 'membership', 'business_membership' ], true ) ? null : Gift_Limits::error( $amount );
+        if ( null !== $error ) {
+            wp_send_json_error( [ 'message' => $error ] );
         }
 
         // Get the product ID based on type.
@@ -933,28 +937,41 @@ class Cart_Handler {
 
         // Validate custom amount if provided.
         if ( isset( $_REQUEST['sd_amount'] ) ) {
-            $amount = floatval( $_REQUEST['sd_amount'] );
-
-            if ( $amount < 1 ) {
-                wc_add_notice( __( 'Please enter a valid donation amount.', 'shelterkit-donations' ), 'error' );
-                return false;
-            }
-
-            $max_amount = apply_filters( 'starter_shelter_max_donation_amount', 100000 );
-
-            if ( $amount > $max_amount ) {
-                wc_add_notice(
-                    sprintf(
-                        /* translators: %s: maximum amount */
-                        __( 'The maximum donation amount is %s.', 'shelterkit-donations' ),
-                        wc_price( $max_amount )
-                    ),
-                    'error'
-                );
+            $error = Gift_Limits::error( floatval( $_REQUEST['sd_amount'] ) );
+            if ( null !== $error ) {
+                wc_add_notice( $error, 'error' );
                 return false;
             }
         }
 
         return $passed;
+    }
+
+    /**
+     * Check the gifts in the cart against the site's limits.
+     *
+     * WooCommerce runs this on the cart and before an order is placed, with
+     * either checkout. It catches what the checks on the way into the cart
+     * can't see: a gift added with no amount, which costs its product's price,
+     * and one put in the cart before the limits changed.
+     */
+    public static function check_cart_items(): void {
+        $errors = [];
+        foreach ( WC()->cart ? WC()->cart->get_cart() : [] as $cart_item ) {
+            $product = $cart_item['data'] ?? null;
+            if ( ! $product instanceof \WC_Product || ! in_array( self::shelter_product_type( $product->get_id() ), self::CUSTOM_AMOUNT_TYPES, true ) ) {
+                continue;
+            }
+
+            $error = Gift_Limits::error( self::item_price( $cart_item ) ?? (float) $product->get_price() );
+            if ( null !== $error ) {
+                /* translators: 1: product name, 2: why the gift can't be given, e.g. "The minimum gift amount is $10." */
+                $errors[] = sprintf( __( '%1$s: %2$s Please remove it from your cart and choose another amount.', 'shelterkit-donations' ), $product->get_name(), $error );
+            }
+        }
+
+        foreach ( array_unique( $errors ) as $error ) {
+            wc_add_notice( esc_html( $error ), 'error' );
+        }
     }
 }
