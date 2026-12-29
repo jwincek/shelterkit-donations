@@ -12,6 +12,7 @@
 	const ServerSideRender = wp.serverSideRender;
 
 	const blockData = window.shelterDonationsBlocks || {};
+	const giftLimits = blockData.giftLimits || {};
 
 	const Edit = function ( props ) {
 		const { attributes, setAttributes } = props;
@@ -117,6 +118,7 @@
 									'Minimum Amount',
 									'shelterkit-donations'
 								),
+								help: giftLimits.minimumHelp,
 								value: attributes.minAmount,
 								onChange( value ) {
 									setAttributes( {
@@ -132,6 +134,7 @@
 									'Maximum Amount',
 									'shelterkit-donations'
 								),
+								help: giftLimits.maximumHelp,
 								value: attributes.maxAmount,
 								onChange( value ) {
 									setAttributes( {

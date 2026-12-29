@@ -85,6 +85,10 @@ Use Send Year-End Statements on the Donors list. Choose the year, and the screen
 
 Each donor is sent one statement for a year, so sending again later reaches only donors who don't have theirs yet, such as a new donor whose gift was entered late. To send a donor theirs again, for example after adding a gift they made that year, use Send Statement on that donor's row. Donors can also print their own from My Account.
 
+= Can I set a smallest or largest gift? =
+
+Yes. Under Settings → General, Gift Amounts has a Minimum Gift, $10 unless you change it, and a Maximum Gift, $100,000 unless you change it. They apply to every donation and memorial gift made online, and are checked again at checkout. A form can set a narrower range of its own in its block settings, but not a wider one. Memberships cost their level's price, and gifts you record yourself can be any amount.
+
 = When are membership renewal reminders sent? =
 
 Each member gets one reminder, 30 days before their membership ends unless you change it under Settings. If a day is missed because no one visited the site, the next day's run catches up. Members who have already renewed, cancelled or turned reminders off aren't sent one.

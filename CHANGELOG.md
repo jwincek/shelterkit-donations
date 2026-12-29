@@ -5,6 +5,31 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Site-wide limits on online gifts.** Settings → General has a new Gift
+  Amounts section with a Minimum Gift ($10 to start) and a Maximum Gift
+  ($100,000). They cover donations and memorial gifts. A form's own Minimum
+  and Maximum Amount can be stricter but not looser, and a form no longer
+  shows preset amounts it would refuse. Memberships, Quick Add and imports are
+  not affected.
+
+### Changed
+- **Gifts under $10 are refused until the Minimum Gift is lowered.** A form
+  set to take less, or an `?add-to-cart=ID&sd_amount=5` link, worked before.
+- **The `starter_shelter_max_donation_amount` filter now covers the forms
+  too.** It used to apply only to add-to-cart links. It is given the Maximum
+  Gift setting.
+
+### Security
+- **The server now checks the minimum gift.** The forms checked their minimum
+  only in the donor's browser, so a request made without the form could give
+  any amount from $1, which is what bots testing stolen cards look for. The
+  form's request also had no maximum. Both limits are now checked when a gift
+  is added to the cart, by the form or by a link, and again at the cart and
+  checkout.
+
 ## [4.5.0] - 2026-12-25
 
 ### Fixed

@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 use Starter_Shelter\Blocks\Form_State;
+use Starter_Shelter\Core\Gift_Limits;
 
 $form_id = $attributes['formId'] ?: wp_unique_id( 'sd-memorial-' );
 
@@ -28,8 +29,9 @@ $submit_text           = $attributes['submitButtonText'] ?? __( 'Add Memorial Gi
 // Species for a pet, on the form (#57): it used to be a checkout field, which
 // the block checkout never shows.
 $pet_species           = (array) \Starter_Shelter\Core\Config::get_item( 'settings', 'pet_species', [] );
-$min_amount            = $attributes['minAmount'] ?? 10;
-$max_amount            = $attributes['maxAmount'] ?? 100000;
+// The form's own limits, within the site's: the server refuses the rest.
+[ $min_amount, $max_amount ] = Gift_Limits::for_form( (float) ( $attributes['minAmount'] ?? 10 ), (float) ( $attributes['maxAmount'] ?? 100000 ) );
+$preset_amounts        = Gift_Limits::presets( $preset_amounts, $min_amount, $max_amount );
 
 $checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '/checkout/';
 $product_id = (int) get_option( 'skdon_memorial_product_id', 0 );

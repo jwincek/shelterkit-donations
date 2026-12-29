@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Core\Activator;
+use Starter_Shelter\Core\Gift_Limits;
 use Starter_Shelter\Core\Membership_Length;
 use Starter_Shelter\Core\Membership_Levels;
 use Starter_Shelter\Helpers;
@@ -176,6 +177,10 @@ class Settings {
             echo '<p>' . esc_html__( 'Configure general plugin settings.', 'shelterkit-donations' ) . '</p>';
         }, self::PAGE_SLUG . '_general' );
 
+        add_settings_section( 'skdon_gift_limits', __( 'Gift Amounts', 'shelterkit-donations' ), function () {
+            echo '<p>' . esc_html__( 'The smallest and largest donation or memorial gift taken online. A form can set a narrower range of its own, but not a wider one. Memberships, and gifts staff record themselves, are not affected.', 'shelterkit-donations' ) . '</p>';
+        }, self::PAGE_SLUG . '_general' );
+
         add_settings_section( 'skdon_memberships', __( 'Memberships', 'shelterkit-donations' ), '__return_null', self::PAGE_SLUG . '_general' );
 
         add_settings_section( 'sd_pages', __( 'Pages', 'shelterkit-donations' ), function () {
@@ -202,6 +207,18 @@ class Settings {
             'options'     => $months,
             'default'     => 7,
             'description' => __( 'The fiscal year starts on the 1st of this month. It is what Reports and Donor Stats mean by "Fiscal Year", and it is named after the calendar year it starts in.', 'shelterkit-donations' ),
+        ], 'general' );
+
+        // The limits the server holds every online gift to.
+        self::add_field( 'min_gift_amount', __( 'Minimum Gift', 'shelterkit-donations' ), 'skdon_gift_limits', 'number', [
+            'default'     => Gift_Limits::DEFAULT_MIN,
+            'min'         => 1,
+            'description' => __( 'In your store\'s currency. A very low minimum makes the forms more useful to bots testing stolen cards with small payments.', 'shelterkit-donations' ),
+        ], 'general' );
+        self::add_field( 'max_gift_amount', __( 'Maximum Gift', 'shelterkit-donations' ), 'skdon_gift_limits', 'number', [
+            'default'     => Gift_Limits::DEFAULT_MAX,
+            'min'         => 1,
+            'description' => __( 'If this is less than the minimum, it is raised to the minimum.', 'shelterkit-donations' ),
         ], 'general' );
 
         // How long a membership lasts, and the reminders before it ends (#99).
@@ -373,6 +390,11 @@ class Settings {
             }
         }
 
+        // The largest gift can't be less than the smallest.
+        if ( isset( $out['max_gift_amount'] ) ) {
+            $out['max_gift_amount'] = max( $out['max_gift_amount'], $out['min_gift_amount'] ?? Gift_Limits::DEFAULT_MIN );
+        }
+
         // Saving the switches the upgrade notice names answers it.
         if ( 'general' === $tab ) {
             delete_option( self::NOTICE_OPTION );
@@ -394,6 +416,10 @@ class Settings {
                 return min( 12, max( 1, absint( $raw ?? 7 ) ) );
             case 'renewal_reminder_days':
                 return min( 90, max( 7, absint( $raw ?? 30 ) ) );
+            case 'min_gift_amount':
+                return is_numeric( $raw ) ? max( 1, (int) $raw ) : Gift_Limits::DEFAULT_MIN;
+            case 'max_gift_amount':
+                return is_numeric( $raw ) ? max( 1, (int) $raw ) : Gift_Limits::DEFAULT_MAX;
             case Membership_Length::SETTING:
                 return array_key_exists( (string) $raw, Membership_Length::lengths() ) ? (string) $raw : Membership_Length::ONE_YEAR;
             case 'donation_page':
@@ -452,6 +478,8 @@ class Settings {
             'fiscal_year_start_month'       => 7,
             'renewal_reminder_days'         => 30,
             'membership_length'             => Membership_Length::ONE_YEAR,
+            'min_gift_amount'               => Gift_Limits::DEFAULT_MIN,
+            'max_gift_amount'               => Gift_Limits::DEFAULT_MAX,
             'org_name'                      => get_bloginfo( 'name' ),
             'org_ein'                       => '',
             'org_address'                   => '',

@@ -15,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 use Starter_Shelter\Blocks\Form_State;
 use Starter_Shelter\Core\Config;
+use Starter_Shelter\Core\Gift_Limits;
 use Starter_Shelter\Helpers;
 
 $form_id = $attributes['formId'] ?: wp_unique_id( 'sd-donation-' );
@@ -38,8 +39,9 @@ $title            = $attributes['title'] ?? __( 'Make a Donation', 'shelterkit-d
 $subtitle         = $attributes['subtitle'] ?? __( 'Your gift helps animals in need.', 'shelterkit-donations' );
 $submit_text      = $attributes['submitButtonText'] ?? __( 'Add to Cart', 'shelterkit-donations' );
 $show_secure      = $attributes['showSecureBadge'] ?? true;
-$min_amount       = $attributes['minAmount'] ?? 1;
-$max_amount       = $attributes['maxAmount'] ?? 100000;
+// The form's own limits, within the site's: the server refuses the rest.
+[ $min_amount, $max_amount ] = Gift_Limits::for_form( (float) ( $attributes['minAmount'] ?? 1 ), (float) ( $attributes['maxAmount'] ?? 100000 ) );
+$preset_amounts   = Gift_Limits::presets( $preset_amounts, $min_amount, $max_amount );
 
 // Get allocations.
 $allocations = [];
