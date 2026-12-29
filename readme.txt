@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 4.5.0
+Stable tag: 4.6.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -145,6 +145,13 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.6.0 =
+* New: a Minimum Gift ($10 to start) and a Maximum Gift ($100,000) for donations and memorial gifts, under Settings → General. Gifts under $10 are refused until you lower the minimum, also on forms and links set up for less.
+* Security: the server now checks both limits when a gift is added to the cart, and again at checkout. The forms checked their minimum only in the browser, so a request made without the form could give any amount from $1.
+* Forms leave out preset amounts they would refuse.
+* New: Complete Paid Gift Orders, under Settings → General, marks a paid order of only gifts and memberships Completed instead of leaving it at Processing. It is off on sites that already have the plugin, because donors then get WooCommerce's "Completed order" email.
+* For developers: the `starter_shelter_max_donation_amount` filter now covers the forms as well as add-to-cart links.
+
 = 4.5.0 =
 * Campaign Card, Campaign Progress, Memorial Wall and Members Wall have a heading level setting, and their titles are now H2 by default instead of H3, so the page outline no longer skips a level. Set a block placed under an H2 section heading to H3.
 * The Donation, Membership and Memorial Forms, the Memorial Wall and the Business Slideshow arrive looking as they will once their scripts run: the default amount, level and dedication chosen, the first slide shown, and Add to Cart unavailable until a gift is ready.
@@ -272,6 +279,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.6.0 =
+Online donations and memorial gifts under $10 are now refused, also on forms set up for less. To take smaller gifts, lower Minimum Gift under Settings → General after updating. The server now checks the limits, not only the browser. Purge your page cache after updating.
 
 = 4.5.0 =
 Campaign Card, Campaign Progress, Memorial Wall and Members Wall titles are now H2 by default instead of H3; set any under an H2 section heading to H3. Forms and the Memorial Wall arrive ready before their scripts run. Purge your page cache after updating.
