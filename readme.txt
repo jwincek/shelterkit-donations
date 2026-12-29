@@ -89,6 +89,12 @@ Each donor is sent one statement for a year, so sending again later reaches only
 
 Yes. Under Settings → General, Gift Amounts has a Minimum Gift, $10 unless you change it, and a Maximum Gift, $100,000 unless you change it. They apply to every donation and memorial gift made online, and are checked again at checkout. A form can set a narrower range of its own in its block settings, but not a wider one. Memberships cost their level's price, and gifts you record yourself can be any amount.
 
+= Why do paid gifts stay at Processing in WooCommerce? =
+
+WooCommerce holds a paid order at Processing until someone has shipped it, and it treats gifts the same way. Turn on Complete Paid Gift Orders under Settings → General and a paid order of only gifts and memberships is marked Completed at once. It is already on if you started with a version that has it. An order that also has something to ship, or asks for a card to be sent to a family, still waits at Processing. Gifts are recorded either way.
+
+Donors then get WooCommerce's "Completed order" email instead of "Processing order". Check its wording under WooCommerce → Settings → Emails. Orders already at Processing are not changed.
+
 = When are membership renewal reminders sent? =
 
 Each member gets one reminder, 30 days before their membership ends unless you change it under Settings. If a day is missed because no one visited the site, the next day's run catches up. Members who have already renewed, cancelled or turned reminders off aren't sent one.

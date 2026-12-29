@@ -116,6 +116,9 @@ class Activator {
      * @since 2.0.0
      */
     public static function activate(): void {
+        // First, while nothing is stored yet on a new site.
+        \Starter_Shelter\Admin\Settings::set_up_new_site();
+
         // The activity log needs its table before the first event is logged.
         \Starter_Shelter\Admin\Activity_Log::create_table();
 
