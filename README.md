@@ -147,6 +147,10 @@ those copies.
 See [RELEASING.md](RELEASING.md) for the WordPress.org release process, the
 gate scripts, and the hand-checked security-sniff baseline.
 
+## Security
+
+Please report security problems privately. See [SECURITY.md](SECURITY.md).
+
 ## License
 
 GPL-2.0-or-later. See WordPress [license](https://wordpress.org/about/license/) for details.
