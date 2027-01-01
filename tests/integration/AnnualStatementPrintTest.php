@@ -17,6 +17,7 @@ use Starter_Shelter\WooCommerce\My_Account;
 use WP_UnitTestCase;
 
 use function Starter_Shelter\Helpers\get_or_create_donor;
+use function Starter_Shelter\Helpers\site_today;
 
 final class AnnualStatementPrintTest extends WP_UnitTestCase {
 
@@ -88,19 +89,20 @@ final class AnnualStatementPrintTest extends WP_UnitTestCase {
         // no data and the dropdown would never offer it. The resolver should
         // fall back to the most recent year that actually has contributions,
         // so the selector and the statement stay in sync (the reported bug).
+        // The gift is dated today: a later day this year is in the future
+        // early in January, and a future gift is not published yet.
         $current  = (int) wp_date( 'Y' );
         $donor_id = get_or_create_donor( 'current@example.test', 'Current Giver' );
-        \Starter_Shelter\Abilities\Donations\create( [ 'donor_id' => $donor_id, 'amount' => 25, 'allocation' => 'general-fund', 'donation_date' => "{$current}-02-07" ] );
+        \Starter_Shelter\Abilities\Donations\create( [ 'donor_id' => $donor_id, 'amount' => 25, 'allocation' => 'general-fund', 'donation_date' => site_today() ] );
 
         $this->assertSame( $current, $this->default_year( $donor_id ) );
     }
 
     public function test_default_year_prefers_prior_completed_year_when_it_has_gifts(): void {
         $prior    = (int) wp_date( 'Y' ) - 1;
-        $current  = (int) wp_date( 'Y' );
         $donor_id = get_or_create_donor( 'both@example.test', 'Both Years' );
         \Starter_Shelter\Abilities\Donations\create( [ 'donor_id' => $donor_id, 'amount' => 25, 'allocation' => 'general-fund', 'donation_date' => "{$prior}-06-01" ] );
-        \Starter_Shelter\Abilities\Donations\create( [ 'donor_id' => $donor_id, 'amount' => 25, 'allocation' => 'general-fund', 'donation_date' => "{$current}-06-01" ] );
+        \Starter_Shelter\Abilities\Donations\create( [ 'donor_id' => $donor_id, 'amount' => 25, 'allocation' => 'general-fund', 'donation_date' => site_today() ] );
 
         $this->assertSame( $prior, $this->default_year( $donor_id ) );
     }
