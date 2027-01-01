@@ -47,7 +47,9 @@ final class SendStatementTest extends WP_UnitTestCase {
 
 		$this->donor = Helpers\get_or_create_donor( 'robin@example.test', 'Robin Gifford' );
 		$this->gift( 40, "{$this->ended}-03-01 12:00:00" );
-		$this->gift( 60, "{$this->current}-01-02 12:00:00" );
+		// Today, not a fixed day: early in January any later day this year is
+		// in the future, and a future gift is not published yet.
+		$this->gift( 60, Helpers\site_today() . ' 00:00:00' );
 
 		// Creating the gifts may have sent their receipts.
 		$this->sent = [];

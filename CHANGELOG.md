@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and the plugin added a line saying the same. The plugin's line now appears
   only when the option doesn't match the choice, such as a fund whose
   variation was deleted. (#205)
+- Two tests of the annual statement no longer fail early in the year. They
+  dated this year's gift a fixed day, 7 February or 2 January, and a gift
+  dated after today is scheduled rather than published, so it didn't count.
+  They date it today now. The translation template's copyright line also
+  moves to 2027, which CI compares.
 
 ## [4.6.1] - 2026-12-29
 
