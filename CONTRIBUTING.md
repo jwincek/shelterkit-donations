@@ -1,8 +1,9 @@
 # Contributing to ShelterKit Donations
 
 Part of [ShelterKit](README.md#part-of-shelterkit). Bug reports and pull
-requests are welcome. Support questions belong on the WordPress.org forum —
-see `.github/ISSUE_TEMPLATE/config.yml`.
+requests are welcome. Support questions belong on the WordPress.org forum, as
+`.github/ISSUE_TEMPLATE/config.yml` explains, and security problems should be
+reported privately as described in [SECURITY.md](SECURITY.md).
 
 ## Requirements
 
